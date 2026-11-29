@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { bodyEdit, configEdit, latestBody, latestReview, overlay, reviewEdit, type Edit } from '../edits'
+import { bodyEdit, configEdit, latestBody, latestPostReview, latestReview, overlay, postReviewEdit, reviewEdit, type Edit } from '../edits'
 import type { VizConfig } from '@/viz/types'
 
 const Config: VizConfig = {
@@ -46,5 +46,16 @@ describe('latest', () => {
   it('latest review', () => {
     const Edits = [at(reviewEdit('v', 'rejected', 'a'), '1'), at(reviewEdit('v', 'approved', ''), '2')]
     expect(latestReview(Edits, 'v')?.status).toBe('approved')
+  })
+})
+
+describe('post review', () => {
+  it('post review : last one wins per post', () => {
+    const A = { ...postReviewEdit('posts/goodnotes/a', 'rejected', '다시'), at: '1' }
+    const B = { ...postReviewEdit('posts/goodnotes/a', 'approved', ''), at: '2' }
+    const C = { ...postReviewEdit('posts/goodnotes/b', 'rejected', 'x'), at: '3' }
+    expect(latestPostReview([B, A, C], 'posts/goodnotes/a')?.status).toBe('approved')
+    expect(A.vizId).toBe('')
+    expect(latestReview([A, B, C], '')).toBeUndefined()
   })
 })

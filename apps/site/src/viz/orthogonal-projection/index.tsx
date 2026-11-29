@@ -2,6 +2,7 @@
 // v 를 함께 끌면 ‖b − v‖ ≥ ‖b − p‖ 를 비교할 수 있다
 import { useState } from 'react'
 import { dragHandlers } from '../drag'
+import { HtmlLabel, SvgLabel } from '../label'
 import { Role } from '../palette'
 import type { VizProps } from '../types'
 import { dot, fmt, fmtVec, norm, project, scale, sub, type Vec } from '../vec'
@@ -63,7 +64,7 @@ export default function OrthogonalProjection({ values }: VizProps) {
   const Far = scale(Unit, Half * 1.5)
   const Row = (k: string, v: string, color: string) => (
     <div style={{ display: 'flex', gap: 8 }}>
-      <span style={{ color, minWidth: 64 }}>{k}</span>
+      <span style={{ color, minWidth: 64 }}><HtmlLabel text={k} /></span>
       <span style={{ color: Fg, fontVariantNumeric: 'tabular-nums' }}>{v}</span>
     </div>
   )
@@ -75,7 +76,7 @@ export default function OrthogonalProjection({ values }: VizProps) {
         <line x1={toX(0)} y1={0} x2={toX(0)} y2={View} stroke={Line} />
         <line x1={toX(-Far[0])} y1={toY(-Far[1])} x2={toX(Far[0])} y2={toY(Far[1])} stroke={Dim} strokeDasharray="5 4" />
         <text x={toX(-Unit[0] * 3.6)} y={toY(-Unit[1] * 3.6) + 18} fill={Dim} fontSize={12} textAnchor="middle">
-          {Lab.line}
+          <SvgLabel text={Lab.line} />
         </text>
 
         {Corner && <polyline points={Corner.slice(1).map((c) => `${toX(c[0])},${toY(c[1])}`).join(' ')} fill="none" stroke={Dim} />}
@@ -85,15 +86,15 @@ export default function OrthogonalProjection({ values }: VizProps) {
         <Arrow from={P} to={B} color={NavyPoint} width={2} dash="6 4" />
         <Arrow from={[0, 0]} to={P} color={Accent} width={3} />
 
-        <text x={toX(A[0]) + 6} y={toY(A[1]) + 16} fill={Primary} fontSize={13}>{Lab.a}</text>
-        <text x={toX(B[0]) + 10} y={toY(B[1]) - 6} fill={Fg} fontSize={13}>{Lab.b}</text>
-        <text x={toX(P[0]) + 8} y={toY(P[1]) + 18} fill={Accent} fontSize={13}>{Lab.p}</text>
-        <text x={toX((P[0] + B[0]) / 2) + 8} y={toY((P[1] + B[1]) / 2)} fill={NavyText} fontSize={12}>{Lab.err}</text>
+        <text x={toX(A[0]) + 6} y={toY(A[1]) + 16} fill={Primary} fontSize={13}><SvgLabel text={Lab.a} /></text>
+        <text x={toX(B[0]) + 10} y={toY(B[1]) - 6} fill={Fg} fontSize={13}><SvgLabel text={Lab.b} /></text>
+        <text x={toX(P[0]) + 8} y={toY(P[1]) + 18} fill={Accent} fontSize={13}><SvgLabel text={Lab.p} /></text>
+        <text x={toX((P[0] + B[0]) / 2) + 8} y={toY((P[1] + B[1]) / 2)} fill={NavyText} fontSize={12}><SvgLabel text={Lab.err} /></text>
 
         {ShowV && (
           <g>
             <circle cx={toX(V[0])} cy={toY(V[1])} r={5} fill={Primary} />
-            <text x={toX(V[0]) - 8} y={toY(V[1]) + 18} fill={Primary} fontSize={13} textAnchor="end">{Lab.v}</text>
+            <text x={toX(V[0]) - 8} y={toY(V[1]) + 18} fill={Primary} fontSize={13} textAnchor="end"><SvgLabel text={Lab.v} /></text>
             <circle cx={toX(V[0])} cy={toY(V[1])} r={16} fill="transparent" style={{ cursor: 'grab' }} {...VDrag} />
           </g>
         )}

@@ -5,6 +5,7 @@ import { dragHandlers } from '../drag'
 import { Role } from '../palette'
 import type { VizProps } from '../types'
 import { fmt } from '../vec'
+import { HtmlLabel } from '../label'
 import { fitLine, parsePoints, type Pt } from './fit'
 
 const { bg: Bg, fg: Fg, dim: Dim, line: Line, primary: Primary, navyPoint: NavyPoint, navyText: NavyText } = Role
@@ -98,7 +99,7 @@ export default function LeastSquaresLine({ values }: VizProps) {
               [{F.sums.m} {fmt(F.sums.t)} ; {fmt(F.sums.t)} {fmt(F.sums.tt)}] [C ; D] = [{fmt(F.sums.b)} ; {fmt(F.sums.tb)}]
             </div>
             <div>
-              <span style={{ color: Primary }}>E = Σ {Lab.err}ᵢ²</span> = {fmt(F.E)}
+              <span style={{ color: Primary }}><HtmlLabel text={`E = Σ ${Lab.err}_i^2`} /></span> = {fmt(F.E)}
             </div>
             {Shifted && (
               <div style={{ color: NavyText }}>

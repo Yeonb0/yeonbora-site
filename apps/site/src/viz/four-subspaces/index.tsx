@@ -5,6 +5,7 @@ import { dragHandlers } from '../drag'
 import { Role } from '../palette'
 import type { VizProps } from '../types'
 import { fmtVec, scale, type Vec } from '../vec'
+import { HtmlLabel, SvgLabel } from '../label'
 import { parseMat, split, subspaces, type Mat2 } from './split'
 
 const { bg: Bg, fg: Fg, dim: Dim, line: Line, primary: Primary, navyPoint: NavyPoint, navyText: NavyText } = Role
@@ -53,7 +54,7 @@ function Sub({ f, dir, color, label }: { f: Frame; dir: Vec; color: string; labe
   return (
     <g>
       <line x1={f.x(scale(E, -1))} y1={f.y(scale(E, -1))} x2={f.x(E)} y2={f.y(E)} stroke={color} strokeWidth={6} strokeOpacity={0.35} strokeLinecap="round" />
-      <text x={f.x(L) + 6} y={f.y(L) - 6} fill={color} fontSize={13}>{label}</text>
+      <text x={f.x(L) + 6} y={f.y(L) - 6} fill={color} fontSize={13}><SvgLabel text={label} /></text>
     </g>
   )
 }
@@ -62,7 +63,7 @@ function Box({ ox, title }: { ox: number; title: string }) {
   return (
     <g>
       <rect x={ox} y={Top} width={Panel} height={Panel} rx={8} fill="none" stroke={Line} />
-      <text x={ox + 8} y={Top - 8} fill={Dim} fontSize={13}>{title}</text>
+      <text x={ox + 8} y={Top - 8} fill={Dim} fontSize={13}><SvgLabel text={title} /></text>
     </g>
   )
 }
@@ -96,7 +97,7 @@ export default function FourSubspaces({ values }: VizProps) {
 
   return (
     <div style={{ width: `min(${Size}px, 100%)`, margin: '0 auto', background: Bg, borderRadius: 8, padding: 8, boxSizing: 'border-box' }}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${Lab.x} = ${fmtVec(X)}, ${Lab.ax} = ${fmtVec(Ax)}`} style={{ display: 'block', width: '100%', touchAction: 'none' }}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${Lab.x} = ${fmtVec(X)}, ${Lab.ax} = ${fmtVec(Ax)}`.replace(/[_^{}]/g, '')} style={{ display: 'block', width: '100%', touchAction: 'none' }}>
         <defs>
           <clipPath id="fs-left"><rect x={0} y={Top} width={Panel} height={Panel} rx={8} /></clipPath>
           <clipPath id="fs-right"><rect x={Panel + Gap} y={Top} width={Panel} height={Panel} rx={8} /></clipPath>
@@ -105,14 +106,14 @@ export default function FourSubspaces({ values }: VizProps) {
         <Box ox={Panel + Gap} title={`${Lab.rm}  (${Lab.col} ⊥ ${Lab.left})`} />
         <line x1={Panel + 8} y1={Top + Panel / 2} x2={Panel + Gap - 10} y2={Top + Panel / 2} stroke={Dim} strokeWidth={1.5} />
         <polygon points={`${Panel + Gap - 4},${Top + Panel / 2} ${Panel + Gap - 12},${Top + Panel / 2 - 5} ${Panel + Gap - 12},${Top + Panel / 2 + 5}`} fill={Dim} />
-        <text x={Panel + Gap / 2} y={Top + Panel / 2 - 10} fill={Dim} fontSize={13} textAnchor="middle">{Lab.map}</text>
+        <text x={Panel + Gap / 2} y={Top + Panel / 2 - 10} fill={Dim} fontSize={13} textAnchor="middle"><SvgLabel text={Lab.map} /></text>
 
         <g clipPath="url(#fs-left)">
           {S.rank === 1 && <Sub f={Lf} dir={S.row as Vec} color={Primary} label={Lab.row} />}
           {S.rank === 1 && <Sub f={Lf} dir={S.nul as Vec} color={NavyPoint} label={Lab.nul} />}
           {S.rank !== 1 && (
             <text x={Lf.x(Origin)} y={Top + Panel - 12} fill={Dim} fontSize={12} textAnchor="middle">
-              {S.rank === 2 ? `${Lab.row} = ${Lab.rn}, ${Lab.nul} = Z` : `${Lab.row} = Z, ${Lab.nul} = ${Lab.rn}`}
+              <SvgLabel text={S.rank === 2 ? `${Lab.row} = ${Lab.rn}, ${Lab.nul} = Z` : `${Lab.row} = Z, ${Lab.nul} = ${Lab.rn}`} />
             </text>
           )}
           <line x1={Lf.x(X)} y1={Lf.y(X)} x2={Lf.x(Xr)} y2={Lf.y(Xr)} stroke={Dim} strokeDasharray="3 4" />
@@ -120,9 +121,9 @@ export default function FourSubspaces({ values }: VizProps) {
           <Arrow f={Lf} from={Origin} to={Xr} color={Primary} width={3} />
           <Arrow f={Lf} from={Origin} to={Xn} color={NavyText} width={3} />
           <Arrow f={Lf} from={Origin} to={X} color={Fg} />
-          <text x={Lf.x(Xr) + 6} y={Lf.y(Xr) + 16} fill={Primary} fontSize={13}>{Lab.xr}</text>
-          <text x={Lf.x(Xn) + 6} y={Lf.y(Xn) + 16} fill={NavyText} fontSize={13}>{Lab.xn}</text>
-          <text x={Lf.x(X) + 10} y={Lf.y(X) - 8} fill={Fg} fontSize={13}>{Lab.x}</text>
+          <text x={Lf.x(Xr) + 6} y={Lf.y(Xr) + 16} fill={Primary} fontSize={13}><SvgLabel text={Lab.xr} /></text>
+          <text x={Lf.x(Xn) + 6} y={Lf.y(Xn) + 16} fill={NavyText} fontSize={13}><SvgLabel text={Lab.xn} /></text>
+          <text x={Lf.x(X) + 10} y={Lf.y(X) - 8} fill={Fg} fontSize={13}><SvgLabel text={Lab.x} /></text>
           <circle cx={Lf.x(X)} cy={Lf.y(X)} r={6} fill={Fg} />
           <circle cx={Lf.x(X)} cy={Lf.y(X)} r={18} fill="transparent" style={{ cursor: 'grab' }} {...XDrag} aria-label={`${Lab.x} 끌기`} />
         </g>
@@ -132,18 +133,18 @@ export default function FourSubspaces({ values }: VizProps) {
           {S.rank === 1 && <Sub f={Rf} dir={S.left as Vec} color={NavyPoint} label={Lab.left} />}
           {S.rank !== 1 && (
             <text x={Rf.x(Origin)} y={Top + Panel - 12} fill={Dim} fontSize={12} textAnchor="middle">
-              {S.rank === 2 ? `${Lab.col} = ${Lab.rm}, ${Lab.left} = Z` : `${Lab.col} = Z, ${Lab.left} = ${Lab.rm}`}
+              <SvgLabel text={S.rank === 2 ? `${Lab.col} = ${Lab.rm}, ${Lab.left} = Z` : `${Lab.col} = Z, ${Lab.left} = ${Lab.rm}`} />
             </text>
           )}
           <Arrow f={Rf} from={Origin} to={Ax} color={Accent} width={3} />
           <circle cx={Rf.x(Ax)} cy={Rf.y(Ax)} r={5} fill={Accent} />
-          <text x={Rf.x(Ax) + 8} y={Rf.y(Ax) - 8} fill={Accent} fontSize={13}>{`${Lab.ax} = A${Lab.xr}`}</text>
+          <text x={Rf.x(Ax) + 8} y={Rf.y(Ax) - 8} fill={Accent} fontSize={13}><SvgLabel text={`${Lab.ax} = A${Lab.xr}`} /></text>
           <circle cx={Rf.x(Origin)} cy={Rf.y(Origin)} r={4} fill={NavyText} />
-          <text x={Rf.x(Origin) + 8} y={Rf.y(Origin) + 18} fill={NavyText} fontSize={12}>{`A${Lab.xn} = 0`}</text>
+          <text x={Rf.x(Origin) + 8} y={Rf.y(Origin) + 18} fill={NavyText} fontSize={12}><SvgLabel text={`A${Lab.xn} = 0`} /></text>
         </g>
       </svg>
       <div style={{ color: Dim, fontSize: 13, padding: '6px 8px 0', fontVariantNumeric: 'tabular-nums' }}>
-        A = [{A[0].join(', ')} ; {A[1].join(', ')}] · {Lab.x} = {fmtVec(X)} · {Lab.xr} = {fmtVec(Xr)} · {Lab.xn} = {fmtVec(Xn)} · {Lab.ax} = {fmtVec(Ax)}
+        A = [{A[0].join(', ')} ; {A[1].join(', ')}] · <HtmlLabel text={Lab.x} /> = {fmtVec(X)} · <HtmlLabel text={Lab.xr} /> = {fmtVec(Xr)} · <HtmlLabel text={Lab.xn} /> = {fmtVec(Xn)} · <HtmlLabel text={Lab.ax} /> = {fmtVec(Ax)}
       </div>
     </div>
   )

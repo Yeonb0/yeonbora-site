@@ -1,0 +1,89 @@
+/* 종교학 방 목업 공통 스타일 : 저장소 코드와 무관한 시안용 */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #1a1a1a; overflow: hidden; }
+body { font-family: 'NanumSquare', system-ui, sans-serif; color: #ddd; }
+
+.mirror { --gold: url(#g-mirror); }
+.brushed { --gold: url(#g-brushed); }
+.f { fill: var(--gold); }
+.s { fill: none; stroke: var(--gold); stroke-width: 8; stroke-linejoin: round; stroke-linecap: round; }
+
+#stage { position: fixed; inset: 0; --w: min(88vw, 700px); --h: calc(var(--w) * 0.92); }
+.rise { position: absolute; inset: 0; display: grid; place-items: center; }
+.dim { position: relative; transition: none; }
+.scene { perspective: 1400px; }
+.box { position: relative; width: var(--w); height: var(--h); transform-style: preserve-3d; }
+
+.ground { position: absolute; left: -6%; right: -6%; bottom: -9%; height: 16%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0,0,0,.65), rgba(0,0,0,0)); filter: blur(10px); pointer-events: none; }
+
+/* 상자 : 무광 검정 가죽 테두리 + 고운 벨벳 */
+.tray { position: absolute; inset: 0; border-radius: 16px; padding: 3.2%;
+  background-color: #151515;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.04), 0 2px 0 #050505; }
+.velvet { position: relative; width: 100%; height: 100%; border-radius: 8px; overflow: hidden;
+  background-color: #08080a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  box-shadow: inset 0 0 50px #000, inset 0 0 6px #000; }
+.glow { position: absolute; inset: 0; opacity: 0; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(ellipse 80% 70% at 50% 15%, rgba(255,232,180,.26), rgba(255,232,180,0) 70%); }
+.sweep { position: absolute; top: -10%; bottom: -10%; left: 0; width: 28%; opacity: 0; pointer-events: none;
+  mix-blend-mode: plus-lighter; transform: translateX(-120%);
+  background: linear-gradient(100deg, transparent, rgba(255,238,190,.34) 50%, transparent); }
+
+.badges { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+  place-items: center; padding: 3%; filter: brightness(.1); }
+.badge { position: relative; width: 78%; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer;
+  border-radius: 50%; transition: transform .25s cubic-bezier(.2,.8,.2,1); outline: none; -webkit-tap-highlight-color: transparent; }
+.badge svg { position: relative; width: 100%; height: 100%; display: block; overflow: visible; }
+.bshadow { position: absolute; inset: 6% 4% -4% 8%; border-radius: 50%; background: rgba(0,0,0,.8); filter: blur(5px);
+  transition: all .25s cubic-bezier(.2,.8,.2,1); }
+.badge:hover, .badge:focus-visible { transform: translate(-1px, -3px) scale(1.05); }
+.badge:hover .bshadow, .badge:focus-visible .bshadow { inset: 10% 0 -10% 12%; filter: blur(9px); background: rgba(0,0,0,.5); }
+.badge:focus-visible::after { content: ''; position: absolute; inset: -5%; border-radius: 50%; border: 2px solid #f6d77a; }
+.badge.gone { visibility: hidden; }
+
+/* 뚜껑 : 얇은 검정 프레임 + 유리 */
+.lid { position: absolute; inset: 0; border-radius: 16px; border: 10px solid #0b0b0b; transform-origin: 50% 0;
+  transform: translateZ(2px) rotateX(0deg); background: rgba(255,255,255,.025); backface-visibility: visible;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); pointer-events: none; }
+.lid::before { content: ''; position: absolute; inset: 0;
+  background: linear-gradient(112deg, transparent 38%, rgba(255,255,255,.11) 45%, rgba(255,255,255,.035) 49%, transparent 56%); }
+
+/* 앞면 벽 + 걸쇠 */
+.wall { position: absolute; left: 0; right: 0; top: 100%; height: 34px; transform-origin: 50% 0; transform: rotateX(-90deg);
+  background: #101010; border-radius: 0 0 14px 14px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.03); }
+.latch { position: absolute; bottom: 0; width: 46px; height: 30px; margin-left: -23px; transform-origin: 50% 100%;
+  transform: translateZ(3px) rotateX(0deg); border-radius: 3px 3px 6px 6px;
+  background: linear-gradient(90deg, #6b6e73, #e8eaee 30%, #9a9ea5 55%, #d8dade 80%, #7a7d83);
+  box-shadow: 0 1px 2px rgba(0,0,0,.8), inset 0 -4px 0 rgba(0,0,0,.25); backface-visibility: visible; }
+.latch::after { content: ''; position: absolute; left: 50%; top: 6px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%;
+  background: #2b2d31; box-shadow: inset 0 1px 1px #000; }
+.latch.l1 { left: 28%; } .latch.l2 { left: 72%; }
+
+/* 클릭 : 뽑혀 올라온 뱃지 + 글 목록 */
+.veil { position: fixed; inset: 0; background: rgba(8,8,8,.0); pointer-events: none; z-index: 20; }
+.veil.on { pointer-events: auto; }
+.fly { position: fixed; z-index: 30; left: 50%; top: 40%; width: var(--fs); height: var(--fs); margin: calc(var(--fs) / -2) 0 0 calc(var(--fs) / -2);
+  --fs: min(56vw, 280px); display: none; pointer-events: none; }
+.fly svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 18px 18px rgba(0,0,0,.6)); }
+.posts { position: fixed; z-index: 30; left: 50%; top: calc(40% + var(--fs, 280px) / 2 + 28px); width: min(86vw, 360px); transform: translateX(-50%);
+  display: none; flex-direction: column; gap: 8px; }
+.posts a { display: block; padding: 12px 16px; border-radius: 10px; background: rgba(255,255,255,.07); color: #eee; text-decoration: none; font-size: 15px; }
+.posts a:hover, .posts a:focus-visible { background: rgba(246,215,122,.2); outline: none; }
+.back { position: fixed; z-index: 40; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 12px; border: 0; display: none;
+  place-items: center; background: rgba(255,255,255,.08); color: #e0e0e0; font-size: 22px; cursor: pointer; }
+
+/* 방 공통 : 홈 버튼 (실제 사이트의 .home-button 과 같은 모양) */
+.home { position: fixed; z-index: 50; top: 16px; left: 16px; width: 44px; height: 44px; border-radius: 12px; border: 0;
+  display: grid; place-items: center; font-size: 22px; background: rgba(255,255,255,.08); color: #e0e0e0; cursor: pointer; }
+.wash { position: fixed; inset: 0; z-index: 45; background: #9333ea; pointer-events: none; opacity: 1; }
+
+/* 목업 전용 조작판 (실제 화면에는 없다) */
+.ctl { position: fixed; z-index: 60; bottom: 12px; right: 12px; flex-wrap: wrap; justify-content: flex-end; max-width: calc(100vw - 24px); display: flex; gap: 6px; align-items: center;
+  padding: 6px; border-radius: 12px; background: rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.1); font-size: 12px; white-space: nowrap; }
+.ctl button, .ctl a { font: inherit; color: #ddd; background: rgba(255,255,255,.08); border: 0; border-radius: 8px; padding: 7px 10px; cursor: pointer; text-decoration: none; }
+.ctl button[aria-pressed='true'], .ctl a.cur { background: #f6d77a; color: #1a1205; }
+.ctl i { width: 1px; height: 18px; background: rgba(255,255,255,.18); }
+@media (max-width: 640px) { .ctl { font-size: 11px; gap: 4px; } .ctl button, .ctl a { padding: 7px 8px; } }

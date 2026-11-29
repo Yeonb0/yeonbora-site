@@ -6,8 +6,7 @@ course: 선형대수학
 source: goodnotes
 date: 2024-10-12
 tags: [linear-algebra]
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/linear-algebra-5-solving-ax-b/p07.jpg
   - goodnotes/linear-algebra-5-solving-ax-b/p08.jpg

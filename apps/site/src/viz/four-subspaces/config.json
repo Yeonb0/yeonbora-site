@@ -39,8 +39,8 @@
   "labels": {
     "type": "text",
     "value": {
-      "domain": "정의역, x 가 사는 곳",
-      "codomain": "공역, y 가 사는 곳",
+      "domain": "정의역 (domain)",
+      "codomain": "공역 (codomain)",
       "map": "Ax"
     },
     "label": "라벨 문구"

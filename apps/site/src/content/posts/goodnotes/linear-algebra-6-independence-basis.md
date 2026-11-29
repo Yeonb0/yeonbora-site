@@ -6,8 +6,7 @@ course: 선형대수학
 source: goodnotes
 date: 2024-10-14
 tags: [linear-algebra]
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/linear-algebra-6-independence-basis/p11.jpg
   - goodnotes/linear-algebra-6-independence-basis/p15.jpg

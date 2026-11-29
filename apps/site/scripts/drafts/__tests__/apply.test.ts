@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { applyEdits, type Repo } from '../apply'
-import type { Edit } from '../../../src/drafts/edits'
+import { applyEdits, setReviewFront, type Repo } from '../apply'
+import { bodyEdit, postReviewEdit, type Edit } from '../../../src/drafts/edits'
 
 const repo = (): Repo => ({
   Configs: { v: { speed: { type: 'range', min: 0, max: 3, step: 0.5, value: 1, label: '속도' } } },
@@ -75,5 +75,64 @@ describe('applyEdits', () => {
     const Before = repo()
     applyEdits(Before, [E({ kind: 'config', key: 'speed', value: 2 }, '1')], '2026-11-27')
     expect(Before.Configs.v.speed.value).toBe(1)
+  })
+})
+
+const Hw = '---\ntitle: a\nsource: goodnotes\ndate: 2025-03-02\ndraft: true\nreview: pending\nscans:\n  - goodnotes/a/p01.png\n---\n\n첫 문단\n'
+
+describe('post review', () => {
+  it('approve removes draft and keeps other lines', () => {
+    expect(setReviewFront(Hw, 'approved', '')).toBe(Hw.replace('draft: true\n', '').replace('review: pending', 'review: approved'))
+  })
+
+  it('reject keeps draft and writes note', () => {
+    const T = setReviewFront(Hw, 'rejected', "표 다시 : '열' 순서")
+    expect(T).toContain('draft: true\nreview: rejected\nreviewNote: "표 다시 : \'열\' 순서"\n')
+  })
+
+  it('approve after reject drops the old note, reject again replaces it', () => {
+    const Rej = setReviewFront(Hw, 'rejected', '첫 메모')
+    expect(setReviewFront(Rej, 'rejected', '둘째')).toBe(Rej.replace('"첫 메모"', '"둘째"'))
+    expect(setReviewFront(Rej, 'approved', '')).toBe(setReviewFront(Hw, 'approved', ''))
+  })
+
+  it('only touches the frontmatter and needs a review line', () => {
+    const Body = Hw + '\nreview: pending\ndraft: true\n'
+    expect(setReviewFront(Body, 'approved', '').endsWith('\nreview: pending\ndraft: true\n')).toBe(true)
+    expect(() => setReviewFront('---\ntitle: a\n---\n', 'approved', '')).toThrow('review')
+  })
+
+  it('approve is skipped when an earlier body edit on the post was skipped', () => {
+    const R = applyEdits({ Configs: {}, Reviews: {}, Posts: { 'posts/h': Hw } }, [
+      { ...bodyEdit('', 'posts/h', '없는 문단', 'x'), at: '1', id: 'b' },
+      { ...postReviewEdit('posts/h', 'approved', ''), at: '2', id: 'r' },
+    ], '2026-11-29')
+    expect(R.Applied).toEqual([])
+    expect(R.Skipped.map((s) => s.id)).toEqual(['b', 'r'])
+    expect(R.Repo.Posts['posts/h']).toBe(Hw)
+  })
+
+  it('body edit then approve both apply', () => {
+    const R = applyEdits({ Configs: {}, Reviews: {}, Posts: { 'posts/h': Hw } }, [
+      { ...bodyEdit('', 'posts/h', '첫 문단', '고친 문단'), at: '1', id: 'b' },
+      { ...postReviewEdit('posts/h', 'approved', ''), at: '2', id: 'r' },
+    ], '2026-11-29')
+    expect(R.Applied).toEqual(['b', 'r'])
+    expect(R.Repo.Posts['posts/h']).not.toContain('draft: true')
+    expect(R.Repo.Posts['posts/h']).toContain('고친 문단')
+  })
+
+  it('last post review wins, earlier ones count as applied', () => {
+    const R = applyEdits({ Configs: {}, Reviews: {}, Posts: { 'posts/h': Hw } }, [
+      { ...postReviewEdit('posts/h', 'rejected', '다시'), at: '1', id: 'r1' },
+      { ...postReviewEdit('posts/h', 'approved', ''), at: '2', id: 'r2' },
+    ], '2026-11-29')
+    expect(R.Applied).toEqual(['r1', 'r2'])
+    expect(R.Repo.Posts['posts/h']).toContain('review: approved')
+  })
+
+  it('skips a review for a missing post', () => {
+    const R = applyEdits({ Configs: {}, Reviews: {}, Posts: {} }, [{ ...postReviewEdit('posts/x', 'approved', ''), at: '1', id: 'r' }], '2026-11-29')
+    expect(R.Skipped).toEqual([{ id: 'r', reason: '없는 글 : posts/x' }])
   })
 })

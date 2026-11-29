@@ -14,7 +14,7 @@ export function useTilt(Room: RefObject<HTMLElement | null>, Locked: RefObject<b
     if (!el) return
     el.style.setProperty('--mx', '0')
     el.style.setProperty('--my', '0')
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || Reduced()) return
+    if (!window.matchMedia('(any-hover: hover) and (any-pointer: fine)').matches || Reduced()) return
     let tx = 0
     let ty = 0
     let cx = 0

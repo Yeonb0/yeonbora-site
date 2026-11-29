@@ -73,7 +73,7 @@ export const mountRoom = ({ root, religions, velvet, fromHub }: RoomOptions): ((
     LtcReady = true
   }
   const Reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const NoHover = matchMedia('(hover: none)').matches
+  const NoHover = matchMedia('(any-hover: none)').matches
   const Small = () => innerWidth <= 700
   const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel)!
   const Off: (() => void)[] = []

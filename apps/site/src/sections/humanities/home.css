@@ -19,7 +19,7 @@
   outline: 2px solid #e3c27a;
   outline-offset: 3px;
 }
-@media (hover: hover) {
+@media (any-hover: hover) {
   :root:has(.section-humanities) .home-button:hover {
     transform: scale(1.06);
     filter: brightness(1.1);

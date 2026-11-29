@@ -539,7 +539,7 @@
 }
 
 /* 호버가 없는 기기 : 문 이름 · 액자 이름을 늘 보이고, 뒤로가기 빛을 옅게 켜 둔다 */
-@media (hover: none), (pointer: coarse) {
+@media (any-hover: none) {
   .floortitle {
     display: block;
   }

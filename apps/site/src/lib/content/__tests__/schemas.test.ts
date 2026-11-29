@@ -31,6 +31,18 @@ describe('PostSchema', () => {
     expect(P.devlog_phase).toBe(2)
   })
 
+  it('handwritten post fields', () => {
+    const P = PostSchema.parse({ ...Post, source: 'goodnotes', draft: true, review: 'pending', scans: ['goodnotes/a/p01.png', 'raw:goodnotes/a/p02.png'] })
+    expect(P.scans).toHaveLength(2)
+    expect(PostSchema.parse({ ...Post, source: 'concepts' }).scans).toEqual([])
+  })
+
+  it('pending or rejected review needs draft', () => {
+    expect(PostSchema.safeParse({ ...Post, review: 'pending' }).success).toBe(false)
+    expect(PostSchema.safeParse({ ...Post, review: 'rejected', draft: true }).success).toBe(true)
+    expect(PostSchema.safeParse({ ...Post, review: 'approved' }).success).toBe(true)
+  })
+
   it('keeps the original date', () => {
     expect(PostSchema.parse(Post).date.toISOString().slice(0, 10)).toBe('2026-06-24')
   })

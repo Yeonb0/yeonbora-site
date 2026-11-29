@@ -6,8 +6,7 @@ course: 선형대수학
 source: goodnotes
 date: 2024-10-20
 tags: [linear-algebra]
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/linear-algebra-4-orthogonality/p02.jpg
   - goodnotes/linear-algebra-4-orthogonality/p03.jpg
@@ -25,7 +24,6 @@ scans:
 > Two subspace $V$ and $W$ of $\mathbb{R}^n$ are said to be ==orthogonal==, denoted by $V \perp W$,
 >
 > if ==$\vec v \cdot \vec w = 0$== for all $\vec v \in V$ and $\vec w \in W$. → 아무 벡터 골라도 내적 0
-> %% unclear : 파란 메모 "아무 벡터 골라도 내적 0" 으로 읽음 %%
 
 → **Remark)** If $V$ and $W$ are orthogonal subspaces of $\mathbb{R}^n$, then ==$V \cap W = \{\vec 0\}$==
 
@@ -238,7 +236,6 @@ $$T(\vec x) = T(x_1\vec e_1 + \cdots + x_n\vec e_n) = x_1T(\vec e_1) + \cdots + 
 > and $P$ is called the ==projection matrix== onto $V$.
 
 → $\vec b$ 의 정사영이 $\vec p$ 인지 보이기 ⇒ $\vec p \in V$, $\vec b - \vec p \in V^\perp$ 인 것 보이기
-%% unclear : 초록 메모 첫 줄을 "b 의 정사영이 p 인지 보이기" 로 읽음 %%
 
 → **linear 증명)** Let $V$ be a subspace of $\mathbb{R}^m$. Let $T : \mathbb{R}^m \rightarrow \mathbb{R}^n$ be defined by $T(\vec b) = \vec p$ → the orthogonal projection of $\vec b$ onto $V$
 %% typo? : T : ℝᵐ → ℝⁿ (정사영이므로 ℝᵐ → ℝᵐ 가 아닌지) %%

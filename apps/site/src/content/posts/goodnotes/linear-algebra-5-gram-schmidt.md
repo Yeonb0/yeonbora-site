@@ -6,8 +6,7 @@ course: 선형대수학
 source: goodnotes
 date: 2024-10-22
 tags: [linear-algebra]
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/linear-algebra-5-gram-schmidt/p08.jpg
   - goodnotes/linear-algebra-5-gram-schmidt/p09.jpg
@@ -35,7 +34,6 @@ scans:
    - $\{\vec q_1, \cdots, \vec q_n\}$ is called an ==orthonormal basis== for $\mathbb{R}^n$.
 
 (왼쪽 메모 : 일반적으로 / 가정)
-%% unclear : iii) 와 iv) 사이 왼쪽 파란 메모를 "일반적으로" · "가정" 으로 읽음 %%
 
 **증명)**
 
@@ -91,7 +89,6 @@ $$QQ^T\vec b = [\vec q_1 \cdots \vec q_n]\begin{bmatrix} \vec q_1^T \\ \vdots \\
 
 $$QQ^T\vec b = Q\begin{bmatrix} \vec q_1^T \\ \vdots \\ \vec q_n^T \end{bmatrix}\vec b = [\vec q_1 \cdots \vec q_n]\begin{bmatrix} \vec q_1^T\vec b \\ \vdots \\ \vec q_n^T\vec b \end{bmatrix} = (\vec q_1^T\vec b)\vec q_1 + \cdots + (\vec q_n^T\vec b)\vec q_n$$
 
-%% unclear : 파란 메모 "3강의 ⓐ" · "3강의 ⓑ" (아래 QR 증명의 "3강의 ⓓ" 도 같은 표시) %%
 
 iii) Let $\vec q_1 = \frac{\vec r_1}{\|\vec r_1\|}, \cdots, \vec q_n = \frac{\vec r_n}{\|\vec r_n\|}$ then $\vec q_1, \cdots, \vec q_n$ are orthonormal
 

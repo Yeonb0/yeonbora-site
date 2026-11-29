@@ -128,8 +128,8 @@ Since, ==$\vec{v}_1$ and $\vec{v}_2$ are linearly independent==, $x_1 c_1 + x_2 
   - let $\begin{bmatrix} 1 \\ * \\ 0 \\ * \\ 0 \end{bmatrix}x_1 + \begin{bmatrix} 0 \\ * \\ 1 \\ * \\ 0 \end{bmatrix}x_3 + \begin{bmatrix} 0 \\ * \\ 0 \\ * \\ 1 \end{bmatrix}x_5 = \begin{bmatrix} x_1 \\ * \\ x_3 \\ * \\ x_5 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \\ 0 \\ 0 \end{bmatrix}$, thus $x_1 = x_3 = x_5 = 0$
 - $R = \begin{bmatrix} I_r & F \\ 0 & 0 \end{bmatrix}$ ($I_r$ 은 $r \times r$, $F$ 는 $r \times (n - r)$, 아래 $(m - r)$ 행은 0) → linearly independent
 - i) $U$ 의 pivot 이 $u_{11}, u_{22}, u_{34}$ ($\neq 0$) 인 경우, pivot column $\vec{v}_1, \vec{v}_2, \vec{v}_4$ → linearly independent
-  - pf) let $x_1\vec{v}_1 + x_2\vec{v}_2 + x_4\vec{v}_4 = \vec{0}$. Then $x_3\vec{v}_3 = \vec{0}$ and so $x_1 = 0$ since $u_{11} \neq 0$ ⋮ Similarly… Thus $x_1 = x_2 = x_4 = 0$
-    %% typo? : x₃v₃ = 0 이 아니라 아래 행부터 x₄u₃₄ = 0 → x₄ = 0 순으로 보이려던 것으로 보임 %%
+  - pf) let $x_1\vec{v}_1 + x_2\vec{v}_2 + x_4\vec{v}_4 = \vec{0}$. Then $x_4 u_{34} = 0$ and so $x_4 = 0$ since $u_{34} \neq 0$ ⋮ Similarly… Thus $x_1 = x_2 = x_4 = 0$
+    %% fixed : 원래 Then x₃v₃ = 0 and so x₁ = 0 since u₁₁ ≠ 0 (아래 행부터 보면 x₄u₃₄ = 0 이 먼저) %%
 - iii) non zero rows $\vec{u}_1^T, \vec{u}_2^T, \vec{u}_3^T$ → linearly independent
   - pf) let $x_1\vec{u}_1 + x_2\vec{u}_2 + x_3\vec{u}_3 = \vec{0}$. Then $x_1 u_{11} = 0$ and so $x_1 = 0$ since $u_{11} \neq 0$, $x_2 u_{22} = 0$ and so $x_2 = 0$ since $u_{22} \neq 0$. Similarly $x_3 u_{34} = 0$ and so $x_3 = 0$ since $u_{34} \neq 0$ → Thus $x_1 = x_2 = x_3 = 0$
     %% fixed : 원래 Then x₁u₁₁ and so (= 0 빠짐), x₂u⃗₂ = 0 %%
@@ -150,6 +150,10 @@ Since, ==$\vec{v}_1$ and $\vec{v}_2$ are linearly independent==, $x_1 c_1 + x_2 
 > %% fixed : 원래 N(A) = {x ∈ ℝ, …} %%
 
 ![네 기본 부분 공간](../../_assets/goodnotes/linear-algebra-6-independence-basis/crops/four-subspaces.jpg)
+
+```viz four-subspaces
+caption: 네 기본 부분 공간 (m · n · r 을 바꿔 보기)
+```
 
 ## Span
 
@@ -208,10 +212,10 @@ Therefore, for ① and ②, $\left\{\begin{bmatrix} 1 \\ 0 \end{bmatrix}, \begin
 
 1. The pivot columns of $A$ form a basis for the column space of $A$ ($\mathbb{R}^m$) → ==$\dim C(A) = r$==
 2. The non zero rows of $U$ ($= R$) form a basis for the row space of $U$ and so for the row space of $A$ ($\mathbb{R}^n$) → ==$\dim C(A^T) = r$==
-   %% typo? : 필기에서는 i) 옆에 ℝⁿ, ii) 옆에 ℝᵐ 으로 보임 (열 공간은 ℝᵐ, 행 공간은 ℝⁿ 에 있음) %%
+   %% fixed : 원래 i) 옆에 ℝⁿ, ii) 옆에 ℝᵐ (열 공간은 ℝᵐ, 행 공간은 ℝⁿ 에 있음) %%
 3. The special solutions to $A\vec{x} = \vec{0}$ form a basis for the nullspace of $A$. → ==$\dim N(A) = n - r$==
-4. Left nullspace of $A$ form a basis for the left nullspace of $A$ → ==$\dim N(A^T) = m - r$==
-   %% typo? : "The last (m - r) rows of E form a basis for the left nullspace of A" 로 쓰려던 것으로 보임 %%
+4. The last $(m - r)$ rows of $E$ form a basis for the left nullspace of $A$ → ==$\dim N(A^T) = m - r$==
+   %% fixed : 원래 Left nullspace of A form a basis for the left nullspace of A %%
 
 → i) 과 ii) : 사는 곳은 다르지만, dimension 은 같다. ⇒ rank $r$
 
@@ -241,8 +245,8 @@ $$
 Since $\vec{v}_1, \cdots, \vec{v}_n$ are linearly independent, $c_1 = d_1$, $c_2 = d_2$, $\cdots$, $c_n = d_n$.
 
 > [!abstract] Theorem
-> Let $V$ be a subspace of $\mathbb{R}^p$. If $\vec{v}_1, \cdots, \vec{v}_n$ (m 개) ==span $V$== and $\vec{w}_1, \cdots, \vec{w}_n$ (n 개) in $V$ are ==linearly independent==, then $n \leq m$ (linearly independent 쪽 개수 ≤ span 쪽 개수)
-> %% typo? : 첫 목록은 m 개이므로 v₁, …, v_m 이어야 할 듯 (증명에서는 v_m) %%
+> Let $V$ be a subspace of $\mathbb{R}^p$. If $\vec{v}_1, \cdots, \vec{v}_m$ (m 개) ==span $V$== and $\vec{w}_1, \cdots, \vec{w}_n$ (n 개) in $V$ are ==linearly independent==, then $n \leq m$ (linearly independent 쪽 개수 ≤ span 쪽 개수)
+> %% fixed : 원래 v₁, …, v_n (m 개, 증명에서는 v_m) %%
 > %% fixed : 원래 span V an (and) %%
 
 **증명)** By way of contradiction, suppose $n > m$. Since $\vec{v}_1, \vec{v}_2, \cdots, \vec{v}_m$ span $V$,
@@ -283,6 +287,10 @@ which is denoted by $W = VA$ with matrices. Since $n > m \geq \text{rank } A$, $
 $EA = R$ : $R$ 의 아래 $(m - r)$ 행이 0, 그에 해당하는 $E$ 의 last $(m - r)$ rows
 
 ![EA = R 과 E 의 last (m - r) rows](../../_assets/goodnotes/linear-algebra-6-independence-basis/crops/ea-r.jpg)
+
+```viz left-nullspace
+caption: '[A | I] → [R | E] 와 E 의 last (m - r) rows'
+```
 
 **ex) Find a basis of four subspaces**
 

@@ -129,9 +129,9 @@ Thus, $c_1\vec{w}_1 + c_2\vec{w}_2 \in W$. So, $W$ is a subspace of $V$.
 
 → **Remarks**
 
-1. If $U$ is a row echelon form of $A$, $C(A) \neq C(U)$
-   %% typo? : 항상 다르다는 뜻이 아니라 "같지 않을 수 있다" 는 뜻으로 보임 %%
-2. If $R$ is a reduced row echelon form of $A$, $C(A) \neq C(R)$
+1. If $U$ is a row echelon form of $A$, $C(A) \neq C(U)$ (in general)
+   %% fixed : 원래 C(A) ≠ C(U) 만 적혀 있어 항상 다르다는 뜻으로 읽힘 (반례처럼 같지 않을 수 있다는 뜻) %%
+2. If $R$ is a reduced row echelon form of $A$, $C(A) \neq C(R)$ (in general)
    %% fixed : 원래 C(A) ≠ C(U) %%
 
 반례) $A = \begin{bmatrix} 1 \\ 2 \end{bmatrix} \xrightarrow{E_{21}(-2)} U = \begin{bmatrix} 1 \\ 0 \end{bmatrix} = R$, $C(A) = \text{span}\left\{\begin{bmatrix} 1 \\ 2 \end{bmatrix}\right\}$, $C(U) = \text{span}\left\{\begin{bmatrix} 1 \\ 0 \end{bmatrix}\right\}$ → $x$ - axis
@@ -164,8 +164,8 @@ pivot 은 1st, 3rd column. Thus, $C(A) = \text{span}\left\{\begin{bmatrix} 1 \\ 
 
 1. The row space of $A$ is a subspace of $\mathbb{R}^n$ and equals the column space of $A^T$.
 2. ==row space of $A$ = row space of $U$ = row space $R$== → row space 는 바뀌지 않는다!
-   - row space of $A$ = $\text{span}\{\vec{u}_1, \cdots, \vec{u}_n\}$ ($\vec{u}_i$ : $A$ 의 행)
-     %% typo? : 행은 m 개이므로 u_m 이어야 할 듯 %%
+   - row space of $A$ = $\text{span}\{\vec{u}_1, \cdots, \vec{u}_m\}$ ($\vec{u}_i$ : $A$ 의 행)
+     %% fixed : 원래 u_n (행은 m 개) %%
 
 | | $10 \times 8$ matrix |
 |---|---|

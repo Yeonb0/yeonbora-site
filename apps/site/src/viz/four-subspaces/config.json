@@ -1,0 +1,48 @@
+{
+  "m": {
+    "type": "range",
+    "min": 1,
+    "max": 6,
+    "step": 1,
+    "value": 3,
+    "label": "처음 m (행 수)"
+  },
+  "n": {
+    "type": "range",
+    "min": 1,
+    "max": 6,
+    "step": 1,
+    "value": 4,
+    "label": "처음 n (열 수)"
+  },
+  "r": {
+    "type": "range",
+    "min": 0,
+    "max": 6,
+    "step": 1,
+    "value": 2,
+    "label": "처음 r (rank)"
+  },
+  "accent": {
+    "type": "color",
+    "value": "#FFD94D",
+    "label": "고른 공간 색"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 640,
+    "step": 10,
+    "value": 460,
+    "label": "크기 (px)"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "domain": "정의역, x 가 사는 곳",
+      "codomain": "공역, y 가 사는 곳",
+      "map": "Ax"
+    },
+    "label": "라벨 문구"
+  }
+}

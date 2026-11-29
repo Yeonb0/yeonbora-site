@@ -1,0 +1,38 @@
+{
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "accent": {
+    "type": "color",
+    "value": "#FFD94D",
+    "label": "왼쪽 영공간 색"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 640,
+    "step": 10,
+    "value": 460,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "start": "[A | I]",
+      "end": "EA = R",
+      "zero": "R : last (m - r) rows = 0",
+      "left": "E : last (m - r) rows → a basis for N(Aᵀ)"
+    },
+    "label": "라벨 문구"
+  }
+}

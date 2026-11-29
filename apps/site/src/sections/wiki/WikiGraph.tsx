@@ -133,7 +133,12 @@ export default function WikiGraph({ current }: Props) {
     )
     const inCourse = (n: SNode, id: string) => n.id === `@${id}` || !!n.courses?.includes(id)
     // 점 크기 : 이어진 선이 많을수록 크게 (지금 글은 한 단계 더)
-    const radius = (n: SNode) => (n.id === Cur ? Math.max(9, nodeRadius(n, n.deg) + 2) : nodeRadius(n, n.deg))
+    // 글 화면 (로컬 그래프) 에서는 카드가 작아서 전체 그래프 크기 그대로면 점끼리 겹친다 : 로컬 안에서 이어진 수로 작게 잡는다
+    const radius = (n: SNode) => {
+      const D = LocalDeg?.get(n.id)
+      if (D !== undefined) return n.id === Cur ? 8 : n.kind === 'ghost' ? 2.5 : n.kind === 'course' ? 7 : Math.min(6.5, 3 + 0.9 * Math.sqrt(D))
+      return n.id === Cur ? Math.max(9, nodeRadius(n, n.deg) + 2) : nodeRadius(n, n.deg)
+    }
 
     // 상태
     let Cur: string | null = null
@@ -145,6 +150,8 @@ export default function WikiGraph({ current }: Props) {
     let HotAll = false
     let Posts = readPosts()
     let Local: Map<string, number> | null = null
+    // 로컬 그래프 안에서 이어진 수 (점 크기용)
+    let LocalDeg: Map<string, number> | null = null
     // 첫 화면 연출 중이면 지금까지 나타난 노드
     let Visible: Set<SNode> | null = null
     let HW = 1
@@ -264,7 +271,8 @@ export default function WikiGraph({ current }: Props) {
         Count.set(P, (Count.get(P) ?? 0) + 1)
       }
       // 멀리서 보면 옅게, 다른 카테고리를 잇는 선은 더 옅게, 강조 중이면 나머지는 흐리게
-      const Base = Math.min(1, Math.max(0.3, 1.2 / K)) * FocA
+      // 글 화면 (로컬 그래프) 은 점이 작고 선이 빽빽해서 선을 반쯤 옅게 둔다
+      const Base = Math.min(Local ? 0.5 : 1, Math.max(0.3, 1.2 / K)) * FocA
       // 고해상도 화면에서 선이 많으면 기기 픽셀 1px 로 긋는다 (멀리서 본 옅은 선이라 굵기 차이는 거의 보이지 않는다)
       const Thin = Dpr > 1 && [...Count.values()].reduce((a, b) => a + b, 0) > ThinFrom
       // 경로를 반투명으로 바로 그으면 겹친 선마다 색이 쌓여 진해진다. 별도 판에 불투명하게 긋고 판째로 반투명하게 얹어
@@ -497,9 +505,10 @@ export default function WikiGraph({ current }: Props) {
       })
       const LL = Links.filter((l) => Set.has(l.a) && Set.has(l.b)).map((l) => ({ source: l.a, target: l.b }))
       forceSimulation<LN>(Copies)
-        .force('link', forceLink<LN, { source: string; target: string }>(LL).id((d) => d.id).distance(46).strength(0.7))
-        .force('charge', forceManyBody<LN>().strength(-180))
-        .force('collide', forceCollide<LN>(14))
+        .force('link', forceLink<LN, { source: string; target: string }>(LL).id((d) => d.id).distance(52).strength(0.5))
+        .force('charge', forceManyBody<LN>().strength(-220))
+        // 점끼리 겹치지 않게 : 점 크기 + 여유 (이름표 한 줄이 들어갈 만큼)
+        .force('collide', forceCollide<LN>((d) => radius(ById.get(d.id)!) + 9).iterations(2))
         .force('x', forceX<LN>(O.x).strength(0.06))
         .force('y', forceY<LN>(O.y).strength(0.06))
         .stop()
@@ -529,6 +538,7 @@ export default function WikiGraph({ current }: Props) {
     function apply(ms: number) {
       focus(null)
       Local = Cur && ById.has(Cur) ? localSet(Cur) : null
+      LocalDeg = Local ? new Map([...Local.keys()].map((id) => [id, [...Adj.get(id)!].filter((o) => Local!.has(o)).length])) : null
       // 로컬 그래프로 옮길 자리 (또는 첫 화면으로 돌아갈 원래 자리)
       let Moves: Map<SNode, { x: number; y: number }> | null = null
       if (Local) {

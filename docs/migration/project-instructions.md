@@ -4,7 +4,7 @@
 - yeonbora-site 안에서 콘텐츠 이전 · 시각화 · 시안 검토만 맡는 프로젝트. 저장소는 따로 만들지 않는다.
   - GitHub : Yeonb0/yeonbora-site
 - 흩어진 글을 모두 yeonbora-site 로 옮긴다. 블로그 글은 posts, 위키 노트는 wiki 로 들어가고, 둘은 서로 링크로 이어진다.
-  - 출처 : Obsidian 위키 (Yeonb0/Main, 노트 약 1,450개) · Jekyll 깃블로그 (Yeonb0/Yeonb0.github.io) · velog · Tistory · Notion · 종이 정리본
+  - 출처 : Obsidian 위키 (Yeonb0/Main, 노트 약 1,450개) · Jekyll 깃블로그 (Yeonb0/Yeonb0.github.io) · velog · Tistory · Notion · 손글씨 정리본 (GoodNotes · Concepts · 종이)
 - 원문은 그대로 옮기고, 설명이 약한 곳에는 직접 그린 그림 · 애니메이션 · 인터랙티브 시각화를 덧붙인다.
 - Claude가 만든 시안은 사용자가 사이트와 분리된 시안 작업대 (Claude 아티팩트 URL) 에서 값 조절 · 오타 수정 후 승인한다.
 
@@ -30,6 +30,12 @@
   - 렌더링 : Obsidian 콜아웃 · `==형광펜==` · KaTeX 수식 지원. smartypants 는 끈다 (원문의 ' · -- · ... 를 바꾸지 않음).
   - 같은 이름 노트 : 파일명 뒤에 ` (가장 가까운 다른 이름의 상위 폴더)` (`_MOC` 는 `MOC`) 를 붙이고 원래 이름은 aliases 맨 앞. 링크는 대소문자가 같은 쪽 → 링크 건 노트와 가까운 폴더 → 정렬 순서로 정한다.
 - 반복 이전 작업은 migrate-posts 스킬로 한다. 이 프로젝트는 기반 (스키마 · 플러그인 · 작업대 묶음 스크립트) 을 만들고 결정을 쌓는 곳이다.
+- 손글씨 정리본 (M6) 결정 (2026-11-29) : 설계 `docs/superpowers/specs/2026-11-29-m6-handwritten-notes-design.md`
+  - 검토는 시안 작업대에 "글 검토" 를 더해 한다 (원본 그림과 나란히, 휴대폰 편집). draft 글 + PR 리뷰 안은 원본 비교 · 휴대폰 편집이 불편해 기각.
+  - 출처 값 `goodnotes` · `concepts` 를 따로 둔다 (`paper` 와 구분). 검토 상태는 frontmatter `review` · `reviewNote` · `scans`.
+  - 슬라이드 위 필기 원본은 `raw/` 에만 둔다 (저장소 공개라 강의 슬라이드를 올리지 않음).
+  - 손글씨는 "원문 그대로" 의 예외 : Claude 가 구성을 바꿔 다시 쓰되 필기에 없는 내용은 더하지 않는다 (`docs/content-rules.md` 손글씨 정리 절).
+  - M6 은 M6-0 (작업대) · M6a (GoodNotes) · M6b (Concepts) · M6c (종이) 로 나눈다.
 
 ## 출처별 가져오기
 | 출처 | 방법 | 주의 |
@@ -39,7 +45,9 @@
 | Notion | Notion 연결 (MCP) 또는 기존 `notion_to_md.py` | 이미지 URL 만료 → 즉시 내려받기, 토글 · 콜아웃 변환 |
 | velog | GraphQL 로 마크다운 원문 받기 (공식 API 아님) | 시리즈 정보 유지, 이미지 내려받기 |
 | Tistory | 공개 글 HTML → 마크다운 변환 (오픈 API 없음) | 표 · 코드 블록 · 수식 변환 결과를 반드시 리포트에 표시 |
-| 종이 | 스캔 이미지 보관 + 전사 | 읽기 어려운 글씨는 추측하지 말고 `%% unclear %%` 로 남기고 사용자에게 묻는다 |
+| GoodNotes | PDF 내보내기 → `pnpm migrate:handwritten pages` 로 쪽별 PNG → Claude 가 다시 쓰기 → 작업대 글 검토 | 빈 종이는 `_assets/goodnotes/`, 슬라이드 위 필기는 `raw/goodnotes/` (커밋 안 함). 관리자 글씨만 글로 |
+| Concepts | 캔버스 PNG (또는 PDF) 내보내기 → 다시 쓰기 → 글 검토 | 원본은 `_assets/concepts/` |
+| 종이 | 스캔 · 사진 보관 → 다시 쓰기 → 글 검토 | 읽기 어려운 글씨는 추측하지 말고 `%% unclear %%` 로 남기고 사용자에게 묻는다 |
 
 ## 이 프로젝트의 경계
 - 하는 것 : 콘텐츠 스키마, remark 플러그인 (링크 · viz · 주석 제거), /posts · /wiki 페이지, 역링크, 시안 작업대, 시각화 컴포넌트, 출처 이전
@@ -54,7 +62,10 @@
 | M3 | 위키 이전 | Main 노트가 사이트에서 열린다 | Main 노트 전부 이전 · 깨진 링크 0 (backlog 제외) · 이미지 정상 · Main 저장소 보관 |
 | M4 | 깃블로그 이전 | Jekyll 글이 사이트에서 열린다 | _posts 전부 이전 · 원작성일 · 출처 유지 · 위키 링크 연결 · devlog 게시 경로를 Astro로 변경 |
 | M5 | Tistory · Notion 이전 | 흩어진 블로그 글이 모인다 | 두 출처 글 전부 이전 · 출처별 변환 리포트 · 중복 글 정리 (velog 는 원문을 찾으면 나중에 추가) |
-| M6 | 종이 정리본 | 손글씨가 글이 된다 | 1편 이상 스캔 + 전사 · 스캔 원본 보관 |
+| M6-0 | 글 검토 작업대 | 손글씨 글을 원본과 나란히 보고 고쳐 승인한다 | 샘플 손글씨 글 1편이 작업대에 원본 그림과 함께 뜸 · 블록 수정과 승인 / 반려가 db 에 기록됨 · "시안 반영" 으로 고친 내용 + draft 해제가 커밋됨 · 휴대폰에서 확인 |
+| M6a | GoodNotes 필기 | GoodNotes 필기가 글이 된다 | 빈 종이 필기 1편 + 슬라이드 위 필기 1편 이상 승인 · 관리자가 정한 범위 전부 승인 · 원본 보관 (빈 종이는 `_assets/goodnotes/`, 슬라이드 위는 `raw/goodnotes/`) |
+| M6b | Concepts 캔버스 | Concepts 정리가 글이 된다 | 관리자가 정한 범위 전부 승인 · 원본 보관 (`_assets/concepts/`) |
+| M6c | 종이 정리본 | 손글씨가 글이 된다 | 1편 이상 스캔 + 전사 승인 · 스캔 원본 보관 (`_assets/paper/`) |
 
 - 시각화는 이전 작업에서 바로 만들지 않는다. 묶음마다 설명이 약한 곳을 "시각화 후보" 로 PR 에 적고, 사용자가 고른 것만 만든다 (2026-11-27 결정).
 - 깃블로그 이전 (M4) 결정 (2026-11-28)

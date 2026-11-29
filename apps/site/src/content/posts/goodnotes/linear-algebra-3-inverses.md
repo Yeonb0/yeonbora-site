@@ -6,8 +6,7 @@ course: 선형대수학
 source: goodnotes
 date: 2024-09-27
 tags: [linear-algebra]
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/linear-algebra-3-inverses/p25.jpg
   - goodnotes/linear-algebra-3-inverses/p28.jpg

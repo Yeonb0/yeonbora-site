@@ -6,8 +6,7 @@ course: 선형대수학
 source: goodnotes
 date: 2024-09-26
 tags: [linear-algebra]
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/linear-algebra-2-matrices/p10.jpg
   - goodnotes/linear-algebra-2-matrices/p11.jpg

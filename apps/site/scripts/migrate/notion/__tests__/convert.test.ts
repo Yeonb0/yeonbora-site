@@ -44,6 +44,17 @@ describe('convertPage', () => {
     expect(C.body).toBe('![a.png](../../_assets/notion/2026-07-07-스프링-부트-4-시작하기/a.png)\n\n- `Variable` 클래스\n\n## 본문\n\n- Index 는 목차')
     expect(C.notes).toContainEqual({ kind: 'toc', detail: '' })
   })
+  it('drops the template footer (--- + 자주 사용하는 특수 문자) at the end', () => {
+    const Footer = '\n\n---\n\n- 자주 사용하는 특수 문자\n    \n    ∞ ⊂ ⊃ ∪ ∩ ∴ ∵ ⇒ ⇔ ⁿ ¹ ² ³ ⁴ · ↑ ↓ … × ₁ ₂ ₃ ₄ ∅\n    ex) Example\n'
+    const C = conv(`## 본문\n\n내용${Footer}`)
+    expect(C.body).toBe('## 본문\n\n내용')
+    expect(C.notes).toContainEqual({ kind: 'footer', detail: '' })
+  })
+  it('keeps --- and the words when they are not the template footer', () => {
+    const C = conv('앞\n\n---\n\n- 자주 사용하는 특수 문자 정리\n\n뒤')
+    expect(C.body).toBe('앞\n\n---\n\n- 자주 사용하는 특수 문자 정리\n\n뒤')
+    expect(C.notes.some((n) => n.kind === 'footer')).toBe(false)
+  })
   it('rewrites image paths once-decoded into _assets, spaces → -', () => {
     const C = conv('![image.png](%EC%83%81%EC%9E%90/image%201.png)\n\n![r.png](%EC%9E%90%EB%B0%94/%25ED%2595%2598.png)')
     expect(C.images).toEqual([

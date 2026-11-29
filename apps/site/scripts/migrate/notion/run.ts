@@ -15,7 +15,7 @@ import { PostSchema } from '../../../src/lib/content/schemas'
 import { parseWikilinks } from '../../../src/lib/content/wikilink'
 import { splitPost } from '../jekyll/convert'
 import { unwrapLinks } from '../jekyll/run'
-import { convertPage, redactSecrets, splitExport, type Converted, type NoteKind } from './convert'
+import { convertPage, redactSecrets, splitExport, stripTemplateFooter, type Converted, type NoteKind } from './convert'
 import { Excluded, Groups, Pages } from './pages'
 
 export interface Raw {
@@ -74,9 +74,9 @@ const mdText = (node: MdastNodes): string => {
 
 const textOf = (md: string) => squash(mdText(unified().use(remarkParse).use(remarkGfm).parse(md)))
 
-// 원문 글자 : 제목 · 속성 줄과 템플릿 목차 토글 (- Index) 을 빼고 비밀 값을 자리 표시로 바꾼 본문
+// 원문 글자 : 제목 · 속성 줄, 템플릿 목차 토글 (- Index) · 꼬리 (자주 사용하는 특수 문자) 를 빼고 비밀 값을 자리 표시로 바꾼 본문
 export const originalText = (md: string): string => {
-  const Body = redactSecrets(splitExport(md).body).text.replace(/^- Index\n/m, '')
+  const Body = redactSecrets(stripTemplateFooter(splitExport(md).body).text).text.replace(/^- Index\n/m, '')
   return textOf(Body)
 }
 
@@ -193,6 +193,7 @@ export const reportFileName = (batch: string, dryRun: boolean) => `migrate-notio
 
 const NoteTitle: Record<NoteKind, string> = {
   toc: '템플릿 목차 토글 (- Index) 지움 : 안의 목차 블록은 내보내기에 남지 않음',
+  footer: '템플릿 꼬리 (--- + 자주 사용하는 특수 문자) 지움',
   callout: '콜아웃 (<aside>) → > [!note] 아이콘',
   'page-link': 'Notion 페이지 링크 → 글자만',
   'external-image': '바깥 주소 그림 (내려받지 않음)',

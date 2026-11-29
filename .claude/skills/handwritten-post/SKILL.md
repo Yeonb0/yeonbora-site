@@ -56,7 +56,7 @@ AskUserQuestion 으로 한 번에 묻는다. 나눈 결과를 질문 안에 적�
 
 ```yaml
 ---
-title: '[선형대수] Ch.1 ℝⁿ · 내적 · 노름'
+title: '[선형대수] ℝⁿ · 내적 · 노름'
 field: computer
 context: course
 course: 선형대수학

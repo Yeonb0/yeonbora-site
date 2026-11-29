@@ -1,5 +1,5 @@
 ---
-title: '[선형대수] Ch.1 행렬 · 행렬곱 · 가우스 소거'
+title: '[선형대수] 행렬 · 행렬곱 · 가우스 소거'
 field: computer
 context: course
 course: 선형대수학

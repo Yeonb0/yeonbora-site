@@ -1,5 +1,5 @@
 ---
-title: '[선형대수] Ch.1 역행렬 · 전치 · 치환행렬'
+title: '[선형대수] 역행렬 · 전치 · 치환행렬'
 field: computer
 context: course
 course: 선형대수학

@@ -12,6 +12,7 @@ description: Use when the user hands over handwritten notes as images (GoodNotes
 1. 받은 파일을 scratchpad 의 새 폴더에 푼다. zip 안 한글 파일 이름은 NFD 일 수 있으니 이름을 직접 쓰지 말고 `glob` 으로 정렬해 다룬다. PDF 는 `pnpm migrate:handwritten pages <pdf> <폴더>` 로 쪽별 PNG 를 만든다.
 2. 모든 쪽을 너비 240px 썸네일로 한 장 (한 장에 18쪽까지) 에 모아 **한 번만** 본다.
 3. 쪽마다 하나로 나눈다 : 표지 · 개념 · 숙제 (`0905_숙제` 같은 머리) · 연습 문제 · 교재 · 학습지 인쇄물 · 슬라이드 위 필기.
+4. 겹침 확인 : `grep -rl "course: <과목>" apps/site/src/content/posts/goodnotes apps/site/src/content/posts/concepts apps/site/src/content/posts/paper` 로 같은 과목의 손글씨 글을 찾고, 있으면 그 글의 scans 썸네일을 한 장에 모아 받은 쪽과 비교한다. 이미 글에 들어간 쪽은 2단계에서 알린다.
 
 ## 2. 묻기 (한 번에 모아서, 쓰기 전에)
 
@@ -20,13 +21,14 @@ AskUserQuestion 으로 한 번에 묻는다. 나눈 결과를 질문 안에 적�
 - 작성일 : 필기의 숙제 날짜 등으로 **추정하지 않는다**. `draft: true` 로 숨긴다고 추정이 허락되는 것이 아니다. 관리자가 준 날짜만 쓴다.
 - 과목 (`course`) : `apps/site/src/sections/school/data.ts` 의 과목 이름 그대로.
 - 글 단위 : 기본은 강의 1회 · 단원 하나 = 1편. 쪽이 많으면 앞 절 1편부터 제안한다.
+- 겹침 : 1단계 4번에서 이미 글에 들어간 쪽이 있으면 (새 글 · 기존 글에 더하기 · 그만두기) 를 묻는다.
 
 ## 3. 원본 그림 정리
 
 - 출처 값 : GoodNotes → `goodnotes`, Concepts → `concepts`, 종이 → `paper`.
 - 글에 넣는 쪽만 너비 1600px, JPEG 품질 85 로 줄여 `apps/site/src/content/_assets/<출처>/<묶음>/p<원래 쪽 번호 두 자리>.jpg` 에 둔다. 표지 · 숙제 · 인쇄물 쪽은 두지 않는다.
 - 슬라이드 위 필기 쪽은 `raw/<출처>/<묶음>/` 에만 두고 scans 에 `raw:` 로 적는다 (커밋하지 않음).
-- 손으로 그린 도식은 원본에서 잘라 `<묶음>/crops/<이름>.jpg` 에 둔다 (scans 에는 넣지 않는다). 자른 뒤 한 번 보고 맞는지 확인한다.
+- 손으로 그린 도식은 원본에서 잘라 `<묶음>/crops/<이름>.jpg` 에 둔다 (scans 에는 넣지 않는다). 자른 그림을 모두 한 장에 모아 한 번 보고 맞는지 확인한다.
 
 ## 4. 읽기 (필요한 만큼만 크게)
 
@@ -66,7 +68,8 @@ scans:
 | 손그림 | `![설명](../../_assets/<출처>/<묶음>/crops/<이름>.jpg)` |
 
 틀리거나 애매한 곳 (표시는 바로 앞 줄과 같은 들여쓰기 · `> ` 를 붙여 **따로 한 줄**, 문장 끝에 붙이지 않는다) :
-- 분명한 오타 · 증명 오류 : 고치고 다음 줄에 `%% fixed : 원래 … %%`.
+- 분명한 오타 · 증명 오류 : 고치고 다음 줄에 `%% fixed : 원래 … %%`. 영어 철자 (`Scwarz` → `Schwarz`) 처럼 한 글자만 고쳐도 표시한다. 고친 것은 모두 `fixed` 로 남는다.
+- 뜻이 없는 흔적 (빈 괄호, 지운 줄, 낙서) : 옮기지 않고 표시도 달지 않는다. 보고에 한 줄로 적는다.
 - 맞는지 애매한 것 : 고치지 않고 `%% typo? : … %%`.
 - 읽지 못한 글씨 : 읽은 대로 쓰고 `%% unclear : … %%`. 묶어서 관리자에게 알린다.
 - 수식 `\text{}` 안에 `→` · `←` 를 쓰지 않는다 (KaTeX 경고). `\rightarrow` · `\leftarrow` 를 쓴다.
@@ -76,10 +79,11 @@ scans:
 
 1. `pnpm migrate:handwritten check` → 문제 0.
 2. `pnpm test` → 전부 통과. 명령을 `;` 로 이어 붙여 실패를 지나치지 않는다 (종료 코드를 확인한다).
-3. `pnpm drafts:bundle` → "검토 글 N편". 화면 확인은 한 번만 한다.
-4. 커밋 (`migrate(<출처>) : <묶음> N편 시안`) 후 push.
-5. 작업대 주소는 `docs/migration/drafts-artifact.json` 의 `url`. Artifact 도구로 `scope: files` 목록을 보고 index.html + 바뀐 파일만 `files` 로 올리고 없어진 파일은 `null` 로 지운다 (root `.drafts-dist`, capabilities 는 넘기지 않음). 주소가 열리지 않으면 새로 만들지 말고 관리자에게 묻는다.
-6. 관리자에게 알린다 : 작업대 주소, 고친 곳 (`fixed`) 목록, `typo?` · `unclear` 목록. "unclear 칸을 고치지 않고 승인하면 적힌 대로 확정한다" 고 함께 적는다.
+3. `pnpm drafts:bundle` → "검토 글 N편".
+4. 화면 확인 (한 번만) : `node .claude/skills/handwritten-post/scripts/shot.cjs .drafts-dist <scratchpad>/shots` → 출력의 `katexErrors` · `pageErrors` · `missing` 이 모두 0. `desk.png` 한 장만 본다.
+5. 커밋 (`migrate(<출처>) : <묶음> N편 시안`) 후 push.
+6. 작업대 주소는 `docs/migration/drafts-artifact.json` 의 `url`. Artifact 도구로 `scope: files` 목록을 보고 index.html + 바뀐 파일만 `files` 로 올리고 없어진 파일은 `null` 로 지운다 (root `.drafts-dist`, capabilities 는 넘기지 않음). 주소가 열리지 않으면 새로 만들지 말고 관리자에게 묻는다.
+7. 관리자에게 알린다 : 작업대 주소, 고친 곳 (`fixed`) 목록, `typo?` · `unclear` 목록. "unclear 칸을 고치지 않고 승인하면 적힌 대로 확정한다" 고 함께 적는다.
 
 ## 7. 시안 반영 ("시안 반영해 줘")
 
@@ -103,6 +107,7 @@ scans:
 | `review` · `scans` 없이 draft 만 둠 | frontmatter 템플릿 그대로 (작업대 검토 목록에 뜨려면 필요) |
 | 쪽 전체를 조각 수십 장으로 읽음 | 썸네일 한 장 + 넣는 쪽 절반 2장 + 필요한 곳만 확대 |
 | 작업대가 안 열려서 새 아티팩트를 만듦 | 관리자에게 묻는다 |
+| 이미 글에 들어간 쪽을 또 옮김 | 1단계 4번 겹침 확인 |
 
 ## 보고
 

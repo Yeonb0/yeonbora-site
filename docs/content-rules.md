@@ -173,7 +173,7 @@ Claude 아티팩트 하나 ("시안 작업대") 를 계속 갱신해 쓴다. 주
 ### 묶기 · 올리기
 - `pnpm drafts:bundle` : review.json status 가 pending 인 시각화와 그 글을 저장소 루트 `.drafts-dist/` 로 묶는다 (커밋하지 않음).
 - index.html 말고는 모두 내용 해시 이름이다 (`assets/*-<hash>.js` · `data/post-<hash>.json` · `img/<이름>-<hash>.<ext>`). 글의 로컬 그림도 함께 묶는다.
-- 올리기 : `list_files` 결과와 `.drafts-dist/files.json` 을 비교해 index.html + 목록에 없는 경로만 `publish_files` (patch) 로 올리고, 아티팩트에만 있는 경로는 `remove` 로 지운다.
+- 올리기 : Artifact 도구로 작업대 주소 (`url`) 의 파일 목록 (`scope: files`) 과 `.drafts-dist/files.json` 을 비교해, index.html + 목록에 없는 경로만 `files` 로 올리고 아티팩트에만 있는 경로는 `null` 로 지운다 (root 는 `.drafts-dist`). capabilities 는 다시 넘기지 않는다 (저장된 선언 유지).
 - 아티팩트 db 선언 : `{ db: { rules: [{ path: "edits", read: "admin", write: "admin" }] }, user: {} }`
 
 ### 기록 (db)

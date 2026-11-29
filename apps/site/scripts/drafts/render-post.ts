@@ -53,10 +53,12 @@ export interface DraftPost {
 
 export const FrontRe = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/
 
-const hashName = (file: string) => {
+// 묶음 안 그림 이름 : 내용 해시를 붙이고, 공백 · 한글 등은 - 로 바꿔 주소가 깨지지 않게
+export const hashName = (file: string) => {
   const H = createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 8)
   const Ext = extname(file)
-  return `img/${basename(file, Ext)}-${H}${Ext}`
+  const Stem = basename(file, Ext).replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'img'
+  return `img/${Stem}-${H}${Ext}`
 }
 
 export function renderPost(file: string, contentDir: string): DraftPost {

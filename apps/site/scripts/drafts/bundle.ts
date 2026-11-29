@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url'
 import { build } from 'vite'
 import type { DraftsManifest } from '../../src/drafts/manifest'
 import { draftsConfig } from '../../vite.drafts.config'
-import { collectPending, postFile } from './collect'
-import { renderPost } from './render-post'
+import { collectPending, collectReviews, postFile } from './collect'
+import { hashName, renderPost } from './render-post'
 
 const SiteDir = fileURLToPath(new URL('../..', import.meta.url))
 const ContentDir = join(SiteDir, 'src/content')
@@ -26,16 +26,21 @@ const listAll = (dir: string): string[] =>
 export const embedJson = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c')
 
 async function main() {
-  const { Viz, postPaths } = collectPending(SiteDir)
+  const { Viz, postPaths: VizPosts } = collectPending(SiteDir)
+  // 슬라이드 위 필기 원본 (raw:) 은 저장소 루트 raw/ 에만 있다
+  const { Reviews: Found, Warnings } = collectReviews(SiteDir, join(SiteDir, '../../raw'))
+  for (const W of Warnings) console.warn(`[drafts] 경고 : ${W}`)
+  const postPaths = [...new Set([...VizPosts, ...Found.map((r) => r.post)])]
   await build(draftsConfig(Viz.map((v) => v.id), OutDir))
 
+  const copyTo = (file: string, name: string) => {
+    mkdirSync(dirname(join(OutDir, name)), { recursive: true })
+    copyFileSync(file, join(OutDir, name))
+  }
   const Posts: DraftsManifest['Posts'] = {}
   for (const P of postPaths) {
     const Post = renderPost(postFile(SiteDir, P), ContentDir)
-    for (const Img of Post.Images) {
-      mkdirSync(dirname(join(OutDir, Img.name)), { recursive: true })
-      copyFileSync(Img.file, join(OutDir, Img.name))
-    }
+    for (const Img of Post.Images) copyTo(Img.file, Img.name)
     const { Images: _, ...Data } = Post
     const Json = JSON.stringify(Data)
     const Name = `data/post-${hash(Json)}.json`
@@ -44,14 +49,25 @@ async function main() {
     Posts[P] = { title: Post.title, file: Name }
   }
 
-  const Manifest: DraftsManifest = { builtAt: new Date().toISOString(), Viz, Posts }
+  const Reviews: DraftsManifest['Reviews'] = Found.map((r) => ({
+    post: r.post,
+    title: r.title,
+    scans: r.scans.map((s) => {
+      if (!s.file) return { ref: s.ref, name: null }
+      const Name = hashName(s.file)
+      copyTo(s.file, Name)
+      return { ref: s.ref, name: Name }
+    }),
+  }))
+
+  const Manifest: DraftsManifest = { builtAt: new Date().toISOString(), Viz, Posts, Reviews }
   const IndexPath = join(OutDir, 'index.html')
   const Html = readFileSync(IndexPath, 'utf8').replace('<!--manifest-->', `<script type="application/json" id="manifest">${embedJson(Manifest)}</script>`)
   writeFileSync(IndexPath, Html)
 
   const Files = listAll(OutDir).filter((f) => f !== 'files.json')
   writeFileSync(join(OutDir, 'files.json'), JSON.stringify(Files, null, 2) + '\n')
-  console.log(`[drafts] 시각화 ${Viz.length}개 · 글 ${postPaths.length}편 · 파일 ${Files.length}개 → ${OutDir}`)
+  console.log(`[drafts] 시각화 ${Viz.length}개 · 글 ${postPaths.length}편 · 검토 글 ${Reviews.length}편 · 파일 ${Files.length}개 → ${OutDir}`)
 }
 
 main().catch((e) => {

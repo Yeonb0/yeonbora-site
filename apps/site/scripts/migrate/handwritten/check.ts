@@ -1,6 +1,6 @@
 // 손글씨 글 (goodnotes · concepts · paper) 커밋 전 확인 : 원본 그림 · 슬라이드 그림 · unclear
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { basename, join, relative } from 'node:path'
+import { basename, dirname, join, relative } from 'node:path'
 import { parse } from 'yaml'
 import { FrontRe } from '../../drafts/render-post'
 
@@ -50,8 +50,11 @@ export function checkHandwritten(siteDir: string): { posts: number; scans: numbe
     // 슬라이드 위 필기 원본은 raw/ 에만 : 같은 경로가 _assets 에 있으면 커밋될 수 있다
     for (const s of Scans.filter((s) => s.startsWith('raw:'))) if (existsSync(join(AssetsDir, s.slice(4)))) Problems.push(`${post} : raw 원본 ${s.slice(4)} 이 _assets 에 있음 (커밋하지 않는다)`)
     const Names = new Set(Assets.map((s) => basename(s)))
+    // 원본에서 잘라 낸 도식은 원본 쪽 그림 옆 crops/ 에 둔다 (scans 에 넣지 않는다)
+    const CropDirs = [...new Set(Assets.map((s) => `${dirname(s)}/crops/`))]
+    const isCrop = (a: string) => CropDirs.some((d) => a.startsWith(d))
     for (const Img of bodyImages(Body)) {
-      if (Img.asset !== undefined && !Assets.includes(Img.asset)) Problems.push(`${post} : 본문 그림 ${Img.asset} 이 scans 에 없음`)
+      if (Img.asset !== undefined && !Assets.includes(Img.asset) && !isCrop(Img.asset)) Problems.push(`${post} : 본문 그림 ${Img.asset} 이 scans 에 없음`)
       if (Img.embed !== undefined && !Names.has(Img.embed)) Problems.push(`${post} : 본문 그림 ${Img.embed} 이 scans 에 없음`)
     }
     const Approved = F.review === 'approved' || (F.review === undefined && F.draft !== true)

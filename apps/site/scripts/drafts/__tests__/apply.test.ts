@@ -96,6 +96,18 @@ describe('post review', () => {
     expect(setReviewFront(Rej, 'approved', '')).toBe(setReviewFront(Hw, 'approved', ''))
   })
 
+  it('approve removes draft written with a comment or capitals', () => {
+    for (const D of ['draft: true # 숨김', 'draft: True', 'draft:TRUE']) {
+      const T = setReviewFront(Hw.replace('draft: true', D), 'approved', '')
+      expect(T).not.toMatch(/^draft/m)
+      expect(T).toContain('review: approved')
+    }
+  })
+
+  it('refuses an approval that would leave draft on', () => {
+    expect(() => setReviewFront(Hw.replace('draft: true', 'draft: !!bool true'), 'approved', '')).toThrow('draft')
+  })
+
   it('only touches the frontmatter and needs a review line', () => {
     const Body = Hw + '\nreview: pending\ndraft: true\n'
     expect(setReviewFront(Body, 'approved', '').endsWith('\nreview: pending\ndraft: true\n')).toBe(true)

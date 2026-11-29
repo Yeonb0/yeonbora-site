@@ -45,4 +45,12 @@ describe('checkHandwritten', () => {
       'posts/goodnotes/s : 승인된 글에 unclear 1곳',
     ])
   })
+
+  it('allows cropped figures in a crops folder next to the scans', () => {
+    const Root = makeSite({
+      'src/content/posts/goodnotes/k.md': front({ source: 'goodnotes', draft: true, review: 'pending', scans: ['goodnotes/k/p01.png'] }) + '\n![](../../_assets/goodnotes/k/crops/fig%201.png)\n![](../../_assets/goodnotes/other/crops/x.png)\n',
+      'src/content/_assets/goodnotes/k/p01.png': 'png',
+    })
+    expect(checkHandwritten(Root).Problems).toEqual(['posts/goodnotes/k : 본문 그림 goodnotes/other/crops/x.png 이 scans 에 없음'])
+  })
 })

@@ -1,4 +1,5 @@
 // "시안 반영" : 작업대 db 의 미반영 기록을 저장소 파일 (config.json · review.json · 글) 에 적용한다
+import { parse } from 'yaml'
 import type { Edit } from '../../src/drafts/edits'
 import { validateValue, type Review, type VizConfig } from '../../src/viz/types'
 
@@ -34,13 +35,15 @@ export function setReviewFront(text: string, status: 'approved' | 'rejected', no
       inNote = true
       continue
     }
-    if (status === 'approved' && /^draft\s*:\s*true\s*$/.test(line)) continue
+    if (status === 'approved' && /^draft\s*:\s*true\s*(#.*)?$/i.test(line)) continue
     Out.push(line)
   }
   const I = Out.findIndex((l) => /^review\s*:/.test(l))
   if (I === -1) throw new Error('frontmatter 에 review 줄이 없음')
   Out[I] = `review: ${status}`
   if (status === 'rejected') Out.splice(I + 1, 0, `reviewNote: ${JSON.stringify(note)}`)
+  // 승인했는데 draft 가 남으면 (draft: yes 같은 다른 표기) 조용히 비공개로 남지 않게 멈춘다
+  if (status === 'approved' && (parse(Out.join('\n')) as { draft?: unknown } | null)?.draft === true) throw new Error('승인했지만 draft 줄을 지우지 못함 (draft: true 로 고쳐 주세요)')
   return text.slice(0, M.index) + '---\n' + Out.join('\n') + '\n---' + M[2] + text.slice(M.index + M[0].length)
 }
 

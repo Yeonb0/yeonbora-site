@@ -356,3 +356,12 @@
     animation-delay: 0s;
   }
 }
+
+/* 기술 블로그로 이어지는 책 : 누르면 넘어가고, 끌면 옮겨진다 */
+.school .book.linked {
+  cursor: pointer;
+}
+.school .book.linked:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

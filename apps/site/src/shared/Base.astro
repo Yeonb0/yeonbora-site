@@ -139,6 +139,14 @@ const { title, description = '연보라의 실험장', showHome = true } = Astro
       ::view-transition-group(profile-sheet) {
         animation-duration: 0.7s;
       }
+      /* 학교 방 책 → 기술 블로그 : 누른 책이 블로그 화면으로 커진다 (sections/school/SchoolRoom.tsx 의 go) */
+      /* 바뀐 뒤 문서 (블로그) 의 CSS 로 그려져 공유 골격에 둔다 */
+      ::view-transition-group(school-book),
+      ::view-transition-old(school-book),
+      ::view-transition-new(school-book) {
+        animation-duration: 0.6s;
+        animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      }
       @keyframes profile-sheet-down {
         from {
           clip-path: inset(0 0 0 0);

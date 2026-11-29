@@ -32,6 +32,8 @@ interface View {
 }
 
 const Store = 'wiki-posts'
+// 화면에 보이는 선이 이보다 많으면 고해상도 화면에서 기기 픽셀 1px 로 긋는다 (그 아래면 굵은 선도 충분히 빠르다)
+const ThinFrom = 1500
 const Ease = (t: number) => 1 - Math.pow(1 - t, 4)
 // 나타날 때 살짝 튀어 오르는 곡선 (cubic-bezier(0.34, 1.56, 0.64, 1) 과 비슷)
 const Back = (t: number) => 1 + 2.7 * Math.pow(t - 1, 3) + 1.7 * Math.pow(t - 1, 2)
@@ -90,6 +92,8 @@ export default function WikiGraph({ current }: Props) {
     Cv.setAttribute('aria-label', '위키 노트 연결 그래프')
     Host.prepend(Cv)
     const Ctx = Cv.getContext('2d')!
+    // 선만 따로 긋는 판 (paint 참고)
+    const Lc = document.createElement('canvas').getContext('2d')!
     const Root = getComputedStyle(document.documentElement)
     const FontBase = Root.getPropertyValue('--font-base').trim() || 'sans-serif'
     const FontBold = Root.getPropertyValue('--font-base-bold').trim() || FontBase
@@ -230,13 +234,20 @@ export default function WikiGraph({ current }: Props) {
       const FocA = 1 - 0.78 * Tween.foc
 
       // 선 : 모양 (보통 · 다른 카테고리 · 흐림 · 강조) 마다 경로 하나로 모아 긋는다
-      const S = Dpr / K
-      Ctx.setTransform(S, 0, 0, S, -V.x * S, -V.y * S)
+      // 좌표는 화면 px 로 바꿔 넣는다. 기기 픽셀로 1px 보다 굵은 선은 Skia 가 선마다 테두리 도형을 만들어 칠해서
+      // 선 9천여 개를 한 번에 그으면 프레임마다 100ms 넘게 걸린다 (1px 이하면 빠른 경로로 10ms 안팎)
       const Paths = { same: new Path2D(), cross: new Path2D(), dimSame: new Path2D(), dimCross: new Path2D(), hot: new Path2D() }
+      const Count = new Map<Path2D, number>()
       for (const L of Links) {
         const A = ById.get(L.a)!
         const B = ById.get(L.b)!
         if (!drawn(A) || !drawn(B)) continue
+        const ax = sx(A)
+        const ay = sy(A)
+        const bx = sx(B)
+        const by = sy(B)
+        // 화면 밖에 있는 선은 넣지 않는다
+        if ((ax < 0 && bx < 0) || (ax > HW && bx > HW) || (ay < 0 && by < 0) || (ay > HH && by > HH)) continue
         const Cross = A.topic !== B.topic
         const P =
           HotId && (HotAll ? Hot.has(L.a) && Hot.has(L.b) : L.a === HotId || L.b === HotId)
@@ -248,24 +259,37 @@ export default function WikiGraph({ current }: Props) {
               : Cross
                 ? Paths.dimCross
                 : Paths.dimSame
-        P.moveTo(A.x!, A.y!)
-        P.lineTo(B.x!, B.y!)
+        P.moveTo(ax, ay)
+        P.lineTo(bx, by)
+        Count.set(P, (Count.get(P) ?? 0) + 1)
       }
       // 멀리서 보면 옅게, 다른 카테고리를 잇는 선은 더 옅게, 강조 중이면 나머지는 흐리게
       const Base = Math.min(1, Math.max(0.3, 1.2 / K)) * FocA
-      Ctx.lineWidth = K
-      Ctx.strokeStyle = C.line
-      const stroke = (P: Path2D, Alpha: number) => {
+      // 고해상도 화면에서 선이 많으면 기기 픽셀 1px 로 긋는다 (멀리서 본 옅은 선이라 굵기 차이는 거의 보이지 않는다)
+      const Thin = Dpr > 1 && [...Count.values()].reduce((a, b) => a + b, 0) > ThinFrom
+      // 경로를 반투명으로 바로 그으면 겹친 선마다 색이 쌓여 진해진다. 별도 판에 불투명하게 긋고 판째로 반투명하게 얹어
+      // 겹친 곳도 한 겹으로 보이게 한다 (예전처럼 굵은 선 경로를 한 도형으로 칠하던 모양과 같다)
+      if (Lc.canvas.width !== W || Lc.canvas.height !== H) {
+        Lc.canvas.width = W
+        Lc.canvas.height = H
+      }
+      Lc.setTransform(Dpr, 0, 0, Dpr, 0, 0)
+      Lc.lineWidth = Thin ? 1 / Dpr : 1
+      const stroke = (P: Path2D, Alpha: number, Color = C.line) => {
+        if (!Count.get(P) || Alpha <= 0.005) return
+        Lc.clearRect(0, 0, HW, HH)
+        Lc.strokeStyle = Color
+        Lc.stroke(P)
+        Ctx.setTransform(1, 0, 0, 1, 0, 0)
         Ctx.globalAlpha = Alpha
-        Ctx.stroke(P)
+        Ctx.drawImage(Lc.canvas, 0, 0)
       }
       stroke(Paths.dimCross, Base * 0.3 * DimA)
       stroke(Paths.dimSame, Base * DimA)
       stroke(Paths.cross, Base * 0.3)
       stroke(Paths.same, Base)
-      Ctx.strokeStyle = C.accent
       // 코스 강조는 선이 많아 옅게
-      stroke(Paths.hot, HotAll ? 0.45 : 1)
+      stroke(Paths.hot, HotAll ? 0.45 : 1, C.accent)
 
       // 점과 이름 : 화면 px 좌표로 (글씨 크기를 늘 같게). 흐린 것 → 보통 → 강조 → 지금 글 순서로 위에 쌓는다
       Ctx.setTransform(Dpr, 0, 0, Dpr, 0, 0)

@@ -1,10 +1,43 @@
 {
-  "matrix": { "type": "select", "options": ["1 2 ; 2 4", "1 1 ; 1 1", "2 -1 ; -4 2", "2 1 ; 1 3"], "value": "1 2 ; 2 4", "label": "행렬 A (행 ; 행)" },
-  "accent": { "type": "color", "value": "#FFD94D", "label": "Ax 색" },
-  "size": { "type": "range", "min": 320, "max": 760, "step": 10, "value": 600, "label": "크기 (px)" },
+  "matrix": {
+    "type": "select",
+    "options": [
+      "1 2 ; 2 4",
+      "1 1 ; 1 1",
+      "2 -1 ; -4 2",
+      "2 1 ; 1 3"
+    ],
+    "value": "1 2 ; 2 4",
+    "label": "행렬 A (행 ; 행)"
+  },
+  "accent": {
+    "type": "color",
+    "value": "#FFD94D",
+    "label": "Ax 색"
+  },
+  "size": {
+    "type": "range",
+    "min": 320,
+    "max": 760,
+    "step": 10,
+    "value": 630,
+    "label": "크기 (px)"
+  },
   "labels": {
     "type": "text",
-    "value": { "rn": "ℝⁿ", "rm": "ℝᵐ", "row": "C(Aᵀ)", "nul": "N(A)", "col": "C(A)", "left": "N(Aᵀ)", "x": "x", "xr": "x_r", "xn": "x_n", "ax": "Ax", "map": "L_A" },
+    "value": {
+      "rn": "ℝⁿ",
+      "rm": "ℝᵐ",
+      "row": "C(Aᵀ)",
+      "nul": "N(A)",
+      "col": "C(A)",
+      "left": "N(Aᵀ)",
+      "x": "x",
+      "xr": "x_r",
+      "xn": "x_n",
+      "ax": "Ax",
+      "map": "L_A"
+    },
     "label": "라벨 문구"
   }
 }

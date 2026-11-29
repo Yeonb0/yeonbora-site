@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>종교학 방 목업 B</title>
+<link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square.css">
+<link rel="stylesheet" href="common.css">
+<style>
+#stage{--w:min(80vw,560px,70vh)}
+.scene{perspective:1600px;perspective-origin:50% 50%}
+.box{transform:rotateX(8deg)}
+.dim{margin-top:26vh}
+.ground{bottom:-5%;height:10%}
+@media (max-width:640px){#stage{--w:80vw}.dim{margin-top:24vh}}
+</style></head>
+<body><div id="stage"></div>
+<script>
+window.SCENE={name:'b',riseDur:.4,latchDeg:78,
+ lidOpen:()=>innerHeight>innerWidth?92:100,
+ rise:[{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}]}
+</script>
+<script src="mock.js"></script></body></html>

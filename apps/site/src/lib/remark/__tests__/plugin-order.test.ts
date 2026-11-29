@@ -13,6 +13,8 @@ describe('remark plugin order', () => {
     const Chain = Bench.slice(Bench.indexOf('unified()\n      .use(remarkParse)'), Bench.indexOf('.use(remarkRehype'))
     const BenchOrder = [...Chain.matchAll(/\.use\((remark[A-Z]\w*)/g)].map((m) => m[1]).filter((n) => !['remarkParse', 'remarkGfm'].includes(n))
     expect(SiteOrder).toEqual(['remarkStripComments', 'remarkViz', 'remarkHtmlDemo', 'remarkCallout', 'remarkHighlight', 'remarkHtmlImage', 'remarkMath', 'remarkWikilink'])
-    expect(BenchOrder).toEqual(SiteOrder)
+    // 작업대에만 : 검토 표시 (%% typo? %%) 를 지우기 전에 글자 표시로 바꾼다
+    expect(BenchOrder[0]).toBe('remarkShowNotes')
+    expect(BenchOrder.slice(1)).toEqual(SiteOrder)
   })
 })

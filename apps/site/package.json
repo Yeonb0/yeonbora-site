@@ -14,6 +14,7 @@
     "migrate:jekyll": "tsx scripts/migrate/jekyll/cli.ts",
     "migrate:tistory": "tsx scripts/migrate/tistory/cli.ts",
     "migrate:notion": "tsx scripts/migrate/notion/cli.ts",
+    "migrate:handwritten": "tsx scripts/migrate/handwritten/cli.ts",
     "migrate:dupes": "tsx scripts/migrate/dupes.ts"
   },
   "dependencies": {
@@ -23,7 +24,7 @@
     "astro": "^7.4.13",
     "d3-force": "^3.0.1",
     "github-slugger": "^2.0.0",
-    "katex": "^0.19.1",
+    "katex": "0.16.47",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "rehype-katex": "^7.0.1",

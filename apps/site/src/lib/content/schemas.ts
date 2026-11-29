@@ -2,8 +2,10 @@
 import { z } from 'astro/zod'
 
 export const Fields = ['computer', 'philosophy', 'religion', 'etc'] as const
-// site : 이 사이트에서 처음 쓴 글 (devlog 등)
-export const Sources = ['jekyll', 'velog', 'tistory', 'notion', 'obsidian', 'paper', 'site'] as const
+// site : 이 사이트에서 처음 쓴 글 (devlog 등). goodnotes · concepts · paper : 손글씨 정리본
+export const Sources = ['jekyll', 'velog', 'tistory', 'notion', 'obsidian', 'paper', 'goodnotes', 'concepts', 'site'] as const
+// 손글씨 글의 검토 상태 : pending · rejected 는 draft 여야 한다
+export const ReviewStates = ['pending', 'approved', 'rejected'] as const
 // BOJ 글의 티어 : 기술 블로그 BOJ 폴더에서 책 대신 놓인다
 export const Tiers = ['Bronze', 'Silver', 'Gold', 'Platinum'] as const
 
@@ -48,12 +50,17 @@ export const PostSchema = z
     book: z.string().optional(),
     // 숨김 : true 면 빌드에서 빠진다 (pnpm dev 에서는 보인다). devlog 초안은 관리자 승인 전까지 true
     draft: z.boolean().default(false),
+    // 손글씨 글의 검토 (시안 작업대 글 검토) : 상태 · 반려 메모 · 원본 그림 (_assets 상대 경로 또는 raw:<raw/ 상대 경로>)
+    review: z.enum(ReviewStates).optional(),
+    reviewNote: z.string().optional(),
+    scans: Strings,
     // 개발일지 (devlog 플러그인) 가 쓰는 키
     devlog_project: z.string().optional(),
     devlog_phase: z.union([z.number(), z.string()]).optional(),
   })
   .superRefine((p, ctx) => {
     if (p.context === 'course' && !p.course) ctx.addIssue({ code: 'custom', path: ['course'], message: 'context 가 course 면 course 가 필요하다' })
+    if ((p.review === 'pending' || p.review === 'rejected') && p.draft !== true) ctx.addIssue({ code: 'custom', path: ['draft'], message: 'review 가 pending · rejected 면 draft: true 가 필요하다' })
   })
 
 // 학교 방 data.ts 의 분류 그대로

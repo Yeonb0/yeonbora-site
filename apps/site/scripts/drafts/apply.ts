@@ -1,4 +1,5 @@
 // "시안 반영" : 작업대 db 의 미반영 기록을 저장소 파일 (config.json · review.json · 글) 에 적용한다
+import { parse } from 'yaml'
 import type { Edit } from '../../src/drafts/edits'
 import { validateValue, type Review, type VizConfig } from '../../src/viz/types'
 
@@ -19,6 +20,33 @@ export interface ApplyResult {
 
 const count = (s: string, sub: string) => (sub ? s.split(sub).length - 1 : 0)
 
+// 손글씨 글 승인 / 반려 : frontmatter 의 draft · review · reviewNote 줄만 바꾸고 다른 줄은 그대로 둔다
+export function setReviewFront(text: string, status: 'approved' | 'rejected', note: string): string {
+  const M = /^---\r?\n([\s\S]*?)\r?\n---(\r?\n|$)/.exec(text)
+  if (!M) throw new Error('frontmatter 없음 : review 줄을 찾지 못함')
+  const Lines = M[1].split('\n')
+  const Out: string[] = []
+  let inNote = false
+  for (const line of Lines) {
+    // 여러 줄 reviewNote (Obsidian 에서 고친 경우) 의 이어지는 줄도 함께 지운다
+    if (inNote && /^\s+\S/.test(line)) continue
+    inNote = false
+    if (/^reviewNote\s*:/.test(line)) {
+      inNote = true
+      continue
+    }
+    if (status === 'approved' && /^draft\s*:\s*true\s*(#.*)?$/i.test(line)) continue
+    Out.push(line)
+  }
+  const I = Out.findIndex((l) => /^review\s*:/.test(l))
+  if (I === -1) throw new Error('frontmatter 에 review 줄이 없음')
+  Out[I] = `review: ${status}`
+  if (status === 'rejected') Out.splice(I + 1, 0, `reviewNote: ${JSON.stringify(note)}`)
+  // 승인했는데 draft 가 남으면 (draft: yes 같은 다른 표기) 조용히 비공개로 남지 않게 멈춘다
+  if (status === 'approved' && (parse(Out.join('\n')) as { draft?: unknown } | null)?.draft === true) throw new Error('승인했지만 draft 줄을 지우지 못함 (draft: true 로 고쳐 주세요)')
+  return text.slice(0, M.index) + '---\n' + Out.join('\n') + '\n---' + M[2] + text.slice(M.index + M[0].length)
+}
+
 export function applyEdits(Input: Repo, Edits: StoredEdit[], today: string): ApplyResult {
   const Repo: Repo = structuredClone(Input)
   const Applied: string[] = []
@@ -35,6 +63,11 @@ export function applyEdits(Input: Repo, Edits: StoredEdit[], today: string): App
     const Last = LastBody.get(BodyKey(e))!
     if (Last !== e.id) Superseded.set(Last, [...(Superseded.get(Last) ?? []), e.id])
   }
+
+  // 글 검토는 글마다 마지막 것만 적용하고, 본문 수정을 다 본 뒤에 판단한다
+  const LastPostReview = new Map<string, StoredEdit & { kind: 'post-review' }>()
+  for (const e of Todo) if (e.kind === 'post-review') LastPostReview.set(e.post, e)
+  const SkippedBody: { post: string; at: string }[] = []
 
   for (const e of Todo) {
     const skip = (reason: string) => Skipped.push({ id: e.id, reason })
@@ -60,6 +93,8 @@ export function applyEdits(Input: Repo, Edits: StoredEdit[], today: string): App
         Repo.Reviews[e.vizId] = { ...R, status: e.status, note: e.note, updated: today }
         Applied.push(e.id)
       }
+    } else if (e.kind === 'post-review') {
+      continue
     } else {
       if (LastBody.get(BodyKey(e)) !== e.id) continue
       const Text = Repo.Posts[e.post]
@@ -71,8 +106,27 @@ export function applyEdits(Input: Repo, Edits: StoredEdit[], today: string): App
       } else {
         const Why = N === -1 ? `없는 글 : ${e.post}` : N === 0 ? '원문에서 찾지 못함' : `원문에 ${N}번 나옴`
         for (const id of Group) Skipped.push({ id, reason: Why })
+        for (const id of Group) SkippedBody.push({ post: e.post, at: Todo.find((t) => t.id === id)!.at })
       }
     }
+  }
+
+  for (const [post, e] of LastPostReview) {
+    const Group = Todo.filter((t) => t.kind === 'post-review' && t.post === post).map((t) => t.id)
+    const Text = Repo.Posts[post]
+    let Why = ''
+    // 승인 전에 고친 내용이 빠진 채 공개되지 않게 : 앞선 본문 수정이 건너뛰어졌으면 승인도 건너뛴다
+    if (Text === undefined) Why = `없는 글 : ${post}`
+    else if (e.status === 'approved' && SkippedBody.some((b) => b.post === post && b.at <= e.at)) Why = '같은 글의 본문 수정이 반영되지 않음'
+    if (!Why) {
+      try {
+        Repo.Posts[post] = setReviewFront(Text, e.status, e.note)
+      } catch (err) {
+        Why = (err as Error).message
+      }
+    }
+    if (Why) for (const id of Group) Skipped.push({ id, reason: Why })
+    else Applied.push(...Group)
   }
   return { Repo, Applied, Skipped }
 }

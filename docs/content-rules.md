@@ -6,6 +6,19 @@
 - 원본은 하나 : `apps/site/src/content/` 가 모든 글의 원본이다. Obsidian은 이 폴더를 볼트로 연다.
 - 파일은 `.md` 로 유지한다. `.mdx` 는 쓰지 않는다 (Obsidian에서 열리지 않으므로).
 - 원문은 그대로 옮긴다. 문장을 다듬거나 요약하지 않는다. Claude가 더하는 것은 시각화 블록과 주석 (아래) 뿐이다.
+  - 손글씨 출처 (goodnotes · concepts · paper) 는 아래 "손글씨 정리" 절을 따른다.
+
+## 손글씨 정리 (2026-11-29 결정)
+손글씨 (GoodNotes 필기 · Concepts 캔버스 · 종이 정리본) 는 글자 그대로 옮길 수 없으므로 "원문 그대로" 원칙의 예외다. Claude 가 필기를 읽고 다시 쓰고, 관리자가 시안 작업대에서 원본과 나란히 보며 고쳐 승인한 글만 공개한다.
+- 할 수 있는 것 : 제목 · 목록 · 표 · KaTeX 수식 · 코드 블록 · Obsidian 콜아웃 · `==형광펜==` 으로 구성을 바꾸기, 필기의 화살표 · 묶음을 문장이나 표로 풀기.
+- 하지 않는 것 : 필기에 없는 내용 더하기.
+- 오타 · 증명 오류 (2026-11-29 관리자 요청) : 분명히 틀린 것은 Claude 가 고치고, 바로 다음 줄에 `%% fixed : 원래 … %%` 로 원래 필기를 남긴다. 맞는지 애매한 것은 고치지 않고 `%% typo? : … %%` 로 표시한다. 작업대는 typo? · unclear · check · fixed 표시를 색 글자로 보여 주고, 사이트는 지운다.
+- 도식 · 그림 : 먼저 원본 그림을 잘라 본문에 둔다. 잘라 낸 그림은 쪽 그림 옆 `crops/` 폴더에 두고 scans 에는 넣지 않는다 (`_assets/goodnotes/os-ch3/crops/fig1.png`). 다시 그릴 만한 것은 "시각화 후보" 로 PR 에 적고 관리자가 고른 것만 viz 로 만든다 (사이트에 Mermaid 렌더링은 없다).
+- 슬라이드 위 필기 : 관리자 글씨만 글로 쓰고, 슬라이드 내용은 그 필기를 이해하는 데 꼭 필요한 만큼 한 줄로만 적는다. 슬라이드가 배경인 쪽은 `raw/<출처>/` 에만 두고 커밋하지 않는다 (저장소 공개).
+- 읽기 어려운 글씨 : `%% unclear : … %%` 로 남기고 묶음마다 모아 묻는다. 승인할 글에 unclear 가 남아 있으면 안 된다.
+- 글 단위 : 기본은 강의 1회 · 단원 하나 = 글 1편. 묶음을 정할 때 관리자에게 확인한다. 작성일을 모르면 묻는다 (오늘 날짜를 넣지 않는다).
+- 원본 받기 : GoodNotes 는 PDF 로 내보내 `pnpm migrate:handwritten pages <pdf> <폴더>` 로 쪽별 PNG, Concepts 는 PNG (또는 PDF), 종이는 스캔 · 사진. 흐리면 추측하지 않고 먼저 묻는다.
+- 커밋 전 `pnpm migrate:handwritten check` : scans 의 `_assets` 그림이 모두 있음 · 본문 그림이 모두 scans 또는 그 옆 crops/ 에 있음 (슬라이드 그림이 `_assets` 로 들어오지 않게) · 승인된 글에 unclear 없음.
 
 ## 폴더
 ```
@@ -21,7 +34,7 @@ apps/site/src/viz/<id>/
   review.json                  검토 상태 (저장소 쪽 기록)
 ```
 - 분야 : computer · philosophy · religion · etc
-- 출처 : jekyll · velog · tistory · notion · obsidian · paper · site (이 사이트에서 처음 쓴 글, devlog 등)
+- 출처 : jekyll · velog · tistory · notion · obsidian · paper · goodnotes · concepts · site (이 사이트에서 처음 쓴 글, devlog 등)
 - wiki 는 원래 출처의 폴더 구조를 그대로 둔다 : `wiki/<분야>/<원래 출처의 폴더 경로>/<제목>.md` (obsidian 은 Main 상대 경로 그대로). 주소는 파일명 slug 이므로 폴더를 옮겨도 주소는 바뀌지 않는다 (2026-11-27 결정).
 - 이름 충돌 : 같은 slug 가 둘 이상이면 파일명 뒤에 ` (<폴더>)` 를 붙이고, 원래 이름을 aliases 맨 앞에 넣는다. 폴더는 파일명과 이름이 다른 가장 가까운 상위 폴더이고 `_MOC` 는 `MOC` 로 쓴다. 새 이름도 slug 가 겹치면 멈추고 알린다.
 
@@ -65,10 +78,16 @@ tier: Gold                  # BOJ 글의 티어 : Bronze · Silver · Gold · Pl
 description: ''             # 기술 블로그 목록 카드의 요약 (없으면 본문 앞부분)
 book: cpr                   # 인문 블로그 도서관의 책 id (있을 때만)
 draft: true                 # 숨김 (있을 때만) : 빌드에서 빠지고 pnpm dev 에서만 보인다
+review: pending             # 손글씨 출처만 : pending · approved · rejected
+reviewNote: ''              # 반려 메모 (다음 작업에서 먼저 읽는다)
+scans:                      # 손글씨 원본 그림, 쪽 순서대로
+  - goodnotes/os-ch3/p01.png      # _assets/ 아래 (커밋됨)
+  - raw:goodnotes/os-ch3/p02.png  # 저장소 raw/ 아래 (커밋 안 함, 슬라이드 위 필기)
 ---
 ```
 - `source` · `date` 가 비면 빌드가 실패하도록 스키마에서 필수로 둔다.
 - `draft` : devlog 초안처럼 관리자 승인 전 글. posts 를 읽는 곳은 모두 `src/lib/content/posts.ts` 의 `getPosts` 를 써서 draft 를 뺀다. 공개는 draft 줄을 지우는 커밋으로 한다.
+- `review` · `reviewNote` · `scans` : 손글씨 글의 검토 상태와 원본. `review` 가 pending · rejected 면 `draft: true` 가 있어야 한다 (없으면 빌드가 멈춘다). 승인은 "시안 반영" 이 draft 줄을 지우고 `review: approved` 로 바꾼다. 반려는 `review: rejected` + `reviewNote`, draft 는 그대로.
 - devlog 글은 `devlog_project` · `devlog_phase` 를 둔다 (devlog 플러그인이 씀).
 - 원래 플랫폼의 분류 · 시리즈 정보는 tags · series 로 옮기고 버리지 않는다.
 - `book` : 인문 블로그 도서관 (`/humanities/`) 에서 그 책을 펼치면 글 목록에 나온다. id 는 `apps/site/src/sections/humanities/data.ts` 의 `Books` 에 있는 것만 쓴다 (없는 id 면 빌드가 멈춘다). 새 책은 `Books` 에 한 줄 + `tools/shelves.py` 로 책장 그림에 제목을 찍어 더한다.
@@ -155,7 +174,7 @@ Claude 아티팩트 하나 ("시안 작업대") 를 계속 갱신해 쓴다. 주
 ### 묶기 · 올리기
 - `pnpm drafts:bundle` : review.json status 가 pending 인 시각화와 그 글을 저장소 루트 `.drafts-dist/` 로 묶는다 (커밋하지 않음).
 - index.html 말고는 모두 내용 해시 이름이다 (`assets/*-<hash>.js` · `data/post-<hash>.json` · `img/<이름>-<hash>.<ext>`). 글의 로컬 그림도 함께 묶는다.
-- 올리기 : `list_files` 결과와 `.drafts-dist/files.json` 을 비교해 index.html + 목록에 없는 경로만 `publish_files` (patch) 로 올리고, 아티팩트에만 있는 경로는 `remove` 로 지운다.
+- 올리기 : Artifact 도구로 작업대 주소 (`url`) 의 파일 목록 (`scope: files`) 과 `.drafts-dist/files.json` 을 비교해, index.html + 목록에 없는 경로만 `files` 로 올리고 아티팩트에만 있는 경로는 `null` 로 지운다 (root 는 `.drafts-dist`). capabilities 는 다시 넘기지 않는다 (저장된 선언 유지).
 - 아티팩트 db 선언 : `{ db: { rules: [{ path: "edits", read: "admin", write: "admin" }] }, user: {} }`
 
 ### 기록 (db)

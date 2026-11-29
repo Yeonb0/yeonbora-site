@@ -20,12 +20,13 @@ const Edits = readJson<StoredEdit[]>(Arg)
 
 const Repo: Repo = { Configs: {}, Reviews: {}, Posts: {} }
 for (const id of new Set(Edits.map((e) => e.vizId))) {
-  if (!existsSync(vizFile(id, 'config.json'))) continue
+  // 글 검토 기록은 vizId 가 빈 문자열
+  if (id === '' || !existsSync(vizFile(id, 'config.json'))) continue
   Repo.Configs[id] = readJson<VizConfig>(vizFile(id, 'config.json'))
   Repo.Reviews[id] = readJson<Review>(vizFile(id, 'review.json'))
 }
 for (const e of Edits) {
-  if (e.kind === 'body' && !(e.post in Repo.Posts) && existsSync(postFile(SiteDir, e.post))) Repo.Posts[e.post] = readFileSync(postFile(SiteDir, e.post), 'utf8')
+  if ((e.kind === 'body' || e.kind === 'post-review') && !(e.post in Repo.Posts) && existsSync(postFile(SiteDir, e.post))) Repo.Posts[e.post] = readFileSync(postFile(SiteDir, e.post), 'utf8')
 }
 
 const Today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date())

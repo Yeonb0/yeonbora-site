@@ -6,9 +6,13 @@ export interface DraftsManifest {
   Viz: DraftViz[]
   // 글 경로 → 제목 · data/post-<hash>.json
   Posts: Record<string, { title: string; file: string }>
+  // 검토할 손글씨 글 : 본문은 Posts[post], 원본 그림은 묶음 안 img/<이름>-<hash>.<ext> (없으면 null)
+  Reviews: { post: string; title: string; scans: { ref: string; name: string | null }[] }[]
 }
 
 export function readManifest(): DraftsManifest {
   const El = document.getElementById('manifest')
-  return JSON.parse(El?.textContent || '{"builtAt":"","Viz":[],"Posts":{}}') as DraftsManifest
+  const M = JSON.parse(El?.textContent || '{"builtAt":"","Viz":[],"Posts":{},"Reviews":[]}') as DraftsManifest
+  // 이전 묶음에는 Reviews 가 없다
+  return { ...M, Reviews: M.Reviews ?? [] }
 }

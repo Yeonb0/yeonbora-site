@@ -7,17 +7,21 @@ export type Edit = { at: string; vizId: string; applied: Applied } & (
   | { kind: 'config'; key: string; value: FieldValue }
   | { kind: 'body'; post: string; find: string; replace: string }
   | { kind: 'review'; status: 'approved' | 'rejected'; note: string }
+  // 손글씨 글 검토 : vizId 는 빈 문자열, 반영 때 글 frontmatter (draft · review · reviewNote) 를 바꾼다
+  | { kind: 'post-review'; post: string; status: 'approved' | 'rejected'; note: string }
 )
 
 export type ConfigEdit = Extract<Edit, { kind: 'config' }>
 export type BodyEdit = Extract<Edit, { kind: 'body' }>
 export type ReviewEdit = Extract<Edit, { kind: 'review' }>
+export type PostReviewEdit = Extract<Edit, { kind: 'post-review' }>
 
 const now = () => new Date().toISOString()
 
 export const configEdit = (vizId: string, key: string, value: FieldValue): ConfigEdit => ({ kind: 'config', vizId, key, value, at: now(), applied: false })
 export const bodyEdit = (vizId: string, post: string, find: string, replace: string): BodyEdit => ({ kind: 'body', vizId, post, find, replace, at: now(), applied: false })
 export const reviewEdit = (vizId: string, status: 'approved' | 'rejected', note: string): ReviewEdit => ({ kind: 'review', vizId, status, note, at: now(), applied: false })
+export const postReviewEdit = (post: string, status: 'approved' | 'rejected', note: string): PostReviewEdit => ({ kind: 'post-review', vizId: '', post, status, note, at: now(), applied: false })
 
 // 아직 반영하지 않은 기록을 시간순으로
 export const pendingSorted = (Edits: Edit[]): Edit[] => Edits.filter((e) => e.applied === false).sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0))
@@ -39,6 +43,12 @@ export function latestBody(Edits: Edit[], post: string, find: string): string | 
 export function latestReview(Edits: Edit[], vizId: string): ReviewEdit | undefined {
   let Last: ReviewEdit | undefined
   for (const e of pendingSorted(Edits)) if (e.kind === 'review' && e.vizId === vizId) Last = e
+  return Last
+}
+
+export function latestPostReview(Edits: Edit[], post: string): PostReviewEdit | undefined {
+  let Last: PostReviewEdit | undefined
+  for (const e of pendingSorted(Edits)) if (e.kind === 'post-review' && e.post === post) Last = e
   return Last
 }
 

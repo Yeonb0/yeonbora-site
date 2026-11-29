@@ -1,7 +1,9 @@
-// 시안 작업대에 올릴 것 : review.json status 가 pending 인 시각화와 그 글
+// 시안 작업대에 올릴 것 : review.json status 가 pending 인 시각화와 그 글, review 가 pending 인 손글씨 글
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, relative } from 'node:path'
+import { parse } from 'yaml'
 import type { Review, VizConfig } from '../../src/viz/types'
+import { FrontRe } from './render-post'
 
 export interface DraftViz {
   id: string
@@ -29,4 +31,43 @@ export function collectPending(siteDir: string): { Viz: DraftViz[]; postPaths: s
     Viz.push({ id, config: readJson<VizConfig>(join(VizDir, id, 'config.json')), review, post: review.post })
   }
   return { Viz, postPaths: [...new Set(Viz.map((v) => v.post))] }
+}
+
+// 손글씨 원본 그림 : file 은 절대 경로, 없으면 null (raw: 원본은 다른 PC 에만 있을 수 있다)
+export interface DraftScan {
+  ref: string
+  file: string | null
+}
+
+export interface DraftReview {
+  post: string
+  title: string
+  scans: DraftScan[]
+}
+
+const mdFiles = (dir: string): string[] =>
+  existsSync(dir) ? readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.md')).map((f) => join(dir, f)) : []
+
+// review: pending 인 posts : _assets 원본이 없으면 멈추고, raw: 원본이 없으면 경고만
+export function collectReviews(siteDir: string, rawDir: string): { Reviews: DraftReview[]; Warnings: string[] } {
+  const ContentDir = join(siteDir, 'src/content')
+  const Reviews: DraftReview[] = []
+  const Warnings: string[] = []
+  for (const File of mdFiles(join(ContentDir, 'posts'))) {
+    const M = readFileSync(File, 'utf8').match(FrontRe)
+    const Front = (M ? parse(M[1]) : null) as { title?: string; review?: string; scans?: string[] } | null
+    if (Front?.review !== 'pending') continue
+    const post = relative(ContentDir, File).replace(/\\/g, '/').replace(/\.md$/, '')
+    const scans = (Front.scans ?? []).map((ref): DraftScan => {
+      const Abs = ref.startsWith('raw:') ? join(rawDir, ref.slice(4)) : join(ContentDir, '_assets', ref)
+      if (existsSync(Abs)) return { ref, file: Abs }
+      if (!ref.startsWith('raw:')) throw new Error(`${post} : 원본 그림이 없음 (${ref})`)
+      Warnings.push(`${post} : ${ref} 없음`)
+      return { ref, file: null }
+    })
+    Reviews.push({ post, title: String(Front.title ?? post), scans })
+  }
+  Reviews.sort((a, b) => (a.post < b.post ? -1 : a.post > b.post ? 1 : 0))
+  Warnings.sort()
+  return { Reviews, Warnings }
 }

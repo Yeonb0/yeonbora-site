@@ -158,42 +158,73 @@ const current = series ? series.items.findIndex((s) => !s.href) : -1
 
 <script>
   // 시리즈 목록 쪽 나누기 : JS 가 있을 때만 막대를 켜고 다른 쪽 글을 숨긴다
+  // ClientRouter 로 글을 옮겨도 다시 켜지도록 astro:page-load 마다 돈다
   import { pageCount, pageOf } from './series-pager'
 
-  for (const nav of document.querySelectorAll<HTMLElement>('[data-series-pager]')) {
-    const bar = nav.querySelector<HTMLElement>('.bp-series-bar')
-    if (!bar) continue
-    const list = nav.querySelector('ol')!
-    const items = [...list.querySelectorAll<HTMLElement>('li[data-page]')]
-    const segs = [...bar.querySelectorAll<HTMLButtonElement>('.bp-seg')]
-    const [prev, next] = bar.querySelectorAll<HTMLButtonElement>('.bp-series-arrow')
-    const last = pageCount(items.length) - 1
-    let page = -1
+  // 쪽마다 제목 줄 수가 달라도 막대가 움직이지 않게 가장 긴 쪽 높이를 목록 최소 높이로 쓴다
+  const fitters = new Set<() => void>()
 
-    const show = (p: number) => {
-      if (p < 0 || p > last || p === page) return
-      const first = page < 0
-      page = p
-      for (const li of items) li.hidden = Number(li.dataset.page) !== p
-      segs.forEach((b, i) => {
-        b.classList.toggle('is-on', i === p)
-        if (i === p) b.setAttribute('aria-current', 'true')
-        else b.removeAttribute('aria-current')
-      })
-      prev.setAttribute('aria-disabled', String(p === 0))
-      next.setAttribute('aria-disabled', String(p === last))
-      if (!first) {
-        list.classList.remove('is-swap')
-        void list.offsetWidth
-        list.classList.add('is-swap')
+  function initSeriesPager() {
+    fitters.clear()
+    for (const nav of document.querySelectorAll<HTMLElement>('[data-series-pager]')) {
+      const bar = nav.querySelector<HTMLElement>('.bp-series-bar')
+      if (!bar || 'paged' in nav.dataset) continue
+      const list = nav.querySelector('ol')!
+      const items = [...list.querySelectorAll<HTMLElement>('li[data-page]')]
+      const segs = [...bar.querySelectorAll<HTMLButtonElement>('.bp-seg')]
+      const [prev, next] = bar.querySelectorAll<HTMLButtonElement>('.bp-series-arrow')
+      const last = pageCount(items.length) - 1
+      let page = -1
+
+      const showItems = (p: number) => {
+        for (const li of items) li.hidden = Number(li.dataset.page) !== p
       }
+
+      const fit = () => {
+        list.style.minHeight = ''
+        let tallest = 0
+        for (let p = 0; p <= last; p++) {
+          showItems(p)
+          tallest = Math.max(tallest, list.offsetHeight)
+        }
+        showItems(page)
+        list.style.minHeight = `${tallest}px`
+      }
+
+      const show = (p: number) => {
+        if (p < 0 || p > last || p === page) return
+        const first = page < 0
+        page = p
+        showItems(p)
+        segs.forEach((b, i) => {
+          b.classList.toggle('is-on', i === p)
+          if (i === p) b.setAttribute('aria-current', 'true')
+          else b.removeAttribute('aria-current')
+        })
+        prev.setAttribute('aria-disabled', String(p === 0))
+        next.setAttribute('aria-disabled', String(p === last))
+        if (!first) {
+          list.classList.remove('is-swap')
+          void list.offsetWidth
+          list.classList.add('is-swap')
+        }
+      }
+
+      segs.forEach((b) => b.addEventListener('click', () => show(Number(b.dataset.go))))
+      for (const a of [prev, next]) a.addEventListener('click', () => show(page + Number(a.dataset.step)))
+
+      bar.hidden = false
+      nav.dataset.paged = ''
+      show(pageOf(Number(nav.dataset.current)))
+      fit()
+      fitters.add(fit)
     }
-
-    segs.forEach((b) => b.addEventListener('click', () => show(Number(b.dataset.go))))
-    for (const a of [prev, next]) a.addEventListener('click', () => show(page + Number(a.dataset.step)))
-
-    bar.hidden = false
-    nav.dataset.paged = ''
-    show(pageOf(Number(nav.dataset.current)))
   }
+
+  let resizeTimer = 0
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer)
+    resizeTimer = window.setTimeout(() => fitters.forEach((f) => f()), 150)
+  })
+  document.addEventListener('astro:page-load', initSeriesPager)
 </script>

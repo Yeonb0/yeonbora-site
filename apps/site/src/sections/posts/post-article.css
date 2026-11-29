@@ -123,13 +123,7 @@
   color: var(--bp-yellow);
 }
 
-/* 시리즈 쪽 나누기 (JS 가 켰을 때만) : 목록 높이 5줄 고정 + 진행 막대 */
-.bp-series[data-paged] ol {
-  height: calc(5 * 1.85em);
-}
-.bp-series[data-paged] li {
-  height: 1.5em;
-}
+/* 시리즈 쪽 나누기 (JS 가 켰을 때만) : 목록 최소 높이는 스크립트가 가장 긴 쪽에 맞춘다 + 진행 막대 */
 .bp-series ol.is-swap {
   animation: bp-series-swap 0.18s ease-out;
 }
@@ -165,6 +159,8 @@
 }
 .bp-series-bar .bp-series-arrow {
   flex: none;
+  justify-content: center;
+  min-width: 44px;
   display: flex;
   align-items: center;
   gap: 2px;

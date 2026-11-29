@@ -1,0 +1,13 @@
+{
+  "vectors": { "type": "text", "value": "1,1,0 / 1,1,1", "label": "a₁ / a₂ / a₃ (ℝ³)" },
+  "yaw": { "type": "range", "min": 0, "max": 355, "step": 5, "value": 300, "label": "돌린 각도 (°)" },
+  "speed": { "type": "range", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "label": "속도" },
+  "loop": { "type": "toggle", "value": false, "label": "반복" },
+  "accent": { "type": "color", "value": "#FFD94D", "label": "지금 만드는 벡터 색" },
+  "size": { "type": "range", "min": 280, "max": 640, "step": 10, "value": 420, "label": "크기 (px)" },
+  "labels": {
+    "type": "text",
+    "value": { "a": "a", "r": "r", "q": "q", "proj": "projection" },
+    "label": "라벨 문구"
+  }
+}

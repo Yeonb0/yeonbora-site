@@ -1,0 +1,11 @@
+{
+  "angle": { "type": "range", "min": 0, "max": 175, "step": 5, "value": 30, "label": "직선 l 의 각도 (°)" },
+  "showV": { "type": "toggle", "value": true, "label": "v 와 비교 (‖b − v‖ ≥ ‖b − p‖)" },
+  "accent": { "type": "color", "value": "#FFD94D", "label": "p 색" },
+  "size": { "type": "range", "min": 280, "max": 640, "step": 10, "value": 420, "label": "크기 (px)" },
+  "labels": {
+    "type": "text",
+    "value": { "a": "a", "b": "b", "p": "p", "err": "b − p", "v": "v", "line": "l = span{a}" },
+    "label": "라벨 문구"
+  }
+}

@@ -200,6 +200,10 @@ $A$ : $m \times n$ matrix with rank $r$
 projection ← $\vec x = \vec x_r + \vec x_n$ → decomposition
 %% fixed : 원래 dicomposition %%
 
+```viz four-subspaces
+caption: 네 부분공간과 x = x_r + x_n (x 끌기)
+```
+
 ![b 를 V 위의 p 와 V⊥ 위의 b − p 로 나누는 그림, b = p + (b − p) 는 unique](../../_assets/goodnotes/linear-algebra-4-orthogonality/crops/projection-map.jpg)
 
 $$T : \mathbb{R}^m \rightarrow \mathbb{R}^m, \quad \vec b \mapsto \vec p, \quad T(\vec b) = \vec p$$
@@ -275,6 +279,10 @@ since $\vec b_1 - \vec p_1$, $\vec b_2 - \vec p_2 \in V^\perp$ and $V^\perp$ is 
 > $$\vec p = \frac{\vec a \cdot \vec b}{\vec a \cdot \vec a}\vec a = \frac{\vec a^T\vec b}{\vec a^T\vec a}\vec a \qquad P = \frac{\vec a\vec a^T}{\vec a^T\vec a}$$
 
 ![직선 l = span{a} 위로 b 를 내린 그림, p 는 a 의 scalar multiple (p = ca), b − p ∈ l⊥](../../_assets/goodnotes/linear-algebra-4-orthogonality/crops/line-projection.jpg)
+
+```viz orthogonal-projection
+caption: 직선 l = span{a} 위로의 정사영 (b · v 끌기)
+```
 
 1. $\vec p = c\vec a$ (대입)
 2. $\vec a \cdot (\vec b - \vec p) = 0$
@@ -486,6 +494,10 @@ that is, ($A\vec x = \vec b$ 꼴)
 $$\begin{bmatrix} 1 & \cdots & 1 \\ t_1 & \cdots & t_m \end{bmatrix}\begin{bmatrix} 1 & t_1 \\ \vdots & \vdots \\ 1 & t_m \end{bmatrix}\begin{bmatrix} C \\ D \end{bmatrix} = \begin{bmatrix} 1 & \cdots & 1 \\ t_1 & \cdots & t_m \end{bmatrix}\begin{bmatrix} b_1 \\ \vdots \\ b_m \end{bmatrix}$$
 
 ![점들과 직선 b = C + Dt, 세로 오차 |b₁ − (C + Dt₁)| 의 길이 제곱의 합](../../_assets/goodnotes/linear-algebra-4-orthogonality/crops/line-fit.jpg)
+
+```viz least-squares-line
+caption: 최소제곱 직선 b = C + Dt (점 끌기)
+```
 
 Thus, we need to solve
 

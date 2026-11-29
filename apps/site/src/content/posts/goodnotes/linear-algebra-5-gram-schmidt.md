@@ -127,6 +127,10 @@ $$= \vec a_3 - \frac{\vec r_1 \cdot \vec a_3}{\vec r_1 \cdot \vec r_1}\vec r_1 -
 
 ![a₁ = r₁ 과 a₂ 가 놓인 평면, a₂ 에서 r₁ 방향 성분을 빼는 그림](../../_assets/goodnotes/linear-algebra-5-gram-schmidt/crops/gram-schmidt.jpg)
 
+```viz gram-schmidt
+caption: Gram-Schmidt Process (좌우로 끌어 돌리기)
+```
+
 Note : $\vec q_{j+1} \in (\text{span}\{\vec q_1, \cdots, \vec q_j\})^\perp = (\text{span}\{\vec a_1, \cdots, \vec a_j\})^\perp$ and ==$\vec q_j \cdot \vec a_j = \|\vec r_j\|$==
 
 4. $\vec r_4 = \vec a_4 - (\text{projection of } \vec a_4 \text{ onto span}\{\vec r_1, \vec r_2, \vec r_3\})$

@@ -28,6 +28,7 @@ const Blogs = [
           {Row.map((s, c) => (
             <a
               class="cell"
+              draggable="false"
               href={s.href}
               aria-label={s.label}
               data-astro-prefetch="viewport"
@@ -62,6 +63,7 @@ const Blogs = [
   </nav>
   <a
     class="edge edge-bottom"
+    draggable="false"
     href={Profile.href}
     aria-label={Profile.label}
     data-astro-prefetch="hover"
@@ -71,6 +73,7 @@ const Blogs = [
   </a>
   <a
     class="edge edge-right"
+    draggable="false"
     href={Wiki.href}
     aria-label={Wiki.label}
     data-astro-prefetch="hover"
@@ -117,7 +120,7 @@ const Blogs = [
   <nav class="blog-panel" id="blog-panel" aria-label="블로그" inert>
     {
       Blogs.map((b) => (
-        <a class="half" href={b.href} aria-label={b.label} data-astro-prefetch="hover" style={`--fill: ${b.fill}; --tint: ${b.tint}`}>
+        <a class="half" draggable="false" href={b.href} aria-label={b.label} data-astro-prefetch="hover" style={`--fill: ${b.fill}; --tint: ${b.tint}`}>
           <span class="mark">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               {b.icon.map((d) => (
@@ -145,6 +148,31 @@ const Blogs = [
 
   const Reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const Duration = 550
+
+  // 쓸기 : 터치 · 펜 · 마우스를 모두 pointer 이벤트로 받는다 (마우스로 끌어도 된다)
+  // touch 이벤트만 들으면 터치스크린이 달린 Windows 기기에서 마우스 · 터치패드로 끄는 동작을 못 받는다
+  // begin 이 참이면 쓸기를 시작하고, end 가 참이면 (쓸기로 처리됨) 뒤따르는 click 을 막는다
+  const onSwipe = (signal: AbortSignal, begin: (x: number, y: number) => boolean, end: (dx: number, dy: number) => boolean) => {
+    let Start: { x: number; y: number; id: number } | null = null
+    document.addEventListener('pointerdown', (e) => {
+      Start = e.isPrimary && e.button === 0 && begin(e.clientX, e.clientY) ? { x: e.clientX, y: e.clientY, id: e.pointerId } : null
+    }, { signal })
+    document.addEventListener('pointerup', (e) => {
+      if (!Start || e.pointerId !== Start.id) return
+      const Done = end(e.clientX - Start.x, e.clientY - Start.y)
+      Start = null
+      if (!Done) return
+      const stop = (ev: Event) => {
+        ev.preventDefault()
+        ev.stopPropagation()
+      }
+      window.addEventListener('click', stop, { capture: true, once: true })
+      setTimeout(() => window.removeEventListener('click', stop, { capture: true }), 0)
+    }, { signal })
+    document.addEventListener('pointercancel', () => {
+      Start = null
+    }, { signal })
+  }
 
   const bind = () => {
     const Hub = document.querySelector<HTMLElement>('.hub')
@@ -229,6 +257,8 @@ const Blogs = [
     const Bottom = document.querySelector<HTMLAnchorElement>('.edge-bottom')
     const Right = document.querySelector<HTMLAnchorElement>('.edge-right')
     if (!Bottom || !Right) return
+    const Off = new AbortController()
+    document.addEventListener('astro:before-swap', () => Off.abort(), { once: true })
     for (const Edge of [Bottom, Right]) {
       Edge.classList.remove('leaving')
       let Timer = 0
@@ -243,25 +273,19 @@ const Blogs = [
         enterEdge(Hub, Edge)
       })
     }
-    let TouchY: number | null = null
-    Hub.addEventListener('touchstart', (e) => {
-      const Y = e.touches[0].clientY
-      TouchY = Y > window.innerHeight - 90 ? Y : null
-    }, { passive: true })
-    Hub.addEventListener('touchend', (e) => {
-      if (TouchY !== null && TouchY - e.changedTouches[0].clientY > 40) enterEdge(Hub, Bottom)
-      TouchY = null
-    }, { passive: true })
-    // 터치 : 오른쪽 가장자리에서 왼쪽으로 쓸면 위키로
-    let TouchX: number | null = null
-    Hub.addEventListener('touchstart', (e) => {
-      const X = e.touches[0].clientX
-      TouchX = X > window.innerWidth - 30 ? X : null
-    }, { passive: true })
-    Hub.addEventListener('touchend', (e) => {
-      if (TouchX !== null && TouchX - e.changedTouches[0].clientX > 40) enterEdge(Hub, Right)
-      TouchX = null
-    }, { passive: true })
+    // 쓸기 : 아래 가장자리에서 위로 쓸면 프로필로
+    const isOpen = () => document.querySelector('.blog-panel.open, .search.open')
+    onSwipe(Off.signal, (_, y) => !isOpen() && y > window.innerHeight - 90, (_, dy) => {
+      if (dy >= -40) return false
+      enterEdge(Hub, Bottom)
+      return true
+    })
+    // 쓸기 : 오른쪽 가장자리에서 왼쪽으로 쓸면 위키로
+    onSwipe(Off.signal, (x) => !isOpen() && x > window.innerWidth - 30, (dx) => {
+      if (dx >= -40) return false
+      enterEdge(Hub, Right)
+      return true
+    })
   }
   // 왼쪽 입구 : 마우스가 왼쪽 가장자리에 머물면 (또는 누르면) 블로그 화면이 왼쪽에서 밀려와 화면을 채운다
   // 블로그 화면은 위 (인문) · 아래 (기술) 로 나뉘고, 고른 쪽 색이 번진 뒤 넘어간다
@@ -328,19 +352,13 @@ const Blogs = [
       const From = `inset(${R.top}px ${innerWidth - R.right}px ${innerHeight - R.bottom}px ${R.left}px)`
       Wipe.animate({ clipPath: [From, 'inset(0px)'] }, { duration: Duration, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }).finished.then(() => navigate(Href))
     })
-    // 터치 : 왼쪽 가장자리에서 오른쪽으로 쓸면 열고, 열린 화면에서 왼쪽으로 쓸면 닫는다
-    let TouchX: number | null = null
-    document.addEventListener('touchstart', (e) => {
-      const X = e.touches[0].clientX
-      TouchX = isOpen() || X < 30 ? X : null
-    }, { passive: true, signal: Off.signal })
-    document.addEventListener('touchend', (e) => {
-      if (TouchX === null) return
-      const D = e.changedTouches[0].clientX - TouchX
-      if (!isOpen() && D > 40) open()
-      else if (isOpen() && D < -60) close()
-      TouchX = null
-    }, { passive: true, signal: Off.signal })
+    // 쓸기 : 왼쪽 가장자리에서 오른쪽으로 쓸면 열고, 열린 화면에서 왼쪽으로 쓸면 닫는다
+    onSwipe(Off.signal, (x) => isOpen() || (x < 30 && !document.querySelector('.search.open')), (dx) => {
+      if (!isOpen() && dx > 40) open()
+      else if (isOpen() && dx < -60) close()
+      else return false
+      return true
+    })
   }
 
   // 위쪽 입구 : 마우스가 위쪽 가장자리에 머물면 (또는 / · Ctrl+K) 검색창이 내려온다
@@ -485,16 +503,12 @@ const Blogs = [
         open()
       }
     }, { signal: Off.signal })
-    // 터치 : 위쪽 가장자리에서 아래로 쓸면 연다
-    let TouchY: number | null = null
-    Hub.addEventListener('touchstart', (e) => {
-      const Y = e.touches[0].clientY
-      TouchY = Y < 30 ? Y : null
-    }, { passive: true })
-    Hub.addEventListener('touchend', (e) => {
-      if (TouchY !== null && e.changedTouches[0].clientY - TouchY > 40) open()
-      TouchY = null
-    }, { passive: true })
+    // 쓸기 : 위쪽 가장자리에서 아래로 쓸면 연다
+    onSwipe(Off.signal, (_, y) => !isOpen() && !document.querySelector('.blog-panel.open') && y < 30, (_, dy) => {
+      if (dy <= 40) return false
+      open()
+      return true
+    })
   }
 
   document.addEventListener('astro:page-load', bind)
@@ -507,6 +521,19 @@ const Blogs = [
   .hub.leaving * {
     transition: none !important;
     pointer-events: none;
+  }
+  /* 쓸기를 pointer 이벤트로 받는다 : 끄는 동안 브라우저가 링크 끌어 놓기 · 화면 이동을 시작해 pointercancel 로 끊지 않게 한다 (확대는 남긴다) */
+  .hub,
+  .edge,
+  .blog-panel {
+    touch-action: pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .hub a,
+  .edge,
+  .blog-panel a {
+    -webkit-user-drag: none;
   }
   .hub {
     height: 100dvh;
@@ -536,7 +563,7 @@ const Blogs = [
       color var(--hub-speed) var(--hub-ease);
   }
   /* 호버 · 포커스한 칸의 행과 열을 넓힌다 (호버가 되는 기기에서만) */
-  @media (hover: hover) {
+  @media (any-hover: hover) {
     .hub:has(.cell[data-row='0']:is(:hover, :focus-visible)) .row[data-row='0'],
     .hub:has(.cell[data-row='1']:is(:hover, :focus-visible)) .row[data-row='1'],
     .hub:has(.cell[data-col='0']:is(:hover, :focus-visible)) .cell[data-col='0'],
@@ -596,7 +623,7 @@ const Blogs = [
     }
   }
   /* 호버가 없는 기기 (휴대폰) 에서는 이름을 항상 보여 준다 */
-  @media (hover: none) {
+  @media (any-hover: none) {
     /* 터치 기기는 누른 뒤 돌아와도 :hover 가 남으므로 칸 색은 누르는 동안에만 바꾼다 */
     .cell:not(:active, :focus-visible) {
       background: var(--hub-bg);
@@ -821,7 +848,7 @@ const Blogs = [
     z-index: 3;
     height: 48px;
   }
-  @media (hover: none) {
+  @media (any-hover: none) {
     .search-edge {
       display: none;
     }
@@ -979,7 +1006,7 @@ const Blogs = [
     background: var(--fill);
     color: var(--hub-icon-active);
   }
-  @media (hover: hover) {
+  @media (any-hover: hover) {
     .half:is(:hover, :focus-visible) {
       flex-grow: var(--hub-grow);
     }
@@ -1004,7 +1031,7 @@ const Blogs = [
     bottom: 0;
     width: 48px;
   }
-  @media (hover: none) {
+  @media (any-hover: none) {
     .half:not(:active, :focus-visible) {
       background: var(--hub-bg);
     }
@@ -1016,7 +1043,7 @@ const Blogs = [
     }
   }
   /* 터치 기기에서는 띠를 보이지 않고 쓸어 올리기만 받는다 */
-  @media (hover: none) {
+  @media (any-hover: none) {
     .edge {
       pointer-events: none;
     }

@@ -43,7 +43,7 @@ export default function SchoolRoom() {
   const LastPointer = useRef({ x: -1, y: -1 })
 
   useEffect(() => {
-    const Query = window.matchMedia('(hover: hover) and (pointer: fine)')
+    const Query = window.matchMedia('(any-hover: hover) and (any-pointer: fine)')
     setCanHover(Query.matches)
     const onChange = () => setCanHover(Query.matches)
     const onMove = (e: PointerEvent) => {

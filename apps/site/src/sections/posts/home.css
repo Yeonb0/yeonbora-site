@@ -20,7 +20,7 @@
   outline: 2px solid #aa93c2;
   outline-offset: 2px;
 }
-@media (hover: hover) {
+@media (any-hover: hover) {
   :root:has(.section-posts) .home-button:hover {
     color: #e6dcf5;
     background: #3d3c52;

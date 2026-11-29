@@ -66,7 +66,7 @@ const { title, description = '연보라의 실험장', showHome = true } = Astro
       :root {
         --home-size: 60px;
       }
-      @media (max-width: 640px), (pointer: coarse) {
+      @media (max-width: 640px), (any-hover: none) {
         :root {
           --home-size: 52px;
         }
@@ -95,7 +95,7 @@ const { title, description = '연보라의 실험장', showHome = true } = Astro
       .home-button svg {
         display: block;
       }
-      @media (hover: hover) {
+      @media (any-hover: hover) {
         .home-button:hover {
           background: var(--home-bg-hover, rgba(255, 255, 255, 0.18));
         }

@@ -57,7 +57,7 @@
 :root:has(.algo-garden.is-open) .home-button:focus-visible {
   outline-color: #9b9b9b;
 }
-@media (hover: hover) {
+@media (any-hover: hover) {
   :root:has(.section-algo) .home-button:hover {
     background: none;
   }

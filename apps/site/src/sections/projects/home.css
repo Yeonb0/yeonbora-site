@@ -33,7 +33,7 @@
 :root:has(.section-projects) .home-button:active {
   transform: translateY(6%);
 }
-@media (hover: hover) {
+@media (any-hover: hover) {
   :root:has(.section-projects) .home-button:hover {
     background: none;
   }

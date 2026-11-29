@@ -45,7 +45,7 @@
 :root:has(.section-philosophy) .home-button:focus-visible svg {
   opacity: 1;
 }
-@media (hover: hover) {
+@media (any-hover: hover) {
   :root:has(.section-philosophy) .home-button:hover {
     background: #15100c;
   }

@@ -18,7 +18,7 @@
 :root:has(.section-school) .home-button:focus-visible {
   outline-color: var(--home-circle, #ffb400);
 }
-@media (hover: hover) {
+@media (any-hover: hover) {
   :root:has(.section-school) .home-button:hover {
     background: var(--home-circle, #ffb400);
     transform: scale(1.1);

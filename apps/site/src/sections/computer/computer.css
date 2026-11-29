@@ -245,7 +245,7 @@
   transition: opacity 0.15s var(--pc-ease), transform 0.15s var(--pc-ease);
 }
 .tip[data-flip='true'] { left: auto; right: calc(100% - 6px); transform: translateX(4px); }
-@media (hover: hover) {
+@media (any-hover: hover) {
   .icon:hover + .tip,
   .icon:focus-visible + .tip {
     opacity: 1;
@@ -465,7 +465,7 @@
 }
 
 /* 터치 기기 : 기울기와 반사광 움직임 없음 (JS 도 --mx, --my 를 0 으로 둔다) */
-@media (hover: none), (pointer: coarse) {
+@media (any-hover: none) {
   .monitor,
   .clock-tilt { transform: none; }
   .glare { transform: none; }

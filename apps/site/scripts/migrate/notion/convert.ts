@@ -2,7 +2,7 @@ import { posix } from 'node:path'
 import { stringify } from 'yaml'
 import { Groups, type Pages } from './pages'
 
-export type NoteKind = 'toc' | 'callout' | 'page-link' | 'external-image' | 'secret'
+export type NoteKind = 'toc' | 'footer' | 'callout' | 'page-link' | 'external-image' | 'secret'
 
 export interface PageMeta {
   id: string
@@ -68,7 +68,16 @@ const Secrets: [RegExp, string][] = [
   [/\bGOCSPX-[A-Za-z0-9_-]+/g, '<GOOGLE_CLIENT_SECRET>'],
 ]
 
-export const redactSecrets = (Text: string): { text: string; count: number } => {
+// 템플릿 꼬리 : 맨 끝의 (--- 구분선 +) "자주 사용하는 특수 문자" 토글과 그 안의 들여쓴 줄
+const TemplateFooter = /(?:^|\n+)(?:---\n+)?- 자주 사용하는 특수 문자\n(?:[ \t]*\n|[ \t]+\S[^\n]*(?:\n|$))*$/
+
+export const stripTemplateFooter = (Body: string): { text: string; found: boolean } => {
+  const M = Body.match(TemplateFooter)
+  if (!M) return { text: Body, found: false }
+  return { text: Body.slice(0, M.index).replace(/\s+$/, ''), found: true }
+}
+
+export const redactSecrets =(Text: string): { text: string; count: number } => {
   let Count = 0
   let Out = Text
   for (const [Re, Mark] of Secrets)
@@ -82,9 +91,11 @@ export const redactSecrets = (Text: string): { text: string; count: number } => 
 export const convertPage = (md: string, Meta: PageMeta): Converted => {
   const Rule = Groups[Meta.group]
   if (!Rule) throw new Error(`pages.ts 에 없는 묶음입니다 : ${Meta.group}`)
-  const { title, body: Raw } = splitExport(md)
+  const { title, body: Whole } = splitExport(md)
   const Slug = siteSlugOf(Meta.date, title)
   const Notes: Converted['notes'] = []
+  const { text: Raw, found: Footer } = stripTemplateFooter(Whole)
+  if (Footer) Notes.push({ kind: 'footer', detail: '' })
   const { text: body, count: SecretCount } = redactSecrets(Raw)
   if (SecretCount) Notes.push({ kind: 'secret', detail: `${SecretCount}곳` })
   const Images: Converted['images'] = []

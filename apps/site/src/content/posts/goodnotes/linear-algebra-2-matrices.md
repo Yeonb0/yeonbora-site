@@ -251,10 +251,10 @@ $$\vec{x} = \begin{bmatrix} 4 \\ 5 \\ 0 \end{bmatrix}$$
 ## Elementary Matrices (1.4)
 
 > [!note] Def) Elementary matrices
-> 1. $P_{ij}$ ($i \neq j$) : $i$열과 $j$열 위치가 바뀐 $I$ → 열 위치 바꿈
-> 2. $D_i(a)$ ($a \neq 0, 1$) : $i$번째 대각선 값이 $a$인 $I$ → $+i$열 $\times a$
-> 3. $E_{ij}(a)$ ($i \neq j$, $a \neq 0$) : $(i, j)$ entry의 값이 $a$인 $I$ → $i$열에 $+ a \times j$열
->    %% typo? : 아래 예처럼 왼쪽에 곱하면 (P₁₃A · D₂(−1)A · E₃₂(−2)A) 바뀌는 것은 A 의 행 (2 · 3 의 열 → 행?, 2 의 + 는 뜻이 애매) %%
+> 1. $P_{ij}$ ($i \neq j$) : $i$행과 $j$행 위치가 바뀐 $I$ → 행 위치 바꿈
+> 2. $D_i(a)$ ($a \neq 0, 1$) : $i$번째 대각선 값이 $a$인 $I$ → $i$행 $\times a$
+> 3. $E_{ij}(a)$ ($i \neq j$, $a \neq 0$) : $(i, j)$ entry의 값이 $a$인 $I$ → $i$행에 $+ a \times j$행
+>    %% fixed : 원래 1 · 2 · 3 의 '열' (왼쪽에 곱하면 바뀌는 것은 행), 2 의 '+i열 × a' %%
 
 ex) Find $3 \times 3$ matrices :
 

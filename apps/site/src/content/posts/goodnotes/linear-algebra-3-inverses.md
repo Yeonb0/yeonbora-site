@@ -41,12 +41,13 @@ scans:
 $$
 \begin{aligned}
 B &= BI \\
-&= B(AC) && \leftarrow \text{associative law} \\
+&= B(AC) \\
+&= (BA)C && \leftarrow \text{associative law} \\
 &= IC = C
 \end{aligned}
 $$
 
-%% typo? : associative law 화살표가 BI = B(AC) 아래에 있음. 결합 법칙을 쓰는 곳은 B(AC) = (BA)C 단계 %%
+%% fixed : 원래 associative law 가 B(AC) 줄에 있었고 (BA)C 단계가 빠져 있었음 %%
 
 **ex)**
 
@@ -175,12 +176,12 @@ $$
 \xrightarrow{E_{21}(2)} \left[\begin{array}{ccc|ccc} -1 & 2 & -1 & 0 & 1 & 0 \\ 0 & 3 & -2 & 1 & 2 & 0 \\ 0 & -1 & 2 & 0 & 0 & 1 \end{array}\right] \\
 &\xrightarrow{P_{23}} \left[\begin{array}{ccc|ccc} -1 & 2 & -1 & 0 & 1 & 0 \\ 0 & -1 & 2 & 0 & 0 & 1 \\ 0 & 3 & -2 & 1 & 2 & 0 \end{array}\right]
 \xrightarrow{E_{32}(3)} \left[\begin{array}{ccc|ccc} -1 & 2 & -1 & 0 & 1 & 0 \\ 0 & -1 & 2 & 0 & 0 & 1 \\ 0 & 0 & 4 & 1 & 2 & 3 \end{array}\right] \\
-&\xrightarrow[E_{23}(-\frac{1}{2})]{E_{13}(-\frac{3}{4})} \left[\begin{array}{ccc|ccc} -1 & 0 & 0 & -\frac{3}{4} & -\frac{1}{2} & -\frac{1}{4} \\ 0 & -1 & 0 & -\frac{1}{2} & -1 & -\frac{1}{2} \\ 0 & 0 & 4 & 1 & 2 & 3 \end{array}\right]
+&\xrightarrow[E_{13}(\frac{1}{4}), \ E_{12}(2)]{E_{23}(-\frac{1}{2})} \left[\begin{array}{ccc|ccc} -1 & 0 & 0 & -\frac{3}{4} & -\frac{1}{2} & -\frac{1}{4} \\ 0 & -1 & 0 & -\frac{1}{2} & -1 & -\frac{1}{2} \\ 0 & 0 & 4 & 1 & 2 & 3 \end{array}\right]
 \xrightarrow[D_3(\frac{1}{4})]{D_1(-1), \ D_2(-1)} \left[\begin{array}{ccc|ccc} 1 & 0 & 0 & \frac{3}{4} & \frac{1}{2} & \frac{1}{4} \\ 0 & 1 & 0 & \frac{1}{2} & 1 & \frac{1}{2} \\ 0 & 0 & 1 & \frac{1}{4} & \frac{1}{2} & \frac{3}{4} \end{array}\right]
 \end{aligned}
 $$
 
-%% typo? : E13(-3/4) 로 적혀 있음. 1 행의 2 · -1 을 지우려면 E13(1/4) 과 E12(2) 가 필요함 (결과 행렬은 맞음) %%
+%% fixed : 원래 연산 이름이 E13(-3/4) · E23(-1/2) (결과 행렬은 E23(-1/2) → E13(1/4) → E12(2) 순서로 나옴) %%
 %% fixed : 원래 가운데 행렬 2 행의 첫 오른쪽 성분이 1/2 (D2(-1) 뒤 1/2 이 되려면 -1/2) %%
 
 ==$A^{-1} = \dfrac{1}{4}\begin{bmatrix} 3 & 2 & 1 \\ 2 & 4 & 2 \\ 1 & 2 & 3 \end{bmatrix}$==
@@ -335,7 +336,7 @@ $$\frac{n(n+1)}{2} = n + (n-1) + \cdots + 1$$
 
 **증명) iv)** $PP^T \overset{\text{ii}}{=} I$ and $P^T P \overset{\text{iii}}{=} I$, $PP^{-1} = PP^T = I$, $P^T = P^{-1}$
 
-**증명) v)**
+**증명) iv)** ($PP^T = I$, $P^T P = I$)
 
 $$
 \begin{aligned}
@@ -353,4 +354,4 @@ $$
 \end{aligned}
 $$
 
-%% typo? : 이 증명은 v) 로 적혀 있으나 내용은 iv) 의 PPᵀ = I · PᵀP = I 를 보이는 것 %%
+%% fixed : 원래 '증명) v)' (내용은 iv) 의 PPᵀ = I · PᵀP = I) %%

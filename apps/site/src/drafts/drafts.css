@@ -375,3 +375,23 @@ textarea {
     margin: 0 auto;
   }
 }
+
+/* 검토 표시 (%% typo? · unclear · check %%) : 작업대에서만 보인다 */
+.post-body .anno {
+  display: inline-block;
+  margin: 2px 0;
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.post-body .anno-typo {
+  color: var(--point);
+}
+.post-body .anno-unclear {
+  color: var(--accent);
+}
+.post-body .anno-check {
+  color: var(--bad);
+}

@@ -14,6 +14,7 @@ import remarkRehype from 'remark-rehype'
 import { unified } from 'unified'
 import { visit } from 'unist-util-visit'
 import { VFile } from 'vfile'
+import { remarkShowNotes } from './show-notes'
 import { parse } from 'yaml'
 import { fileURLToPath } from 'node:url'
 import { getAssets, getGraph, isBacklog, setBacklogPath } from '../../src/lib/content/index-fs'
@@ -104,6 +105,7 @@ export function renderPost(file: string, contentDir: string): DraftPost {
     unified()
       .use(remarkParse)
       .use(remarkGfm)
+      .use(remarkShowNotes)
       .use(remarkStripComments, { onWarn: warn })
       .use(remarkViz, { onWarn: warn })
       .use(remarkHtmlDemo)

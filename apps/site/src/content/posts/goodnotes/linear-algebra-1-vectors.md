@@ -30,6 +30,7 @@ scans:
 > For a fixed $n \in \mathbb{N}$, let $\mathbb{R}^n$ be the Cartesian product (데카르트의 곱) of $n$ copies of $\mathbb{R}$ : n개의 component로 이루어진 벡터의 집합
 >
 > $$\mathbb{R}^n = \mathbb{R} \times \cdots \times \mathbb{R} \ (n\text{-times}) = \{\vec{v} = (v_1, v_2, \cdots, v_n) \ ; \ v_j \text{ for } j = 1, \cdots, n\}$$
+> %% typo? : v_j 뒤에 ∈ ℝ 이 빠진 것일 수 있음 %%
 
 - An element $\vec{v} = (v_1, \cdots, v_n)$ of $\mathbb{R}^n$ : point / vector
   - component : 실수, 스칼라값
@@ -50,6 +51,7 @@ $$c\vec{v} = (cv_1, \cdots, cv_n) \quad \rightarrow \text{스칼라곱}$$
 > 1. $(\vec{u} + \vec{v}) + \vec{w} = \vec{u} + (\vec{v} + \vec{w})$ for all $\vec{u}, \vec{v}, \vec{w} \in \mathbb{R}^n$ ← by associative rule of Real Num. (결합법칙)
 > 2. There exist a zero vector $\vec{0}$ (덧셈의 항등원) such that $\vec{v} + \vec{0} = \vec{0} + \vec{v} = \vec{v}$ for all $\vec{v} \in \mathbb{R}^n$
 > 3. For every $\vec{v} \in \mathbb{R}^n$, there exists $-\vec{v} \in \mathbb{R}^n$ (덧셈의 역원) such that $\vec{v} + (-\vec{v}) = -\vec{v} + \vec{v} = 0$
+>    %% typo? : 결과가 0 (스칼라) 으로 적혀 있음, ii 처럼 영벡터 일 수 있음 %%
 > 4. $\vec{v} + \vec{w} = \vec{w} + \vec{v}$ for all $\vec{v}, \vec{w} \in \mathbb{R}^n$ ← by commutative rule of Real Num. (교환 법칙)
 > 5. $(cd)\vec{v} = c(d\vec{v})$ for all $c, d \in \mathbb{R}$ and $\vec{v} \in \mathbb{R}^n$ ← by associative rule of Real Num (결합 법칙)
 > 6. $1\vec{v} = \vec{v}$ for all $\vec{v} \in \mathbb{R}^n$ (1 : 곱셈의 항등원)
@@ -92,6 +94,7 @@ $$
 &= c\vec{v} + d\vec{v} = \text{(RHS)}
 \end{aligned}
 $$
+%% typo? : distribute law → distributive law (분배 법칙) %%
 
 ### Linear combination
 
@@ -109,11 +112,13 @@ $$
 | What is the picture of all linear combinations $c\vec{u} + d\vec{v} + e\vec{w}$ ? | point ($\vec{u}, \vec{v}, \vec{w} = 0$) or line (원점 지나는) or plane (원점 포함하는) or space ($\vec{u}, \vec{v}, \vec{w} \neq 0$) |
 
 %% unclear : line 아래 글씨가 '일치하거나 0' 인지 '일치하나 0' 인지 %%
+%% typo? : plane 조건 u ≠ v 가 '평행하지 않음' (u ≠ cv) 을 뜻하는지, space 조건 u, v, w ≠ 0 도 같은 뜻인지 %%
 
 ### Dot product
 
 > [!note] Def) dot product (inner product) 내적 → 스칼라
 > For two vectors $\vec{v} = (v_1, \cdots, v_n)$ and $\vec{w} = (w_1, \cdots, w_n)$ in $\mathbb{R}$,
+> %% typo? : in ℝ 이 아니라 in ℝⁿ 일 수 있음 %%
 >
 > $$\vec{v} \cdot \vec{w} = \sum_{j=1}^{n} v_j w_j$$
 >
@@ -204,6 +209,7 @@ Thus, $\|c\vec{v}\| = \sqrt{c^2\|\vec{v}\|^2} = |c|\|\vec{v}\|$
 
 > [!note] Def) unit vector
 > unit vector : any vector whose norms equals one
+> %% typo? : norms equals → norm equals %%
 
 → **Remark**
 
@@ -227,7 +233,8 @@ Thus, $\|c\vec{v}\| = \sqrt{c^2\|\vec{v}\|^2} = |c|\|\vec{v}\|$
 **증명 1) 코시 슈바르츠 증명**
 
 - case ① $\vec{v} = \vec{0}$ : (LHS) = 0 = (RHS)
-- case ② $\vec{w} \neq \vec{0}$ %% typo? : case ① 이 v = 0 이라 v ≠ 0 일 수 있음 %%
+- case ② $\vec{w} \neq \vec{0}$
+  %% typo? : case ① 이 v = 0 이라 case ② 는 w 가 아니라 v ≠ 0 일 수 있음 %%
 
 For any $t \in \mathbb{R}$
 
@@ -244,7 +251,8 @@ $$
 
 Thus, ==$\dfrac{D}{4} = (\vec{v} \cdot \vec{w})^2 - \|\vec{v}\|^2\|\vec{w}\|^2 \leq 0$==
 
-i.e., $\sqrt{(\vec{v} \cdot \vec{w})} \leq \sqrt{\|\vec{v}\|^2\|\vec{w}\|^2}$ %% typo? : 왼쪽 근호 안이 (v · w)² 이어야 할 수 있음 %%
+i.e., $\sqrt{(\vec{v} \cdot \vec{w})} \leq \sqrt{\|\vec{v}\|^2\|\vec{w}\|^2}$
+%% typo? : 왼쪽 근호 안이 (v · w)² 이어야 할 수 있음 (바로 위 D / 4 식에는 제곱이 있음) %%
 
 hence, $|\vec{v} \cdot \vec{w}| \leq \|\vec{v}\|\|\vec{w}\|$
 
@@ -264,7 +272,8 @@ Thus, $|\vec{v} \cdot \vec{w}| = \|\vec{v}\|\|\vec{w}\|$
 
 Let $f(t) = \|t\vec{v} - \vec{w}\|^2 = \|\vec{v}\|^2 t^2 - 2(\vec{v} \cdot \vec{w})t + \|\vec{w}\|^2$ (이차함수)
 
-Then $\dfrac{D}{4} = (\vec{v} \cdot \vec{w}) - \|\vec{v}\|^2\|\vec{w}\|^2 = 0$ ← since $|\vec{v} \cdot \vec{w}| = \|\vec{v}\|\|\vec{w}\|$ %% typo? : 앞 증명처럼 (v · w)² 일 수 있음 %%
+Then $\dfrac{D}{4} = (\vec{v} \cdot \vec{w}) - \|\vec{v}\|^2\|\vec{w}\|^2 = 0$ ← since $|\vec{v} \cdot \vec{w}| = \|\vec{v}\|\|\vec{w}\|$
+%% typo? : 증명 1 의 D / 4 처럼 (v · w)² 일 수 있음 %%
 
 and so $f(t)$'s vertex (꼭짓점) $\left(\dfrac{\vec{v} \cdot \vec{w}}{\|\vec{v}\|^2}, 0\right)$ : x 좌표가 $c$, $y = 0$
 
@@ -306,7 +315,8 @@ $$\vec{v} \cdot \vec{w} = \|\vec{v}\|\|\vec{w}\| \cos\theta \quad \rightarrow \t
 
 ![두 벡터와 x 축이 이루는 각 α · β 와 끼인각 θ](../../_assets/goodnotes/linear-algebra-1/crops/angle.jpg)
 
-represent $\vec{v} = (\|\vec{v}\|\cos\alpha, \|\vec{v}\|\sin\alpha) = (v_1, v_2)$, $\vec{w} = (\|\vec{w}\|\cos\beta, \|\vec{w}\|\sin\beta) = (w_1, w_2)$ %% typo? : 필기에는 w 도 cos α 로 적혀 있음 %%
+represent $\vec{v} = (\|\vec{v}\|\cos\alpha, \|\vec{v}\|\sin\alpha) = (v_1, v_2)$, $\vec{w} = (\|\vec{w}\|\cos\alpha, \|\vec{w}\|\sin\beta) = (w_1, w_2)$
+%% typo? : w 의 첫 성분이 cos α 로 적혀 있음 (아래 식은 cos β 로 계산) %%
 
 $\theta = |\alpha - \beta|$
 
@@ -322,7 +332,8 @@ $$
 i.e., $\vec{v} \cdot \vec{w} = \|\vec{v}\|\|\vec{w}\| \cos\theta$
 
 > [!note] Def) angle between two non-zero vectors 두 벡터 사이의 끼인 각
-> For two vectors $\vec{v} \neq \vec{0}$ and $\vec{w} = \vec{0}$, %% typo? : w ≠ 0 일 수 있음 %%
+> For two vectors $\vec{v} \neq \vec{0}$ and $\vec{w} = \vec{0}$,
+> %% typo? : 제목이 non-zero vectors 라서 w ≠ 0 일 수 있음 %%
 >
 > $$\theta = \cos^{-1}\left(\frac{\vec{v} \cdot \vec{w}}{\|\vec{v}\|\|\vec{w}\|}\right) \in [0, \pi] \quad \text{or} \quad \vec{v} \cdot \vec{w} = \|\vec{v}\|\|\vec{w}\| \cos\theta \quad \text{or} \quad \cos\theta = \frac{\vec{v} \cdot \vec{w}}{\|\vec{v}\|\|\vec{w}\|}$$
 >

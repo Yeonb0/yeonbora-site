@@ -170,6 +170,7 @@ export const convertPage = (md: string, Meta: PageMeta): Converted => {
     title,
     field: 'computer',
     context: Rule.context,
+    ...(Rule.course ? { course: Rule.course } : {}),
     topic: Rule.topic,
     source: 'notion',
     originalUrl: `https://www.notion.so/${Meta.id}`,

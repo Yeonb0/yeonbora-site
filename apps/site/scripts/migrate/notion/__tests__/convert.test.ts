@@ -34,6 +34,11 @@ describe('convertPage', () => {
     const C = conv('본문', { group: 'java', date: '2024-11-28' }, 'Lec 08 - Multithreading and Concurrency (1)')
     expect(C.text).toContain('\nstep: 8\n')
   })
+  it('course from the group rule (운영체제 교재)', () => {
+    const C = conv('본문', { group: 'os', date: '2026-09-13' }, '막간: 프로세스 API')
+    expect(C.text).toContain('\ncontext: study\ncourse: 운영체제\ntopic: os\n')
+    expect(conv('본문').text).not.toContain('\ncourse:')
+  })
   it('drops the template Index toggle line only', () => {
     const C = conv('![a.png](a.png)\n\n- Index\n- `Variable` 클래스\n\n## 본문\n\n- Index 는 목차')
     expect(C.body).toBe('![a.png](../../_assets/notion/2026-07-07-스프링-부트-4-시작하기/a.png)\n\n- `Variable` 클래스\n\n## 본문\n\n- Index 는 목차')

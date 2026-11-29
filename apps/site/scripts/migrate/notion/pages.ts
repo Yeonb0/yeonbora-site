@@ -5,6 +5,8 @@ export interface GroupRule {
   batch: string
   topic: string
   context: 'self' | 'course' | 'study'
+  // 수업 교재로 읽은 묶음 : 학교 방의 과목 이름 (sections/school/data.ts) 으로 그 책에서 블로그로 이어진다
+  course?: string
   series: string
   tags: string[]
   // 제목의 강의 번호 (Lec 08) 를 step 으로
@@ -16,7 +18,7 @@ export const Groups: Record<string, GroupRule> = {
   spring: { batch: 'spring', topic: 'java', context: 'study', series: 'Spring', tags: ['Spring', 'Java'] },
   typescript: { batch: 'typescript', topic: 'web', context: 'study', series: '타입스크립트', tags: ['TypeScript'] },
   dl3: { batch: 'deep-learning', topic: 'ml', context: 'study', series: '밑바닥부터 시작하는 딥러닝 3', tags: ['Deep Learning', 'Python'] },
-  os: { batch: 'os', topic: 'os', context: 'study', series: '운영체제 : 아주 쉬운 세 가지 이야기', tags: ['OS', 'OSTEP'] },
+  os: { batch: 'os', topic: 'os', context: 'study', course: '운영체제', series: '운영체제 : 아주 쉬운 세 가지 이야기', tags: ['OS', 'OSTEP'] },
   dl2: { batch: 'deep-learning', topic: 'ml', context: 'study', series: '밑바닥부터 시작하는 딥러닝 2', tags: ['Deep Learning', 'Python'] },
 }
 

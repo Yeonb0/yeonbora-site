@@ -36,7 +36,13 @@ export const Book = ({ label, small }: { label?: string; small?: boolean }) => (
   </svg>
 );
 
+// 첫 글자를 이으면 어색한 책 (시리즈) 은 이름을 직접 정한다
+const BookLabels: Record<string, string> = {
+  '운영체제 : 아주 쉬운 세 가지 이야기': 'OS',
+}
+
 export const initials = (s: string) =>
+  BookLabels[s] ??
   s
     .split(" ")
     .map((w) => w[0])

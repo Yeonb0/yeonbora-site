@@ -2,8 +2,11 @@
 // 막대에 호버 (터치는 탭) 하면 그 막대에서 학년 색이 화면 전체로 번지고, 다 번진 뒤에 분류별로 쌓인 책이 나온다
 // 노란 원은 같은 방식으로 원에서 화면 전체로 번지며 활동 목록을 연다
 // 펼친 화면은 마우스가 화면 테두리 (위 · 오른쪽 · 아래 · 왼쪽) 로 가거나 Esc 를 누르면 왔던 모양으로 다시 줄어들며 닫힌다
+// 책을 누르면 (끌지 않고) 그 수업 글이 모인 기술 블로그 폴더 · 시리즈로 책이 커지며 넘어간다 (blog-links.ts)
+import { navigate } from 'astro:transitions/client'
+import type { TransitionBeforeSwapEvent } from 'astro:transitions/client'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import type { AnimationEvent, CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from 'react'
+import type { AnimationEvent, CSSProperties, KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent, ReactNode } from 'react'
 import { ActivityCategories, ActivityYear, Activities, Categories, Years, categoryColor, categoryOf, nameUnits } from './data'
 import type { Year } from './data'
 import './school.css'
@@ -13,6 +16,8 @@ const StepHeights = [18, 29, 40, 51, 62]
 // 책을 들쭉날쭉하게 놓는 기본 왼쪽 여백 (%)
 const Offsets = [3, 9, 1, 13, 6, 11, 0, 8]
 const ActivityColor = '#FFB400'
+// 누른 뒤 이만큼 (px) 움직여야 끌기가 시작된다 : 그 전에 놓으면 클릭
+const DragSlop = 4
 
 // 펼친 화면을 닫았다 열어도 옮긴 책 순서 · 위치가 남도록 페이지 단위로 기억한다
 const SavedOrder = new Map<string, string[]>()
@@ -31,7 +36,8 @@ interface Opened {
 
 const keyOf = (t: Target) => (t.kind === 'year' ? `year-${t.index}` : 'activity')
 
-export default function SchoolRoom() {
+// links : 과목 이름 → 기술 블로그 주소 (pages/school/index.astro 가 빌드 때 만든다)
+export default function SchoolRoom({ links = {} }: { links?: Record<string, string> }) {
   const [opened, setOpened] = useState<Opened | null>(null)
   const [canHover, setCanHover] = useState(true)
   const BarRefs = useRef<(HTMLButtonElement | null)[]>([])
@@ -152,7 +158,7 @@ export default function SchoolRoom() {
           onClose={close}
           onClosed={finishClose}
         >
-          {(lock) => (opened.target.kind === 'year' ? <Shelf year={Years[opened.target.index]} lock={lock} /> : <Shelf year={ActivityYear} activity lock={lock} />)}
+          {(lock) => (opened.target.kind === 'year' ? <Shelf year={Years[opened.target.index]} lock={lock} links={links} /> : <Shelf year={ActivityYear} activity lock={lock} />)}
         </Flood>
       )}
     </div>
@@ -270,7 +276,7 @@ interface Held {
 // left · top 대신 transform 으로 옮겨 레이아웃을 다시 하지 않는다 (기울기는 school.css 의 rotate(-3deg) 와 같다)
 const heldTransform = (h: Held) => `translate3d(${h.x - h.offX}px, ${h.y - h.offY}px, 0) rotate(-3deg)`
 
-function Shelf({ year, activity, lock }: { year: Year; activity?: boolean; lock: (on: boolean) => void }) {
+function Shelf({ year, activity, lock, links = {} }: { year: Year; activity?: boolean; lock: (on: boolean) => void; links?: Record<string, string> }) {
   const Source: { key: string; label: string; books: string[] }[] = activity
     ? ActivityCategories.map((c) => ({ ...c, books: Activities[c.key] }))
     : Categories.map((c) => ({ ...c, books: year.courses.filter((name) => categoryOf(name) === c.key) }))
@@ -325,15 +331,44 @@ function Shelf({ year, activity, lock }: { year: Year; activity?: boolean; lock:
     })
   }, [order])
 
+  // 책 → 기술 블로그 : 누른 책에 전환 이름을 붙여 블로그 화면으로 커지게 한다 (Base.astro 의 school-book)
+  const Going = useRef(false)
+  const go = (name: string, El: HTMLElement) => {
+    const Href = links[name]
+    if (!Href || Going.current) return
+    Going.current = true
+    // 넘어가는 동안 테두리 호버로 닫히지 않게 한다
+    lock(true)
+    El.style.setProperty('view-transition-name', 'school-book')
+    document.addEventListener(
+      'astro:before-swap',
+      (ev) => (ev as TransitionBeforeSwapEvent).newDocument.querySelector<HTMLElement>('main.section-posts')?.style.setProperty('view-transition-name', 'school-book'),
+      { once: true },
+    )
+    navigate(Href)
+  }
+
+  const onKey = (e: ReactKeyboardEvent<HTMLLIElement>, name: string) => {
+    if (e.key !== 'Enter') return
+    e.preventDefault()
+    go(name, e.currentTarget)
+  }
+
   const grab = (e: ReactPointerEvent<HTMLLIElement>, name: string, pile: string, color: string, size: number) => {
     if (e.button !== 0) return
     e.preventDefault()
-    const B = e.currentTarget.getBoundingClientRect()
-    const P = (e.currentTarget.parentElement as HTMLElement).getBoundingClientRect()
+    const El = e.currentTarget
+    const B = El.getBoundingClientRect()
+    const P = (El.parentElement as HTMLElement).getBoundingClientRect()
     const Start: Held = { name, pile, offX: e.clientX - B.left, offY: e.clientY - B.top, x: e.clientX, y: e.clientY, w: B.width, pileLeft: P.left, pileWidth: P.width, color, size }
-    HeldRef.current = Start
-    setHeld(Start)
-    lock(true)
+    // 끌기는 DragSlop 을 넘게 움직였을 때 시작한다 : 그 전에는 책이 흐려지지도 들리지도 않는다
+    let Dragging = false
+    const begin = () => {
+      Dragging = true
+      HeldRef.current = Start
+      setHeld(Start)
+      lock(true)
+    }
 
     // 성능 : pointermove 마다 렌더하지 않는다
     // 마지막 커서 위치만 적어 두고 프레임마다 한 번, 먼저 책 위치를 다 읽은 뒤 (읽기) 들고 있는 책을 transform 으로 옮긴다 (쓰기)
@@ -373,6 +408,10 @@ function Shelf({ year, activity, lock }: { year: Year; activity?: boolean; lock:
       if (H) H.style.transform = heldTransform(Next)
     }
     const move = (ev: PointerEvent) => {
+      if (!Dragging) {
+        if (Math.hypot(ev.clientX - Start.x, ev.clientY - Start.y) < DragSlop) return
+        begin()
+      }
       Pending = { x: ev.clientX, y: ev.clientY }
       if (!Raf) Raf = requestAnimationFrame(step)
     }
@@ -386,6 +425,11 @@ function Shelf({ year, activity, lock }: { year: Year; activity?: boolean; lock:
     }
     const up = (ev: PointerEvent) => {
       off()
+      // 끌기 전에 놓았다 : 클릭
+      if (!Dragging) {
+        if (ev.type === 'pointerup') go(name, El)
+        return
+      }
       // 놓은 자리는 마지막 커서 위치 (아직 프레임에 반영 안 된 것까지)
       if (HeldRef.current && ev.type === 'pointerup') HeldRef.current = { ...HeldRef.current, x: ev.clientX, y: ev.clientY }
       Pending = null
@@ -418,6 +462,7 @@ function Shelf({ year, activity, lock }: { year: Year; activity?: boolean; lock:
                   // 책 길이 : 칸의 60% 에서 시작해 글자 폭 (24 글자분이 100%) 에 비례해 늘어난다. 더미끼리 기준이 같다
                   const Width = `${60 + 40 * Math.min(1, nameUnits(name) / 24)}%`
                   const Left = shift[name] ?? SavedShift.get(name)
+                  const Linked = !!links[name]
                   return (
                     <li
                       key={name}
@@ -425,7 +470,8 @@ function Shelf({ year, activity, lock }: { year: Year; activity?: boolean; lock:
                         if (el) BookRefs.current.set(name, el)
                         else BookRefs.current.delete(name)
                       }}
-                      className="book"
+                      className={Linked ? 'book linked' : 'book'}
+                      {...(Linked ? { role: 'link', tabIndex: 0, onKeyDown: (e: ReactKeyboardEvent<HTMLLIElement>) => onKey(e, name) } : {})}
                       style={{
                         width: Width,
                         marginLeft: `min(${Left ?? Offsets[i % Offsets.length]}%, calc(100% - ${Width}))`,

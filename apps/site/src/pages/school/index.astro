@@ -1,8 +1,13 @@
 ---
 import Layout from '@/sections/school/Layout.astro'
 import SchoolRoom from '@/sections/school/SchoolRoom'
+import { getPosts } from '@/lib/content/posts'
+import { courseBlogLinks } from '@/sections/school/blog-links'
+
+// 책 (과목) 을 누르면 그 수업 글이 모인 기술 블로그 폴더 · 시리즈로 간다
+const Links = courseBlogLinks((await getPosts((p) => !!p.data.course)).map((p) => p.data))
 ---
 
 <Layout>
-  <SchoolRoom client:load />
+  <SchoolRoom client:load links={Links} />
 </Layout>

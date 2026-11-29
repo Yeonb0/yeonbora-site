@@ -51,7 +51,7 @@ export interface DraftPost {
   Images: DraftImage[]
 }
 
-const FrontRe = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/
+export const FrontRe = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/
 
 const hashName = (file: string) => {
   const H = createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 8)

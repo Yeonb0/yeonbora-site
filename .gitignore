@@ -18,3 +18,6 @@ apps/site/src/content/.obsidian/cache
 # 서브에이전트 작업 기록 (로컬 전용)
 .superpowers/
 raw/
+
+# 에이전트 임시 작업 공간 (커밋하지 않음)
+.claude/worktrees/

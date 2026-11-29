@@ -395,3 +395,6 @@ textarea {
 .post-body .anno-check {
   color: var(--bad);
 }
+.post-body .anno-fixed {
+  color: var(--ok);
+}

@@ -11,12 +11,13 @@ const render = () => {
 
 describe('renderPost', () => {
   it('shows review notes as badges instead of stripping them', () => {
-    const Site = makeSite({ ...Base, 'src/content/posts/jekyll/n.md': '---\ntitle: n\n---\n\n본문 <b>\n%% typo? : a < b %%\n\n%% unclear : 둘째 줄 %%\n\n%% check : 식이 틀림 %%\n\n%% 그냥 주석 %%\n' })
+    const Site = makeSite({ ...Base, 'src/content/posts/jekyll/n.md': '---\ntitle: n\n---\n\n본문 <b>\n%% typo? : a < b %%\n\n%% unclear : 둘째 줄 %%\n\n%% check : 식이 틀림 %%\n\n%% fixed : 원래 w = 0 %%\n\n%% 그냥 주석 %%\n' })
     const Content = join(Site, 'src/content')
     const Post = renderPost(join(Content, 'posts/jekyll/n.md'), Content)
     expect(Post.html).toContain('<span class="anno anno-typo">typo? : a &#x3C; b</span>')
     expect(Post.html).toContain('<span class="anno anno-unclear">unclear : 둘째 줄</span>')
     expect(Post.html).toContain('<span class="anno anno-check">check : 식이 틀림</span>')
+    expect(Post.html).toContain('<span class="anno anno-fixed">fixed : 원래 w = 0</span>')
     expect(Post.html).not.toContain('그냥 주석')
     expect(Post.html).not.toContain('%%')
     expect(Post.markdown).toContain('%% typo? : a < b %%')

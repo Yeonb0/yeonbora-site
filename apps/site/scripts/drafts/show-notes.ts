@@ -1,9 +1,9 @@
-// 작업대에서만 : 검토 표시 %% typo? · unclear · check : … %% 를 지우지 않고 글자 표시로 보인다 (사이트 빌드는 그대로 지운다)
+// 작업대에서만 : 검토 표시 %% typo? · unclear · check · fixed : … %% 를 지우지 않고 글자 표시로 보인다 (사이트 빌드는 그대로 지운다)
 import type { Parent, PhrasingContent, Root, Text } from 'mdast'
 import { visit } from 'unist-util-visit'
 
-const NoteRe = /%%\s*(typo\?|unclear|check)\s*(?::\s*([\s\S]*?))?\s*%%/g
-const Kind: Record<string, string> = { 'typo?': 'typo', unclear: 'unclear', check: 'check' }
+const NoteRe = /%%\s*(typo\?|unclear|check|fixed)\s*(?::\s*([\s\S]*?))?\s*%%/g
+const Kind: Record<string, string> = { 'typo?': 'typo', unclear: 'unclear', check: 'check', fixed: 'fixed' }
 
 const badge = (label: string, body: string) =>
   ({

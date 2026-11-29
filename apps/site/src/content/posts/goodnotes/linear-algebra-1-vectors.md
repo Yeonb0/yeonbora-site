@@ -6,8 +6,7 @@ course: 선형대수학
 source: goodnotes
 date: 2024-09-25
 tags: [linear-algebra]
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/linear-algebra-1/p02.jpg
   - goodnotes/linear-algebra-1/p03.jpg
@@ -111,7 +110,6 @@ $$
 | What is the picture of all linear combinations $c\vec{u} + d\vec{v}$ | point (둘다 0) or line (일치하거나 0) or plane ($\vec{u}, \vec{v}$ 가 한 직선 위에 있지 않음) |
 | What is the picture of all linear combinations $c\vec{u} + d\vec{v} + e\vec{w}$ ? | point ($\vec{u}, \vec{v}, \vec{w} = 0$) or line (원점 지나는) or plane (원점 포함하는) or space ($\vec{u}, \vec{v}, \vec{w}$ 가 한 평면 위에 있지 않음) |
 
-%% unclear : line 아래 글씨가 '일치하거나 0' 인지 '일치하나 0' 인지 %%
 %% fixed : 원래 plane 조건은 u, v ≠ 0 · u ≠ v, space 조건은 u, v, w ≠ 0 (0 이 아니고 서로 달라도 한 직선 · 한 평면 위면 plane · space 가 되지 않음) %%
 
 ### Dot product

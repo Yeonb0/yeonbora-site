@@ -1,12 +1,13 @@
-// 시안 작업대 : 목록 → 시각화 조절 · 본문 수정 → 승인 / 반려
+// 시안 작업대 : 목록 → 시각화 조절 · 본문 수정 → 승인 / 반려, 손글씨 글 검토 (원본과 나란히)
 import { useEffect, useMemo, useState } from 'react'
 import type { DraftPost } from '../../scripts/drafts/render-post'
 import type { FieldValue, Values } from '../viz/types'
 import { Controls } from './Controls'
-import { bodyEdit, configEdit, latestBody, latestReview, overlay, pendingSorted, reviewEdit, type Edit } from './edits'
+import { bodyEdit, configEdit, latestBody, latestPostReview, latestReview, overlay, pendingSorted, postReviewEdit, reviewEdit, type Edit } from './edits'
 import type { DraftsManifest } from './manifest'
 import { PostView } from './PostView'
 import { ReviewBar } from './ReviewBar'
+import { ReviewPostView } from './ReviewPostView'
 import { openStore, writeErrorState, type Store, type StoredEdit } from './store'
 import { VizView } from './VizView'
 
@@ -15,12 +16,16 @@ type Conn = 'loading' | 'ready' | 'offline'
 
 const describe = (e: Edit): string => {
   if (e.kind === 'config') return `${e.vizId} · ${e.key} = ${JSON.stringify(e.value)}`
+  if (e.kind === 'post-review') return `${e.post.split('/').pop()} · ${e.status === 'approved' ? '승인' : '반려'}${e.note ? ` · ${e.note}` : ''}`
   if (e.kind === 'body') return `본문 · ${e.find.slice(0, 24)} → ${e.replace.slice(0, 24)}`
   return `${e.vizId} · ${e.status === 'approved' ? '승인' : '반려'}${e.note ? ` · ${e.note}` : ''}`
 }
 
+// 선택 값 : 시각화는 id, 글 검토는 post:<글 경로>
+const ReviewPrefix = 'post:'
+
 export function App({ manifest }: { manifest: DraftsManifest }) {
-  const [sel, setSel] = useState(manifest.Viz[0]?.id ?? '')
+  const [sel, setSel] = useState(manifest.Viz[0]?.id ?? (manifest.Reviews[0] ? ReviewPrefix + manifest.Reviews[0].post : ''))
   const [tab, setTab] = useState<'viz' | 'post'>('viz')
   const [Posts, setPosts] = useState<Record<string, Post>>({})
   const [store, setStore] = useState<Store | null>(null)
@@ -33,7 +38,9 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
   const [error, setError] = useState('')
 
   const Viz = manifest.Viz.find((v) => v.id === sel)
-  const Post = Viz ? Posts[Viz.post] : undefined
+  const Rev = sel.startsWith(ReviewPrefix) ? manifest.Reviews.find((r) => ReviewPrefix + r.post === sel) : undefined
+  const PostPath = Viz?.post ?? Rev?.post
+  const Post = PostPath ? Posts[PostPath] : undefined
 
   // db 는 한 번만 연결 · 구독
   useEffect(() => {
@@ -65,14 +72,14 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
   }, [])
 
   useEffect(() => {
-    if (!Viz || Posts[Viz.post]) return
-    const File = manifest.Posts[Viz.post]?.file
+    if (!PostPath || Posts[PostPath]) return
+    const File = manifest.Posts[PostPath]?.file
     if (!File) return
     void fetch(File)
       .then((r) => r.json() as Promise<Post>)
-      .then((P) => setPosts((o) => ({ ...o, [Viz.post]: P })))
+      .then((P) => setPosts((o) => ({ ...o, [PostPath]: P })))
       .catch(() => setError('글을 불러오지 못함'))
-  }, [Viz?.post])
+  }, [PostPath])
 
   useEffect(() => setDrag({}), [sel, Edits])
 
@@ -95,43 +102,63 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
   // 조절판은 기록된 값과 비교하고, 미리보기만 끄는 중의 값을 덮는다
   const committed = useMemo(() => (Viz ? overlay(Viz.config, Edits, Viz.id) : {}), [Viz, Edits])
   const values = useMemo(() => ({ ...committed, ...drag }), [committed, drag])
-  const Mine = pendingSorted(Edits).filter((e) => e.vizId === sel)
-  const Review = latestReview(Edits, sel)
+  // 글 검토의 기록 : 그 글의 본문 수정과 승인 / 반려
+  const Mine = pendingSorted(Edits).filter((e) => (Rev ? (e.kind === 'body' || e.kind === 'post-review') && e.post === Rev.post : e.vizId === sel))
+  const Review = Rev ? latestPostReview(Edits, Rev.post) : latestReview(Edits, sel)
 
   const openBlock = (i: number) => {
-    if (!Post || !Viz) return
+    if (!Post || !PostPath) return
     setBlock(i)
-    setBlockText(latestBody(Edits, Viz.post, Post.Blocks[i].text) ?? Post.Blocks[i].text)
+    setBlockText(latestBody(Edits, PostPath, Post.Blocks[i].text) ?? Post.Blocks[i].text)
   }
   const saveBlock = () => {
-    if (block === null || !Post || !Viz) return
+    if (block === null || !Post || !PostPath) return
     const Orig = Post.Blocks[block].text
-    const Prev = latestBody(Edits, Viz.post, Orig) ?? Orig
-    if (blockText !== Prev) void add(bodyEdit(Viz.id, Viz.post, Orig, blockText))
+    const Prev = latestBody(Edits, PostPath, Orig) ?? Orig
+    if (blockText !== Prev) void add(bodyEdit(Viz?.id ?? '', PostPath, Orig, blockText))
     setBlock(null)
   }
+  const onReview = (s: 'approved' | 'rejected', n: string) => {
+    if (Rev) void add(postReviewEdit(Rev.post, s, n))
+    else if (Viz) void add(reviewEdit(Viz.id, s, n))
+  }
 
-  if (!Viz) return <main className="empty">검토할 시안 없음</main>
+  if (!Viz && !Rev) return <main className="empty">검토할 시안 없음</main>
 
   return (
     <main className="bench">
       <header className="bench-head">
         <select value={sel} onChange={(e) => setSel(e.currentTarget.value)} aria-label="시안">
-          {manifest.Viz.map((v) => (
-            <option key={v.id} value={v.id}>
-              {v.id} · {manifest.Posts[v.post]?.title ?? v.post}
-            </option>
-          ))}
+          {manifest.Viz.length > 0 && (
+            <optgroup label="시각화">
+              {manifest.Viz.map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.id} · {manifest.Posts[v.post]?.title ?? v.post}
+                </option>
+              ))}
+            </optgroup>
+          )}
+          {manifest.Reviews.length > 0 && (
+            <optgroup label="글 검토">
+              {manifest.Reviews.map((r) => (
+                <option key={r.post} value={ReviewPrefix + r.post}>
+                  {r.title}
+                </option>
+              ))}
+            </optgroup>
+          )}
         </select>
         <span className={`conn ${conn}`}>{conn === 'ready' ? '기록 연결됨' : conn === 'loading' ? '연결 중' : '기록할 수 없음'}</span>
-        <nav className="tabs">
-          <button type="button" className={tab === 'viz' ? 'on' : ''} onClick={() => setTab('viz')}>
-            시각화
-          </button>
-          <button type="button" className={tab === 'post' ? 'on' : ''} onClick={() => setTab('post')}>
-            본문
-          </button>
-        </nav>
+        {Viz && (
+          <nav className="tabs">
+            <button type="button" className={tab === 'viz' ? 'on' : ''} onClick={() => setTab('viz')}>
+              시각화
+            </button>
+            <button type="button" className={tab === 'post' ? 'on' : ''} onClick={() => setTab('post')}>
+              본문
+            </button>
+          </nav>
+        )}
       </header>
 
       {error && (
@@ -140,30 +167,34 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
         </p>
       )}
 
-      <div className="panes" data-tab={tab}>
-        <section className="pane pane-viz">
-          <div className="stage">
-            <VizView id={Viz.id} values={values} />
-          </div>
-          <Controls
-            config={Viz.config}
-            values={committed}
-            readOnly={!canWrite}
-            onPreview={(k, v: FieldValue) => setDrag((d) => ({ ...d, [k]: v }))}
-            onCommit={(k, v) => void add(configEdit(Viz.id, k, v))}
-          />
-        </section>
-        <section className="pane pane-post">
-          {Post ? (
-            <>
-              <h1>{Post.title}</h1>
-              <PostView post={Post} vizValues={(id) => (id === Viz.id ? values : undefined)} edited={(find) => latestBody(Edits, Viz.post, find)} onBlock={canWrite ? openBlock : () => {}} />
-            </>
-          ) : (
-            <div className="viz-loading" />
-          )}
-        </section>
-      </div>
+      {Rev && <ReviewPostView key={Rev.post} scans={Rev.scans} post={Post} edited={(find) => latestBody(Edits, Rev.post, find)} onBlock={canWrite ? openBlock : () => {}} />}
+
+      {Viz && (
+        <div className="panes" data-tab={tab}>
+          <section className="pane pane-viz">
+            <div className="stage">
+              <VizView id={Viz.id} values={values} />
+            </div>
+            <Controls
+              config={Viz.config}
+              values={committed}
+              readOnly={!canWrite}
+              onPreview={(k, v: FieldValue) => setDrag((d) => ({ ...d, [k]: v }))}
+              onCommit={(k, v) => void add(configEdit(Viz.id, k, v))}
+            />
+          </section>
+          <section className="pane pane-post">
+            {Post ? (
+              <>
+                <h1>{Post.title}</h1>
+                <PostView post={Post} vizValues={(id) => (id === Viz.id ? values : undefined)} edited={(find) => latestBody(Edits, Viz.post, find)} onBlock={canWrite ? openBlock : () => {}} />
+              </>
+            ) : (
+              <div className="viz-loading" />
+            )}
+          </section>
+        </div>
+      )}
 
       {block !== null && (
         <div className="sheet" role="dialog" aria-label="원문 수정">
@@ -188,7 +219,7 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
             ))}
           </ol>
         </details>
-        <ReviewBar canWrite={canWrite} current={Review} onReview={(s, n) => void add(reviewEdit(Viz.id, s, n))} />
+        <ReviewBar canWrite={canWrite} current={Review} onReview={onReview} />
       </footer>
     </main>
   )

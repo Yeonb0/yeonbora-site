@@ -100,8 +100,59 @@ textarea:disabled {
   padding: 12px;
 }
 .panes[data-tab='viz'] .pane-post,
-.panes[data-tab='post'] .pane-viz {
+.panes[data-tab='post'] .pane-viz,
+.panes[data-tab='scan'] .pane-post,
+.review-panes[data-tab='post'] .pane-scan {
   display: none;
+}
+.review-tabs {
+  padding: 10px 12px 0;
+}
+.scans {
+  display: grid;
+  gap: 16px;
+}
+.scan {
+  margin: 0;
+}
+.scan-page {
+  color: var(--dim);
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.scan img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: zoom-in;
+  background: #fff;
+}
+.scan-missing {
+  margin: 0;
+  padding: 24px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  color: var(--dim);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.scan-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0.92);
+  cursor: zoom-out;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.scan-zoom img {
+  display: block;
+  width: 200%;
+  max-width: none;
+  height: auto;
+  background: #fff;
 }
 .stage {
   padding: 12px 0;
@@ -303,5 +354,24 @@ textarea {
     position: sticky;
     top: 70px;
     align-self: start;
+  }
+  .review-panes {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .review-panes[data-tab] .pane-scan,
+  .review-panes[data-tab] .pane-post {
+    display: block;
+  }
+  .pane-scan {
+    position: sticky;
+    top: 70px;
+    align-self: start;
+    max-height: calc(100dvh - 90px);
+    overflow: auto;
+  }
+  .scan-zoom img {
+    width: auto;
+    max-width: none;
+    margin: 0 auto;
   }
 }

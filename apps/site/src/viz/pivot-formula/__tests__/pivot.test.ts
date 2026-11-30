@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseMatrix, pivotScenes } from '../pivot'
+import { eliminationTerms, parseMatrix, pivotScenes } from '../pivot'
 
 describe('pivotScenes', () => {
   it('필기 예제 : E₂₁(−2) → P₂₃, det = 3', () => {
@@ -29,5 +29,13 @@ describe('pivotScenes', () => {
   })
   it('정사각이 아니면 throw', () => {
     expect(() => parseMatrix('1,2 / 3')).toThrow()
+  })
+})
+
+describe('eliminationTerms', () => {
+  it('필기 예제 E₂₁(−2) : (2, −4, −3) + (−2, 4, 0) = (0, 0, −3)', () => {
+    const T = eliminationTerms(parseMatrix('1,-2,0 / 2,-4,-3 / 0,1,2'), 1, 0, -2)
+    expect(T.map((t) => t.add)).toEqual([-2, 4, 0])
+    expect(T.map((t) => t.to)).toEqual([0, 0, -3])
   })
 })

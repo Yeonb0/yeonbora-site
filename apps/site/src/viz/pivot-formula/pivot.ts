@@ -49,3 +49,11 @@ export function pivotScenes(A: Matrix): Scene[] {
   Out.push({ kind: 'end', m: M, k: K, diag: Diag, det: Det })
   return Out
 }
+
+// E_ij(m) 한 칸씩 : row i 의 원래 값 + m · (row j 의 값) = 결과
+export function eliminationTerms(prev: Matrix, i: number, j: number, mult: number) {
+  return prev[i].map((x, q) => {
+    const Add = clean(mult * prev[j][q])
+    return { from: x, add: Add, to: clean(x + Add) }
+  })
+}

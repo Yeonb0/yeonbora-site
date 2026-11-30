@@ -1,0 +1,11 @@
+{
+  "points": { "type": "text", "value": "0,0 / 1,8 / 3,8 / 4,20", "label": "점 (t,b / t,b …)" },
+  "shift": { "type": "toggle", "value": true, "label": "평균 이동 (T = t − t̄)" },
+  "accent": { "type": "color", "value": "#FFD94D", "label": "직선 색" },
+  "size": { "type": "range", "min": 280, "max": 640, "step": 10, "value": 440, "label": "크기 (px)" },
+  "labels": {
+    "type": "text",
+    "value": { "t": "t", "b": "b", "line": "b = C + Dt", "err": "e", "shift": "T = t − t̄" },
+    "label": "라벨 문구"
+  }
+}

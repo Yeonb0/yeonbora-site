@@ -169,7 +169,7 @@ caption: TLB 에서 주소를 찾는 과정
 - 작업대 (아티팩트) 에서 누른 승인 / 반려는 "시안 반영" 때 이 파일로 옮겨진다. 저장소에서는 이 파일이 최종 기록이다.
 
 ## 시안 작업대
-Claude 아티팩트 하나 ("시안 작업대") 를 계속 갱신해 쓴다. 주소는 `docs/migration/drafts-artifact.json`.
+Claude 아티팩트 "시안 작업대" 를 계정마다 하나씩 두고 계속 갱신해 쓴다. 주소는 `docs/migration/drafts-artifact.json` 의 `accounts` (2026-11-29 결정 : 다른 계정에서 만든 작업대는 열리지 않으므로 계정별로 하나씩). 목록 순서대로 열어 보고 처음 열리는 것만 갱신한다.
 
 ### 묶기 · 올리기
 - `pnpm drafts:bundle` : review.json status 가 pending 인 시각화와 그 글을 저장소 루트 `.drafts-dist/` 로 묶는다 (커밋하지 않음).

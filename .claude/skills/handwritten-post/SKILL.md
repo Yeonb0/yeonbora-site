@@ -97,7 +97,7 @@ scans:
 3. `pnpm drafts:bundle` → "검토 글 N편".
 4. 화면 확인 (한 번만) : `node .claude/skills/handwritten-post/scripts/shot.cjs .drafts-dist <scratchpad>/shots` → 출력의 `katexErrors` · `pageErrors` · `missing` 이 모두 0. `desk.png` 한 장만 본다.
 5. 커밋 (`migrate(<출처>) : <묶음> N편 시안`) 후 push.
-6. 작업대 주소는 `docs/migration/drafts-artifact.json` 의 `url`. Artifact 도구로 `scope: files` 목록을 보고 index.html + 바뀐 파일만 `files` 로 올리고 없어진 파일은 `null` 로 지운다 (root `.drafts-dist`, capabilities 는 넘기지 않음). 주소가 열리지 않으면 새로 만들지 말고 관리자에게 묻는다.
+6. 작업대 주소는 `docs/migration/drafts-artifact.json` 의 `accounts` (계정마다 하나). 순서대로 `scope: files` 목록을 열어 보고 처음 열리는 작업대에 index.html + 바뀐 파일만 `files` 로 올리고 없어진 파일은 `null` 로 지운다 (root `.drafts-dist`, capabilities 는 넘기지 않음). 모두 열리지 않으면 새로 만들지 말고 관리자에게 묻는다 (새 계정이면 관리자 허락을 받아 만들고 `accounts` 에 더한다).
 7. 관리자에게 알린다 : 작업대 주소, 고친 곳 (`fixed`) 목록, `typo?` · `unclear` 목록. "unclear 칸을 고치지 않고 승인하면 적힌 대로 확정한다" 고 함께 적는다.
 
 ## 7. 시안 반영 ("시안 반영해 줘")

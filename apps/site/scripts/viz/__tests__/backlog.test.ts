@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { mkdtempSync, readFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { anchorBlock, checkBacklog, insertVizBlock, readBacklog, writeBacklog } from '../backlog'
+import { parse } from 'yaml'
+import { anchorBlock, checkBacklog, insertVizBlock, readBacklog, runInsert, writeBacklog } from '../backlog'
 import { makeSite } from '../../drafts/__tests__/fixture'
 import { C, GbnFiles, P } from './fixture'
 
@@ -30,15 +31,33 @@ describe('checkBacklog', () => {
       'net-0002 : 글 없음 (wiki/없는 글)',
       'net-0003 : anchor 가 한 블록으로 찾아지지 않음',
       'net-0004 : built 인데 viz 없음 (nope)',
+      'net-0004 : 글에 viz 블록 없음 (nope)',
       'net-0005 : 같은 글 같은 anchor 가 net-0001 에 있음',
     ])
   })
 
-  it('ignores skipped candidates and accepts built with existing viz', () => {
-    expect(checkBacklog(Root, [
+  it('ignores skipped candidates and accepts built when the post has the viz block', () => {
+    const Site = makeSite({
+      ...GbnFiles,
+      [`src/content/${P}.md`]: `${GbnFiles[`src/content/${P}.md`]}\n\`\`\`viz gbn\ncaption: "c"\n\`\`\`\n`,
+      'src/viz/gbn/index.tsx': 'x',
+    })
+    expect(checkBacklog(Site, [
       C({ status: 'skipped', anchor: '지워진 문단' }),
-      C({ id: 'net-0002', status: 'built', vizId: 'gbn' }),
+      C({ id: 'net-0002', status: 'built', vizId: 'gbn', anchor: '지워진 문단' }),
     ])).toEqual([])
+  })
+
+  it('built candidates : vizId null, bad format, missing viz block', () => {
+    expect(checkBacklog(Root, [
+      C({ id: 'net-0001', status: 'built', vizId: null }),
+      C({ id: 'net-0002', status: 'built', vizId: 'Bad_Id' }),
+      C({ id: 'net-0003', status: 'built', vizId: 'gbn' }),
+    ])).toEqual([
+      'net-0001 : vizId 없음',
+      'net-0002 : vizId 형식이 아님 (Bad_Id)',
+      'net-0003 : 글에 viz 블록 없음 (gbn)',
+    ])
   })
 })
 
@@ -58,13 +77,13 @@ describe('read / write', () => {
 describe('insertVizBlock', () => {
   const T = '---\ntitle: g\n---\n\n송신 창이 밀린다.\n\n타이머가 끝난다.\n'
   it('inserts viz block right after the anchor block', () => {
-    expect(insertVizBlock(T, '송신 창이 밀린다.', 'gbn-window', '창이 밀리는 과정')).toBe('---\ntitle: g\n---\n\n송신 창이 밀린다.\n\n```viz gbn-window\ncaption: 창이 밀리는 과정\n```\n\n타이머가 끝난다.\n')
+    expect(insertVizBlock(T, '송신 창이 밀린다.', 'gbn-window', '창이 밀리는 과정')).toBe('---\ntitle: g\n---\n\n송신 창이 밀린다.\n\n```viz gbn-window\ncaption: \"창이 밀리는 과정\"\n```\n\n타이머가 끝난다.\n')
   })
   it('two candidates in one post keep order', () => {
     const A = insertVizBlock(T, '타이머가 끝난다.', 'gbn-timer', 't')
     const B = insertVizBlock(A, '송신 창이 밀린다.', 'gbn-window', 'w')
     expect(B.indexOf('gbn-window')).toBeLessThan(B.indexOf('gbn-timer'))
-    expect(B.endsWith('타이머가 끝난다.\n\n```viz gbn-timer\ncaption: t\n```\n')).toBe(true)
+    expect(B.endsWith('타이머가 끝난다.\n\n```viz gbn-timer\ncaption: \"t\"\n```\n')).toBe(true)
   })
   it('throws when anchor is not unique', () => {
     expect(() => insertVizBlock(T + '\n송신 창이 밀린다.\n', '송신 창이 밀린다.', 'x', 'c')).toThrow('anchor')
@@ -72,5 +91,69 @@ describe('insertVizBlock', () => {
   it('throws when anchor is missing or caption has a newline', () => {
     expect(() => insertVizBlock(T, '없는 문단', 'x', 'c')).toThrow('anchor')
     expect(() => insertVizBlock(T, '송신 창이 밀린다.', 'x', 'a\nb')).toThrow('caption')
+  })
+})
+
+describe('insertVizBlock caption yaml', () => {
+  const T = '---\ntitle: g\n---\n\n송신 창이 밀린다.\n'
+  const Caption = (out: string) => (parse(out.match(/```viz [a-z-]+\n([\s\S]*?)\n```/)![1]) as { caption: string }).caption
+  it.each(['창이 밀리는 과정 : 단계별', '#1 창', 'a "b" \\ c'])('round-trips %s', (c) => {
+    expect(Caption(insertVizBlock(T, '송신 창이 밀린다.', 'gbn-window', c))).toBe(c)
+  })
+  it('ignores anchor text in the frontmatter', () => {
+    const F = '---\ntitle: 송신 창이 밀린다.\n---\n\n송신 창이 밀린다.\n'
+    const Out = insertVizBlock(F, '송신 창이 밀린다.', 'x', 'c')
+    expect(Out.startsWith('---\ntitle: 송신 창이 밀린다.\n---\n\n송신 창이 밀린다.\n\n```viz x')).toBe(true)
+    expect(() => insertVizBlock('---\ntitle: 송신 창이 밀린다.\n---\n\n다른 글\n', '송신 창이 밀린다.', 'x', 'c')).toThrow('anchor')
+  })
+  it('refuses when the post already has the viz block', () => {
+    expect(() => insertVizBlock(`${T}\n\`\`\`viz gbn-window\ncaption: "c"\n\`\`\`\n`, '송신 창이 밀린다.', 'gbn-window', 'c')).toThrow('이미')
+  })
+})
+
+describe('runInsert', () => {
+  const Setup = (Extra: Record<string, string> = {}) => {
+    const Site = makeSite({
+      ...GbnFiles,
+      'src/viz/gbn-window/index.tsx': 'x',
+      'src/viz/gbn-window/config.json': '{}',
+      ...Extra,
+    })
+    const File = join(Site, 'backlog.json')
+    return { Site, File }
+  }
+
+  it('rejects a candidate that is not chosen and bad vizId, touching nothing', () => {
+    const { Site, File } = Setup()
+    writeBacklog(File, [C({ status: 'open' })])
+    expect(() => runInsert(Site, File, 'net-0001', 'gbn-window', 'c', '2026-11-30')).toThrow('chosen')
+    expect(() => runInsert(Site, File, 'net-0001', 'Bad_Id', 'c', '2026-11-30')).toThrow('형식')
+    expect(readFileSync(join(Site, `src/content/${P}.md`), 'utf8')).toBe(GbnFiles[`src/content/${P}.md`])
+    expect(existsSync(join(Site, 'src/viz/gbn-window/review.json'))).toBe(false)
+  })
+
+  it('builds : post gets the block, review.json is created, candidate becomes built', () => {
+    const { Site, File } = Setup()
+    writeBacklog(File, [C({ status: 'chosen' })])
+    runInsert(Site, File, 'net-0001', 'gbn-window', '창이 밀림 : 단계', '2026-11-30')
+    expect(readFileSync(join(Site, `src/content/${P}.md`), 'utf8')).toContain('```viz gbn-window\ncaption: "창이 밀림 : 단계"\n```')
+    expect(JSON.parse(readFileSync(join(Site, 'src/viz/gbn-window/review.json'), 'utf8'))).toEqual({ status: 'pending', post: P, note: '', updated: '2026-11-30' })
+    expect(readBacklog(File)[0]).toMatchObject({ status: 'built', vizId: 'gbn-window' })
+  })
+
+  it('keeps an existing review.json of the same post', () => {
+    const Old = JSON.stringify({ status: 'approved', post: P, note: 'n', updated: '2026-01-01' })
+    const { Site, File } = Setup({ 'src/viz/gbn-window/review.json': Old })
+    writeBacklog(File, [C({ status: 'chosen' })])
+    runInsert(Site, File, 'net-0001', 'gbn-window', 'c', '2026-11-30')
+    expect(readFileSync(join(Site, 'src/viz/gbn-window/review.json'), 'utf8')).toBe(Old)
+  })
+
+  it('refuses a viz that belongs to another post and writes nothing', () => {
+    const { Site, File } = Setup({ 'src/viz/gbn-window/review.json': JSON.stringify({ status: 'pending', post: 'wiki/다른 글', note: '', updated: '2026-01-01' }) })
+    writeBacklog(File, [C({ status: 'chosen' })])
+    expect(() => runInsert(Site, File, 'net-0001', 'gbn-window', 'c', '2026-11-30')).toThrow('다른 글의 viz (wiki/다른 글) : 새 vizId 를 쓰세요')
+    expect(readFileSync(join(Site, `src/content/${P}.md`), 'utf8')).toBe(GbnFiles[`src/content/${P}.md`])
+    expect(readBacklog(File)[0].status).toBe('chosen')
   })
 })

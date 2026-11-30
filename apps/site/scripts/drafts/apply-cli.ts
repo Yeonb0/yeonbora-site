@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import type { Review, VizConfig } from '../../src/viz/types'
 import { applyEdits, type Repo, type StoredEdit } from './apply'
 import { backlogPath, readBacklog, writeBacklog } from '../viz/backlog'
-import { postFile } from './collect'
+import { postFile } from './paths'
 
 const SiteDir = fileURLToPath(new URL('../..', import.meta.url))
 const vizFile = (id: string, name: string) => join(SiteDir, 'src/viz', id, name)

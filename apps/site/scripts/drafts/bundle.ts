@@ -8,7 +8,8 @@ import { build } from 'vite'
 import type { DraftsManifest } from '../../src/drafts/manifest'
 import { draftsConfig } from '../../vite.drafts.config'
 import { backlogPath } from '../viz/backlog'
-import { collectCandidates, collectPending, collectReviews, postFile } from './collect'
+import { collectCandidates, collectPending, collectReviews } from './collect'
+import { postFile } from './paths'
 import { hashName, renderPost } from './render-post'
 
 const SiteDir = fileURLToPath(new URL('../..', import.meta.url))

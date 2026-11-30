@@ -1,8 +1,10 @@
 // 시각화 후보 목록 (docs/migration/viz-backlog.json) 읽기 · 쓰기 · 검사
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { postFile } from '../drafts/collect'
-import { renderPost } from '../drafts/render-post'
+import type { Review } from '../../src/viz/types'
+import { VizIdRe } from '../../src/lib/remark/viz'
+import { postFile } from '../drafts/paths'
+import { FrontRe, renderPost } from '../drafts/render-post'
 
 export type CandStatus = 'open' | 'chosen' | 'skipped' | 'built'
 
@@ -37,6 +39,9 @@ export function anchorBlock(siteDir: string, post: string, anchor: string): numb
   return I === -1 ? null : I
 }
 
+// ```viz <vizId> 줄이 글에 있는지 (vizId 는 VizIdRe 를 통과한 값)
+export const hasVizBlock = (text: string, vizId: string): boolean => new RegExp(`^\`\`\`viz[ \\t]+${vizId}[ \\t]*$`, 'm').test(text)
+
 export function checkBacklog(siteDir: string, Cands: Candidate[]): string[] {
   const Problems: string[] = []
   const Seen = new Set<string>()
@@ -49,13 +54,18 @@ export function checkBacklog(siteDir: string, Cands: Candidate[]): string[] {
 
     if (!existsSync(postFile(siteDir, C.post))) {
       Problems.push(`${C.id} : 글 없음 (${C.post})`)
+    } else if (C.status === 'built') {
+      // built 는 anchor 대신 글에 viz 블록이 있는지 본다
+      if (!C.vizId) Problems.push(`${C.id} : vizId 없음`)
+      else if (!VizIdRe.test(C.vizId)) Problems.push(`${C.id} : vizId 형식이 아님 (${C.vizId})`)
+      else {
+        if (!existsSync(join(siteDir, 'src/viz', C.vizId))) Problems.push(`${C.id} : built 인데 viz 없음 (${C.vizId})`)
+        if (!hasVizBlock(readFileSync(postFile(siteDir, C.post), 'utf8'), C.vizId)) Problems.push(`${C.id} : 글에 viz 블록 없음 (${C.vizId})`)
+      }
     } else if (anchorBlock(siteDir, C.post, C.anchor) === null) {
       Problems.push(`${C.id} : anchor 가 한 블록으로 찾아지지 않음`)
     }
 
-    if (C.status === 'built' && (!C.vizId || !existsSync(join(siteDir, 'src/viz', C.vizId)))) {
-      Problems.push(`${C.id} : built 인데 viz 없음 (${C.vizId})`)
-    }
 
     if (C.status === 'open' || C.status === 'chosen') {
       const Key = `${C.post}\n${C.anchor}`
@@ -67,12 +77,45 @@ export function checkBacklog(siteDir: string, Cands: Candidate[]): string[] {
   return Problems
 }
 
-// anchor 블록 끝 바로 뒤에 viz 블록을 넣는다 (anchor 는 글 전체에서 정확히 한 번)
+// anchor 블록 끝 바로 뒤에 viz 블록을 넣는다 (anchor 는 frontmatter 를 뺀 본문에서 정확히 한 번)
 export function insertVizBlock(text: string, anchor: string, vizId: string, caption: string): string {
   if (/[\r\n]/.test(caption)) throw new Error('caption 에 줄바꿈이 있음')
-  const First = text.indexOf(anchor)
+  if (hasVizBlock(text, vizId)) throw new Error(`글에 viz ${vizId} 블록이 이미 있음`)
+  const Head = text.match(FrontRe)?.[0].length ?? 0
+  const Body = text.slice(Head)
+  const First = Body.indexOf(anchor)
   if (anchor === '' || First === -1) throw new Error('anchor 를 글에서 찾지 못함')
-  if (text.indexOf(anchor, First + 1) !== -1) throw new Error('anchor 가 글에 두 번 이상 나옴')
-  const End = First + anchor.length
-  return `${text.slice(0, End)}\n\n\`\`\`viz ${vizId}\ncaption: ${caption}\n\`\`\`${text.slice(End)}`
+  if (Body.indexOf(anchor, First + 1) !== -1) throw new Error('anchor 가 글에 두 번 이상 나옴')
+  const End = Head + First + anchor.length
+  // caption 은 yaml 큰따옴표 문자열 (콜론 · # 이 있어도 읽힌다)
+  return `${text.slice(0, End)}\n\n\`\`\`viz ${vizId}\ncaption: ${JSON.stringify(caption)}\n\`\`\`${text.slice(End)}`
+}
+
+// 고른 후보에 viz 블록을 넣고 status 를 built 로 : 다 계산한 뒤 글 → review.json → 목록 순으로 쓴다
+export function runInsert(siteDir: string, backlogFile: string, id: string, vizId: string, caption: string, today: string): void {
+  if (!VizIdRe.test(vizId)) throw new Error(`vizId 형식이 아님 : ${vizId}`)
+  const Cands = readBacklog(backlogFile)
+  const Cand = Cands.find((c) => c.id === id)
+  if (!Cand) throw new Error(`후보 없음 : ${id}`)
+  if (Cand.status !== 'chosen') throw new Error(`${id} 는 chosen 이 아님 (${Cand.status})`)
+  const VizDir = join(siteDir, 'src/viz', vizId)
+  for (const F of ['index.tsx', 'config.json']) {
+    if (!existsSync(join(VizDir, F))) throw new Error(`src/viz/${vizId}/${F} 없음`)
+  }
+  const Post = postFile(siteDir, Cand.post)
+  if (!existsSync(Post)) throw new Error(`글 없음 : ${Cand.post}`)
+  const Next = insertVizBlock(readFileSync(Post, 'utf8'), Cand.anchor, vizId, caption)
+  const ReviewPath = join(VizDir, 'review.json')
+  let NewReview: Review | null = null
+  if (existsSync(ReviewPath)) {
+    const Old = JSON.parse(readFileSync(ReviewPath, 'utf8')) as Review
+    if (Old.post !== Cand.post) throw new Error(`다른 글의 viz (${Old.post}) : 새 vizId 를 쓰세요`)
+  } else {
+    NewReview = { status: 'pending', post: Cand.post, note: '', updated: today }
+  }
+  Cand.status = 'built'
+  Cand.vizId = vizId
+  writeFileSync(Post, Next)
+  if (NewReview) writeFileSync(ReviewPath, `${JSON.stringify(NewReview, null, 2)}\n`)
+  writeBacklog(backlogFile, Cands)
 }

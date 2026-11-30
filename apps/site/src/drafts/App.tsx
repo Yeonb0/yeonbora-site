@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import type { DraftPost } from '../../scripts/drafts/render-post'
 import type { FieldValue, Values } from '../viz/types'
 import { Controls } from './Controls'
-import { CandidateView } from './CandidateView'
+import { CandidateBar, CandidateView } from './CandidateView'
 import { bodyEdit, candidateEdit, configEdit, latestBody, latestCandidate, latestPostReview, latestReview, overlay, pendingSorted, postReviewEdit, reviewEdit, type Edit } from './edits'
 import type { DraftsManifest } from './manifest'
 import { PostView } from './PostView'
@@ -187,15 +187,7 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
       {Rev && <ReviewPostView key={Rev.post} scans={Rev.scans} post={Post} edited={(find) => latestBody(Edits, Rev.post, find)} onBlock={canWrite ? openBlock : () => {}} />}
 
       {Cand && (
-        <CandidateView
-          key={Cand.id}
-          cand={Cand}
-          post={Post}
-          current={CandNow}
-          canWrite={canWrite}
-          onChoose={(c, n) => void add(candidateEdit(Cand.id, c, n))}
-          onNext={NextCand ? () => setSel(CandPrefix + NextCand.id) : undefined}
-        />
+        <CandidateView key={Cand.id} cand={Cand} post={Post} />
       )}
 
       {Viz && (
@@ -248,7 +240,17 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
             ))}
           </ol>
         </details>
-        {!Cand && <ReviewBar canWrite={canWrite} current={Review} onReview={onReview} />}
+        {Cand ? (
+          <CandidateBar
+            key={Cand.id}
+            current={CandNow}
+            canWrite={canWrite}
+            onChoose={(c, n) => void add(candidateEdit(Cand.id, c, n))}
+            onNext={NextCand ? () => setSel(CandPrefix + NextCand.id) : undefined}
+          />
+        ) : (
+          <ReviewBar canWrite={canWrite} current={Review} onReview={onReview} />
+        )}
       </footer>
     </main>
   )

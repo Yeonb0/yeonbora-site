@@ -4,6 +4,7 @@ import { join, relative } from 'node:path'
 import { parse } from 'yaml'
 import type { Review, VizConfig } from '../../src/viz/types'
 import { anchorBlock, readBacklog } from '../viz/backlog'
+import { postFile } from './paths'
 import { FrontRe } from './render-post'
 
 export interface DraftViz {
@@ -15,7 +16,14 @@ export interface DraftViz {
 
 const readJson = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T
 
-export const postFile = (siteDir: string, post: string) => join(siteDir, 'src/content', `${post}.md`)
+export { postFile }
+
+// 글 frontmatter 의 title, 없으면 대신할 값
+const postTitle = (text: string, fallback: string): string => {
+  const M = text.match(FrontRe)
+  const Front = (M ? parse(M[1]) : null) as { title?: string } | null
+  return String(Front?.title ?? fallback)
+}
 
 export function collectPending(siteDir: string): { Viz: DraftViz[]; postPaths: string[] } {
   const VizDir = join(siteDir, 'src/viz')
@@ -98,9 +106,7 @@ export function collectCandidates(siteDir: string, file: string): { Candidates: 
       Warnings.push(`${C.id} : anchor 를 찾지 못해 뺌 (${C.post})`)
       continue
     }
-    const M = readFileSync(Abs, 'utf8').match(FrontRe)
-    const Front = (M ? parse(M[1]) : null) as { title?: string } | null
-    Candidates.push({ id: C.id, post: C.post, title: String(Front?.title ?? C.post), block, reason: C.reason, idea: C.idea })
+    Candidates.push({ id: C.id, post: C.post, title: postTitle(readFileSync(Abs, 'utf8'), C.post), block, reason: C.reason, idea: C.idea })
   }
   return { Candidates, Warnings }
 }

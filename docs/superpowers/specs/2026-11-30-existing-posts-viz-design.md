@@ -53,7 +53,7 @@
 
 ## 작업대 변경
 - `edits.ts` : `{ kind: 'candidate'; cand: string; choice: 'build' | 'skip'; note: string }` (vizId 는 `''`), `candidateEdit()` · `latestCandidate(Edits, cand)` (후보마다 마지막 것).
-- manifest : `Candidates: { id; post; anchor; reason; idea }[]`. 글 본문은 기존 `Posts[post]` 에 함께 넣는다.
+- manifest : `Candidates: { id; post; title; block; reason; idea }[]`. 글 본문은 기존 `Posts[post]` 에 함께 넣는다.
 - 화면 : 머리 선택 목록에 `<optgroup label="후보 고르기">` (값 `cand:<id>`). 고르면 글을 보여 주고 anchor 블록을 강조해 그 위치로 스크롤하고, 위에 reason · idea, 아래에 만들기 / 건너뛰기 + 메모 막대 (ReviewBar 와 같은 모양). 다음 후보로 넘어가는 버튼을 둔다 (휴대폰에서 연속으로 고르기).
 - describe 문구 : `후보 <id> · 만들기 | 건너뛰기 · 메모`.
 - 다크 모드, 색은 `src/viz/palette.ts` `Role` 만.

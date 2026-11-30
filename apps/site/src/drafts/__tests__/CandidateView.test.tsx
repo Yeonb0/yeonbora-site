@@ -2,7 +2,7 @@
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { CandidateView } from '../CandidateView'
+import { CandidateBar, CandidateView } from '../CandidateView'
 import { candidateEdit } from '../edits'
 
 // virtual:drafts-viz 는 묶음 빌드에서만 있다
@@ -43,14 +43,26 @@ describe('CandidateView', () => {
     Element.prototype.scrollIntoView = Scroll
   })
 
-  it('focuses the candidate block and reports choice', () => {
-    const Choose = vi.fn()
-    const D = mount(<CandidateView cand={Cand} post={Post} canWrite onChoose={Choose} onNext={() => {}} />)
+  it('focuses the candidate block and shows reason and idea', () => {
+    const D = mount(<CandidateView cand={Cand} post={Post} />)
     expect(D.querySelector('[data-block="1"]')!.classList.contains('candidate-focus')).toBe(true)
     expect(D.querySelector('[data-block="0"]')!.classList.contains('candidate-focus')).toBe(false)
     expect(Scroll).toHaveBeenCalledWith({ block: 'center' })
     expect(D.textContent).toContain('창이 글로만')
     expect(D.textContent).toContain('창 그림')
+  })
+
+  it('a focus index without a matching block highlights nothing and does not throw', () => {
+    const D = mount(<CandidateView cand={{ ...Cand, block: 9 }} post={Post} />)
+    expect(D.querySelectorAll('.candidate-focus')).toHaveLength(0)
+    expect(Scroll).not.toHaveBeenCalled()
+  })
+})
+
+describe('CandidateBar', () => {
+  it('reports choice and shows next', () => {
+    const Choose = vi.fn()
+    const D = mount(<CandidateBar canWrite onChoose={Choose} onNext={() => {}} />)
     click(D, '만들기')
     expect(Choose).toHaveBeenCalledWith('build', '')
     expect(D.textContent).toContain('다음 후보')
@@ -58,7 +70,7 @@ describe('CandidateView', () => {
 
   it('sends skip with the trimmed memo', () => {
     const Choose = vi.fn()
-    const D = mount(<CandidateView cand={Cand} post={Post} canWrite onChoose={Choose} />)
+    const D = mount(<CandidateBar canWrite onChoose={Choose} />)
     const T = D.querySelector('textarea')!
     const Set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')!.set!
     act(() => {
@@ -70,7 +82,7 @@ describe('CandidateView', () => {
   })
 
   it('hides next without onNext and shows current choice pressed', () => {
-    const D = mount(<CandidateView cand={Cand} post={Post} canWrite current={candidateEdit('net-0001', 'skip', '메모')} onChoose={() => {}} />)
+    const D = mount(<CandidateBar canWrite current={candidateEdit('net-0001', 'skip', '메모')} onChoose={() => {}} />)
     expect(D.textContent).not.toContain('다음 후보')
     const Pressed = [...D.querySelectorAll('button[aria-pressed="true"]')].map((b) => b.textContent)
     expect(Pressed).toEqual(['건너뛰기'])
@@ -78,7 +90,7 @@ describe('CandidateView', () => {
   })
 
   it('disables buttons when not writable', () => {
-    const D = mount(<CandidateView cand={Cand} post={Post} canWrite={false} onChoose={() => {}} />)
+    const D = mount(<CandidateBar canWrite={false} onChoose={() => {}} />)
     expect([...D.querySelectorAll<HTMLButtonElement>('button')].find((b) => b.textContent === '만들기')!.disabled).toBe(true)
   })
 })

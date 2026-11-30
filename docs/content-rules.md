@@ -205,7 +205,9 @@ Claude 아티팩트 "시안 작업대" 를 계정마다 하나씩 두고 계속 
   - status : `open` · `chosen` · `skipped` · `built`. 승인 · 반려는 viz 의 review.json 이 맡는다.
 - 흐름 : Claude 가 분야 하나를 훑어 후보 추가 → 작업대 "후보 고르기" 에서 만들기 / 건너뛰기 (`candidate` 기록) → 시안 반영이 status 를 바꿈 → `chosen` 만 viz 로 만들어 anchor 블록 바로 다음에 넣음 (`built`) → 지금의 시각화 검토로 최종 승인.
 - 후보를 고르는 기준 : 과정 · 순서, 구조, 상태 변화, 공간 · 기하 관계가 글로만 설명된 곳. 정의 · 용어 나열, 원문 그림이 충분한 곳, 짧은 암기 줄은 뺀다. 분야당 30개쯤까지.
-- 검사 : `pnpm viz:backlog check` (문제 있으면 종료 코드 2).
+- 반영 : 시안 반영은 후보마다 마지막 선택만 쓴다. `built` 이거나 목록에 없는 후보의 기록은 건너뛴다. `chosen` · `skipped` 는 다음 묶음에서 빠진다.
+- 넣기 : viz 를 만든 뒤 `pnpm viz:backlog insert <후보> <vizId> "<caption>"` 로 anchor 블록 바로 다음에 viz 블록을 넣는다 (caption 은 yaml 문자열로 쓰인다). `chosen` 후보만 되고, `built` 로 바뀐다. vizId 는 `[a-z0-9-]` 만.
+- 검사 : `pnpm viz:backlog check` (문제 있으면 종료 코드 2). `built` 후보는 anchor 대신 글에 viz 블록이 있는지 본다.
 
 ## 주석 (원문을 고치지 않고 표시만)
 Obsidian 주석 문법을 쓴다. 사이트 빌드에서는 remark 플러그인이 지운다.

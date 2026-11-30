@@ -56,7 +56,7 @@ export default function LeastSquaresLine({ values }: VizProps) {
 
   return (
     <div style={{ width: `min(${Size}px, 100%)`, margin: '0 auto', background: Bg, borderRadius: 8, padding: 8, boxSizing: 'border-box' }}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={F ? `${Lab.line} : C = ${fmt(F.C)}, D = ${fmt(F.D)}` : Lab.line} style={{ display: 'block', width: '100%', touchAction: 'none' }}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={F ? `${Lab.line} : C = ${fmt(F.C)}, D = ${fmt(F.D)}` : Lab.line} style={{ display: 'block', width: '100%', height: 'auto', touchAction: 'none' }}>
         <line x1={Pad.l} y1={sy(0)} x2={W - Pad.r} y2={sy(0)} stroke={Line} />
         <line x1={sx(0)} y1={Pad.t} x2={sx(0)} y2={H - Pad.b} stroke={Line} />
         <text x={W - Pad.r} y={sy(0) + 16} fill={Dim} fontSize={12} textAnchor="end">{Lab.t}</text>

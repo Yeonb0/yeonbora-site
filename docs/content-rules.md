@@ -133,6 +133,7 @@ caption: TLB 에서 주소를 찾는 과정
 - 다크 모드 (배경 #1a1a1a, 텍스트 #e0e0e0 계열). 단, 글이 놓인 방의 토큰이 있으면 그 토큰을 쓴다.
 - 색은 프로젝트 팔레트 `apps/site/src/viz/palette.ts` 에서만 가져온다 (아래 "색"). 컴포넌트에 색 코드를 새로 적지 않는다.
 - 사이트에서는 `client:visible` 로 화면에 보일 때만 불러온다.
+- SVG 크기는 컴포넌트가 inline style 로 직접 정한다 (`style={{ width: '100%', height: 'auto' }}`, 아이콘은 `{ width: 20, height: 20 }`). 글 페이지의 아이콘 규칙 `.bora-post svg` (1em · 선만 그리기) 가 모든 svg 에 닿기 때문이다. fill · stroke 는 `article.css` 의 `.viz-mount svg` 가 되돌린다. `src/viz/__tests__/svg-size.test.ts` 가 검사한다 (2026-11-30).
 - 모바일에서 조작 가능해야 하고, prefers-reduced-motion 이면 애니메이션을 짧게 줄이거나 정지 화면을 보여 준다.
 - 설명글은 원문에 없는 내용을 새로 쓰지 않는다. 라벨 · 캡션 정도만 둔다.
 

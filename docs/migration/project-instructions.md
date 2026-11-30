@@ -36,6 +36,14 @@
   - 슬라이드 위 필기 원본은 `raw/` 에만 둔다 (저장소 공개라 강의 슬라이드를 올리지 않음).
   - 손글씨는 "원문 그대로" 의 예외 : Claude 가 구성을 바꿔 다시 쓰되 필기에 없는 내용은 더하지 않는다 (`docs/content-rules.md` 손글씨 정리 절).
   - M6 은 M6-0 (작업대) · M6a (GoodNotes) · M6b (Concepts) · M6c (종이) 로 나눈다.
+- GoodNotes 범위 (M6a) 결정 (2026-11-30)
+  - 원본 : GoodNotes 자동 백업 (PDF) 이 관리자 Google Drive `GoodNotes` 폴더에 한 번 올라가 있다 (PDF 821개, 이후 추가 없음). Claude 는 Google Drive 커넥터로 받는다. 커넥터는 10MB 이하만 받을 수 있어, 10MB 초과 파일은 관리자 Windows 컴퓨터의 로컬 Claude Code 로 몰아서 처리한다.
+  - 목록 · 분류표 · 과목 묶음표는 저장소가 아니라 Drive 에 둔다 (`GoodNotes 과목 범위표 (2026-11-30)` 등, 내 드라이브 최상위). 개인 서류 · 개인 폴더 이름이 섞여 있어 공개 저장소에 올리지 않는다.
+  - 분류 : 손글씨 · 슬라이드 위 필기 · 원문 · 빈 노트 · 기타 (+ 개인 폴더, 10MB 초과).
+  - 범위 : 수업 관련 손글씨 · 슬라이드 위 필기 + 원문 가운데 강의 자료 (슬라이드 · 유인물 · 학습지) + 10MB 초과 중 수업 자료. 책 · 논문 · 원전 · 교재 스캔 (필기 없음) 은 뺀다. 시험지 · 과제 풀이 · 고교 자료 · 게임 기획 메모 · 개인 서류도 뺀다.
+  - 작업 단위는 파일이 아니라 과목이다. 과목 하나의 강의 자료 · 슬라이드 위 필기 · 손글씨를 강의 순서로 맞춰 강의 · 단원별 글로 합친다.
+  - 같은 이름의 파일 두 개 (`(1)` 사본 · `수정` 판 · `_r1` 등) 는 중간에 PPT 가 바뀌어 필기가 두 파일에 나뉜 것이므로 버리지 않고 합쳐 읽는다.
+  - 과목 이름은 학교 방 데이터 (`apps/site/src/sections/school/data.ts`) 를 따른다. 스터디 자료는 같은 파일의 `Activities.study` 이름을 쓴다.
 
 ## 출처별 가져오기
 | 출처 | 방법 | 주의 |
@@ -45,7 +53,7 @@
 | Notion | Notion 연결 (MCP) 또는 기존 `notion_to_md.py` | 이미지 URL 만료 → 즉시 내려받기, 토글 · 콜아웃 변환 |
 | velog | GraphQL 로 마크다운 원문 받기 (공식 API 아님) | 시리즈 정보 유지, 이미지 내려받기 |
 | Tistory | 공개 글 HTML → 마크다운 변환 (오픈 API 없음) | 표 · 코드 블록 · 수식 변환 결과를 반드시 리포트에 표시 |
-| GoodNotes | PDF 내보내기 → `pnpm migrate:handwritten pages` 로 쪽별 PNG → Claude 가 다시 쓰기 → 작업대 글 검토 | 빈 종이는 `_assets/goodnotes/`, 슬라이드 위 필기는 `raw/goodnotes/` (커밋 안 함). 관리자 글씨만 글로 |
+| GoodNotes | Drive 백업 PDF 를 커넥터로 받기 (10MB 초과는 로컬) → `pnpm migrate:handwritten pages` 로 쪽별 PNG → Claude 가 과목별로 다시 쓰기 → 작업대 글 검토 | 빈 종이는 `_assets/goodnotes/`, 슬라이드 · 강의 자료는 `raw/goodnotes/` (커밋 안 함). 강의 자료는 다시 써서 넣고 관리자 필기와 구분 |
 | Concepts | 캔버스 PNG (또는 PDF) 내보내기 → 다시 쓰기 → 글 검토 | 원본은 `_assets/concepts/` |
 | 종이 | 스캔 · 사진 보관 → 다시 쓰기 → 글 검토 | 읽기 어려운 글씨는 추측하지 말고 `%% unclear %%` 로 남기고 사용자에게 묻는다 |
 

@@ -51,7 +51,9 @@ $$
 
 > [!tip] 필기
 > Find the ==maximal== number $a > 0$ such that
+>
 > $$|x| < a \;\Rightarrow\; |x^2 + 2x| < 1 \qquad (-1 < x^2 + 2x < 1)$$
+>
 > $|x| < \frac{a}{2}$ 에도 성립 ($a$ 가 최대니까)
 
 ## 동기 : 0.1 안에 들게 하려면
@@ -96,6 +98,7 @@ $$
 
 > [!tip] 필기
 > 0.05 가 $\delta$ 가 될 수 있다 (can be delta). ==델타보다 작은 것도 다 성립.==
+>
 > $$0 < |x - 3| < \frac{1}{100} \;\Rightarrow\; |f(x) - 5| < 0.1$$
 
 ### 허용 오차를 줄이면
@@ -129,6 +132,7 @@ $$
 
 > [!tip] 필기
 > $3 - \delta < x < 3 + \delta \iff |x - 3| < \delta$
+>
 > $5 - \varepsilon < f(x) < 5 + \varepsilon \iff |f(x) - 5| < \varepsilon$
 
 ## 극한의 정확한 정의
@@ -157,7 +161,9 @@ $\varepsilon > 0$ 이 주어지면 가로선 $y = L + \varepsilon$, $y = L - \va
 
 > [!tip] 필기
 > Q. prove that $\lim_{x \to 1} (x^2 + x + 1) = 3$
+>
 > A.
+>
 > 1. epsilon 찾기 ($y$)
 > 2. graph 그려서 구간 표현
 > 3. graph 에서 delta 찾기 ($x$)
@@ -200,6 +206,10 @@ $$
 $$
 
 $x$ 를 1 에서 0.08 안에 두면 $f(x)$ 를 2 에서 0.2 안에 둘 수 있다는 뜻이다. $\delta = 0.08$ 을 골랐지만 더 작은 양수 $\delta$ 도 모두 된다.
+
+```viz epsilon-delta
+caption: ε 를 줄이면 δ 도 따라 줄어든다 (Example 1 은 구간이 비대칭이라 짧은 쪽이 δ)
+```
 
 ## Example 2 : ε - δ 증명
 

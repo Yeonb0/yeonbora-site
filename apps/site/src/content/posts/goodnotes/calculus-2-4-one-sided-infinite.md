@@ -140,4 +140,5 @@ $$
 
 > [!tip] 필기
 > $$\forall M > 0, \quad 0 < |x - a| < \delta \;\Rightarrow\; f(x) < -M$$
+>
 > 수직선에서 $-M$ 보다 왼쪽으로 보낸다.

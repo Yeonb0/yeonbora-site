@@ -3,6 +3,9 @@ title: '[선형대수] 정규직교 기저 · 그람 - 슈미트 · QR 분해'
 field: computer
 context: course
 course: 선형대수학
+topic: linear-algebra
+series: 선형대수학
+step: 8
 source: goodnotes
 date: 2024-10-22
 tags: [linear-algebra]

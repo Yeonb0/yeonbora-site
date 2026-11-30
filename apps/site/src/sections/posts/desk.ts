@@ -104,7 +104,10 @@ const bojView = (posts: DeskPost[], book: string | null): FolderView => {
 export const folderView = (all: DeskPost[], folder: string, book: string | null): FolderView => {
   const Ps = all.filter((p) => folderOf(p.topic) === folder)
   if (folder === 'boj') return bojView(Ps, book)
-  const Names = [...new Set(Ps.flatMap((p) => (p.series ? [p.series] : [])))].sort((a, b) => a.localeCompare(b))
+  // 폴더에 정해 둔 책을 먼저 그 순서대로, 나머지 시리즈는 이름 순서로
+  const Fixed = Folders.find((f) => f.id === folder)?.books ?? []
+  const Found = [...new Set(Ps.flatMap((p) => (p.series ? [p.series] : [])))].filter((n) => !Fixed.includes(n)).sort((a, b) => a.localeCompare(b))
+  const Names = [...Fixed, ...Found]
   const LooseP = Ps.filter((p) => !p.series).sort(byStep)
   let Book = book === Loose && LooseP.length ? Loose : book && Names.includes(book) ? book : null
   if (Book === null && Names.length === 1) Book = Names[0]
@@ -120,6 +123,8 @@ export const folderView = (all: DeskPost[], folder: string, book: string | null)
   else {
     for (const n of Names) {
       const Sp = Ps.filter((p) => p.series === n).sort(byStep)
+      // 아직 글이 없는 책은 전체 목록에 제목만 남기지 않는다
+      if (!Sp.length) continue
       Rows.push({ kind: 'head', title: n, n: Sp.length, book: true })
       Sp.forEach((p, i) => Rows.push(postRow(all, p, i)))
     }
@@ -151,8 +156,12 @@ export const recent = (all: DeskPost[], n = 8): Row[] =>
 
 const Known = new Set([RecentFolder.id, EtcFolder.id, ...Folders.map((f) => f.id)])
 
+// 옮겨 간 폴더의 옛 주소 : 이산수학은 Math 폴더 안으로 들어갔다
+const Moved: Record<string, [string, string | null]> = { dm: ['math', '이산수학'] }
+
 export const parseHash = (hash: string): { folder: string; book: string | null } => {
   const [F, B] = hash.replace(/^#/, '').split('/').map((s) => decodeURIComponent(s))
+  if (F && Moved[F]) return { folder: Moved[F][0], book: B || Moved[F][1] }
   if (!F || !Known.has(F)) return { folder: DefaultFolder, book: null }
   return { folder: F, book: B || null }
 }

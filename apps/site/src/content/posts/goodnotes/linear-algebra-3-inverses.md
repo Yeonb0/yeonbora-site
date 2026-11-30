@@ -3,6 +3,9 @@ title: '[선형대수] 역행렬 · 전치 · 치환행렬'
 field: computer
 context: course
 course: 선형대수학
+topic: linear-algebra
+series: 선형대수학
+step: 3
 source: goodnotes
 date: 2024-09-27
 tags: [linear-algebra]

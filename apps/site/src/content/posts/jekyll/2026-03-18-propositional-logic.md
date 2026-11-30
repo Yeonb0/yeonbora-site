@@ -4,7 +4,7 @@ field: computer
 context: course
 course: 이산구조
 topic: discrete-math
-series: 이산구조
+series: 이산수학
 step: 1
 source: jekyll
 originalUrl: https://yeonb0.github.io/discrete-math/dm/

@@ -125,10 +125,11 @@ export default function GramSchmidt({ values }: VizProps) {
     })
     const Sum = Projs.reduce((acc, p) => add(acc, p), O)
     Shapes.push(arrow(`aj`, O, As[j], Fg))
-    Shapes.push(label(`ajl`, As[j], `${Lab.a}${sub(j)}`, Fg))
+    // r₁ = a₁ 이면 끝점이 겹치므로 이름을 한 번만 쓴다
+    if (j > 0) Shapes.push(label(`ajl`, As[j], `${Lab.a}${sub(j)}`, Fg))
     if (j > 0) Shapes.push(arrow(`sub`, Sum, As[j], Accent, 2, '3 3', 0.8))
     Shapes.push(arrow(`rj`, O, G.r[j], Accent, 3))
-    Shapes.push(label(`rjl`, G.r[j], `${Lab.r}${sub(j)}`, Accent))
+    Shapes.push(label(`rjl`, G.r[j], j > 0 ? `${Lab.r}${sub(j)}` : `${Lab.r}${sub(j)} = ${Lab.a}${sub(j)}`, Accent))
     const Terms = Projs.map((_, i) => ` − (${Lab.r}${sub(i)} · ${Lab.a}${sub(j)} / ${Lab.r}${sub(i)} · ${Lab.r}${sub(i)}) ${Lab.r}${sub(i)}`).join('')
     Caption = [`${Lab.r}${sub(j)} = ${Lab.a}${sub(j)}${Terms} = ${fmtVec(G.r[j])}`]
     if (j > 0) Caption.push(`${Lab.proj} : ${Projs.map((p, i) => `${Lab.r}${sub(i)} → ${fmtVec(p)}`).join(', ')}`)
@@ -154,7 +155,7 @@ export default function GramSchmidt({ values }: VizProps) {
 
   return (
     <div style={{ width: `min(${Size}px, 100%)`, margin: '0 auto', background: Bg, borderRadius: 8, padding: 8, boxSizing: 'border-box' }}>
-      <svg viewBox={`0 0 ${View} ${View}`} role="img" aria-label={Caption.join(' · ')} style={{ display: 'block', width: '100%', touchAction: 'pan-y', cursor: DragX === null ? 'grab' : 'grabbing' }} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+      <svg viewBox={`0 0 ${View} ${View}`} role="img" aria-label={Caption.join(' · ')} style={{ display: 'block', width: '100%', height: 'auto', touchAction: 'pan-y', cursor: DragX === null ? 'grab' : 'grabbing' }} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
         {Shapes}
       </svg>
       <div style={{ fontSize: 13, lineHeight: 1.7, padding: '4px 8px 0', color: Fg, minHeight: 44 }}>

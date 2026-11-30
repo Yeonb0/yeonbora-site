@@ -71,7 +71,7 @@ export default function OrthogonalProjection({ values }: VizProps) {
 
   return (
     <div style={{ width: `min(${Size}px, 100%)`, margin: '0 auto', background: Bg, borderRadius: 8, padding: '8px 8px 10px', boxSizing: 'border-box' }}>
-      <svg viewBox={`0 0 ${View} ${View}`} role="img" aria-label={`${Lab.p} = ${fmtVec(P)}`} style={{ display: 'block', width: '100%', touchAction: 'none' }}>
+      <svg viewBox={`0 0 ${View} ${View}`} role="img" aria-label={`${Lab.p} = ${fmtVec(P)}`} style={{ display: 'block', width: '100%', height: 'auto', touchAction: 'none' }}>
         <line x1={0} y1={toY(0)} x2={View} y2={toY(0)} stroke={Line} />
         <line x1={toX(0)} y1={0} x2={toX(0)} y2={View} stroke={Line} />
         <line x1={toX(-Far[0])} y1={toY(-Far[1])} x2={toX(Far[0])} y2={toY(Far[1])} stroke={Dim} strokeDasharray="5 4" />

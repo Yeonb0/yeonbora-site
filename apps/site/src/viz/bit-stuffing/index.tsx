@@ -66,7 +66,7 @@ export default function BitStuffing({ values }: VizProps) {
 
   return (
     <div style={{ width: `min(${Size}px, 100%)`, margin: '0 auto', background: Bg, borderRadius: 8, paddingBottom: 6 }}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${Lab.input} ${Input} → ${Lab.output} ${Final.out}`} style={{ display: 'block', width: '100%' }}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${Lab.input} ${Input} → ${Lab.output} ${Final.out}`} style={{ display: 'block', width: '100%', height: 'auto' }}>
         <text x={Pad} y={RowIn + Cell / 2} fill={Dim} fontSize={12} dominantBaseline="middle">
           {Lab.input}
         </text>

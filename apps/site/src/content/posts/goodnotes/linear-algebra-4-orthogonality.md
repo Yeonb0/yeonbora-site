@@ -199,7 +199,7 @@ projection ← $\vec x = \vec x_r + \vec x_n$ → decomposition
 %% fixed : 원래 dicomposition %%
 
 ```viz four-subspaces
-caption: 네 부분공간과 x = x_r + x_n (x 끌기)
+caption: 네 부분공간과 x = xᵣ + xₙ (x 끌기)
 ```
 
 ![b 를 V 위의 p 와 V⊥ 위의 b − p 로 나누는 그림, b = p + (b − p) 는 unique](../../_assets/goodnotes/linear-algebra-4-orthogonality/crops/projection-map.jpg)

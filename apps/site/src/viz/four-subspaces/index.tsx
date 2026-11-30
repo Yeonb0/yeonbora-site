@@ -97,7 +97,7 @@ export default function FourSubspaces({ values }: VizProps) {
 
   return (
     <div style={{ width: `min(${Size}px, 100%)`, margin: '0 auto', background: Bg, borderRadius: 8, padding: 8, boxSizing: 'border-box' }}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${Lab.x} = ${fmtVec(X)}, ${Lab.ax} = ${fmtVec(Ax)}`.replace(/[_^{}]/g, '')} style={{ display: 'block', width: '100%', touchAction: 'none' }}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${Lab.x} = ${fmtVec(X)}, ${Lab.ax} = ${fmtVec(Ax)}`.replace(/[_^{}]/g, '')} style={{ display: 'block', width: '100%', height: 'auto', touchAction: 'none' }}>
         <defs>
           <clipPath id="fs-left"><rect x={0} y={Top} width={Panel} height={Panel} rx={8} /></clipPath>
           <clipPath id="fs-right"><rect x={Panel + Gap} y={Top} width={Panel} height={Panel} rx={8} /></clipPath>

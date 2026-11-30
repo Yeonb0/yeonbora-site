@@ -98,6 +98,16 @@
 .article-body .viz-mount {
   border-radius: 8px;
 }
+/* 방의 아이콘 규칙 (.bora-post svg : 1em · 선만 그리기) 이 시각화 SVG 에 닿지 않게 되돌린다
+   크기는 컴포넌트가 inline style 로 정한다 */
+.article-body .viz-mount svg {
+  flex: initial;
+  fill: initial;
+  stroke: initial;
+  stroke-width: initial;
+  stroke-linecap: initial;
+  stroke-linejoin: initial;
+}
 /* 아직 불러오기 전 : 자리만 잡아 둔다 */
 .article-body .viz-mount:empty {
   min-height: var(--viz-height, 240px);

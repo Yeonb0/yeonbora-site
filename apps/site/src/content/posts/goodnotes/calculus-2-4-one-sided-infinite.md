@@ -9,8 +9,7 @@ step: 2
 source: goodnotes
 date: 2024-03-20
 tags: [calculus]
-draft: true
-review: pending
+review: approved
 scans:
   - raw:goodnotes/calculus-2-4/p28.jpg
   - raw:goodnotes/calculus-2-4/p29.jpg

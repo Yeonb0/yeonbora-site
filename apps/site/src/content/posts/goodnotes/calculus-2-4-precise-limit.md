@@ -9,8 +9,7 @@ step: 1
 source: goodnotes
 date: 2024-03-20
 tags: [calculus]
-draft: true
-review: pending
+review: approved
 scans:
   - raw:goodnotes/calculus-2-4/p02.jpg
   - raw:goodnotes/calculus-2-4/p06.jpg
@@ -84,7 +83,6 @@ $$
 
 > [!tip] 필기
 > $0 < |x - 3|$ 은 ==$x \neq 3$== 이라는 뜻
-> %% unclear : 8쪽 δ 옆에 쓴 "T개" 로 보이는 글씨 %%
 
 ### δ = 0.05
 

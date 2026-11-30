@@ -72,6 +72,10 @@ $$
 
 이므로 $|\sqrt{x} - 0| < \varepsilon$ 이다. 우극한의 정의에 따라 $\lim_{x \to 0^+} \sqrt{x} = 0$ 이다.
 
+```viz sqrt-delta
+caption: Example 4 계산을 한 줄씩 : √x < ε 를 제곱해 δ = ε² 를 고르고, 띠 안의 곡선이 ε 아래에 있음을 본다
+```
+
 ## 극한 법칙 (The Limit Laws)
 
 $\lim_{x \to a} f(x) = L$ 과 $\lim_{x \to a} g(x) = M$ 이 모두 있으면
@@ -129,6 +133,10 @@ $$
 $$
 
 이므로 $\delta = \frac{1}{\sqrt{M}}$ 로 고르면, $0 < |x| < \delta = \frac{1}{\sqrt{M}}$ 일 때 $\frac{1}{x^2} > M$ 이다. 따라서 $x \to 0$ 일 때 $\frac{1}{x^2} \to \infty$ 다.
+
+```viz infinite-delta
+caption: Example 5 계산을 한 줄씩 : 1/x² > M ⇔ |x| < 1/√M, M 을 올리면 δ = 1/√M 이 줄어든다
+```
 
 ### 음의 무한대
 

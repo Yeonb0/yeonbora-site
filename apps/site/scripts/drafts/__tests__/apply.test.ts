@@ -150,7 +150,7 @@ describe('post review', () => {
   })
 })
 
-const Open = (id: string, status: Candidate['status'] = 'open'): Candidate => ({ id, area: 'a', post: 'p', anchor: 'x', reason: '', idea: '', status, note: '', vizId: status === 'built' ? 'v' : null })
+const Open = (id: string, status: Candidate['status'] = 'open'): Candidate => ({ id, area: 'a', post: 'p', anchor: 'x', reason: '', idea: '', priority: 'low', status, note: '', vizId: status === 'built' ? 'v' : null })
 const Run = (Backlog: Candidate[] | undefined, Edits: StoredEdit[]) => applyEdits({ Configs: {}, Reviews: {}, Posts: {}, Backlog }, Edits, '2026-11-30')
 
 describe('applyEdits candidate', () => {

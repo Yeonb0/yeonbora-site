@@ -1,173 +1,151 @@
-// 네 기본 부분 공간 : m · n · r 을 바꾸면 ℝⁿ = C(Aᵀ) ⊕ N(A), ℝᵐ = C(A) ⊕ N(Aᵀ) 의 칸 수 (차원) 가 바뀐다
-import { useEffect, useState, type CSSProperties } from 'react'
-import { contrast, Role } from '../palette'
+// 네 부분공간 : ℝⁿ 의 C(Aᵀ) ⊥ N(A), ℝᵐ 의 C(A) ⊥ N(Aᵀ)
+// x 를 끌면 x = x_r + x_n 으로 나뉘고, L_A 가 x 와 x_r 을 같은 Ax 로, x_n 을 0 으로 보낸다
+import { useMemo, useState } from 'react'
+import { dragHandlers } from '../drag'
+import { Role } from '../palette'
 import type { VizProps } from '../types'
+import { fmtVec, scale, type Vec } from '../vec'
+import { HtmlLabel, SvgLabel } from '../label'
+import { parseMat, split, subspaces, type Mat2 } from './split'
 
-const { bg: Bg, fg: Fg, dim: Dim, line: Line, primary: Primary, navyPoint: Navy, navyText: NavyText } = Role
+const { bg: Bg, fg: Fg, dim: Dim, line: Line, primary: Primary, navyPoint: NavyPoint, navyText: NavyText } = Role
 
-type Key = 'row' | 'null' | 'col' | 'left'
+const Panel = 280
+const Gap = 56
+const W = Panel * 2 + Gap
+const H = Panel + 40
+const Top = 30
+const LeftHalf = 4
 
-type Labels = { domain: string; codomain: string; map: string }
+type Labels = { rn: string; rm: string; row: string; nul: string; col: string; left: string; x: string; xr: string; xn: string; ax: string; map: string }
+const Default: Labels = { rn: 'ℝⁿ', rm: 'ℝᵐ', row: 'C(Aᵀ)', nul: 'N(A)', col: 'C(A)', left: 'N(Aᵀ)', x: 'x', xr: 'x_r', xn: 'x_n', ax: 'Ax', map: 'L_A' }
+const readLabels = (v: unknown): Labels => ({ ...Default, ...((typeof v === 'object' && v ? v : {}) as Partial<Labels>) })
 
-const readLabels = (v: unknown): Labels => {
-  const L = (typeof v === 'object' && v ? v : {}) as Partial<Labels>
-  return { domain: L.domain ?? '', codomain: L.codomain ?? '', map: L.map ?? '' }
+// 패널 하나의 좌표 변환 : 가운데가 원점
+const frame = (ox: number, half: number) => {
+  const U = Panel / (half * 2)
+  return {
+    x: (v: Vec) => ox + Panel / 2 + v[0] * U,
+    y: (v: Vec) => Top + Panel / 2 - v[1] * U,
+    back: (sx: number, sy: number): Vec => [(sx - ox - Panel / 2) / U, (Top + Panel / 2 - sy) / U],
+    half,
+  }
 }
+type Frame = ReturnType<typeof frame>
 
-// 필기 (2.4 상자 · Remarks) 의 내용 그대로
-const Info: Record<Key, { name: string; set: string; dim: (m: number, n: number, r: number) => string; basis: string }> = {
-  row: { name: 'Row Space of A', set: 'C(Aᵀ) = { Aᵀy : y ∈ ℝᵐ }', dim: (_m, _n, r) => `dim C(Aᵀ) = r = ${r}`, basis: '{ nonzero rows of U (R) }' },
-  null: { name: 'Null space of A', set: 'N(A) = { x ∈ ℝⁿ : Ax = 0 }', dim: (_m, n, r) => `dim N(A) = n - r = ${n - r}`, basis: '{ special solutions }' },
-  col: { name: 'Column Space of A', set: 'C(A) = { Ax : x ∈ ℝⁿ }', dim: (_m, _n, r) => `dim C(A) = r = ${r}`, basis: '{ pivot columns of A }' },
-  left: { name: 'Left nullspace of A', set: 'N(Aᵀ) = { y ∈ ℝᵐ : Aᵀy = 0 }', dim: (m, _n, r) => `dim N(Aᵀ) = m - r = ${m - r}`, basis: '{ last (m - r) rows of E } (EA = R)' },
-}
-
-const clampInt = (v: unknown, lo: number, hi: number, d: number) => {
-  const x = Math.round(Number(v))
-  return Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : d
-}
-
-const MaxDim = 6
-
-export default function FourSubspaces({ values }: VizProps) {
-  const Size = Number(values.size) || 460
-  const Accent = String(values.accent ?? Role.point)
-  const OnAccent = contrast(Accent, Role.onPoint) >= contrast(Accent, Fg) ? Role.onPoint : Fg
-  const Lab = readLabels(values.labels)
-  const M0 = clampInt(values.m, 1, MaxDim, 3)
-  const N0 = clampInt(values.n, 1, MaxDim, 4)
-  const R0 = clampInt(values.r, 0, Math.min(M0, N0), 2)
-
-  const [m, setM] = useState(M0)
-  const [n, setN] = useState(N0)
-  const [r, setR] = useState(R0)
-  const [sel, setSel] = useState<Key>('row')
-  useEffect(() => {
-    setM(M0)
-    setN(N0)
-    setR(R0)
-  }, [M0, N0, R0])
-
-  const rr = Math.min(r, m, n)
-  const U = 30
-  const BarW = 96
-  const Top = 46
-  const W = 460
-  const LX = 92
-  const RX = W - 92 - BarW
-
-  // 두 막대는 0 (원점) 높이를 맞춘다 : 위는 C(Aᵀ) · C(A), 아래는 N(A) · N(Aᵀ)
-  const Mid = Top + Math.max(rr, 1) * U
-  const H = Mid + Math.max(n - rr, m - rr, 1) * U + 20
-  const blocks: { key: Key; x: number; y: number; h: number; units: number; fill: string; label: string }[] = [
-    { key: 'row', x: LX, y: Mid - rr * U, h: rr * U, units: rr, fill: Primary, label: 'C(Aᵀ)' },
-    { key: 'null', x: LX, y: Mid, h: (n - rr) * U, units: n - rr, fill: Navy, label: 'N(A)' },
-    { key: 'col', x: RX, y: Mid - rr * U, h: rr * U, units: rr, fill: Primary, label: 'C(A)' },
-    { key: 'left', x: RX, y: Mid, h: (m - rr) * U, units: m - rr, fill: Navy, label: 'N(Aᵀ)' },
-  ]
-  const byKey = Object.fromEntries(blocks.map((b) => [b.key, b])) as Record<Key, (typeof blocks)[number]>
-
-  const Arrow = (x1: number, y1: number, x2: number, y2: number, label: string, id: string, below = false) => (
-    <g key={id}>
-      <line x1={x1} y1={y1} x2={x2 - 6} y2={y2} stroke={Fg} strokeWidth={1.5} markerEnd="url(#fs-head)" />
-      <text x={below ? x1 + 10 : (x1 + x2) / 2} y={below ? y1 + 18 : (y1 + y2) / 2 - 7} fill={Fg} fontSize={12} textAnchor={below ? 'start' : 'middle'} fontFamily="ui-monospace, monospace">
-        {label}
-      </text>
+function Arrow({ f, from, to, color, width = 2, dash }: { f: Frame; from: Vec; to: Vec; color: string; width?: number; dash?: string }) {
+  const [x1, y1, x2, y2] = [f.x(from), f.y(from), f.x(to), f.y(to)]
+  const Len = Math.hypot(x2 - x1, y2 - y1)
+  if (Len < 2) return null
+  const [ux, uy] = [(x2 - x1) / Len, (y2 - y1) / Len]
+  const Hd = Math.min(8, Len / 2)
+  return (
+    <g>
+      <line x1={x1} y1={y1} x2={x2 - ux * Hd * 0.8} y2={y2 - uy * Hd * 0.8} stroke={color} strokeWidth={width} strokeDasharray={dash} />
+      <polygon points={`${x2},${y2} ${x2 - ux * Hd - uy * Hd * 0.5},${y2 - uy * Hd + ux * Hd * 0.5} ${x2 - ux * Hd + uy * Hd * 0.5},${y2 - uy * Hd - ux * Hd * 0.5}`} fill={color} />
     </g>
   )
+}
 
-  const Row = byKey.row
-  const Col = byKey.col
-  const Null = byKey.null
-  const I = Info[sel]
-
-  const Slider = (name: string, v: number, lo: number, hi: number, set: (x: number) => void) => (
-    <label style={SliderStyle}>
-      <span style={{ minWidth: 44, fontFamily: 'ui-monospace, monospace' }}>
-        {name} = {v}
-      </span>
-      <input type="range" min={lo} max={hi} step={1} value={v} onChange={(e) => set(Number(e.target.value))} style={{ flex: 1, accentColor: Primary, minHeight: 32 }} aria-label={name} />
-    </label>
+// 원점을 지나는 직선 (부분공간) + 이름
+function Sub({ f, dir, color, label }: { f: Frame; dir: Vec; color: string; label: string }) {
+  const E = scale(dir, f.half * 1.5)
+  const L = scale(dir, f.half * 0.78)
+  return (
+    <g>
+      <line x1={f.x(scale(E, -1))} y1={f.y(scale(E, -1))} x2={f.x(E)} y2={f.y(E)} stroke={color} strokeWidth={6} strokeOpacity={0.35} strokeLinecap="round" />
+      <text x={f.x(L) + 6} y={f.y(L) - 6} fill={color} fontSize={13}><SvgLabel text={label} /></text>
+    </g>
   )
+}
+
+function Box({ ox, title }: { ox: number; title: string }) {
+  return (
+    <g>
+      <rect x={ox} y={Top} width={Panel} height={Panel} rx={8} fill="none" stroke={Line} />
+      <text x={ox + 8} y={Top - 8} fill={Dim} fontSize={13}><SvgLabel text={title} /></text>
+    </g>
+  )
+}
+
+export default function FourSubspaces({ values }: VizProps) {
+  const Accent = String(values.accent ?? Role.point)
+  const Size = Number(values.size) || 560
+  const Lab = readLabels(values.labels)
+  const A = useMemo<Mat2 | null>(() => {
+    try {
+      return parseMat(String(values.matrix ?? ''))
+    } catch {
+      return null
+    }
+  }, [values.matrix])
+  const [X, setX] = useState<Vec>([2.2, 0.6])
+
+  if (!A) return <div style={{ background: Bg, borderRadius: 8, minHeight: 120 }} />
+
+  const S = subspaces(A)
+  const { xr: Xr, xn: Xn, ax: Ax } = split(A, X)
+  const Fro = Math.hypot(A[0][0], A[0][1], A[1][0], A[1][1])
+  const Lf = frame(0, LeftHalf)
+  const Rf = frame(Panel + Gap, Math.max(LeftHalf, Math.ceil(Fro * LeftHalf * 1.1)))
+  const Clamp = (v: number) => Math.max(-LeftHalf + 0.3, Math.min(LeftHalf - 0.3, v))
+  const XDrag = dragHandlers((sx, sy) => {
+    const P = Lf.back(sx, sy)
+    setX([Clamp(P[0]), Clamp(P[1])])
+  })
+  const Origin: Vec = [0, 0]
 
   return (
-    <div style={{ width: `min(${Size}px, 100%)`, margin: '0 auto', background: Bg, borderRadius: 8, padding: '4px 0 10px', color: Fg }}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`m = ${m}, n = ${n}, r = ${rr}`} style={{ display: 'block', width: '100%' }}>
+    <div style={{ width: `min(${Size}px, 100%)`, margin: '0 auto', background: Bg, borderRadius: 8, padding: 8, boxSizing: 'border-box' }}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${Lab.x} = ${fmtVec(X)}, ${Lab.ax} = ${fmtVec(Ax)}`.replace(/[_^{}]/g, '')} style={{ display: 'block', width: '100%', touchAction: 'none' }}>
         <defs>
-          <marker id="fs-head" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0 0L10 5L0 10z" fill={Fg} />
-          </marker>
+          <clipPath id="fs-left"><rect x={0} y={Top} width={Panel} height={Panel} rx={8} /></clipPath>
+          <clipPath id="fs-right"><rect x={Panel + Gap} y={Top} width={Panel} height={Panel} rx={8} /></clipPath>
         </defs>
-        <text x={LX + BarW / 2} y={18} fill={Fg} fontSize={14} textAnchor="middle">
-          ℝ<tspan baselineShift="super" fontSize={10}>n</tspan> (n = {n})
-        </text>
-        <text x={LX + BarW / 2} y={34} fill={Dim} fontSize={11} textAnchor="middle">
-          {Lab.domain}
-        </text>
-        <text x={RX + BarW / 2} y={18} fill={Fg} fontSize={14} textAnchor="middle">
-          ℝ<tspan baselineShift="super" fontSize={10}>m</tspan> (m = {m})
-        </text>
-        <text x={RX + BarW / 2} y={34} fill={Dim} fontSize={11} textAnchor="middle">
-          {Lab.codomain}
-        </text>
+        <Box ox={0} title={`${Lab.rn}  (${Lab.row} ⊥ ${Lab.nul})`} />
+        <Box ox={Panel + Gap} title={`${Lab.rm}  (${Lab.col} ⊥ ${Lab.left})`} />
+        <line x1={Panel + 8} y1={Top + Panel / 2} x2={Panel + Gap - 10} y2={Top + Panel / 2} stroke={Dim} strokeWidth={1.5} />
+        <polygon points={`${Panel + Gap - 4},${Top + Panel / 2} ${Panel + Gap - 12},${Top + Panel / 2 - 5} ${Panel + Gap - 12},${Top + Panel / 2 + 5}`} fill={Dim} />
+        <text x={Panel + Gap / 2} y={Top + Panel / 2 - 10} fill={Dim} fontSize={13} textAnchor="middle"><SvgLabel text={Lab.map} /></text>
 
-        {blocks.map((b) => {
-          const On = b.key === sel
-          return (
-            <g key={b.key} onClick={() => setSel(b.key)} style={{ cursor: 'pointer' }} role="button" aria-label={Info[b.key].name}>
-              {b.units === 0 ? (
-                <line x1={b.x} y1={Mid} x2={b.x + BarW} y2={Mid} stroke={On ? Accent : b.fill} strokeWidth={3} strokeDasharray="4 3" />
-              ) : (
-                <rect x={b.x} y={b.y} width={BarW} height={b.h} rx={4} fill={b.fill} fillOpacity={On ? 0.55 : 0.28} stroke={On ? Accent : b.fill} strokeWidth={On ? 2.5 : 1.5} />
-              )}
-              {Array.from({ length: Math.max(b.units - 1, 0) }, (_, i) => (
-                <line key={i} x1={b.x + 6} y1={b.y + (i + 1) * U} x2={b.x + BarW - 6} y2={b.y + (i + 1) * U} stroke={Line} strokeDasharray="3 3" />
-              ))}
-              <text x={b.key === 'row' || b.key === 'null' ? b.x - 8 : b.x + BarW + 8} y={b.units === 0 ? (b.key === 'row' || b.key === 'col' ? Mid - 8 : Mid + 14) : b.y + b.h / 2} fill={b.key === 'null' || b.key === 'left' ? NavyText : Fg} fontSize={12} textAnchor={b.key === 'row' || b.key === 'null' ? 'end' : 'start'} dominantBaseline="middle" fontFamily="ui-monospace, monospace">
-                {b.label}
-              </text>
-              <text x={b.key === 'row' || b.key === 'null' ? b.x - 8 : b.x + BarW + 8} y={(b.units === 0 ? (b.key === 'row' || b.key === 'col' ? Mid - 8 : Mid + 14) : b.y + b.h / 2) + 15} fill={Dim} fontSize={11} textAnchor={b.key === 'row' || b.key === 'null' ? 'end' : 'start'} dominantBaseline="middle">
-                dim {b.units}
-              </text>
-            </g>
-          )
-        })}
+        <g clipPath="url(#fs-left)">
+          {S.rank === 1 && <Sub f={Lf} dir={S.row as Vec} color={Primary} label={Lab.row} />}
+          {S.rank === 1 && <Sub f={Lf} dir={S.nul as Vec} color={NavyPoint} label={Lab.nul} />}
+          {S.rank !== 1 && (
+            <text x={Lf.x(Origin)} y={Top + Panel - 12} fill={Dim} fontSize={12} textAnchor="middle">
+              <SvgLabel text={S.rank === 2 ? `${Lab.row} = ${Lab.rn}, ${Lab.nul} = Z` : `${Lab.row} = Z, ${Lab.nul} = ${Lab.rn}`} />
+            </text>
+          )}
+          <line x1={Lf.x(X)} y1={Lf.y(X)} x2={Lf.x(Xr)} y2={Lf.y(Xr)} stroke={Dim} strokeDasharray="3 4" />
+          <line x1={Lf.x(X)} y1={Lf.y(X)} x2={Lf.x(Xn)} y2={Lf.y(Xn)} stroke={Dim} strokeDasharray="3 4" />
+          <Arrow f={Lf} from={Origin} to={Xr} color={Primary} width={3} />
+          <Arrow f={Lf} from={Origin} to={Xn} color={NavyText} width={3} />
+          <Arrow f={Lf} from={Origin} to={X} color={Fg} />
+          <text x={Lf.x(Xr) + 6} y={Lf.y(Xr) + 16} fill={Primary} fontSize={13}><SvgLabel text={Lab.xr} /></text>
+          <text x={Lf.x(Xn) + 6} y={Lf.y(Xn) + 16} fill={NavyText} fontSize={13}><SvgLabel text={Lab.xn} /></text>
+          <text x={Lf.x(X) + 10} y={Lf.y(X) - 8} fill={Fg} fontSize={13}><SvgLabel text={Lab.x} /></text>
+          <circle cx={Lf.x(X)} cy={Lf.y(X)} r={6} fill={Fg} />
+          <circle cx={Lf.x(X)} cy={Lf.y(X)} r={18} fill="transparent" style={{ cursor: 'grab' }} {...XDrag} aria-label={`${Lab.x} 끌기`} />
+        </g>
 
-        {/* 직교 표시 : 두 부분 공간이 0 에서 만난다 */}
-        {[LX, RX].map((x) => (
-          <g key={`o${x}`}>
-            <path d={`M${x + BarW / 2 - 8} ${Mid}v-8h8`} fill="none" stroke={Fg} strokeOpacity={0.7} />
-            <circle cx={x + BarW / 2} cy={Mid} r={3.5} fill={Fg} />
-          </g>
-        ))}
-        <text x={RX + BarW / 2 + 8} y={Mid + 13} fill={Fg} fontSize={11} fontFamily="ui-monospace, monospace">
-          0
-        </text>
-
-        {rr > 0 && Arrow(Row.x + BarW, Row.y + Row.h / 2, Col.x, Col.y + Col.h / 2, Lab.map, 'a1')}
-        {n - rr > 0 && Arrow(Null.x + BarW, Null.y + Math.min(Null.h / 2, U), RX + BarW / 2 - 4, Mid + 2, 'Ax = 0', 'a2', true)}
+        <g clipPath="url(#fs-right)">
+          {S.rank === 1 && <Sub f={Rf} dir={S.col as Vec} color={Primary} label={Lab.col} />}
+          {S.rank === 1 && <Sub f={Rf} dir={S.left as Vec} color={NavyPoint} label={Lab.left} />}
+          {S.rank !== 1 && (
+            <text x={Rf.x(Origin)} y={Top + Panel - 12} fill={Dim} fontSize={12} textAnchor="middle">
+              <SvgLabel text={S.rank === 2 ? `${Lab.col} = ${Lab.rm}, ${Lab.left} = Z` : `${Lab.col} = Z, ${Lab.left} = ${Lab.rm}`} />
+            </text>
+          )}
+          <Arrow f={Rf} from={Origin} to={Ax} color={Accent} width={3} />
+          <circle cx={Rf.x(Ax)} cy={Rf.y(Ax)} r={5} fill={Accent} />
+          <text x={Rf.x(Ax) + 8} y={Rf.y(Ax) - 8} fill={Accent} fontSize={13}><SvgLabel text={`${Lab.ax} = A${Lab.xr}`} /></text>
+          <circle cx={Rf.x(Origin)} cy={Rf.y(Origin)} r={4} fill={NavyText} />
+          <text x={Rf.x(Origin) + 8} y={Rf.y(Origin) + 18} fill={NavyText} fontSize={12}><SvgLabel text={`A${Lab.xn} = 0`} /></text>
+        </g>
       </svg>
-
-      <div style={{ padding: '0 14px', display: 'grid', gap: 2 }}>
-        {Slider('m', m, 1, MaxDim, (x) => {
-          setM(x)
-          setR((v) => Math.min(v, x, n))
-        })}
-        {Slider('n', n, 1, MaxDim, (x) => {
-          setN(x)
-          setR((v) => Math.min(v, m, x))
-        })}
-        {Slider('r', rr, 0, Math.min(m, n), setR)}
-      </div>
-
-      <div style={{ margin: '8px 14px 0', padding: '8px 10px', border: `1px solid ${Line}`, borderRadius: 6, fontSize: 13, lineHeight: 1.6 }}>
-        <div style={{ display: 'inline-block', padding: '0 6px', borderRadius: 4, background: Accent, color: OnAccent, fontWeight: 600 }}>{I.name}</div>
-        <div style={{ fontFamily: 'ui-monospace, monospace' }}>{I.set}</div>
-        <div style={{ fontFamily: 'ui-monospace, monospace' }}>{I.dim(m, n, rr)}</div>
-        <div style={{ color: Dim }}>a basis : {I.basis}</div>
+      <div style={{ color: Dim, fontSize: 13, padding: '6px 8px 0', fontVariantNumeric: 'tabular-nums' }}>
+        A = [{A[0].join(', ')} ; {A[1].join(', ')}] · <HtmlLabel text={Lab.x} /> = {fmtVec(X)} · <HtmlLabel text={Lab.xr} /> = {fmtVec(Xr)} · <HtmlLabel text={Lab.xn} /> = {fmtVec(Xn)} · <HtmlLabel text={Lab.ax} /> = {fmtVec(Ax)}
       </div>
     </div>
   )
 }
-
-const SliderStyle: CSSProperties = { display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, color: Fg }

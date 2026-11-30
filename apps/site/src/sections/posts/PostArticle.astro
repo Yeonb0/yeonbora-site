@@ -4,6 +4,7 @@
 import 'katex/dist/katex.min.css'
 import '@/components/content/content-extras.css'
 import './post-article.css'
+import { needsPager, pageCount, pageOf, pageRange } from './series-pager'
 
 interface Link {
   href: string
@@ -24,6 +25,10 @@ interface Props {
 }
 
 const { title, date, tags, source, originalUrl, series, prev, next, related } = Astro.props
+
+// 시리즈 목록 쪽 나누기 : 지금 글 위치 (없으면 -1)
+const total = series?.items.length ?? 0
+const current = series ? series.items.findIndex((s) => !s.href) : -1
 ---
 
 <article class="bora-post">
@@ -37,16 +42,52 @@ const { title, date, tags, source, originalUrl, series, prev, next, related } = 
 
   {
     series && series.items.length > 1 && (
-      <nav class="bp-series" aria-label={`${series.name} 시리즈`}>
+      <nav class="bp-series" aria-label={`${series.name} 시리즈`} data-series-pager data-current={current}>
         <p class="bp-series-title">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" /><path d="M5 17a3 3 0 0 1 3-3h11" /></svg>
-          '{series.name}' 시리즈
+          <span class="bp-series-name">'{series.name}' 시리즈</span>
+          {current >= 0 && (
+            <span class="bp-series-count">
+              {total}편 중 <em>{current + 1}번째</em>
+            </span>
+          )}
         </p>
         <ol>
-          {series.items.map((s) => (
-            <li aria-current={s.href ? undefined : 'page'}>{s.href ? <a href={s.href}>{s.title}</a> : <span>{s.title}</span>}</li>
+          {series.items.map((s, i) => (
+            <li value={i + 1} data-page={pageOf(i)} aria-current={s.href ? undefined : 'page'}>
+              {s.href ? <a href={s.href}>{s.title}</a> : <span>{s.title}</span>}
+            </li>
           ))}
         </ol>
+        {needsPager(total) && (
+          <div class="bp-series-bar" hidden>
+            <button type="button" class="bp-series-arrow" data-step="-1" aria-label="이전 쪽">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6l6 6" /></svg>
+              <span class="bp-arrow-text">이전</span>
+            </button>
+            <div class="bp-segs">
+              {Array.from({ length: pageCount(total) }, (_, p) => {
+                const r = pageRange(p, total)
+                return (
+                  <button type="button" class="bp-seg" data-go={p} aria-label={`${r.from} ~ ${r.to}번 글`}>
+                    <span class="bp-ticks" aria-hidden="true">
+                      {Array.from({ length: r.to - r.from + 1 }, (_, k) => (
+                        <i class={r.from - 1 + k === current ? 'is-here' : undefined} />
+                      ))}
+                    </span>
+                    <span class="bp-seg-range" aria-hidden="true">
+                      {r.from} ~ {r.to}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+            <button type="button" class="bp-series-arrow" data-step="1" aria-label="다음 쪽">
+              <span class="bp-arrow-text">다음</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6l-6 6" /></svg>
+            </button>
+          </div>
+        )}
       </nav>
     )
   }
@@ -114,3 +155,76 @@ const { title, date, tags, source, originalUrl, series, prev, next, related } = 
     }
   </footer>
 </article>
+
+<script>
+  // 시리즈 목록 쪽 나누기 : JS 가 있을 때만 막대를 켜고 다른 쪽 글을 숨긴다
+  // ClientRouter 로 글을 옮겨도 다시 켜지도록 astro:page-load 마다 돈다
+  import { pageCount, pageOf } from './series-pager'
+
+  // 쪽마다 제목 줄 수가 달라도 막대가 움직이지 않게 가장 긴 쪽 높이를 목록 최소 높이로 쓴다
+  const fitters = new Set<() => void>()
+
+  function initSeriesPager() {
+    fitters.clear()
+    for (const nav of document.querySelectorAll<HTMLElement>('[data-series-pager]')) {
+      const bar = nav.querySelector<HTMLElement>('.bp-series-bar')
+      if (!bar || 'paged' in nav.dataset) continue
+      const list = nav.querySelector('ol')!
+      const items = [...list.querySelectorAll<HTMLElement>('li[data-page]')]
+      const segs = [...bar.querySelectorAll<HTMLButtonElement>('.bp-seg')]
+      const [prev, next] = bar.querySelectorAll<HTMLButtonElement>('.bp-series-arrow')
+      const last = pageCount(items.length) - 1
+      let page = -1
+
+      const showItems = (p: number) => {
+        for (const li of items) li.hidden = Number(li.dataset.page) !== p
+      }
+
+      const fit = () => {
+        list.style.minHeight = ''
+        let tallest = 0
+        for (let p = 0; p <= last; p++) {
+          showItems(p)
+          tallest = Math.max(tallest, list.offsetHeight)
+        }
+        showItems(page)
+        list.style.minHeight = `${tallest}px`
+      }
+
+      const show = (p: number) => {
+        if (p < 0 || p > last || p === page) return
+        const first = page < 0
+        page = p
+        showItems(p)
+        segs.forEach((b, i) => {
+          b.classList.toggle('is-on', i === p)
+          if (i === p) b.setAttribute('aria-current', 'true')
+          else b.removeAttribute('aria-current')
+        })
+        prev.setAttribute('aria-disabled', String(p === 0))
+        next.setAttribute('aria-disabled', String(p === last))
+        if (!first) {
+          list.classList.remove('is-swap')
+          void list.offsetWidth
+          list.classList.add('is-swap')
+        }
+      }
+
+      segs.forEach((b) => b.addEventListener('click', () => show(Number(b.dataset.go))))
+      for (const a of [prev, next]) a.addEventListener('click', () => show(page + Number(a.dataset.step)))
+
+      bar.hidden = false
+      nav.dataset.paged = ''
+      show(pageOf(Number(nav.dataset.current)))
+      fit()
+      fitters.add(fit)
+    }
+  }
+
+  let resizeTimer = 0
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer)
+    resizeTimer = window.setTimeout(() => fitters.forEach((f) => f()), 150)
+  })
+  document.addEventListener('astro:page-load', initSeriesPager)
+</script>

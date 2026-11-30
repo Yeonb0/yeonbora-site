@@ -10,6 +10,7 @@ export const C = (o: Partial<Candidate>): Candidate => ({
   anchor: '송신 창이 밀린다.',
   reason: 'r',
   idea: 'i',
+  priority: 'low',
   status: 'open',
   note: '',
   vizId: null,

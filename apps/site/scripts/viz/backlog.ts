@@ -66,3 +66,13 @@ export function checkBacklog(siteDir: string, Cands: Candidate[]): string[] {
   }
   return Problems
 }
+
+// anchor 블록 끝 바로 뒤에 viz 블록을 넣는다 (anchor 는 글 전체에서 정확히 한 번)
+export function insertVizBlock(text: string, anchor: string, vizId: string, caption: string): string {
+  if (/[\r\n]/.test(caption)) throw new Error('caption 에 줄바꿈이 있음')
+  const First = text.indexOf(anchor)
+  if (anchor === '' || First === -1) throw new Error('anchor 를 글에서 찾지 못함')
+  if (text.indexOf(anchor, First + 1) !== -1) throw new Error('anchor 가 글에 두 번 이상 나옴')
+  const End = First + anchor.length
+  return `${text.slice(0, End)}\n\n\`\`\`viz ${vizId}\ncaption: ${caption}\n\`\`\`${text.slice(End)}`
+}

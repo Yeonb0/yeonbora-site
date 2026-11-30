@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { join } from 'node:path'
-import { collectPending, collectReviews } from '../collect'
+import { tmpdir } from 'node:os'
+import { mkdtempSync } from 'node:fs'
+import { writeBacklog } from '../../viz/backlog'
+import { C, GbnFiles, P } from '../../viz/__tests__/fixture'
+import { collectCandidates, collectPending, collectReviews } from '../collect'
 import { Base, makeSite } from './fixture'
 
 describe('collectPending', () => {
@@ -43,5 +47,24 @@ describe('collectReviews', () => {
   it('throws when an _assets scan is missing', () => {
     const Root = makeSite({ ...Base, 'src/content/_assets/goodnotes/os/p 01.png': undefined })
     expect(() => collectReviews(Root, join(Root, 'raw'))).toThrow('goodnotes/os/p 01.png')
+  })
+})
+
+describe('collectCandidates', () => {
+  const setup = () => ({ Root: makeSite({ ...Base, ...GbnFiles }), File: join(mkdtempSync(join(tmpdir(), 'bl-')), 'viz-backlog.json') })
+
+  it('collects open candidates with block index, warns on lost anchor', () => {
+    const { Root, File } = setup()
+    writeBacklog(File, [C({ id: 'net-0001' }), C({ id: 'net-0002', anchor: '지워진 문단' }), C({ id: 'net-0003', status: 'skipped' })])
+    const R = collectCandidates(Root, File)
+    expect(R.Candidates).toEqual([{ id: 'net-0001', post: P, title: 'Go-Back-N', block: 0, reason: 'r', idea: 'i' }])
+    expect(R.Warnings).toEqual([`net-0002 : anchor 를 찾지 못해 뺌 (${P})`])
+  })
+
+  it('warns when post is missing, and handles absent file', () => {
+    const { Root, File } = setup()
+    expect(collectCandidates(Root, File)).toEqual({ Candidates: [], Warnings: [] })
+    writeBacklog(File, [C({ id: 'net-0004', post: 'wiki/none' })])
+    expect(collectCandidates(Root, File).Warnings).toEqual(['net-0004 : 글 없음 (wiki/none)'])
   })
 })

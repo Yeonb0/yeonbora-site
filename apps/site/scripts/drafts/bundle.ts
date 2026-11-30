@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url'
 import { build } from 'vite'
 import type { DraftsManifest } from '../../src/drafts/manifest'
 import { draftsConfig } from '../../vite.drafts.config'
-import { collectPending, collectReviews, postFile } from './collect'
+import { backlogPath } from '../viz/backlog'
+import { collectCandidates, collectPending, collectReviews, postFile } from './collect'
 import { hashName, renderPost } from './render-post'
 
 const SiteDir = fileURLToPath(new URL('../..', import.meta.url))
@@ -30,7 +31,9 @@ async function main() {
   // 슬라이드 위 필기 원본 (raw:) 은 저장소 루트 raw/ 에만 있다
   const { Reviews: Found, Warnings } = collectReviews(SiteDir, join(SiteDir, '../../raw'))
   for (const W of Warnings) console.warn(`[drafts] 경고 : ${W}`)
-  const postPaths = [...new Set([...VizPosts, ...Found.map((r) => r.post)])]
+  const { Candidates, Warnings: CandWarnings } = collectCandidates(SiteDir, backlogPath(SiteDir))
+  for (const W of CandWarnings) console.warn(`[drafts] 경고 : ${W}`)
+  const postPaths = [...new Set([...VizPosts, ...Found.map((r) => r.post), ...Candidates.map((c) => c.post)])]
   await build(draftsConfig(Viz.map((v) => v.id), OutDir))
 
   const copyTo = (file: string, name: string) => {
@@ -60,14 +63,14 @@ async function main() {
     }),
   }))
 
-  const Manifest: DraftsManifest = { builtAt: new Date().toISOString(), Viz, Posts, Reviews }
+  const Manifest: DraftsManifest = { builtAt: new Date().toISOString(), Viz, Posts, Reviews, Candidates }
   const IndexPath = join(OutDir, 'index.html')
   const Html = readFileSync(IndexPath, 'utf8').replace('<!--manifest-->', `<script type="application/json" id="manifest">${embedJson(Manifest)}</script>`)
   writeFileSync(IndexPath, Html)
 
   const Files = listAll(OutDir).filter((f) => f !== 'files.json')
   writeFileSync(join(OutDir, 'files.json'), JSON.stringify(Files, null, 2) + '\n')
-  console.log(`[drafts] 시각화 ${Viz.length}개 · 글 ${postPaths.length}편 · 검토 글 ${Reviews.length}편 · 파일 ${Files.length}개 → ${OutDir}`)
+  console.log(`[drafts] 시각화 ${Viz.length}개 · 글 ${postPaths.length}편 · 검토 글 ${Reviews.length}편 · 후보 ${Candidates.length}개 · 파일 ${Files.length}개 → ${OutDir}`)
 }
 
 main().catch((e) => {

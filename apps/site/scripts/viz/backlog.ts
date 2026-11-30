@@ -8,8 +8,9 @@ import { FrontRe, renderPost } from '../drafts/render-post'
 
 export type CandStatus = 'open' | 'chosen' | 'skipped' | 'built'
 
-// 중요도 : high (상) 는 고르기 없이 바로 만들고, low (하) 는 작업대에서 한 번 고른다
-export type CandPriority = 'high' | 'low'
+// 중요도 : high (상) · mid (중) 는 고르기 없이 바로 만들고, low (하) 는 작업대에서 한 번 고른다
+export type CandPriority = 'high' | 'mid' | 'low'
+const Priorities: CandPriority[] = ['high', 'mid', 'low']
 
 export interface Candidate {
   id: string
@@ -54,7 +55,7 @@ export function checkBacklog(siteDir: string, Cands: Candidate[]): string[] {
   for (const C of Cands) {
     if (Seen.has(C.id)) Problems.push(`${C.id} : id 중복`)
     Seen.add(C.id)
-    if (C.priority !== 'high' && C.priority !== 'low') Problems.push(`${C.id} : priority 가 high · low 가 아님`)
+    if (!Priorities.includes(C.priority)) Problems.push(`${C.id} : priority 가 high · mid · low 가 아님`)
     if (C.status === 'skipped') continue
 
     if (!existsSync(postFile(siteDir, C.post))) {
@@ -70,7 +71,7 @@ export function checkBacklog(siteDir: string, Cands: Candidate[]): string[] {
     } else if (anchorBlock(siteDir, C.post, C.anchor) === null) {
       Problems.push(`${C.id} : anchor 가 한 블록으로 찾아지지 않음`)
     }
-    if (C.priority === 'high' && C.status === 'open') Problems.push(`${C.id} : 상 (high) 후보는 open 이 아니라 chosen 으로 둔다`)
+    if ((C.priority === 'high' || C.priority === 'mid') && C.status === 'open') Problems.push(`${C.id} : 상 · 중 (high · mid) 후보는 open 이 아니라 chosen 으로 둔다`)
 
     if (C.status === 'open' || C.status === 'chosen') {
       const Key = `${C.post}\n${C.anchor}`

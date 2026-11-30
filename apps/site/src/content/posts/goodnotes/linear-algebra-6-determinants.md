@@ -6,8 +6,7 @@ course: 선형대수학
 source: goodnotes
 date: 2024-10-24
 tags: [linear-algebra]
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/linear-algebra-6-determinants/p02.jpg
   - goodnotes/linear-algebra-6-determinants/p03.jpg

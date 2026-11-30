@@ -114,7 +114,8 @@ export function runInsert(siteDir: string, backlogFile: string, id: string, vizI
   let NewReview: Review | null = null
   if (existsSync(ReviewPath)) {
     const Old = JSON.parse(readFileSync(ReviewPath, 'utf8')) as Review
-    if (Old.post !== Cand.post) throw new Error(`다른 글의 viz (${Old.post}) : 새 vizId 를 쓰세요`)
+    // 다른 글의 viz 재사용 : 위치를 작업대에서 고른 하 후보만, 검토 기록은 처음 글 그대로 둔다
+    if (Old.post !== Cand.post && Cand.priority !== 'low') throw new Error(`다른 글의 viz (${Old.post}) 재사용은 하 (low) 후보만 : 작업대에서 위치를 고른 뒤 넣는다`)
   } else {
     NewReview = { status: 'pending', post: Cand.post, note: '', updated: today }
   }

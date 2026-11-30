@@ -162,11 +162,21 @@ describe('runInsert', () => {
     expect(readFileSync(join(Site, 'src/viz/gbn-window/review.json'), 'utf8')).toBe(Old)
   })
 
-  it('refuses a viz that belongs to another post and writes nothing', () => {
-    const { Site, File } = Setup({ 'src/viz/gbn-window/review.json': JSON.stringify({ status: 'pending', post: 'wiki/다른 글', note: '', updated: '2026-01-01' }) })
-    writeBacklog(File, [C({ status: 'chosen' })])
-    expect(() => runInsert(Site, File, 'net-0001', 'gbn-window', 'c', '2026-11-30')).toThrow('다른 글의 viz (wiki/다른 글) : 새 vizId 를 쓰세요')
+  it('reuse : a high candidate cannot reuse a viz of another post, writes nothing', () => {
+    const { Site, File } = Setup({ 'src/viz/gbn-window/review.json': JSON.stringify({ status: 'approved', post: 'wiki/다른 글', note: '', updated: '2026-01-01' }) })
+    writeBacklog(File, [C({ priority: 'high', status: 'chosen' })])
+    expect(() => runInsert(Site, File, 'net-0001', 'gbn-window', 'c', '2026-11-30')).toThrow('다른 글의 viz (wiki/다른 글) 재사용은 하 (low) 후보만 : 작업대에서 위치를 고른 뒤 넣는다')
     expect(readFileSync(join(Site, `src/content/${P}.md`), 'utf8')).toBe(GbnFiles[`src/content/${P}.md`])
     expect(readBacklog(File)[0].status).toBe('chosen')
+  })
+
+  it('reuse : a low candidate reuses a viz of another post, review.json untouched', () => {
+    const Review = JSON.stringify({ status: 'approved', post: 'wiki/다른 글', note: '', updated: '2026-01-01' })
+    const { Site, File } = Setup({ 'src/viz/gbn-window/review.json': Review })
+    writeBacklog(File, [C({ priority: 'low', status: 'chosen' })])
+    runInsert(Site, File, 'net-0001', 'gbn-window', 'c', '2026-11-30')
+    expect(readFileSync(join(Site, `src/content/${P}.md`), 'utf8')).toContain('```viz gbn-window\n')
+    expect(readFileSync(join(Site, 'src/viz/gbn-window/review.json'), 'utf8')).toBe(Review)
+    expect(readBacklog(File)[0]).toMatchObject({ status: 'built', vizId: 'gbn-window' })
   })
 })

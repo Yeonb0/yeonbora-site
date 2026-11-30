@@ -1,5 +1,6 @@
 // line coding : 같은 bit 열이 NRZ-L · NRZ-I · Manchester 파형으로 한 bit 씩 그려진다
-import { useMemo } from 'react'
+import { useId, useMemo } from 'react'
+import { tween, tweenMs } from '../motion'
 import { Role } from '../palette'
 import { StepControls } from '../StepControls'
 import { useSteps } from '../steps'
@@ -40,6 +41,7 @@ export default function LineCoding({ values }: VizProps) {
   const Loop = values.loop === true
   const Reduced = useReducedMotion()
 
+  const ClipId = `lc${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const Waves = useMemo(() => Shown.map((s) => ({ s, L: encode(s, Bits) })), [Shown.join(), Bits])
 
   // 장면 k : 앞의 k + 1 bit 를 그린 상태
@@ -55,12 +57,22 @@ export default function LineCoding({ values }: VizProps) {
   const Top = HeadY + 16
   const H = Top + Shown.length * RowH + Pad
   const Mono = 'ui-monospace, monospace'
+  // 단계 사이 전환 : 띠는 옆으로 미끄러지고, 파형은 clip 이 넓어지며 앞으로 뻗는다
+  const T = tween(Reduced, tweenMs(StepMs, Speed))
+  const FullW = Bits.length * BitW
+  const ShownW = (k + 1) * BitW
 
   return (
     <div style={{ width: `min(${Size}px, 100%)`, margin: '0 auto', background: Bg, borderRadius: 8, paddingBottom: 6 }}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`bit ${Bits} 의 ${Shown.map((s) => SchemeName[s]).join(' · ')} 파형`} style={{ display: 'block', width: '100%', height: 'auto' }}>
+        <defs>
+          <clipPath id={ClipId}>
+            <rect x={x0 - FullW} y={0} width={FullW} height={H} style={{ transform: `translateX(${ShownW}px)`, transition: T }} />
+          </clipPath>
+        </defs>
+
         {/* 지금 bit 칸 */}
-        <rect x={x0 + k * BitW} y={HeadY - 12} width={BitW} height={H - HeadY + 12 - Pad + 6} fill={Navy} opacity={0.25} />
+        <rect x={x0} y={HeadY - 12} width={BitW} height={H - HeadY + 12 - Pad + 6} fill={Navy} opacity={0.25} style={{ transform: `translateX(${k * BitW}px)`, transition: T }} />
 
         {/* bit 칸 경계 · 가운데 (Manchester 전이 자리) */}
         {Array.from({ length: Bits.length + 1 }, (_, i) => (
@@ -71,7 +83,7 @@ export default function LineCoding({ values }: VizProps) {
         ))}
 
         {Bits.split('').map((b, i) => (
-          <text key={`t${i}`} x={x0 + i * BitW + BitW / 2} y={HeadY} fill={i === k ? NavyText : i < k ? Fg : Dim} fontSize={15} fontWeight={i === k ? 700 : 400} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle">
+          <text key={`t${i}`} x={x0 + i * BitW + BitW / 2} y={HeadY} style={{ fill: i === k ? NavyText : i < k ? Fg : Dim, transition: T }} fontSize={15} fontWeight={i === k ? 700 : 400} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle">
             {b}
           </text>
         ))}
@@ -91,7 +103,7 @@ export default function LineCoding({ values }: VizProps) {
               <text x={x0 - 6} y={Mid + Amp} fill={Dim} fontSize={9} textAnchor="end" dominantBaseline="middle">
                 -V
               </text>
-              <path d={wavePath(L, x0, Mid, (k + 1) * 2)} fill="none" stroke={IsFocus ? Point : Primary} strokeWidth={IsFocus ? 2.5 : 2} strokeLinejoin="round" />
+              <path d={wavePath(L, x0, Mid, L.length)} clipPath={`url(#${ClipId})`} fill="none" stroke={IsFocus ? Point : Primary} strokeWidth={IsFocus ? 2.5 : 2} strokeLinejoin="round" />
             </g>
           )
         })}

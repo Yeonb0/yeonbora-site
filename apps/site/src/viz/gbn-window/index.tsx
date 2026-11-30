@@ -1,5 +1,6 @@
 // Go-Back-N : send window 가 ACK 에 맞춰 밀리고, frame 하나가 사라지면 timeout 후 window 를 통째로 다시 보낸다
 import { useMemo } from 'react'
+import { FadeInClass, fadeInCss, tween, tweenMs } from '../motion'
 import { Role } from '../palette'
 import { StepControls } from '../StepControls'
 import { useSteps } from '../steps'
@@ -66,6 +67,11 @@ export default function GbnWindow({ values }: VizProps) {
 
   if (Frames.length === 0) return <div style={{ background: Bg, borderRadius: 8, minHeight: 120 }} />
 
+  // 단계 사이 전환 : 위치는 transform, 색은 fill · stroke 로 잇는다
+  const Ms = tweenMs(StepMs, Speed)
+  const T = tween(Reduced, Ms)
+  const move = (x: number, y = 0) => ({ transform: `translate(${x}px, ${y}px)`, transition: T })
+
   const F = Frames[k]
   const W = Pad * 2 + LabelW + Total * (Cell + Gap)
   const cellX = (i: number) => Pad + LabelW + i * (Cell + Gap)
@@ -78,10 +84,13 @@ export default function GbnWindow({ values }: VizProps) {
   const WinEnd = Math.min(F.sf + N, Total) - 1
   const Mono = 'ui-monospace, monospace'
   const ChipW = 26
+  // 이번 장면에 채널에서 빠진 frame (받음 · 사라짐 · 버림) : 맨 앞 칸에 한 번 더 보여 준다
+  const Consumed = F.kind === 'recv' || F.kind === 'lost' || F.kind === 'drop' ? F.frame : undefined
 
   return (
     <div style={{ width: `min(${Size}px, 100%)`, margin: '0 auto', background: Bg, borderRadius: 8, paddingBottom: 6 }}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Go-Back-N, window ${N}. ${describe(F)}`} style={{ display: 'block', width: '100%', height: 'auto' }}>
+        <style>{fadeInCss(Ms)}</style>
         {[
           [Lab.sender, RowS],
           [Lab.channel, RowC],
@@ -94,9 +103,9 @@ export default function GbnWindow({ values }: VizProps) {
 
         {/* send window */}
         {F.sf < Total && (
-          <g>
-            <rect x={cellX(F.sf) - 3} y={RowS - 4} width={(WinEnd - F.sf + 1) * (Cell + Gap) + 2} height={Cell + 8} rx={6} fill="none" stroke={Navy} strokeWidth={2} />
-            <text x={cellX(F.sf) - 3} y={RowS - 10} fill={NavyText} fontSize={11}>
+          <g style={move(cellX(F.sf) - 3)}>
+            <rect x={0} y={RowS - 4} width={(WinEnd - F.sf + 1) * (Cell + Gap) + 2} height={Cell + 8} rx={6} fill="none" stroke={Navy} strokeWidth={2} style={{ transition: Reduced ? 'none' : `width ${Ms}ms ease-in-out` }} />
+            <text x={0} y={RowS - 10} fill={NavyText} fontSize={11}>
               window (N = {N})
             </text>
           </g>
@@ -117,12 +126,11 @@ export default function GbnWindow({ values }: VizProps) {
                 width={Cell}
                 height={Cell}
                 rx={4}
-                fill={LostNow ? Point : Acked ? Line : 'none'}
-                stroke={LostNow ? Point : Now ? NavyText : Waiting ? Primary : Ready ? Primary : Line}
                 strokeWidth={Now ? 2.5 : Waiting ? 2 : 1}
                 strokeDasharray={Ready ? '4 3' : undefined}
+                style={{ fill: LostNow ? Point : Acked ? Line : 'transparent', stroke: LostNow ? Point : Now ? NavyText : Waiting || Ready ? Primary : Line, transition: T }}
               />
-              <text x={cellX(i) + Cell / 2} y={RowS + Cell / 2 + 1} fill={LostNow ? OnPoint : Acked || (!Waiting && !Ready) ? Dim : Fg} fontSize={15} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle">
+              <text x={cellX(i) + Cell / 2} y={RowS + Cell / 2 + 1} style={{ fill: LostNow ? OnPoint : Acked || (!Waiting && !Ready) ? Dim : Fg, transition: T }} fontSize={15} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle">
                 {seq(i)}
               </text>
             </g>
@@ -131,34 +139,34 @@ export default function GbnWindow({ values }: VizProps) {
 
         {/* Sf · Sn 표시 */}
         {F.sf < Total && (
-          <text x={cellX(F.sf) + Cell / 2} y={RowMark} fill={NavyText} fontSize={11} fontFamily={Mono} textAnchor="middle">
-            Sf{F.sf < F.sn ? ' · timer' : ''}
-          </text>
-        )}
-        {F.sn < Total && F.sn !== F.sf && (
-          <text x={cellX(F.sn) + Cell / 2} y={RowMark} fill={Dim} fontSize={11} fontFamily={Mono} textAnchor="middle">
-            Sn
-          </text>
-        )}
-
-        {/* 전송 중 : 왼쪽이 먼저 도착 */}
-        {(F.kind === 'lost' || F.kind === 'drop' || F.kind === 'recv') && F.frame !== undefined && (
-          <g>
-            <rect x={cellX(0)} y={RowC + 2} width={ChipW} height={Cell - 4} rx={13} fill={F.kind === 'lost' ? Point : 'none'} stroke={F.kind === 'lost' ? Point : F.kind === 'drop' ? Dim : Primary} strokeDasharray={F.kind === 'drop' ? '3 3' : undefined} />
-            <text x={cellX(0) + ChipW / 2} y={RowC + Cell / 2 + 1} fill={F.kind === 'lost' ? OnPoint : F.kind === 'drop' ? Dim : Fg} fontSize={13} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle">
-              {F.kind === 'lost' ? '×' : seq(F.frame)}
+          <g style={move(cellX(F.sf) + Cell / 2)}>
+            <text x={0} y={RowMark} fill={NavyText} fontSize={11} fontFamily={Mono} textAnchor="middle">
+              Sf{F.sf < F.sn ? ' · timer' : ''}
             </text>
           </g>
         )}
-        {F.inflight.map((f, j) => {
-          const x = cellX(j + (F.kind === 'send' || F.kind === 'timeout' ? 0 : 1))
-          const Newest = F.kind === 'send' && j === F.inflight.length - 1
+        {F.sn < Total && F.sn !== F.sf && (
+          <g style={move(cellX(F.sn) + Cell / 2)}>
+            <text x={0} y={RowMark} fill={Dim} fontSize={11} fontFamily={Mono} textAnchor="middle">
+              Sn
+            </text>
+          </g>
+        )}
+
+        {/* 전송 중 : 왼쪽이 먼저 도착, 칩은 frame 마다 같은 key 라 앞으로 미끄러진다 */}
+        {[...(Consumed !== undefined ? [Consumed] : []), ...F.inflight].map((f, j) => {
+          const Gone = j === 0 && Consumed !== undefined
+          const IsLost = Gone && F.kind === 'lost'
+          const IsDrop = Gone && F.kind === 'drop'
+          const Newest = F.kind === 'send' && f === F.frame
           return (
-            <g key={`c${f}-${j}`}>
-              <rect x={x} y={RowC + 2} width={ChipW} height={Cell - 4} rx={13} fill="none" stroke={Newest ? NavyText : Primary} strokeWidth={Newest ? 2 : 1} />
-              <text x={x + ChipW / 2} y={RowC + Cell / 2 + 1} fill={Fg} fontSize={13} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle">
-                {seq(f)}
-              </text>
+            <g key={`c${f}`} style={move(cellX(j), RowC + 2)}>
+              <g className={Newest ? FadeInClass : undefined}>
+                <rect x={0} y={0} width={ChipW} height={Cell - 4} rx={13} strokeWidth={Newest ? 2 : 1} strokeDasharray={IsDrop ? '3 3' : undefined} style={{ fill: IsLost ? Point : 'transparent', stroke: IsLost ? Point : IsDrop ? Dim : Newest ? NavyText : Primary, transition: T }} />
+                <text x={ChipW / 2} y={(Cell - 4) / 2 + 1} fontSize={13} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle" style={{ fill: IsLost ? OnPoint : IsDrop ? Dim : Fg, transition: T }}>
+                  {IsLost ? '×' : seq(f)}
+                </text>
+              </g>
             </g>
           )
         })}
@@ -170,20 +178,23 @@ export default function GbnWindow({ values }: VizProps) {
           const GotNow = F.kind === 'recv' && F.frame === i
           return (
             <g key={`r${i}`}>
-              <rect x={cellX(i)} y={RowR} width={Cell} height={Cell} rx={4} fill={Got ? Deep : 'none'} stroke={GotNow ? NavyText : Next ? NavyText : Line} strokeWidth={GotNow ? 2.5 : Next ? 2 : 1} />
-              <text x={cellX(i) + Cell / 2} y={RowR + Cell / 2 + 1} fill={Got ? Fg : Dim} fontSize={15} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle">
+              <rect x={cellX(i)} y={RowR} width={Cell} height={Cell} rx={4} strokeWidth={GotNow ? 2.5 : Next ? 2 : 1} style={{ fill: Got ? Deep : 'transparent', stroke: GotNow || Next ? NavyText : Line, transition: T }} />
+              <text x={cellX(i) + Cell / 2} y={RowR + Cell / 2 + 1} style={{ fill: Got ? Fg : Dim, transition: T }} fontSize={15} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle">
                 {seq(i)}
               </text>
-              {Next && (
-                <text x={cellX(i) + Cell / 2} y={RowR + Cell + 13} fill={NavyText} fontSize={11} fontFamily={Mono} textAnchor="middle">
-                  Rn
-                </text>
-              )}
             </g>
           )
         })}
 
-        <text x={W / 2} y={RowEv} fill={F.kind === 'lost' || F.kind === 'timeout' ? Point : Fg} fontSize={14} textAnchor="middle" dominantBaseline="middle">
+        {F.rn < Total && (
+          <g style={move(cellX(F.rn) + Cell / 2)}>
+            <text x={0} y={RowR + Cell + 13} fill={NavyText} fontSize={11} fontFamily={Mono} textAnchor="middle">
+              Rn
+            </text>
+          </g>
+        )}
+
+        <text key={`ev${k}`} className={FadeInClass} x={W / 2} y={RowEv} fill={F.kind === 'lost' || F.kind === 'timeout' ? Point : Fg} fontSize={14} textAnchor="middle" dominantBaseline="middle">
           {describe(F)}
         </text>
       </svg>

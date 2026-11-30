@@ -202,16 +202,17 @@ Claude 아티팩트 "시안 작업대" 를 계정마다 하나씩 두고 계속 
 - 후보 목록 : `docs/migration/viz-backlog.json` 하나. 항목 `{ id, area, post, anchor, reason, idea, priority, status, note, vizId }`.
   - id : `<분야 짧은 이름>-<4자리 번호>` (`net-0001`), 한 번 쓴 id 는 다시 쓰지 않는다.
   - anchor : 작업대 블록 (문단 · 목록 · 표 하나) 의 원문 그대로, 글에 한 번만 나와야 한다.
-  - priority (중요도, 2026-11-30 관리자 결정) : `high` (상) · `low` (하).
+  - priority (중요도, 2026-11-30 관리자 결정, 같은 날 상 · 중 · 하 세 단계로 바꿈) : `high` (상) · `mid` (중) · `low` (하).
     - 상 : 글만으로는 과정 · 상태 변화를 따라가기 어려워 그림이 이해를 크게 바꾸는 곳. `chosen` 으로 넣고 고르기 없이 바로 만든다.
+    - 중 : 그림이 있으면 이해가 분명히 빨라지지만 글만으로도 따라갈 수는 있는 곳. 상과 같이 `chosen` 으로 넣고 바로 만든다.
     - 하 : 있으면 좋지만 글 · 원문 그림으로도 따라갈 수 있는 곳. `open` 으로 넣고 작업대에서 한 번 고른 뒤 만든다.
   - status : `open` · `chosen` · `skipped` · `built`. 승인 · 반려는 viz 의 review.json 이 맡는다.
-- 흐름 : Claude 가 분야 하나를 훑어 후보 추가 (상은 `chosen`, 하는 `open`) → 하 후보만 작업대 "후보 고르기" 에서 만들기 / 건너뛰기 (`candidate` 기록) → 시안 반영이 status 를 바꿈 → `chosen` 만 viz 로 만들어 anchor 블록 바로 다음에 넣음 (`built`) → 지금의 시각화 검토로 최종 승인.
+- 흐름 : Claude 가 분야 하나를 훑어 후보 추가 (상 · 중은 `chosen`, 하는 `open`) → 하 후보만 작업대 "후보 고르기" 에서 만들기 / 건너뛰기 (`candidate` 기록) → 시안 반영이 status 를 바꿈 → `chosen` 만 viz 로 만들어 anchor 블록 바로 다음에 넣음 (`built`) → 지금의 시각화 검토로 최종 승인.
 - 후보를 고르는 기준 : 과정 · 순서, 구조, 상태 변화, 공간 · 기하 관계가 글로만 설명된 곳. 정의 · 용어 나열, 원문 그림이 충분한 곳, 짧은 암기 줄은 뺀다. 개수 상한은 없다 (하는 작업대에서 거른다).
 - 반영 : 시안 반영은 후보마다 마지막 선택만 쓴다. `built` 이거나 목록에 없는 후보의 기록은 건너뛴다. `chosen` · `skipped` 는 다음 묶음에서 빠진다.
 - 넣기 : viz 를 만든 뒤 `pnpm viz:backlog insert <후보> <vizId> "<caption>"` 로 anchor 블록 바로 다음에 viz 블록을 넣는다 (caption 은 yaml 문자열로 쓰인다). `chosen` 후보만 되고, `built` 로 바뀐다. vizId 는 `[a-z0-9-]` 만.
-- 재사용 (2026-11-30 관리자 결정) : 같은 개념이 wiki 와 posts 양쪽에 있으면 viz 는 한 번만 만들고 두 글에 같은 id 로 넣는다. 다른 글에서 만든 viz 를 붙일 자리는 하 후보로 올리고 (`idea` 에 `기존 viz 재사용 : <vizId>`), 고르기에서 만들기를 고르면 `insert` 로 붙인다. review.json 은 처음 글 그대로 두고 다시 승인받지 않는다. 상 후보는 재사용할 수 없다.
-- 검사 : `pnpm viz:backlog check` (문제 있으면 종료 코드 2). `built` 후보는 anchor 대신 글에 viz 블록이 있는지 본다. priority 가 `high` · `low` 가 아니거나, 상 후보가 `open` 이면 알린다.
+- 재사용 (2026-11-30 관리자 결정) : 같은 개념이 wiki 와 posts 양쪽에 있으면 viz 는 한 번만 만들고 두 글에 같은 id 로 넣는다. 다른 글에서 만든 viz 를 붙일 자리는 하 후보로 올리고 (`idea` 에 `기존 viz 재사용 : <vizId>`), 고르기에서 만들기를 고르면 `insert` 로 붙인다. review.json 은 처음 글 그대로 두고 다시 승인받지 않는다. 상 · 중 후보는 재사용할 수 없다.
+- 검사 : `pnpm viz:backlog check` (문제 있으면 종료 코드 2). `built` 후보는 anchor 대신 글에 viz 블록이 있는지 본다. priority 가 `high` · `mid` · `low` 가 아니거나, 상 · 중 후보가 `open` 이면 알린다.
 
 ## 주석 (원문을 고치지 않고 표시만)
 Obsidian 주석 문법을 쓴다. 사이트 빌드에서는 remark 플러그인이 지운다.

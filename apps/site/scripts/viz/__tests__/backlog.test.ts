@@ -62,16 +62,20 @@ describe('checkBacklog', () => {
 })
 
 describe('read / write', () => {
-  it('priority : must be high or low, high is never open', () => {
+  it('priority : must be high, mid or low, high and mid are never open', () => {
     const Root = makeSite(GbnFiles)
     expect(checkBacklog(Root, [
       C({ id: 'net-0001', priority: 'high', status: 'chosen' }),
       C({ id: 'net-0002', anchor: 'ACK 가 온다.\n\nACK 가 온다.', priority: 'high', status: 'open' }),
-      C({ id: 'net-0003', priority: 'mid' as never, status: 'skipped' }),
+      C({ id: 'net-0003', priority: 'top' as never, status: 'skipped' }),
+      C({ id: 'net-0004', priority: 'mid', status: 'open', anchor: '타이머' }),
+      C({ id: 'net-0005', priority: 'mid', status: 'skipped', anchor: '타이머' }),
     ])).toEqual([
       'net-0002 : anchor 가 한 블록으로 찾아지지 않음',
-      'net-0002 : 상 (high) 후보는 open 이 아니라 chosen 으로 둔다',
-      'net-0003 : priority 가 high · low 가 아님',
+      'net-0002 : 상 · 중 (high · mid) 후보는 open 이 아니라 chosen 으로 둔다',
+      'net-0003 : priority 가 high · mid · low 가 아님',
+      'net-0004 : anchor 가 한 블록으로 찾아지지 않음',
+      'net-0004 : 상 · 중 (high · mid) 후보는 open 이 아니라 chosen 으로 둔다',
     ])
   })
 
@@ -162,10 +166,11 @@ describe('runInsert', () => {
     expect(readFileSync(join(Site, 'src/viz/gbn-window/review.json'), 'utf8')).toBe(Old)
   })
 
-  it('reuse : a high candidate cannot reuse a viz of another post, writes nothing', () => {
+  it('reuse : a high or mid candidate cannot reuse a viz of another post, writes nothing', () => {
     const { Site, File } = Setup({ 'src/viz/gbn-window/review.json': JSON.stringify({ status: 'approved', post: 'wiki/다른 글', note: '', updated: '2026-01-01' }) })
-    writeBacklog(File, [C({ priority: 'high', status: 'chosen' })])
+    writeBacklog(File, [C({ priority: 'high', status: 'chosen' }), C({ id: 'net-0002', priority: 'mid', status: 'chosen' })])
     expect(() => runInsert(Site, File, 'net-0001', 'gbn-window', 'c', '2026-11-30')).toThrow('다른 글의 viz (wiki/다른 글) 재사용은 하 (low) 후보만 : 작업대에서 위치를 고른 뒤 넣는다')
+    expect(() => runInsert(Site, File, 'net-0002', 'gbn-window', 'c', '2026-11-30')).toThrow('재사용은 하 (low) 후보만')
     expect(readFileSync(join(Site, `src/content/${P}.md`), 'utf8')).toBe(GbnFiles[`src/content/${P}.md`])
     expect(readBacklog(File)[0].status).toBe('chosen')
   })

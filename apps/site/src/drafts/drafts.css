@@ -239,6 +239,28 @@ textarea {
   outline: 1px solid var(--accent);
   padding: 4px 6px;
 }
+.post-body .candidate-focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.candidate-info {
+  padding: 8px 12px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.candidate-info p {
+  margin: 4px 0;
+}
+.candidate-post {
+  padding: 12px;
+}
+.candidate-bar {
+  padding: 8px 12px;
+}
+.review-buttons button[aria-pressed='true'] {
+  background: var(--panel);
+  outline: 2px solid var(--accent);
+}
 .post-body img {
   max-width: 100%;
   height: auto;

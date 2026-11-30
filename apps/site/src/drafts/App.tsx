@@ -3,7 +3,8 @@ import { useEffect, useMemo, useState } from 'react'
 import type { DraftPost } from '../../scripts/drafts/render-post'
 import type { FieldValue, Values } from '../viz/types'
 import { Controls } from './Controls'
-import { bodyEdit, configEdit, latestBody, latestPostReview, latestReview, overlay, pendingSorted, postReviewEdit, reviewEdit, type Edit } from './edits'
+import { CandidateView } from './CandidateView'
+import { bodyEdit, candidateEdit, configEdit, latestBody, latestCandidate, latestPostReview, latestReview, overlay, pendingSorted, postReviewEdit, reviewEdit, type Edit } from './edits'
 import type { DraftsManifest } from './manifest'
 import { PostView } from './PostView'
 import { ReviewBar } from './ReviewBar'
@@ -22,11 +23,12 @@ const describe = (e: Edit): string => {
   return `${e.vizId} · ${e.status === 'approved' ? '승인' : '반려'}${e.note ? ` · ${e.note}` : ''}`
 }
 
-// 선택 값 : 시각화는 id, 글 검토는 post:<글 경로>
+// 선택 값 : 시각화는 id, 글 검토는 post:<글 경로>, 후보 고르기는 cand:<후보 id>
 const ReviewPrefix = 'post:'
+const CandPrefix = 'cand:'
 
 export function App({ manifest }: { manifest: DraftsManifest }) {
-  const [sel, setSel] = useState(manifest.Viz[0]?.id ?? (manifest.Reviews[0] ? ReviewPrefix + manifest.Reviews[0].post : ''))
+  const [sel, setSel] = useState(manifest.Viz[0]?.id ?? (manifest.Reviews[0] ? ReviewPrefix + manifest.Reviews[0].post : manifest.Candidates[0] ? CandPrefix + manifest.Candidates[0].id : ''))
   const [tab, setTab] = useState<'viz' | 'post'>('viz')
   const [Posts, setPosts] = useState<Record<string, Post>>({})
   const [store, setStore] = useState<Store | null>(null)
@@ -40,7 +42,8 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
 
   const Viz = manifest.Viz.find((v) => v.id === sel)
   const Rev = sel.startsWith(ReviewPrefix) ? manifest.Reviews.find((r) => ReviewPrefix + r.post === sel) : undefined
-  const PostPath = Viz?.post ?? Rev?.post
+  const Cand = sel.startsWith(CandPrefix) ? manifest.Candidates.find((c) => CandPrefix + c.id === sel) : undefined
+  const PostPath = Viz?.post ?? Rev?.post ?? Cand?.post
   const Post = PostPath ? Posts[PostPath] : undefined
 
   // db 는 한 번만 연결 · 구독
@@ -104,7 +107,11 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
   const committed = useMemo(() => (Viz ? overlay(Viz.config, Edits, Viz.id) : {}), [Viz, Edits])
   const values = useMemo(() => ({ ...committed, ...drag }), [committed, drag])
   // 글 검토의 기록 : 그 글의 본문 수정과 승인 / 반려
-  const Mine = pendingSorted(Edits).filter((e) => (Rev ? (e.kind === 'body' || e.kind === 'post-review') && e.post === Rev.post : e.vizId === sel))
+  // 후보 고르기의 기록은 vizId 가 '' 라 후보 id 로 고른다
+  const Mine = pendingSorted(Edits).filter((e) => (Cand ? e.kind === 'candidate' && e.cand === Cand.id : Rev ? (e.kind === 'body' || e.kind === 'post-review') && e.post === Rev.post : e.vizId === sel))
+  const CandNow = Cand ? latestCandidate(Edits, Cand.id) : undefined
+  const CandIdx = Cand ? manifest.Candidates.indexOf(Cand) : -1
+  const NextCand = CandIdx >= 0 ? manifest.Candidates[CandIdx + 1] : undefined
   const Review = Rev ? latestPostReview(Edits, Rev.post) : latestReview(Edits, sel)
 
   const openBlock = (i: number) => {
@@ -124,7 +131,7 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
     else if (Viz) void add(reviewEdit(Viz.id, s, n))
   }
 
-  if (!Viz && !Rev) return <main className="empty">검토할 시안 없음</main>
+  if (!Viz && !Rev && !Cand) return <main className="empty">검토할 시안 없음</main>
 
   return (
     <main className="bench">
@@ -144,6 +151,15 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
               {manifest.Reviews.map((r) => (
                 <option key={r.post} value={ReviewPrefix + r.post}>
                   {r.title}
+                </option>
+              ))}
+            </optgroup>
+          )}
+          {manifest.Candidates.length > 0 && (
+            <optgroup label="후보 고르기">
+              {manifest.Candidates.map((c) => (
+                <option key={c.id} value={CandPrefix + c.id}>
+                  {c.id} · {c.title}
                 </option>
               ))}
             </optgroup>
@@ -169,6 +185,18 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
       )}
 
       {Rev && <ReviewPostView key={Rev.post} scans={Rev.scans} post={Post} edited={(find) => latestBody(Edits, Rev.post, find)} onBlock={canWrite ? openBlock : () => {}} />}
+
+      {Cand && (
+        <CandidateView
+          key={Cand.id}
+          cand={Cand}
+          post={Post}
+          current={CandNow}
+          canWrite={canWrite}
+          onChoose={(c, n) => void add(candidateEdit(Cand.id, c, n))}
+          onNext={NextCand ? () => setSel(CandPrefix + NextCand.id) : undefined}
+        />
+      )}
 
       {Viz && (
         <div className="panes" data-tab={tab}>
@@ -220,7 +248,7 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
             ))}
           </ol>
         </details>
-        <ReviewBar canWrite={canWrite} current={Review} onReview={onReview} />
+        {!Cand && <ReviewBar canWrite={canWrite} current={Review} onReview={onReview} />}
       </footer>
     </main>
   )

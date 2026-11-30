@@ -10,9 +10,11 @@ interface Props {
   vizValues: (id: string) => Values | undefined
   edited: (find: string) => string | undefined
   onBlock: (index: number) => void
+  // 후보 고르기 : 이 번호의 블록을 강조하고 화면 가운데로
+  focus?: number
 }
 
-export function PostView({ post, vizValues, edited, onBlock }: Props) {
+export function PostView({ post, vizValues, edited, onBlock, focus }: Props) {
   const Ref = useRef<HTMLDivElement>(null)
   const Roots = useRef<Root[]>([])
 
@@ -38,6 +40,16 @@ export function PostView({ post, vizValues, edited, onBlock }: Props) {
       b.textContent = New
     })
   })
+
+  useEffect(() => {
+    const El = Ref.current!
+    El.querySelectorAll('.candidate-focus').forEach((b) => b.classList.remove('candidate-focus'))
+    if (focus === undefined) return
+    const B = El.querySelector<HTMLElement>(`[data-block="${focus}"]`)
+    B?.classList.add('candidate-focus')
+    // jsdom 등 scrollIntoView 가 없는 환경에서는 건너뜀
+    B?.scrollIntoView?.({ block: 'center' })
+  }, [focus, post.html])
 
   useEffect(() => {
     const El = Ref.current!

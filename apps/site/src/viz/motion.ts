@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 // 단계 사이 전환 (2026-11-30 결정) : 장면이 바뀔 때 위치 · 색 · 나타남을 부드럽게 잇는다
 // 규칙은 docs/content-rules.md "시각화 · 그림"
 
@@ -17,3 +18,33 @@ export function tween(reduced: boolean, ms: number, Props: string[] = ['transfor
 export const FadeInClass = 'viz-fade-in'
 export const fadeInCss = (ms: number) =>
   `@keyframes ${FadeInClass}{from{opacity:0}to{opacity:1}}.${FadeInClass}{animation:${FadeInClass} ${ms}ms ease-out both}@media (prefers-reduced-motion: reduce){.${FadeInClass}{animation:none}}`
+
+// 장면이 바뀔 때마다 0 → 1 로 가는 진행도 (requestAnimationFrame)
+// 한 칸 앞으로 갈 때만 움직이고, 뒤로 · 건너뛰기 · reduced 면 바로 1
+export function useSceneTime(k: number, ms: number, reduced: boolean): number {
+  const [T, setT] = useState(1)
+  const Prev = useRef(k)
+  useEffect(() => {
+    const Forward = k === Prev.current + 1 || (k === 0 && Prev.current !== 0)
+    Prev.current = k
+    if (reduced || !Forward) {
+      setT(1)
+      return
+    }
+    setT(0)
+    let Raf = 0
+    const T0 = performance.now()
+    const tick = (now: number) => {
+      const V = Math.min(1, (now - T0) / ms)
+      setT(V)
+      if (V < 1) Raf = requestAnimationFrame(tick)
+    }
+    Raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(Raf)
+  }, [k, ms, reduced])
+  return T
+}
+
+export const clamp01 = (x: number) => Math.max(0, Math.min(1, x))
+// 끝에서 천천히 멈추는 곡선
+export const easeOut = (x: number) => 1 - (1 - clamp01(x)) ** 3

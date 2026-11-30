@@ -1,6 +1,7 @@
 // Gram-Schmidt 과정 (ℝ³) : a_j 에서 앞의 r_i 위 정사영을 빼 r_j 를 만들고, 끝에 q_j = r_j / ‖r_j‖
 // 바탕을 좌우로 끌면 돌려 볼 수 있다
 import { useMemo, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
+import { easeOut, tween, tweenMs, useSceneTime } from '../motion'
 import { Role } from '../palette'
 import { StepControls } from '../StepControls'
 import { useSteps } from '../steps'
@@ -46,6 +47,9 @@ export default function GramSchmidt({ values }: VizProps) {
 
   const Scenes = useMemo(() => scenes(Data?.as.length ?? 0), [Data])
   const Steps = useSteps(Data ? Scenes.length : 0, { stepMs: StepMs, holdMs: HoldMs, speed: Speed, loop: Loop, reduced: Reduced })
+  // 단계 사이 전환 : 이번 장면에 새로 생긴 벡터는 시작점에서 뻗어 나가고, 흐려지는 벡터는 서서히
+  const GrowT = easeOut(useSceneTime(Math.min(Steps.k, Math.max(Scenes.length - 1, 0)), tweenMs(StepMs, Speed) * 2, Reduced))
+  const Fade = tween(Reduced, tweenMs(StepMs, Speed), ['opacity'])
 
   if (!Data) {
     return <div style={{ background: Bg, color: Dim, borderRadius: 8, minHeight: 80, padding: 16, fontSize: 13 }}>ℝ³ 의 일차독립 벡터 1 ~ 3개</div>
@@ -65,7 +69,8 @@ export default function GramSchmidt({ values }: VizProps) {
   }
   const O: Vec = [0, 0, 0]
 
-  const arrow = (key: string, from: Vec, to: Vec, color: string, width = 2.5, dash?: string, opacity = 1) => {
+  const arrow = (key: string, from: Vec, to0: Vec, color: string, width = 2.5, dash?: string, opacity = 1, grow = false) => {
+    const to = grow ? add(from, scale(add(to0, scale(from, -1)), GrowT)) : to0
     const [x1, y1] = toS(from)
     const [x2, y2] = toS(to)
     const Len = Math.hypot(x2 - x1, y2 - y1)
@@ -73,15 +78,15 @@ export default function GramSchmidt({ values }: VizProps) {
     const [ux, uy] = [(x2 - x1) / Len, (y2 - y1) / Len]
     const Hd = Math.min(9, Len / 2)
     return (
-      <g key={key} opacity={opacity}>
+      <g key={key} style={{ opacity, transition: Fade }}>
         <line x1={x1} y1={y1} x2={x2 - ux * Hd * 0.8} y2={y2 - uy * Hd * 0.8} stroke={color} strokeWidth={width} strokeDasharray={dash} />
         <polygon points={`${x2},${y2} ${x2 - ux * Hd - uy * Hd * 0.5},${y2 - uy * Hd + ux * Hd * 0.5} ${x2 - ux * Hd + uy * Hd * 0.5},${y2 - uy * Hd - ux * Hd * 0.5}`} fill={color} />
       </g>
     )
   }
-  const label = (key: string, at: Vec, text: string, color: string) => {
+  const label = (key: string, at: Vec, text: string, color: string, grow = false) => {
     const [x, y] = toS(at)
-    return <text key={key} x={x + 7} y={y - 7} fill={color} fontSize={13}>{text}</text>
+    return <text key={key} x={x + 7} y={y - 7} fill={color} fontSize={13} opacity={grow ? GrowT : 1}>{text}</text>
   }
 
   const Shapes: ReactNode[] = []
@@ -106,8 +111,8 @@ export default function GramSchmidt({ values }: VizProps) {
   let Caption: string[] = []
   if (S.kind === 'start') {
     As.forEach((a, j) => {
-      Shapes.push(arrow(`a${j}`, O, a, Fg))
-      Shapes.push(label(`al${j}`, a, `${Lab.a}${sub(j)}`, Fg))
+      Shapes.push(arrow(`a${j}`, O, a, Fg, 2.5, undefined, 1, true))
+      Shapes.push(label(`al${j}`, a, `${Lab.a}${sub(j)}`, Fg, true))
     })
     Caption = As.map((a, j) => `${Lab.a}${sub(j)} = ${fmtVec(a)}`)
   } else if (S.kind === 'r') {
@@ -121,23 +126,25 @@ export default function GramSchmidt({ values }: VizProps) {
     })
     const Projs = G.projs[j]
     Projs.forEach((p, i) => {
-      Shapes.push(arrow(`p${i}`, O, p, NavyPoint, 2, '5 4'))
+      Shapes.push(arrow(`p${i}`, O, p, NavyPoint, 2, '5 4', 1, true))
     })
     const Sum = Projs.reduce((acc, p) => add(acc, p), O)
     Shapes.push(arrow(`aj`, O, As[j], Fg))
     // r₁ = a₁ 이면 끝점이 겹치므로 이름을 한 번만 쓴다
     if (j > 0) Shapes.push(label(`ajl`, As[j], `${Lab.a}${sub(j)}`, Fg))
-    if (j > 0) Shapes.push(arrow(`sub`, Sum, As[j], Accent, 2, '3 3', 0.8))
-    Shapes.push(arrow(`rj`, O, G.r[j], Accent, 3))
-    Shapes.push(label(`rjl`, G.r[j], j > 0 ? `${Lab.r}${sub(j)}` : `${Lab.r}${sub(j)} = ${Lab.a}${sub(j)}`, Accent))
+    if (j > 0) Shapes.push(arrow(`sub`, Sum, As[j], Accent, 2, '3 3', 0.8, true))
+    Shapes.push(arrow(`rj`, O, G.r[j], Accent, 3, undefined, 1, true))
+    Shapes.push(label(`rjl`, G.r[j], j > 0 ? `${Lab.r}${sub(j)}` : `${Lab.r}${sub(j)} = ${Lab.a}${sub(j)}`, Accent, true))
     const Terms = Projs.map((_, i) => ` − (${Lab.r}${sub(i)} · ${Lab.a}${sub(j)} / ${Lab.r}${sub(i)} · ${Lab.r}${sub(i)}) ${Lab.r}${sub(i)}`).join('')
     Caption = [`${Lab.r}${sub(j)} = ${Lab.a}${sub(j)}${Terms} = ${fmtVec(G.r[j])}`]
     if (j > 0) Caption.push(`${Lab.proj} : ${Projs.map((p, i) => `${Lab.r}${sub(i)} → ${fmtVec(p)}`).join(', ')}`)
   } else {
     G.r.forEach((r, i) => Shapes.push(arrow(`r${i}`, O, r, Primary, 1.5, undefined, 0.35)))
     G.q.forEach((q, i) => {
-      Shapes.push(arrow(`q${i}`, O, q, Accent, 3))
-      Shapes.push(label(`ql${i}`, q, `${Lab.q}${sub(i)}`, Accent))
+      // r 에서 길이 1 로 줄어든다
+      const Q = add(G.r[i], scale(add(q, scale(G.r[i], -1)), GrowT))
+      Shapes.push(arrow(`q${i}`, O, Q, Accent, 3))
+      Shapes.push(label(`ql${i}`, Q, `${Lab.q}${sub(i)}`, Accent, true))
     })
     Caption = G.q.map((q, i) => `${Lab.q}${sub(i)} = ${Lab.r}${sub(i)} / ‖${Lab.r}${sub(i)}‖ = ${fmtVec(q)}`)
   }

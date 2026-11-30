@@ -1,6 +1,7 @@
 // Pivot formula : E_ij(m) 와 P_ij 로 A 를 U 로 줄이며 행 교환 수 k 를 센다. 끝에 det A = (−1)^k · (U 의 대각 곱)
 // 장면 안에서 계산을 움직여 보여 준다 : E 는 m · row j 가 row i 로 내려와 칸마다 더해지고, P 는 두 행이 자리를 바꾸고, 끝은 대각을 하나씩 곱한다
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useMemo, type CSSProperties } from 'react'
+import { clamp01, easeOut as ease, FadeInClass, fadeInCss, tweenMs, useSceneTime } from '../motion'
 import { Role } from '../palette'
 import { StepControls } from '../StepControls'
 import { useSteps } from '../steps'
@@ -22,8 +23,6 @@ const Sup = '⁰¹²³⁴⁵⁶⁷⁸⁹'
 const sub = (n: number) => String(n).split('').map((d) => Sub[Number(d)]).join('')
 const sup = (n: number) => String(n).split('').map((d) => Sup[Number(d)]).join('')
 const paren = (x: number) => (x < 0 ? `(${fmt(x)})` : fmt(x))
-const clamp01 = (x: number) => Math.max(0, Math.min(1, x))
-const ease = (x: number) => 1 - (1 - clamp01(x)) ** 3
 // 전체 t 중 [a, b] 구간의 진행도
 const part = (t: number, a: number, b: number) => clamp01((t - a) / (b - a))
 
@@ -44,30 +43,6 @@ function caption(S: Scene, Lab: Labels): string {
   }
 }
 
-// 장면이 바뀔 때마다 0 → 1 로 가는 진행도. 한 칸 앞으로 갈 때만 움직이고, 뒤로 · 건너뛰기 · reduced 면 바로 1
-function useSceneTime(k: number, ms: number, reduced: boolean): number {
-  const [T, setT] = useState(1)
-  const Prev = useRef(k)
-  useEffect(() => {
-    const Forward = k === Prev.current + 1 || (k === 0 && Prev.current !== 0)
-    Prev.current = k
-    if (reduced || !Forward) {
-      setT(1)
-      return
-    }
-    setT(0)
-    let Raf = 0
-    const T0 = performance.now()
-    const tick = (now: number) => {
-      const V = Math.min(1, (now - T0) / ms)
-      setT(V)
-      if (V < 1) Raf = requestAnimationFrame(tick)
-    }
-    Raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(Raf)
-  }, [k, ms, reduced])
-  return T
-}
 
 const cellBase: CSSProperties = {
   width: CellW,
@@ -141,7 +116,7 @@ export default function PivotFormula({ values }: VizProps) {
       background: Diag ? Accent : Pivot ? NavyPoint : 'transparent',
       color: Diag ? OnPoint : RowHit ? Accent : Fg,
       fontWeight: Diag || RowHit ? 700 : 400,
-      transition: 'background 200ms',
+      transition: Reduced ? 'none' : `background ${tweenMs(StepMs, Speed)}ms ease-in-out, color ${tweenMs(StepMs, Speed)}ms ease-in-out`,
     }
     if (S.kind === 'E' && r === S.i && Terms) {
       const Tm = Terms[c]
@@ -159,6 +134,7 @@ export default function PivotFormula({ values }: VizProps) {
 
   return (
     <div style={{ width: `min(${Size}px, 100%)`, margin: '0 auto', background: Bg, borderRadius: 8, padding: '10px 8px', boxSizing: 'border-box' }}>
+      <style>{fadeInCss(tweenMs(StepMs, Speed))}</style>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, padding: '6px 0', overflowX: 'auto' }}>
         <span style={{ color: Dim, fontSize: 14, minWidth: 18 }}>{S.kind === 'end' ? Lab.end : k === 0 ? Lab.start : ''}</span>
         <div
@@ -187,7 +163,7 @@ export default function PivotFormula({ values }: VizProps) {
         <span style={{ minWidth: 18 }} />
       </div>
       <div style={{ fontSize: 13, lineHeight: 1.7, padding: '6px 8px 0', minHeight: 66 }}>
-        <div style={{ color: Fg }}>{caption(S, Lab)}</div>
+        <div key={`cap${k}`} className={FadeInClass} style={{ color: Fg }}>{caption(S, Lab)}</div>
         {S.kind === 'end' && (
           <div style={{ color: Fg }}>
             = (−1){sup(S.k)} · {Product || '…'}

@@ -1,5 +1,6 @@
 // bit stuffing : 입력 비트가 한 칸씩 나가며 1 이 5개 이어지면 0 이 끼워진다
 import { useMemo } from 'react'
+import { FadeInClass, fadeInCss, tween, tweenMs } from '../motion'
 import { contrast, Role } from '../palette'
 import { StepControls } from '../StepControls'
 import { useSteps } from '../steps'
@@ -52,6 +53,8 @@ export default function BitStuffing({ values }: VizProps) {
   if (Frames.length === 0) return <div style={{ background: Bg, borderRadius: 8, minHeight: 120 }} />
 
   const F = Frames[k]
+  // 단계 사이 전환 : 칸 색은 서서히, 새 출력 칸은 나타나며
+  const T = tween(Reduced, tweenMs(StepMs, Speed))
   // 0 을 끼우는 칸에서는 다섯 칸을 모두 강조
   const Filled = F.stuffed ? 5 : F.count
   const Final = Frames[LastIdx]
@@ -67,6 +70,7 @@ export default function BitStuffing({ values }: VizProps) {
   return (
     <div style={{ width: `min(${Size}px, 100%)`, margin: '0 auto', background: Bg, borderRadius: 8, paddingBottom: 6 }}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${Lab.input} ${Input} → ${Lab.output} ${Final.out}`} style={{ display: 'block', width: '100%', height: 'auto' }}>
+        <style>{fadeInCss(tweenMs(StepMs, Speed))}</style>
         <text x={Pad} y={RowIn + Cell / 2} fill={Dim} fontSize={12} dominantBaseline="middle">
           {Lab.input}
         </text>
@@ -78,8 +82,8 @@ export default function BitStuffing({ values }: VizProps) {
           const Done = i <= F.inPos
           const Now = i === F.inPos
           return (
-            <g key={`in${i}`} opacity={Done && !Now ? 0.45 : 1}>
-              <rect x={cellX(i)} y={RowIn} width={Cell} height={Cell} rx={4} fill="none" stroke={Now ? Reading : Line} strokeWidth={Now ? 2 : 1} />
+            <g key={`in${i}`} style={{ opacity: Done && !Now ? 0.45 : 1, transition: T }}>
+              <rect x={cellX(i)} y={RowIn} width={Cell} height={Cell} rx={4} fill="none" strokeWidth={Now ? 2 : 1} style={{ stroke: Now ? Reading : Line, transition: T }} />
               <text x={cellX(i) + Cell / 2} y={RowIn + Cell / 2 + 1} fill={Fg} fontSize={15} fontFamily="ui-monospace, monospace" textAnchor="middle" dominantBaseline="middle">
                 {b}
               </text>
@@ -91,8 +95,8 @@ export default function BitStuffing({ values }: VizProps) {
           const Stuffed = Inserted.has(i)
           const Newest = i === F.out.length - 1
           return (
-            <g key={`out${i}`}>
-              <rect x={cellX(i)} y={RowOut} width={Cell} height={Cell} rx={4} fill={Stuffed ? Accent : 'none'} stroke={Stuffed ? Accent : Newest ? Primary : Line} strokeWidth={Newest ? 2 : 1} />
+            <g key={`out${i}`} className={Newest ? FadeInClass : undefined}>
+              <rect x={cellX(i)} y={RowOut} width={Cell} height={Cell} rx={4} strokeWidth={Newest ? 2 : 1} style={{ fill: Stuffed ? Accent : 'transparent', stroke: Stuffed ? Accent : Newest ? Primary : Line, transition: T }} />
               <text x={cellX(i) + Cell / 2} y={RowOut + Cell / 2 + 1} fill={Stuffed ? OnAccent : Fg} fontSize={15} fontFamily="ui-monospace, monospace" textAnchor="middle" dominantBaseline="middle">
                 {b}
               </text>
@@ -104,7 +108,7 @@ export default function BitStuffing({ values }: VizProps) {
           {Lab.count}
         </text>
         {[0, 1, 2, 3, 4].map((i) => (
-          <circle key={`c${i}`} cx={Pad + LabelW + i * 18 + 6} cy={RowCount} r={6} fill={i < Filled ? (F.stuffed ? Accent : Primary) : 'none'} stroke={F.stuffed ? Accent : Line} />
+          <circle key={`c${i}`} cx={Pad + LabelW + i * 18 + 6} cy={RowCount} r={6} style={{ fill: i < Filled ? (F.stuffed ? Accent : Primary) : 'transparent', stroke: F.stuffed ? Accent : Line, transition: T }} />
         ))}
       </svg>
       <StepControls k={k} last={LastIdx} playing={Steps.playing} dispatch={Steps.dispatch} accent={Primary} />

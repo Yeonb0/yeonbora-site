@@ -35,7 +35,8 @@
   padding: 0;
   cursor: pointer;
 }
-.tech-desk svg {
+/* 아이콘용 : 시각화 (figure.viz) 안의 SVG 는 색을 스스로 정하므로 제외 */
+.tech-desk svg:not(figure.viz svg) {
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;

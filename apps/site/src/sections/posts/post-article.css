@@ -25,7 +25,8 @@
   word-break: keep-all;
   overflow-wrap: break-word;
 }
-.bora-post svg {
+/* 아이콘용 : 시각화 (figure.viz) 안의 SVG 는 크기 · 색을 스스로 정하므로 제외 */
+.bora-post svg:not(figure.viz svg) {
   width: 1em;
   height: 1em;
   flex: none;

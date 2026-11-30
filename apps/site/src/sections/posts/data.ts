@@ -8,6 +8,8 @@ export interface Folder {
   topics: string[]
   // 24 x 24 stroke 글리프
   glyph: string
+  // 글이 없어도 오른쪽에 늘 놓을 책 (시리즈), 이 순서대로 놓는다
+  books?: string[]
 }
 
 const Circle = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`
@@ -18,7 +20,7 @@ export const Glyphs = {
   pl: 'M8 8l-4 4l4 4M16 8l4 4l-4 4M14 5l-4 14',
   language: 'M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5',
   ds: 'M4 5h16v4H4zM4 10h16v4H4zM4 15h16v4H4z',
-  dm: 'M4 18l4 -12l4 12M14 12h6M17 9l3 3l-3 3',
+  math: 'M17 5H7l6 7l-6 7h10',
   algorithm: Circle(12, 5, 2) + Circle(6, 18, 2) + Circle(18, 18, 2) + 'M12 7v4M12 11l-5 5M12 11l5 5',
   os: 'M4 5h16v14H4zM4 9h16M7 7h0.01M10 7h0.01',
   system: 'M7 7h10v10H7zM10 10h4v4h-4zM9 4v3M12 4v3M15 4v3M9 17v3M12 17v3M15 17v3M4 9h3M4 12h3M4 15h3M17 9h3M17 12h3M17 15h3',
@@ -37,7 +39,14 @@ export const Folders: Folder[] = [
   // 언어 자체를 익힌 글 (Java · CSS · HTML · JavaScript 시리즈), 프로그래밍 언어론은 위 pl 폴더에 따로 둔다
   { id: 'language', name: 'Language', topics: ['web', 'java', 'language'], glyph: Glyphs.language },
   { id: 'ds', name: 'Data Structure', topics: ['data-structure', 'ds'], glyph: Glyphs.ds },
-  { id: 'dm', name: 'Discrete Math', topics: ['discrete-math', 'dm'], glyph: Glyphs.dm },
+  // 수학 과목은 한 폴더에 모으고, 과목마다 책 (시리즈) 하나
+  {
+    id: 'math',
+    name: 'Math',
+    topics: ['math', 'discrete-math', 'dm', 'linear-algebra', 'calculus'],
+    glyph: Glyphs.math,
+    books: ['이산수학', '선형대수학', '미적분학'],
+  },
   { id: 'algorithm', name: 'Algorithm', topics: ['algorithm'], glyph: Glyphs.algorithm },
   { id: 'os', name: 'Operating System', topics: ['os', 'operating-system', 'operation-system'], glyph: Glyphs.os },
   { id: 'system', name: 'Computer System', topics: ['computer-system', 'system'], glyph: Glyphs.system },

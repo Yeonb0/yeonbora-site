@@ -53,7 +53,7 @@ export interface DesktopItem {
 
 export const DesktopItems: DesktopItem[] = [
   // 이산구조 : 과목 코드 미정
-  { id: 'discrete', label: 'Discrete', group: 1, src: graphLogo, color: '#ff8a3d', desc: '이산구조', kind: 'course', courses: [], blog: 'dm' },
+  { id: 'discrete', label: 'Discrete', group: 1, src: graphLogo, color: '#ff8a3d', desc: '이산구조', kind: 'course', courses: [], blog: 'math' },
   { id: 'algo', label: 'Algorithm', group: 1, src: flowLogo, color: '#9d4edd', desc: '알고리즘 설계와 분석 · Algoristro 로 이동', kind: 'link', courses: ['CSE3081'], href: '/algo/' },
   { id: 'graphics', label: 'Graphics', group: 2, src: ytLogo, color: '#ff3b3b', desc: '기초 컴퓨터 그래픽스', kind: 'course', courses: ['CSE4170'], blog: 'graphics' },
   // 컴퓨터 네트워크 : 과목 코드 미정

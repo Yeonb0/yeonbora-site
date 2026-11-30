@@ -130,3 +130,33 @@ describe('cleanTitle', () => {
     expect(cleanTitle('Hash Tables')).toBe('Hash Tables')
   })
 })
+
+describe('Math 폴더', () => {
+  const Math_ = [
+    P({ id: 'la2', topic: 'linear-algebra', series: '선형대수학', step: 2 }),
+    P({ id: 'la1', topic: 'linear-algebra', series: '선형대수학', step: 1 }),
+    P({ id: 'dm1', topic: 'discrete-math', series: '이산수학', step: 1 }),
+  ]
+
+  it('이산수학 · 선형대수학 · 미적분학이 한 폴더에 정한 순서로 놓인다', () => {
+    expect(folderOf('linear-algebra')).toBe('math')
+    expect(folderOf('discrete-math')).toBe('math')
+    expect(folderOf('calculus')).toBe('math')
+    const V = folderView(Math_, 'math', null)
+    expect(V.books.map((b) => b.title)).toEqual(['전체', '이산수학', '선형대수학', '미적분학'])
+  })
+
+  it('전체 목록에는 글이 없는 책 제목을 두지 않는다', () => {
+    const V = folderView(Math_, 'math', null)
+    expect(V.rows.filter((r) => r.kind === 'head').map((r) => r.title)).toEqual(['이산수학', '선형대수학'])
+  })
+
+  it('선형대수학 책은 step 순서', () => {
+    const V = folderView(Math_, 'math', '선형대수학')
+    expect(V.rows.map((r) => (r.kind === 'post' ? r.id : '')).join()).toBe('la1,la2')
+  })
+
+  it('옛 #dm 주소는 Math 의 이산수학으로 연다', () => {
+    expect(parseHash('#dm')).toEqual({ folder: 'math', book: '이산수학' })
+  })
+})

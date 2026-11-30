@@ -3,6 +3,9 @@ title: '[선형대수] 직교 부분공간 · 정사영 · 최소제곱'
 field: computer
 context: course
 course: 선형대수학
+topic: linear-algebra
+series: 선형대수학
+step: 7
 source: goodnotes
 date: 2024-10-20
 tags: [linear-algebra]

@@ -3,6 +3,9 @@ title: '[선형대수] ℝⁿ · 내적 · 노름'
 field: computer
 context: course
 course: 선형대수학
+topic: linear-algebra
+series: 선형대수학
+step: 1
 source: goodnotes
 date: 2024-09-25
 tags: [linear-algebra]

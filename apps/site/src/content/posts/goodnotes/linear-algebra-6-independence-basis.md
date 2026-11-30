@@ -3,6 +3,9 @@ title: '[선형대수] 일차독립 · 기저 · 차원 · 네 기본 부분 공
 field: computer
 context: course
 course: 선형대수학
+topic: linear-algebra
+series: 선형대수학
+step: 6
 source: goodnotes
 date: 2024-10-14
 tags: [linear-algebra]

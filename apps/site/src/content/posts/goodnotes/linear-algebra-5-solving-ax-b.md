@@ -3,6 +3,9 @@ title: '[선형대수] Ax = 0 · Ax = b 풀기 · 영공간 · 랭크'
 field: computer
 context: course
 course: 선형대수학
+topic: linear-algebra
+series: 선형대수학
+step: 5
 source: goodnotes
 date: 2024-10-12
 tags: [linear-algebra]

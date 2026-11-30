@@ -15,7 +15,7 @@ describe('courseBlogLinks', () => {
   })
 
   it('시리즈가 없으면 폴더만 연다', () => {
-    expect(courseBlogLinks([post('이산구조', 'discrete-math')])).toEqual({ 이산구조: '/posts/#dm' })
+    expect(courseBlogLinks([post('이산구조', 'discrete-math')])).toEqual({ 이산구조: '/posts/#math' })
   })
 
   it('블로그에 없는 글 (computer 밖) 과 과목 없는 글은 뺀다', () => {

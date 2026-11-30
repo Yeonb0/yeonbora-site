@@ -1,6 +1,7 @@
 // "시안 반영" : 작업대 db 의 미반영 기록을 저장소 파일 (config.json · review.json · 글) 에 적용한다
 import { parse } from 'yaml'
 import type { Edit } from '../../src/drafts/edits'
+import type { Candidate } from '../viz/backlog'
 import { validateValue, type Review, type VizConfig } from '../../src/viz/types'
 
 export interface Repo {
@@ -8,6 +9,8 @@ export interface Repo {
   Reviews: Record<string, Review>
   // 글 경로 → 파일 전체 (frontmatter 포함)
   Posts: Record<string, string>
+  // 시각화 후보 목록 (없으면 candidate 기록은 모두 건너뜀)
+  Backlog?: Candidate[]
 }
 
 export type StoredEdit = Edit & { id: string }
@@ -67,6 +70,11 @@ export function applyEdits(Input: Repo, Edits: StoredEdit[], today: string): App
   // 글 검토는 글마다 마지막 것만 적용하고, 본문 수정을 다 본 뒤에 판단한다
   const LastPostReview = new Map<string, StoredEdit & { kind: 'post-review' }>()
   for (const e of Todo) if (e.kind === 'post-review') LastPostReview.set(e.post, e)
+  // 후보 고르기도 후보마다 마지막 것만 적용하고 앞의 것은 함께 반영한다
+  const LastCand = new Map<string, string>()
+  for (const e of Todo) if (e.kind === 'candidate') LastCand.set(e.cand, e.id)
+  const CandGroup = new Map<string, string[]>()
+  for (const e of Todo) if (e.kind === 'candidate') CandGroup.set(e.cand, [...(CandGroup.get(e.cand) ?? []), e.id])
   const SkippedBody: { post: string; at: string }[] = []
 
   for (const e of Todo) {
@@ -95,6 +103,17 @@ export function applyEdits(Input: Repo, Edits: StoredEdit[], today: string): App
       }
     } else if (e.kind === 'post-review') {
       continue
+    } else if (e.kind === 'candidate') {
+      if (LastCand.get(e.cand) !== e.id) continue
+      const Group = CandGroup.get(e.cand)!
+      const C = Repo.Backlog?.find((c) => c.id === e.cand)
+      const Why = !Repo.Backlog ? '후보 목록 없음' : !C ? `없는 후보 (${e.cand})` : C.status === 'built' ? `이미 만든 후보 (${e.cand})` : ''
+      if (Why) for (const id of Group) Skipped.push({ id, reason: Why })
+      else {
+        C!.status = e.choice === 'build' ? 'chosen' : 'skipped'
+        C!.note = e.note
+        Applied.push(...Group)
+      }
     } else {
       if (LastBody.get(BodyKey(e)) !== e.id) continue
       const Text = Repo.Posts[e.post]

@@ -4,7 +4,8 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Review, VizConfig } from '../../src/viz/types'
 import { applyEdits, type Repo, type StoredEdit } from './apply'
-import { postFile } from './collect'
+import { backlogPath, readBacklog, writeBacklog } from '../viz/backlog'
+import { postFile } from './paths'
 
 const SiteDir = fileURLToPath(new URL('../..', import.meta.url))
 const vizFile = (id: string, name: string) => join(SiteDir, 'src/viz', id, name)
@@ -29,6 +30,8 @@ for (const e of Edits) {
   if ((e.kind === 'body' || e.kind === 'post-review') && !(e.post in Repo.Posts) && existsSync(postFile(SiteDir, e.post))) Repo.Posts[e.post] = readFileSync(postFile(SiteDir, e.post), 'utf8')
 }
 
+if (Edits.some((e) => e.kind === 'candidate')) Repo.Backlog = readBacklog(backlogPath(SiteDir))
+
 const Today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date())
 const R = applyEdits(Repo, Edits, Today)
 
@@ -37,5 +40,6 @@ for (const id of Object.keys(R.Repo.Configs)) {
   if (JSON.stringify(R.Repo.Reviews[id]) !== JSON.stringify(Repo.Reviews[id])) writeJson(vizFile(id, 'review.json'), R.Repo.Reviews[id])
 }
 for (const [p, text] of Object.entries(R.Repo.Posts)) if (text !== Repo.Posts[p]) writeFileSync(postFile(SiteDir, p), text)
+if (R.Repo.Backlog && JSON.stringify(R.Repo.Backlog) !== JSON.stringify(Repo.Backlog)) writeBacklog(backlogPath(SiteDir), R.Repo.Backlog)
 
 console.log(JSON.stringify({ Applied: R.Applied, Skipped: R.Skipped }, null, 2))

@@ -8,7 +8,7 @@ export interface VizOptions {
   onWarn?: (msg: string) => void
 }
 
-const IdRe = /^[a-z0-9-]+$/
+export const VizIdRe = /^[a-z0-9-]+$/
 
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -18,7 +18,7 @@ export function remarkViz(opts: VizOptions = {}) {
     visit(tree, 'code', (node: Code, index, parent) => {
       if (node.lang !== 'viz' || !parent || index === undefined) return
       const Id = (node.meta ?? '').trim()
-      if (!IdRe.test(Id)) {
+      if (!VizIdRe.test(Id)) {
         opts.onWarn?.(`viz id 형식이 아님 : "${Id}"`)
         return
       }

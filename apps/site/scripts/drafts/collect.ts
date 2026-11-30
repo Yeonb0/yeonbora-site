@@ -3,6 +3,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { parse } from 'yaml'
 import type { Review, VizConfig } from '../../src/viz/types'
+import { anchorBlock, readBacklog } from '../viz/backlog'
+import { postFile } from './paths'
 import { FrontRe } from './render-post'
 
 export interface DraftViz {
@@ -14,7 +16,14 @@ export interface DraftViz {
 
 const readJson = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T
 
-export const postFile = (siteDir: string, post: string) => join(siteDir, 'src/content', `${post}.md`)
+export { postFile }
+
+// 글 frontmatter 의 title, 없으면 대신할 값
+const postTitle = (text: string, fallback: string): string => {
+  const M = text.match(FrontRe)
+  const Front = (M ? parse(M[1]) : null) as { title?: string } | null
+  return String(Front?.title ?? fallback)
+}
 
 export function collectPending(siteDir: string): { Viz: DraftViz[]; postPaths: string[] } {
   const VizDir = join(siteDir, 'src/viz')
@@ -70,4 +79,34 @@ export function collectReviews(siteDir: string, rawDir: string): { Reviews: Draf
   Reviews.sort((a, b) => (a.post < b.post ? -1 : a.post > b.post ? 1 : 0))
   Warnings.sort()
   return { Reviews, Warnings }
+}
+
+// 시각화 후보 : open 만, 목록 순서 그대로. 글 · anchor 가 없으면 경고하고 뺀다
+export interface DraftCandidate {
+  id: string
+  post: string
+  title: string
+  block: number
+  reason: string
+  idea: string
+}
+
+export function collectCandidates(siteDir: string, file: string): { Candidates: DraftCandidate[]; Warnings: string[] } {
+  const Candidates: DraftCandidate[] = []
+  const Warnings: string[] = []
+  for (const C of readBacklog(file)) {
+    if (C.status !== 'open') continue
+    const Abs = postFile(siteDir, C.post)
+    if (!existsSync(Abs)) {
+      Warnings.push(`${C.id} : 글 없음 (${C.post})`)
+      continue
+    }
+    const block = anchorBlock(siteDir, C.post, C.anchor)
+    if (block === null) {
+      Warnings.push(`${C.id} : anchor 를 찾지 못해 뺌 (${C.post})`)
+      continue
+    }
+    Candidates.push({ id: C.id, post: C.post, title: postTitle(readFileSync(Abs, 'utf8'), C.post), block, reason: C.reason, idea: C.idea })
+  }
+  return { Candidates, Warnings }
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { applyEdits, setReviewFront, type Repo } from '../apply'
-import { bodyEdit, postReviewEdit, type Edit } from '../../../src/drafts/edits'
+import { applyEdits, setReviewFront, type Repo, type StoredEdit } from '../apply'
+import { bodyEdit, candidateEdit, postReviewEdit, type Edit } from '../../../src/drafts/edits'
+import type { Candidate } from '../../viz/backlog'
 
 const repo = (): Repo => ({
   Configs: { v: { speed: { type: 'range', min: 0, max: 3, step: 0.5, value: 1, label: '속도' } } },
@@ -146,5 +147,34 @@ describe('post review', () => {
   it('skips a review for a missing post', () => {
     const R = applyEdits({ Configs: {}, Reviews: {}, Posts: {} }, [{ ...postReviewEdit('posts/x', 'approved', ''), at: '1', id: 'r' }], '2026-11-29')
     expect(R.Skipped).toEqual([{ id: 'r', reason: '없는 글 : posts/x' }])
+  })
+})
+
+const Open = (id: string, status: Candidate['status'] = 'open'): Candidate => ({ id, area: 'a', post: 'p', anchor: 'x', reason: '', idea: '', priority: 'low', status, note: '', vizId: status === 'built' ? 'v' : null })
+const Run = (Backlog: Candidate[] | undefined, Edits: StoredEdit[]) => applyEdits({ Configs: {}, Reviews: {}, Posts: {}, Backlog }, Edits, '2026-11-30')
+
+describe('applyEdits candidate', () => {
+  it('last choice wins, earlier ones applied together', () => {
+    const R = Run([Open('net-0001')], [
+      { ...candidateEdit('net-0001', 'build', ''), at: '1', id: 'a' },
+      { ...candidateEdit('net-0001', 'skip', '글로 충분'), at: '2', id: 'b' },
+    ])
+    expect(R.Applied).toEqual(['a', 'b'])
+    expect(R.Repo.Backlog![0]).toMatchObject({ status: 'skipped', note: '글로 충분' })
+  })
+  it('build sets chosen, unknown and built are skipped', () => {
+    const R = Run([Open('net-0001'), Open('net-0002', 'built')], [
+      { ...candidateEdit('net-0001', 'build', '창 크기 4'), at: '1', id: 'a' },
+      { ...candidateEdit('net-0002', 'skip', ''), at: '2', id: 'b' },
+      { ...candidateEdit('net-0009', 'build', ''), at: '3', id: 'c' },
+    ])
+    expect(R.Repo.Backlog!.map((c) => c.status)).toEqual(['chosen', 'built'])
+    expect(R.Skipped).toEqual([{ id: 'b', reason: '이미 만든 후보 (net-0002)' }, { id: 'c', reason: '없는 후보 (net-0009)' }])
+  })
+  it('chosen can be changed again, no backlog skips all', () => {
+    const R = Run([Open('net-0001', 'chosen')], [{ ...candidateEdit('net-0001', 'skip', 'x'), at: '1', id: 'a' }])
+    expect(R.Repo.Backlog![0].status).toBe('skipped')
+    const N = Run(undefined, [{ ...candidateEdit('net-0001', 'skip', ''), at: '1', id: 'a' }])
+    expect(N.Skipped).toEqual([{ id: 'a', reason: '후보 목록 없음' }])
   })
 })

@@ -15,6 +15,7 @@
     "migrate:tistory": "tsx scripts/migrate/tistory/cli.ts",
     "migrate:notion": "tsx scripts/migrate/notion/cli.ts",
     "migrate:handwritten": "tsx scripts/migrate/handwritten/cli.ts",
+    "viz:backlog": "tsx scripts/viz/cli.ts",
     "migrate:dupes": "tsx scripts/migrate/dupes.ts"
   },
   "dependencies": {

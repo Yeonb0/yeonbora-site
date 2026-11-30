@@ -39,6 +39,10 @@ created: 2026-08-01
 - ACK 수신 -> $S_f$ 다음 frame 에 timer set
 - [[Timeout]] 발생 -> window 안 frame 모두 재전송 (& timer reset)
 
+```viz gbn-window
+caption: "frame 하나가 사라지면 timeout 뒤 window 안 frame 을 모두 다시 보낸다"
+```
+
 ### 단점
 - timeout 발생 시 window 안 모든 frame 재전송
 - receive window size = 1 -> 1 만 lost 고 2~5 제대로 전송돼도 전부 재전송

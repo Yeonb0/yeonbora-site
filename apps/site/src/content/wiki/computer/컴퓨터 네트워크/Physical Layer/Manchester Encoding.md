@@ -19,6 +19,10 @@ created: 2026-07-31
 	- 0 : 앞이랑 반대로
 	- 1 : 앞이랑 똑같이
 
+```viz line-coding
+caption: "같은 bit 열의 NRZ-L · NRZ-I · Manchester 파형 : Manchester 는 bit 가운데 전이로 값을 나타낸다"
+```
+
 ### 장점
 - level 2개 사용
 - [[DC Component]] X, [[Baseline Wandering]] X, [[Clock Drift]] X

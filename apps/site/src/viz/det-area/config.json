@@ -1,0 +1,13 @@
+{
+  "rows": { "type": "text", "value": "2,0.5 / 1,2", "label": "처음 행 (row 1 / row 2)" },
+  "k": { "type": "range", "min": -3, "max": 3, "step": 0.5, "value": 2, "label": "row 1 에 곱할 k (P3)" },
+  "a": { "type": "range", "min": -2, "max": 2, "step": 0.5, "value": 1, "label": "row 2 에 더할 a · row 1 의 a (P5)" },
+  "snap": { "type": "toggle", "value": true, "label": "끌 때 0.5 칸에 맞추기" },
+  "accent": { "type": "color", "value": "#FFD94D", "label": "det 값 · 고른 버튼 색" },
+  "size": { "type": "range", "min": 280, "max": 640, "step": 10, "value": 420, "label": "크기 (px)" },
+  "labels": {
+    "type": "text",
+    "value": { "r1": "row 1", "r2": "row 2", "det": "det", "swap": "row 1 ↔ row 2", "scale": "row 1 × k", "shear": "row 2 + a · row 1", "equal": "row 2 = row 1", "reset": "처음으로" },
+    "label": "라벨 문구"
+  }
+}

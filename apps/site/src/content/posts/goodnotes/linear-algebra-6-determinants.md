@@ -82,6 +82,10 @@ scans:
 - **(P10)** $\det(A^T) = \det A$
 - ⊕ $\det(A^{-1}) = (\det A)^{-1}$
 
+```viz det-area
+caption: 2 × 2 행렬식 = 두 행이 이루는 넓이 (끝점 끌기 · 버튼으로 P2 · P3 · P4 · P5)
+```
+
 **증명)**
 
 P4) Let $(\text{row } i) = (\text{row } j)$ for some $i \neq j$. Then, $P_{ij}A = A$. Thus, $\det(P_{ij}A) = \det A$ and so $\det A = 0$. ($\det(P_{ij}A) \overset{(P_2)}{=} -\det A$)
@@ -186,6 +190,10 @@ $$
 
 ($P_{23}$ : 부호 바꾸기)
 
+```viz pivot-formula
+caption: Pivot formula (E 와 P 로 U 만들기)
+```
+
 #### 2. Big formula
 
 Let $P$ be a permutation matrix and represent $P = (p_1, \cdots, p_n)$ when the position of $1$ on the $i$-th row is $p_i$, $i = 1, \cdots, n$.
@@ -241,8 +249,8 @@ $$\det A = \sum_{j=1}^{n} a_{ij}C_{ij} = \sum_{i=1}^{n} a_{ij}C_{ij}$$
 
 (왼쪽 : $i$ 고정, $j$ 사용 / 오른쪽 : $j$ 고정, $i$ 사용, since $\det A^T = \det A$)
 
-**ex)** (0 이 많은 행 선택)
-%% typo? : 예제에서 고른 것은 3열 (0 이 많은 열) %%
+**ex)** (0 이 많은 열 선택)
+%% fixed : 원래 0 이 많은 행 선택 (예제에서 고른 것은 3열) %%
 
 $$
 \begin{vmatrix} 1&0&0&2 \\ 0&3&4&5 \\ 5&4&0&3 \\ 2&0&0&1 \end{vmatrix}

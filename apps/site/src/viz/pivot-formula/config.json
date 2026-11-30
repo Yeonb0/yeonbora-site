@@ -1,0 +1,12 @@
+{
+  "matrix": { "type": "text", "value": "1,-2,0 / 2,-4,-3 / 0,1,2", "label": "A (행을 / 로 나눔, n × n)" },
+  "speed": { "type": "range", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "label": "속도" },
+  "loop": { "type": "toggle", "value": false, "label": "반복" },
+  "accent": { "type": "color", "value": "#FFD94D", "label": "바뀐 행 · 대각 색" },
+  "size": { "type": "range", "min": 280, "max": 640, "step": 10, "value": 420, "label": "크기 (px)" },
+  "labels": {
+    "type": "text",
+    "value": { "start": "A", "end": "U", "swap": "행 교환 수 k" },
+    "label": "라벨 문구"
+  }
+}

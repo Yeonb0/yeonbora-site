@@ -18,6 +18,7 @@ const describe = (e: Edit): string => {
   if (e.kind === 'config') return `${e.vizId} · ${e.key} = ${JSON.stringify(e.value)}`
   if (e.kind === 'post-review') return `${e.post.split('/').pop()} · ${e.status === 'approved' ? '승인' : '반려'}${e.note ? ` · ${e.note}` : ''}`
   if (e.kind === 'body') return `본문 · ${e.find.slice(0, 24)} → ${e.replace.slice(0, 24)}`
+  if (e.kind === 'candidate') return `후보 ${e.cand} · ${e.choice === 'build' ? '만들기' : '건너뛰기'}${e.note ? ` · ${e.note}` : ''}`
   return `${e.vizId} · ${e.status === 'approved' ? '승인' : '반려'}${e.note ? ` · ${e.note}` : ''}`
 }
 

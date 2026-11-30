@@ -93,7 +93,7 @@ export function applyEdits(Input: Repo, Edits: StoredEdit[], today: string): App
         Repo.Reviews[e.vizId] = { ...R, status: e.status, note: e.note, updated: today }
         Applied.push(e.id)
       }
-    } else if (e.kind === 'post-review') {
+    } else if (e.kind === 'post-review' || e.kind === 'candidate') {
       continue
     } else {
       if (LastBody.get(BodyKey(e)) !== e.id) continue

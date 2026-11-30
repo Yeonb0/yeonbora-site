@@ -144,7 +144,7 @@ migration_phases:
     done:
       - 샘플 손글씨 글 1편이 작업대에 원본 그림과 함께 뜸
       - 블록 수정과 승인 / 반려가 db 에 기록됨
-      - "시안 반영" 으로 고친 내용 + draft 해제가 커밋됨
+      - '"시안 반영" 으로 고친 내용 + draft 해제가 커밋됨'
       - 휴대폰에서 확인
   - id: M6a
     title: GoodNotes 필기
@@ -165,3 +165,19 @@ migration_phases:
     done:
       - 1편 이상 스캔 + 전사 승인
       - 스캔 원본 보관 (_assets/paper/)
+  - id: V0
+    title: 후보 고르기 작업대
+    goal: 기존 글의 시각화 후보를 휴대폰에서 고른다
+    done:
+      - viz-backlog 스키마와 check
+      - 작업대 "후보 고르기" 화면과 candidate 기록
+      - 시안 반영이 후보 목록을 바꿈
+      - 컴퓨터 네트워크에서 후보 → 고르기 → viz 1개 이상 승인
+      - 휴대폰에서 확인
+  - id: V1
+    title: 컴퓨터 네트워크 시각화
+    goal: 컴퓨터 네트워크를 읽다 막히지 않는다
+    done:
+      - 그 분야 후보 전부 skipped 또는 built + 승인
+      - viz:backlog check 문제 0
+      - pnpm build 통과

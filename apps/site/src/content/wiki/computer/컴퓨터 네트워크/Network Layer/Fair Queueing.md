@@ -18,6 +18,10 @@ created: 2026-08-03
 2. packet 전송 시 그 크기 더하기
 3. 여러 $S$ 중 작은 값 가진 [[queue]] 에서 전송 -> 더하기
 
+```viz fair-queueing
+caption: "S 가 가장 작은 queue 가 보내고, 보낸 만큼 S 에 더한다"
+```
+
 - Tie break rule 지정 : A > B > C
 
 ![[Scheduling-and-Traffic-Shaping-06.png]]

@@ -18,6 +18,10 @@ created: 2026-08-03
 ![[Internet-Addressing-06.png]]
 - ==ex)== 목적지가 `194.24.17.4` -> Oxford 로 전송
 
+```viz prefix-routing
+caption: "목적지에 맞는 prefix 로 보내기"
+```
+
 ### 확장
 - 여러 Destination 이 목적지 포함 -> [[Longest Matching Prefix]]
 - Next hop 동일 -> [[Route Aggregation]]

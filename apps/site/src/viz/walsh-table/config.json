@@ -1,0 +1,38 @@
+{
+  "maxN": {
+    "type": "select",
+    "options": ["4", "8", "16"],
+    "value": "8",
+    "label": "키울 크기 (N × N)"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "code": "code",
+      "copy": "세 칸에 복사",
+      "flip": "오른쪽 아래만 부호 반전"
+    },
+    "label": "라벨 문구"
+  }
+}

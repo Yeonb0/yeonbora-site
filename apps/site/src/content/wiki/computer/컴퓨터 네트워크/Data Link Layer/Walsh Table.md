@@ -20,4 +20,8 @@ created: 2026-08-01
 	- $\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$ -> code : (1, 1), (1, -1)
 - 4 × 4
 
+```viz walsh-table
+caption: "블록을 복사하고 오른쪽 아래만 뒤집어 Walsh 표 키우기"
+```
+
 ![[Medium-Access-Control-12.png]]

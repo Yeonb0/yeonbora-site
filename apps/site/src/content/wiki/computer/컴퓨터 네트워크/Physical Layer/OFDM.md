@@ -15,6 +15,10 @@ created: 2026-08-03
 - subcarrier : 세로(주파수) 분할
 - symbol : 가로(시간) 분할 -> guard interval 필요
 
+```viz ofdm
+caption: "subcarrier × symbol 격자와 guard interval"
+```
+
 ### 802.11n 구성
 | [[Bandwidth]] | subcarrier | [[데이터]] | pilot |
 | --- | --- | --- | --- |

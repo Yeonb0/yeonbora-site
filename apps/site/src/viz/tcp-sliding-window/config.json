@@ -1,0 +1,26 @@
+{
+  "bytes": { "type": "range", "min": 8, "max": 20, "step": 1, "value": 16, "label": "byte 수" },
+  "acked": { "type": "range", "min": 0, "max": 20, "step": 1, "value": 2, "label": "LastByteAcked 처음 값" },
+  "sent": { "type": "range", "min": 0, "max": 20, "step": 1, "value": 5, "label": "LastByteSent 처음 값" },
+  "written": { "type": "range", "min": 0, "max": 20, "step": 1, "value": 9, "label": "LastByteWritten 처음 값" },
+  "chunk": { "type": "range", "min": 1, "max": 4, "step": 1, "value": 2, "label": "버튼 한 번에 움직이는 byte 수" },
+  "size": { "type": "range", "min": 300, "max": 680, "step": 10, "value": 480, "label": "크기 (px)" },
+  "labels": {
+    "type": "text",
+    "value": {
+      "acked": "LastByteAcked",
+      "sent": "LastByteSent",
+      "written": "LastByteWritten",
+      "window": "send window",
+      "cellAcked": "ACK 받음",
+      "cellSent": "보냄 · ACK 아직",
+      "cellReady": "준비됨 · 아직 안 보냄",
+      "write": "쓰기",
+      "send": "보내기",
+      "ack": "ACK",
+      "reset": "처음으로",
+      "hint": "버튼을 눌러 포인터를 움직여 보세요"
+    },
+    "label": "라벨 문구"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "bandwidth": {
+    "type": "select",
+    "options": ["20", "40"],
+    "value": "40",
+    "label": "대역폭 (MHz)"
+  },
+  "gi": {
+    "type": "select",
+    "options": ["short", "long"],
+    "value": "short",
+    "label": "guard interval"
+  },
+  "streams": {
+    "type": "range",
+    "min": 1,
+    "max": 4,
+    "step": 1,
+    "value": 4,
+    "label": "spatial multiplexing 수"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "freq": "주파수",
+      "time": "시간",
+      "guard": "guard interval",
+      "pilot": "pilot",
+      "data": "data",
+      "unit": "개",
+      "partial": "일부만 그림"
+    },
+    "label": "라벨 문구"
+  }
+}

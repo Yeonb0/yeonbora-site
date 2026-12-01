@@ -25,6 +25,10 @@ created: 2026-08-03
 	- 동일 거리 시 임의 node 선택
 - table 생성 후 최소 거리 경로로 전송
 
+```viz dijkstra-link-state
+caption: "Dijkstra 로 최소 거리 node 를 하나씩 고르며 D · P 표 채우기"
+```
+
 ### 단점
 - network-wide flooding -> overhead ↑
 - 오용 시 attack

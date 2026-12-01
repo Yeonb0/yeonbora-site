@@ -41,6 +41,10 @@ created: 2026-07-31
 	- 4 (`100`) -> 5 (`101`), 6 (`110`), 7 (`111`)
 - 3, 5, 6, 7 -> data bit
 
+```viz hamming-code
+caption: "check bit 가 덮는 위치와 syndrome 으로 오류 찾기"
+```
+
 ![[Error-Detection-and-Correction-10.png]]
 
 - MHD = 3 -> 1-bit correction 가능

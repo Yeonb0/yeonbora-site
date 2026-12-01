@@ -21,6 +21,10 @@ created: 2026-07-31
 	- 7 : Column parity
 	- 4 : Row parity
 
+```viz parity-2d
+caption: "bit 를 뒤집어 행 · 열 parity 로 오류 찾기"
+```
+
 ![[Error-Detection-and-Correction-08.png]]
 
 ### 성능

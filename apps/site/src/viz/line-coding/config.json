@@ -1,0 +1,49 @@
+{
+  "input": {
+    "type": "text",
+    "value": "01001110",
+    "label": "입력 비트 (16개까지)"
+  },
+  "focus": {
+    "type": "select",
+    "options": ["nrz-l", "nrz-i", "manchester"],
+    "value": "manchester",
+    "label": "강조할 방식"
+  },
+  "show-nrz-l": {
+    "type": "toggle",
+    "value": true,
+    "label": "NRZ-L 보이기"
+  },
+  "show-nrz-i": {
+    "type": "toggle",
+    "value": true,
+    "label": "NRZ-I 보이기"
+  },
+  "show-manchester": {
+    "type": "toggle",
+    "value": true,
+    "label": "Manchester 보이기"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  }
+}

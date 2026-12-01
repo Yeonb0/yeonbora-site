@@ -1,0 +1,19 @@
+{
+  "cast": { "type": "toggle", "value": true, "label": "broadcast / unicast 표시" },
+  "speed": { "type": "range", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "label": "속도" },
+  "size": { "type": "range", "min": 300, "max": 680, "step": 10, "value": 480, "label": "크기 (px)" },
+  "loop": { "type": "toggle", "value": false, "label": "반복" },
+  "labels": {
+    "type": "text",
+    "value": {
+      "client": "client",
+      "server": "DHCP server",
+      "intro": "DHCP : 접속한 기기에 IP 주소를 자동 대여",
+      "discover": "DHCP server 를 찾는다",
+      "offer": "server 가 IP 주소를 제안",
+      "request": "client 가 그 주소를 요청",
+      "ack": "IP · 서브넷 마스크 · 게이트웨이 · DNS 할당"
+    },
+    "label": "라벨 문구"
+  }
+}

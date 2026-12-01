@@ -20,6 +20,10 @@ created: 2026-08-03
 2. [[서버|Server]] : `ACK` + `SYN`
 3. Client : `ACK` -> connection 완료
 
+```viz tcp-handshake
+caption: "3-way handshake : SYN · ACK + SYN · ACK"
+```
+
 ![[Transport-Layer-14.png]]
 
 ### 특징

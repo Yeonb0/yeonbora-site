@@ -15,3 +15,7 @@ created: 2026-08-03
 - 각 [[Queue]] 마다 weight 설정
 	- 차례마다 전송 [[Packet]] 개수 상이
 	- ==ex)== weight 3 -> 3개 / weight 1 -> 1개 전송
+
+```viz weighted-round-robin
+caption: "차례마다 weight 만큼 꺼내 보낸다"
+```

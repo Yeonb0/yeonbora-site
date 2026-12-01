@@ -1,0 +1,39 @@
+{
+  "input": {
+    "type": "text",
+    "value": "01001110",
+    "label": "입력 비트 (16개까지)"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "row": "AMI",
+      "zero": "0 → 0V",
+      "first": "1 → +V (처음 1)",
+      "plus": "1 → +V (앞의 1 은 -V)",
+      "minus": "1 → -V (앞의 1 은 +V)"
+    },
+    "label": "라벨 문구"
+  }
+}

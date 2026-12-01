@@ -1,0 +1,16 @@
+{
+  "routers": { "type": "range", "min": 1, "max": 4, "step": 1, "value": 2, "label": "중간 router 수" },
+  "speed": { "type": "range", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "label": "속도" },
+  "size": { "type": "range", "min": 300, "max": 680, "step": 10, "value": 480, "label": "크기 (px)" },
+  "loop": { "type": "toggle", "value": false, "label": "반복" },
+  "labels": {
+    "type": "text",
+    "value": {
+      "source": "출발",
+      "router": "R",
+      "dest": "목적지",
+      "unknown": "?"
+    },
+    "label": "라벨 문구"
+  }
+}

@@ -19,5 +19,9 @@ created: 2026-08-01
 - HARQ : Error 발견 -> error 난 frame 도 일단 저장
 	- 재전송된 frame 과 합쳐서 복원 성공률 ↑ (soft combining)
 
+```viz hybrid-arq
+caption: "저장한 수신 신호와 재전송을 합쳐 오류 줄이기"
+```
+
 ### 사용
 - 4G LTE, 5G NR

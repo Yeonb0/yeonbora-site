@@ -22,6 +22,10 @@ created: 2026-08-03
 %% typo? : "thrashold" → "threshold" %%
 - Avglen = (1 - w) Avglen + w × SampleLen -> smoothing
 
+```viz red
+caption: "SampleLen 이 튀어도 Avglen 은 부드럽게 따라간다"
+```
+
 ![[Scheduling-and-Traffic-Shaping-03.png]]
 
 ### 계산

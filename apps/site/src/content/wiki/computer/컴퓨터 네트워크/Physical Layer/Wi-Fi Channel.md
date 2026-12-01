@@ -22,6 +22,10 @@ created: 2026-08-03
 - channel 2 ~ 5 는 서로 겹치거나 딱 붙음 -> 간섭 발생
 - 겹치지 않는 ==1 · 6 · 11== 사용
 
+```viz wifi-channels
+caption: "2.4GHz 채널의 겹침과 1 · 6 · 11"
+```
+
 ### 특징
 - 주변 채널 몰아 사용 -> 40MHz -> 속도 ↑
 - channel 내부 격자 분할 -> [[OFDM]] subcarrier

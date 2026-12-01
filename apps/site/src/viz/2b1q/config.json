@@ -1,0 +1,40 @@
+{
+  "input": {
+    "type": "text",
+    "value": "0110110011",
+    "label": "입력 비트 (16개까지, 2개씩 한 쌍)"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "row": "2B1Q",
+      "same": "앞이랑 부호 같음",
+      "flip": "앞이랑 부호 반대",
+      "one": "1",
+      "three": "3",
+      "start": "처음"
+    },
+    "label": "라벨 문구"
+  }
+}

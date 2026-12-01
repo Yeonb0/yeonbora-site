@@ -20,5 +20,9 @@ created: 2026-07-31
 - d(0100, 0010) = 2
 - d(10101, 11110) = 3
 
+```viz hamming-distance
+caption: "두 codeword 를 XOR 해 다른 bit 세기"
+```
+
 ### 활용
 - codeword set 전체 -> [[Minimum Hamming Distance]] -> 검출 · 수정 능력 결정

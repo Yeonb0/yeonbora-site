@@ -28,6 +28,10 @@ created: 2026-08-01
 - Send Window 크기만큼 일단 frame 전송
 	- [[ACK]] 돌려 받으면 그만큼 window 오른쪽으로 이동 (size 는 그대로)
 
+```viz sliding-window
+caption: "ACK 를 받으면 send window 가 한 칸씩 미끄러진다"
+```
+
 ### Receive Window
 ![[Framing-Error-Control-14.png]]
 - [[Go-Back-N]] -> 1 칸

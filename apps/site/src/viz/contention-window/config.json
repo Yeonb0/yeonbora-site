@@ -1,0 +1,83 @@
+{
+  "windowA": {
+    "type": "range",
+    "min": 1,
+    "max": 31,
+    "step": 1,
+    "value": 5,
+    "label": "A 의 window 값 (칸)"
+  },
+  "windowB": {
+    "type": "range",
+    "min": 1,
+    "max": 31,
+    "step": 1,
+    "value": 10,
+    "label": "B 의 window 값 (칸)"
+  },
+  "windowC": {
+    "type": "range",
+    "min": 1,
+    "max": 31,
+    "step": 1,
+    "value": 15,
+    "label": "C 의 window 값 (칸)"
+  },
+  "slotUs": {
+    "type": "range",
+    "min": 5,
+    "max": 40,
+    "step": 5,
+    "value": 20,
+    "label": "time slot (μs)"
+  },
+  "ifsUs": {
+    "type": "range",
+    "min": 10,
+    "max": 100,
+    "step": 10,
+    "value": 50,
+    "label": "IFS (μs)"
+  },
+  "frameUs": {
+    "type": "range",
+    "min": 50,
+    "max": 200,
+    "step": 10,
+    "value": 100,
+    "label": "frame 전송 시간 (μs)"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "window": "window",
+      "remain": "남은",
+      "done": "전송함",
+      "send": "전송",
+      "pause": "멈춤",
+      "busy": "busy"
+    },
+    "label": "라벨 문구"
+  }
+}

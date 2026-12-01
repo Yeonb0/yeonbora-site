@@ -1,5 +1,6 @@
 // [A | I] → [R | E] : 행 연산을 한 단계씩 보여 주고, 끝에서 R 의 0 행과 E 의 마지막 (m - r) 행을 함께 강조
 import { useMemo } from 'react'
+import { FadeInClass, fadeInCss, tween, tweenMs } from '../motion'
 import { contrast, Role } from '../palette'
 import { StepControls } from '../StepControls'
 import { useSteps } from '../steps'
@@ -53,14 +54,16 @@ export default function LeftNullspace({ values }: VizProps) {
   const W = colX(n + m - 1) + Cell + Pad
   const H = rowY(m - 1) + Cell + 60
 
+  const T = tween(Reduced, tweenMs(StepMs, Speed))
   const Title = k === 0 ? Lab.start : Final ? Lab.end : F.ops.join(' , ')
   const LeftTitle = IsRref ? 'R' : 'A'
   const RightTitle = IsRref ? 'E' : 'I'
 
   return (
     <div style={{ width: `min(${Size}px, 100%)`, margin: '0 auto', background: Bg, borderRadius: 8, paddingBottom: 6 }}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${Lab.start} → ${Lab.end}`} style={{ display: 'block', width: '100%' }}>
-        <text x={W / 2} y={18} fill={Fg} fontSize={14} textAnchor="middle" fontFamily="ui-monospace, monospace">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${Lab.start} → ${Lab.end}`} style={{ display: 'block', width: '100%', height: 'auto' }}>
+        <style>{fadeInCss(tweenMs(StepMs, Speed))}</style>
+        <text key={`t${k}`} className={FadeInClass} x={W / 2} y={18} fill={Fg} fontSize={14} textAnchor="middle" fontFamily="ui-monospace, monospace">
           {Title}
         </text>
         <text x={(colX(0) + colX(n - 1) + Cell) / 2} y={TopH - 22} fill={Dim} fontSize={13} textAnchor="middle">
@@ -86,8 +89,8 @@ export default function LeftNullspace({ values }: VizProps) {
             const Stroke = Lit ? Accent : Changed ? Navy : IsRref && Left && Pivots[i] === j ? Primary : Line
             return (
               <g key={`c${i}-${j}`}>
-                <rect x={colX(j)} y={rowY(i)} width={Cell} height={Cell} rx={4} fill={Fill} stroke={Stroke} strokeWidth={Changed || Lit ? 2 : 1} />
-                <text x={colX(j) + Cell / 2} y={rowY(i) + Cell / 2 + 1} fill={Lit && !Left ? OnAccent : Changed ? NavyText : Fg} fontSize={15} fontFamily="ui-monospace, monospace" textAnchor="middle" dominantBaseline="middle">
+                <rect x={colX(j)} y={rowY(i)} width={Cell} height={Cell} rx={4} strokeWidth={Changed || Lit ? 2 : 1} style={{ fill: Fill === 'none' ? 'transparent' : Fill, stroke: Stroke, transition: T }} />
+                <text key={`v${v}`} className={FadeInClass} x={colX(j) + Cell / 2} y={rowY(i) + Cell / 2 + 1} style={{ fill: Lit && !Left ? OnAccent : Changed ? NavyText : Fg, transition: T }} fontSize={15} fontFamily="ui-monospace, monospace" textAnchor="middle" dominantBaseline="middle">
                   {v}
                 </text>
               </g>
@@ -96,14 +99,14 @@ export default function LeftNullspace({ values }: VizProps) {
         })}
 
         {Final && (
-          <>
+          <g className={FadeInClass}>
             <text x={W / 2} y={rowY(m - 1) + Cell + 22} fill={Accent} fontSize={12} textAnchor="middle">
               {Lab.zero}
             </text>
             <text x={W / 2} y={rowY(m - 1) + Cell + 42} fill={Accent} fontSize={12} textAnchor="middle">
               {Lab.left}
             </text>
-          </>
+          </g>
         )}
       </svg>
       <StepControls k={k} last={Count - 1} playing={Steps.playing} dispatch={Steps.dispatch} accent={Primary} />

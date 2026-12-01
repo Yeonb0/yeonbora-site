@@ -27,4 +27,8 @@ created: 2026-08-03
 - data 전송 완료 후 `FIN` 전송
 - 그동안 Server 의 단방향 data 전송
 
+```viz tcp-teardown
+caption: "TCP 연결 해제와 half-close"
+```
+
 ![[Transport-Layer-16.png]]

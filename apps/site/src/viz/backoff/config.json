@@ -1,0 +1,48 @@
+{
+  "collisions": {
+    "type": "range",
+    "min": 1,
+    "max": 16,
+    "step": 1,
+    "value": 4,
+    "label": "연속 충돌 횟수 (16 이면 K_max 를 넘겨 포기)"
+  },
+  "seed": {
+    "type": "range",
+    "min": 1,
+    "max": 99,
+    "step": 1,
+    "value": 2,
+    "label": "난수 씨앗 (R 을 뽑는 열)"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "range": "범위",
+      "wait": "T × R 대기",
+      "none": "대기 없음"
+    },
+    "label": "라벨 문구"
+  }
+}

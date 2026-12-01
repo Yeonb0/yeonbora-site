@@ -1,0 +1,40 @@
+{
+  "input": {
+    "type": "text",
+    "value": "0111011110",
+    "label": "입력 비트 (16개까지)"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "row": "MLT-3",
+      "same": "0 → 앞이랑 똑같이",
+      "toZero": "1 → 0 이 아님 → 0",
+      "up": "1 → 0 에서 + (직전 - 의 반대)",
+      "down": "1 → 0 에서 - (직전 + 의 반대)",
+      "start": "1 → 0 에서 + (처음)"
+    },
+    "label": "라벨 문구"
+  }
+}

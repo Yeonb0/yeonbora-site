@@ -31,6 +31,10 @@ created: 2026-08-01
 	- $T_{fr} = \frac{\text{Frame Size}}{\text{Link Bandwidth}}$
 	- Frame Size ≥ ==512 bit, 64 byte==
 
+```viz csma-cd-min-frame
+caption: "frame 이 짧으면 충돌 신호가 오기 전에 전송이 끝난다"
+```
+
 ### 충돌 감지 시
 1. Jamming signal 전송 -> collision 발생 알림 & transmission 중단
 	- jamming signal : 48 bit 짜리 garbage data

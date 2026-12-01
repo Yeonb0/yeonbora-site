@@ -16,6 +16,10 @@ created: 2026-07-31
 	- 듬성듬성 -> 용량 ↓, 오차 심함
 	- 빽빽하게 -> 용량 ↑, 정확도 ↑
 
+```viz pcm
+caption: "Quantizing : 표본을 가까운 level 로 맞추면 생기는 오차"
+```
+
 ![[Digital-Transmission-18.png]]
 
 ### ==ex)== 8개의 level 로 나누기

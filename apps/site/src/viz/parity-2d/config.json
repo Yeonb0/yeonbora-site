@@ -1,0 +1,19 @@
+{
+  "data": { "type": "text", "value": "1100111 1011101 0111001 0101001", "label": "data 행 (공백으로 구분, 행마다 같은 길이)" },
+  "size": { "type": "range", "min": 300, "max": 680, "step": 10, "value": 440, "label": "크기 (px)" },
+  "labels": {
+    "type": "text",
+    "value": {
+      "ok": "오류 없음",
+      "fixable": "1-bit 오류 : 행 · 열이 만나는 칸 → 교정",
+      "detected": "parity 가 안 맞음 → 오류 검출",
+      "missed": "parity 가 모두 맞음 → 오류를 못 찾음",
+      "hint": "bit 를 눌러 뒤집어 보세요",
+      "one": "1-bit",
+      "rect": "4-bit 사각형",
+      "fix": "교정",
+      "reset": "처음으로"
+    },
+    "label": "라벨 문구"
+  }
+}

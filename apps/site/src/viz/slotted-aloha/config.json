@@ -1,0 +1,41 @@
+{
+  "gap": {
+    "type": "range",
+    "min": 0.1,
+    "max": 0.9,
+    "step": 0.1,
+    "value": 0.5,
+    "label": "Pure 에서 앞 · 뒤 frame 이 A 와 시작이 벌어진 정도 (T_fr 배)"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "pure": "Pure ALOHA",
+      "slotted": "Slotted ALOHA",
+      "slotNote": "slot 시작에만 전송",
+      "gone": "소멸"
+    },
+    "label": "라벨 문구"
+  }
+}

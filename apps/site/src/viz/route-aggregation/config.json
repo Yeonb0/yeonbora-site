@@ -1,0 +1,42 @@
+{
+  "prefixes": {
+    "type": "text",
+    "value": {
+      "a": "194.24.0.0/21",
+      "b": "194.24.8.0/22",
+      "c": "194.24.16.0/20"
+    },
+    "label": "next hop 이 같은 prefix 셋"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "a": "entry 1",
+      "b": "entry 2",
+      "c": "entry 3",
+      "merged": "합침"
+    },
+    "label": "라벨 문구"
+  }
+}

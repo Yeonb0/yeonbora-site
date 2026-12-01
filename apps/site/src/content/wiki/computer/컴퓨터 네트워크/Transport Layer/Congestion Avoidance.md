@@ -16,6 +16,10 @@ created: 2026-08-03
 - CWND += MSS * $\frac{\text{MSS}}{\text{CWND}}$
 - 선형적 증가 -> Additive Increase
 
+```viz tcp-cwnd
+caption: "Congestion Avoidance : RTT 마다 CWND + 1 MSS"
+```
+
 ![[Transport-Layer-23.png]]
 
 - drop 발생 -> CWND = 1 초기화 & SSThresh 재설정 후 처음부터

@@ -44,5 +44,9 @@ created: 2026-08-03
 	- 끝 4 bit 만 0 으로 변경
 	- `11001101 00010000 00100101 00100000`
 
+```viz subnet-mask
+caption: "IP 와 /n 으로 첫 주소와 끝 주소 구하기"
+```
+
 ### 사용 이유
 - subnet masking -> [[Router|routing]] 배달 위해

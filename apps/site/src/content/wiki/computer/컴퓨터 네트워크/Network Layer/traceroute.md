@@ -19,6 +19,10 @@ created: 2026-08-03
 - 마지막 hop -> port 몰라서 drop
 	- destination unreachable 수신
 
+```viz traceroute
+caption: "TTL 을 키워 가며 hop 마다 ICMP 를 받는 traceroute"
+```
+
 ### 구현
 | [[운영체제\|OS]] | 사용 protocol |
 | --- | --- |

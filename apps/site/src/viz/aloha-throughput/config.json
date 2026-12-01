@@ -1,0 +1,38 @@
+{
+  "g": {
+    "type": "range",
+    "min": 0,
+    "max": 3,
+    "step": 0.05,
+    "value": 0.5,
+    "label": "G (한 T_fr 마다 평균 frame 생성 수)"
+  },
+  "showPure": {
+    "type": "toggle",
+    "value": true,
+    "label": "Pure ALOHA 곡선"
+  },
+  "showSlotted": {
+    "type": "toggle",
+    "value": true,
+    "label": "Slotted ALOHA 곡선"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "pure": "Pure ALOHA",
+      "slotted": "Slotted ALOHA",
+      "g": "G",
+      "s": "S"
+    },
+    "label": "라벨 문구"
+  }
+}

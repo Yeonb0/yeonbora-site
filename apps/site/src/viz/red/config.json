@@ -1,0 +1,61 @@
+{
+  "samples": {
+    "type": "text",
+    "value": "100 200 50 250 100",
+    "label": "SampleLen (0 ~ 400, 2 ~ 8개)"
+  },
+  "w": {
+    "type": "range",
+    "min": 0.05,
+    "max": 1,
+    "step": 0.05,
+    "value": 0.1,
+    "label": "w (평균에 반영하는 비율)"
+  },
+  "min": {
+    "type": "range",
+    "min": 20,
+    "max": 300,
+    "step": 10,
+    "value": 100,
+    "label": "min threshold"
+  },
+  "max": {
+    "type": "range",
+    "min": 50,
+    "max": 400,
+    "step": 10,
+    "value": 150,
+    "label": "max threshold"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "queue": "queue 길이",
+      "order": "도착 순서",
+      "drop": "drop 확률"
+    },
+    "label": "라벨 문구"
+  }
+}

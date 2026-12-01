@@ -26,6 +26,10 @@ created: 2026-08-01
 - ==ex)== sequence number 가 [0, 15] (m = 4)
 	- window size : send 8 개 ($2^3$) / receive 8 개 ($2^3$)
 
+```viz sr-window-size
+caption: "window 가 2^(m-1) 보다 크면 번호가 겹친다"
+```
+
 ### Timer
 - outstanding frame 각각 timer 필요
 - timer 1 개만 사용 -> $S_f$ 에 위치

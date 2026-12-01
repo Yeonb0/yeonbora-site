@@ -1,0 +1,45 @@
+{
+  "bit1": {
+    "type": "select",
+    "options": ["0", "1", "전송 X"],
+    "value": "0",
+    "label": "station 1 의 bit"
+  },
+  "bit2": {
+    "type": "select",
+    "options": ["0", "1", "전송 X"],
+    "value": "0",
+    "label": "station 2 의 bit"
+  },
+  "bit3": {
+    "type": "select",
+    "options": ["0", "1", "전송 X"],
+    "value": "전송 X",
+    "label": "station 3 의 bit"
+  },
+  "bit4": {
+    "type": "select",
+    "options": ["0", "1", "전송 X"],
+    "value": "1",
+    "label": "station 4 의 bit"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "encode": "부호화 · 합산",
+      "channel": "common channel",
+      "decode": "복원 : channel × code ÷ 4",
+      "silent": "전송 X",
+      "hint": "station 의 bit 를 누르면 0 → 1 → 전송 X 로 바뀜"
+    },
+    "label": "라벨 문구"
+  }
+}

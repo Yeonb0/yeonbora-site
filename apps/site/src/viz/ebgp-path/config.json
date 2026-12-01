@@ -1,0 +1,47 @@
+{
+  "origin": {
+    "type": "select",
+    "options": ["123", "56", "14", "30", "34", "101", "203"],
+    "value": "123",
+    "label": "출발 AS"
+  },
+  "watch": {
+    "type": "select",
+    "options": ["30", "14", "56", "123", "203", "101", "34"],
+    "value": "30",
+    "label": "path 를 볼 AS"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "start": "에서 출발 : path 는 비어 있다",
+      "wave": "전달",
+      "blocked": "path 에 있음 → 전송 X",
+      "known": "의 path",
+      "best": "best",
+      "none": "아직 없음"
+    },
+    "label": "라벨 문구"
+  }
+}

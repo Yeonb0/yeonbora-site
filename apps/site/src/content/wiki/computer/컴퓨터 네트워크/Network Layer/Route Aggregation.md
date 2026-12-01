@@ -21,6 +21,10 @@ created: 2026-08-03
 		- entry 없을 경우 : 이동 X
 		- entry 있을 경우 : [[Longest Matching Prefix]] 니까 자동으로 이동
 
+```viz route-aggregation
+caption: "세 prefix 를 공통 앞부분의 /19 로 합치기"
+```
+
 ![[Internet-Addressing-09.png]]
 - specific 한게 좋은 router
 - `/28` 로 쓰면 0 ~ 15 로 추가 범위 포함 -> XX

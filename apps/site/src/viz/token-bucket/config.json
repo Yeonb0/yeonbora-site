@@ -1,0 +1,51 @@
+{
+  "r": {
+    "type": "range",
+    "min": 5,
+    "max": 30,
+    "step": 1,
+    "value": 15,
+    "label": "token 쌓이는 속도 r (kbps)"
+  },
+  "capacity": {
+    "type": "range",
+    "min": 100,
+    "max": 1500,
+    "step": 50,
+    "value": 950,
+    "label": "bucket 크기 (bit)"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "input": "입력",
+      "rate": "입력 traffic (kbps)",
+      "level": "bucket 안 token (bit)",
+      "time": "시간",
+      "bucket": "bucket",
+      "delay": "지연"
+    },
+    "label": "라벨 문구"
+  }
+}

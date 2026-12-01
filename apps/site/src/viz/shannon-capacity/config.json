@@ -1,0 +1,41 @@
+{
+  "bandwidth": {
+    "type": "range",
+    "min": 1,
+    "max": 20,
+    "step": 1,
+    "value": 10,
+    "label": "대역폭 B (MHz)"
+  },
+  "snrDb": {
+    "type": "range",
+    "min": 0,
+    "max": 40,
+    "step": 1,
+    "value": 20,
+    "label": "SNR (dB)"
+  },
+  "approx": {
+    "type": "toggle",
+    "value": true,
+    "label": "high SNR 근사선"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "x": "SNR (dB)",
+      "y": "C (Mbps)",
+      "approx": "high SNR 근사",
+      "ratio": "SNR 비율"
+    },
+    "label": "라벨 문구"
+  }
+}

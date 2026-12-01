@@ -1,0 +1,66 @@
+{
+  "busy": {
+    "type": "range",
+    "min": 3,
+    "max": 10,
+    "step": 1,
+    "value": 6,
+    "label": "busy 구간 길이 (칸)"
+  },
+  "p": {
+    "type": "range",
+    "min": 0.1,
+    "max": 0.9,
+    "step": 0.1,
+    "value": 0.3,
+    "label": "p-persistent 전송 확률 p"
+  },
+  "retryMax": {
+    "type": "range",
+    "min": 1,
+    "max": 5,
+    "step": 1,
+    "value": 3,
+    "label": "non-persistent 대기 길이 상한 (칸)"
+  },
+  "seed": {
+    "type": "range",
+    "min": 1,
+    "max": 99,
+    "step": 1,
+    "value": 8,
+    "label": "난수 씨앗 (대기 · 확률을 뽑는 열)"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "busy": "busy",
+      "idle": "idle",
+      "sensing": "계속 sensing",
+      "send": "전송",
+      "wait": "대기"
+    },
+    "label": "라벨 문구"
+  }
+}

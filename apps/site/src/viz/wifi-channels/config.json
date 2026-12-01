@@ -1,0 +1,33 @@
+{
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "channel": "channel",
+      "freq": "주파수 (MHz)",
+      "interference": "겹치거나 딱 붙음 → 간섭",
+      "clear": "겹치지 않는"
+    },
+    "label": "라벨 문구"
+  }
+}

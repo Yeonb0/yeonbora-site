@@ -28,6 +28,10 @@ created: 2026-08-01
 - Case 3) ACK 가 [[Timeout]] 이후 도착
 	- ![[Framing-Error-Control-10.png]]
 
+```viz seq-number-cases
+caption: "1 bit 번호로 세 가지 오류를 구분하는 모습"
+```
+
 ### 전체 예시
 ![[Framing-Error-Control-11.png]]
 - $S_n$ : sequence number

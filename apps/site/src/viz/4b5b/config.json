@@ -1,0 +1,46 @@
+{
+  "input": {
+    "type": "text",
+    "value": "0000000010100111",
+    "label": "입력 비트 (4개씩, 16개까지)"
+  },
+  "show-cond": {
+    "type": "toggle",
+    "value": true,
+    "label": "앞 둘 · 뒤 셋 조건 보이기"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "inLabel": "4 bit",
+      "outLabel": "5 bit",
+      "run": "0 연속",
+      "front": "앞 둘 ✓",
+      "back": "뒤 셋 ✓",
+      "stream": "이어 붙이면",
+      "example": "예) 01001 ○ · 00111 ✕"
+    },
+    "label": "라벨 문구"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "mode": {
+    "type": "select",
+    "options": ["끔", "split horizon", "poison reverse"],
+    "value": "끔",
+    "label": "해결법"
+  },
+  "linkAC": {
+    "type": "range",
+    "min": 6,
+    "max": 30,
+    "step": 1,
+    "value": 25,
+    "label": "A - C 거리"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "table": "의 table",
+      "dest": "대상",
+      "cost": "cost",
+      "next": "다음",
+      "start": "A - B 가 연결된 상태",
+      "cut": "A - B 직접 통로 차단",
+      "send": "전송",
+      "omit": "A 행을 빼고 전송",
+      "poison": "A 행을 ∞ 로 전송",
+      "row": "행",
+      "same": "바뀌는 칸 없음",
+      "chartB": "B 의 A 행",
+      "chartC": "C 의 A 행",
+      "direct": "A - C 직접"
+    },
+    "label": "라벨 문구"
+  }
+}

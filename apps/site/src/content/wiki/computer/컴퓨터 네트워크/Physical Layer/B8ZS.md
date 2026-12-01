@@ -16,4 +16,8 @@ created: 2026-07-31
 	- V (Violation) : [[AMI]] 규칙 위반 -> 전 [[신호]] 그대로 사용
 	- B (Bipolar) : 원래 rule 대로 위 -> 아래 -> 위 순서 이동
 
+```viz b8zs
+caption: "B8ZS : 0 8개가 000VB0VB 로 바뀐다"
+```
+
 ![[Digital-Transmission-13.png]]

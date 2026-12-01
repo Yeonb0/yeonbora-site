@@ -1,0 +1,12 @@
+{
+  "a": { "type": "text", "value": "10101", "label": "codeword A" },
+  "b": { "type": "text", "value": "11110", "label": "codeword B (A 와 같은 길이)" },
+  "speed": { "type": "range", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "label": "속도" },
+  "size": { "type": "range", "min": 300, "max": 680, "step": 10, "value": 440, "label": "크기 (px)" },
+  "loop": { "type": "toggle", "value": false, "label": "반복" },
+  "labels": {
+    "type": "text",
+    "value": { "a": "codeword A", "b": "codeword B", "xor": "XOR", "dist": "다른 bit" },
+    "label": "라벨 문구"
+  }
+}

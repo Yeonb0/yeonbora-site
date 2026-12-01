@@ -1,0 +1,45 @@
+{
+  "input": {
+    "type": "text",
+    "value": "00011011",
+    "label": "입력 비트 (짝수 개, 12개까지)"
+  },
+  "cycles": {
+    "type": "range",
+    "min": 1,
+    "max": 3,
+    "step": 1,
+    "value": 2,
+    "label": "bit 시간당 반송파 주기 수"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "bpsk": "BPSK",
+      "qpsk": "QPSK",
+      "note": "진폭 · 주파수는 그대로, 위상만 바뀐다|QPSK 는 같은 bit 를 절반 시간에 (BPSK 의 2배)"
+    },
+    "label": "화면 글자 (| 는 줄바꿈)"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "levels": {
+    "type": "select",
+    "options": ["2", "4", "8", "16"],
+    "value": "8",
+    "label": "양자화 level 수 L"
+  },
+  "samples": {
+    "type": "range",
+    "min": 6,
+    "max": 12,
+    "step": 1,
+    "value": 10,
+    "label": "sampling 점 수"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "signal": "analog signal",
+      "sampling": "Sampling : 일정 간격으로 읽는다|→ PAM signal",
+      "grid": "Quantizing : 높이를 {L} 개 level 로 나눈다|level 번호 0 ~ {max}",
+      "snap": "각 점을 level 가운데 (X.5) 로 맞춘다|노랑 선 = 양자화 오차",
+      "encode": "Encoding : level 번호 → {nb} bit|bit rate = sampling rate × {nb}"
+    },
+    "label": "장면 설명 (| 는 줄바꿈, {L} {nb} {max} 는 값으로 바뀜)"
+  }
+}

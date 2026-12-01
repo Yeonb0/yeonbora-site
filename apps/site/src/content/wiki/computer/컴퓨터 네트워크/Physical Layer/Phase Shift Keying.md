@@ -23,6 +23,10 @@ created: 2026-07-31
 | BPSK(Binary PSK) | 2 | 0 or 1 |
 | QPSK(Quadrature PSK) | 4 | 00, 01, 10, 11 |
 
+```viz psk
+caption: "BPSK · QPSK : 진폭은 그대로, 위상만 바뀐다"
+```
+
 - BPSK 위상 : ==0˚, 180˚==
 - QPSK 위상 : ==45˚, 135˚, -45˚, -135˚==
 	- BPSK 대비 ==2 배== 속도

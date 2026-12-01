@@ -21,6 +21,10 @@ created: 2026-08-03
 %% check : SSThresh 를 CWND / 2 로 먼저 정한 뒤 CWND 를 SSThresh 로 맞춰야 함 %%
 3. [[Slow Start]] skip -> 바로 [[Congestion Avoidance]] 단계 이동
 
+```viz tcp-cwnd
+caption: "3 dup ACK 뒤 Fast Recovery : SSThresh 와 CWND"
+```
+
 ![[Transport-Layer-24.png]]
 
 ![[Transport-Layer-25.png]]

@@ -26,3 +26,7 @@ created: 2026-08-03
 - 연결된 AS 의 route router 에게 전달
 - path 를 전송 -> loop 발견 O
 - path 에 전달할 router 번호 있으면 전송 X
+
+```viz ebgp-path
+caption: "AS 번호가 붙어 가는 path 와 loop 를 막는 전송 규칙"
+```

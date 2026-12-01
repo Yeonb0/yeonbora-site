@@ -23,6 +23,10 @@ created: 2026-08-03
 ![[Routing-18.png]]
 ![[Routing-19.png]]
 
+```viz count-to-infinity
+caption: "A - B 가 끊긴 뒤 B · C 의 A 행 cost 가 번갈아 오르는 과정"
+```
+
 ### 해결법
 - Split horizon : C -> B 로 table 전송 시 next 가 B 인 entry 제외
 - Split horizon with poison reverse : next 가 B 인 entry 의 distance 를 ∞ 로 전송

@@ -1,4 +1,5 @@
 // I/O 시간 흐름표 : 폴링 · 인터럽트 · PIO 복사 · DMA 에서 CPU 와 디스크가 시간마다 무엇을 하는지 (책 그림 39.4 ~ 39.7)
+import { FadeInClass, fadeInCss, tween, tweenMs } from '../motion'
 import { contrast, Role } from '../palette'
 import { StepControls } from '../StepControls'
 import { useSteps } from '../steps'
@@ -36,6 +37,9 @@ export default function IoTimeline({ values }: VizProps) {
   const Steps = useSteps(Length, { stepMs: StepMs, holdMs: HoldMs, speed: Speed, loop: Loop, reduced: Reduced })
   const k = Math.min(Steps.k, Length - 1)
   const H = Top + Scenarios.length * GroupH + 34
+  // 장면 사이 전환 : 새 칸은 나타나고, 지금 시간 선은 옆으로 미끄러진다
+  const Ms = tweenMs(StepMs, Speed)
+  const Tr = tween(Reduced, Ms, ['transform'])
 
   // 칸 모양 : 프로세스 1 은 진한 보라, 2 는 보라, 폴링은 점선 틀, 복사는 포인트 색
   const look = (c: Cell) => {
@@ -61,7 +65,7 @@ export default function IoTimeline({ values }: VizProps) {
       {upTo(cells, k).map((c, i) => {
         const L = look(c)
         return (
-          <g key={i}>
+          <g key={i} className={i === k && c !== '.' ? FadeInClass : undefined}>
             <rect x={X0 + i * CellW} y={y} width={CellW - 1} height={CellH} rx={3} fill={L.fill} stroke={L.stroke} strokeWidth={1} strokeDasharray={c === 'p' ? '3 2' : undefined} opacity={c === '.' ? 0.35 : 1} />
             {c !== '.' ? (
               <text x={X0 + i * CellW + (CellW - 1) / 2} y={y + CellH / 2 + 0.5} fill={L.ink} fontSize={11} fontFamily="ui-monospace, monospace" textAnchor="middle" dominantBaseline="middle">
@@ -85,6 +89,7 @@ export default function IoTimeline({ values }: VizProps) {
   return (
     <div style={{ width: `min(${Size}px, 100%)`, margin: '0 auto', background: Bg, borderRadius: 8, paddingBottom: 6 }}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={Scenarios.map((s) => `${Lab[s.id]} : CPU ${s.cpu.join('')} / ${Lab.disk} ${s.disk.join('')}`).join(' ; ')} style={{ display: 'block', width: '100%', height: 'auto' }}>
+        <style>{fadeInCss(Ms)}</style>
         {Scenarios.map((s, g) => {
           const Y = Top + g * GroupH
           return (
@@ -94,7 +99,7 @@ export default function IoTimeline({ values }: VizProps) {
               </text>
               <Row cells={s.cpu} y={Y + 22} name={Lab.cpu} />
               <Row cells={s.disk} y={Y + 22 + CellH + 6} name={Lab.disk} />
-              <line x1={X0 + (k + 1) * CellW - 0.5} y1={Y + 20} x2={X0 + (k + 1) * CellW - 0.5} y2={Y + 22 + CellH * 2 + 8} stroke={Fg} strokeWidth={1.5} opacity={0.7} />
+              <line x1={X0 - 0.5} y1={Y + 20} x2={X0 - 0.5} y2={Y + 22 + CellH * 2 + 8} strokeWidth={1.5} style={{ stroke: Fg, opacity: 0.7, transform: `translateX(${(k + 1) * CellW}px)`, transition: Tr }} />
             </g>
           )
         })}

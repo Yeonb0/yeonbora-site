@@ -1,6 +1,7 @@
 // 디스크 스케줄링 : SSTF · SCAN · C-SCAN 이 요청을 처리하는 순서와 헤드 이동 거리
 // "새 요청 도착" 을 켜면 처리가 끝날 때마다 헤드 바로 뒤에 요청이 도착해 SSTF 의 기아 현상이 보인다
 import { useEffect, useMemo, useState } from 'react'
+import { easeOut, FadeInClass, fadeInCss, tween, tweenMs, useSceneTime } from '../motion'
 import { contrast, Role } from '../palette'
 import { StepControls } from '../StepControls'
 import { useSteps } from '../steps'
@@ -65,6 +66,10 @@ export default function DiskScheduling({ values }: VizProps) {
   const Last = Math.max(Result.steps.length - 1, 0)
   const k = Math.min(Steps.k, Last)
   const Shown = Result.steps.slice(0, k + 1)
+  // 장면 사이 전환 : 새 구간은 앞으로 뻗어 나가고, 새 점 · 도착 표시는 나타나고, 이동 거리는 숫자가 이어서 오른다
+  const Ms = tweenMs(StepMs, Speed)
+  const E = easeOut(useSceneTime(k, Ms, Reduced))
+  const Tr = tween(Reduced, Ms, ['fill', 'stroke', 'opacity'])
 
   const X = (track: number) => PadX + (track / Max) * (W - PadX * 2)
   const Y = (i: number) => Top + i * RowH
@@ -72,7 +77,14 @@ export default function DiskScheduling({ values }: VizProps) {
 
   // 지금까지 움직인 거리 (복귀 점프는 세지 않음)
   let Moved = 0
-  for (let i = 1; i < Shown.length; i++) if (!Shown[i].jump) Moved += Math.abs(Shown[i].pos - Shown[i - 1].pos)
+  let Before = 0
+  for (let i = 1; i < Shown.length; i++) {
+    if (Shown[i].jump) continue
+    const D = Math.abs(Shown[i].pos - Shown[i - 1].pos)
+    Moved += D
+    if (i < Shown.length - 1) Before += D
+  }
+  const MovedNow = Math.round(Before + (Moved - Before) * E)
 
   // 지금까지 도착한 요청 (위쪽 줄에 표시) 과 처리된 요청
   const Served = new Set(Shown.filter((s) => s.served !== null).map((s) => `${s.served}`))
@@ -97,11 +109,12 @@ export default function DiskScheduling({ values }: VizProps) {
         <Btn on={Arrive} label={Lab.arrival} color={Accent} onClick={toggle} />
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${Lab[Policy_]} : ${Result.order.join(' → ')} (${Lab.total} ${Result.total})`} style={{ display: 'block', width: '100%', height: 'auto' }}>
+        <style>{fadeInCss(Ms)}</style>
         <text x={PadX} y={16} fill={Dim} fontSize={11}>
           {Lab.queue}
         </text>
         <text x={W - PadX} y={16} fill={Fg} fontSize={13} textAnchor="end" fontWeight={600}>
-          {`${Lab.total} ${Moved}`}
+          {`${Lab.total} ${MovedNow}`}
         </text>
 
         {/* 트랙 축 : 처음 요청은 위쪽 줄, 도착한 요청은 같은 줄에 포인트 색 */}
@@ -115,24 +128,26 @@ export default function DiskScheduling({ values }: VizProps) {
         {Reqs.map((r, i) => {
           const Done = Served.has(String(r))
           return (
-            <circle key={`q${i}`} cx={X(r)} cy={40} r={5} fill={Done ? Primary : 'none'} stroke={Primary} strokeWidth={1.5} opacity={Done ? 0.5 : 1} />
+            <circle key={`q${i}`} cx={X(r)} cy={40} r={5} strokeWidth={1.5} style={{ fill: Done ? Primary : 'transparent', stroke: Primary, opacity: Done ? 0.5 : 1, transition: Tr }} />
           )
         })}
         {Arrived.map((r, i) => (
-          <circle key={`a${i}`} cx={X(r)} cy={40} r={5} fill={Accent} stroke={Accent} strokeWidth={1.5} />
+          <circle key={`a${i}`} className={i === Arrived.length - 1 ? FadeInClass : undefined} cx={X(r)} cy={40} r={5} fill={Accent} stroke={Accent} strokeWidth={1.5} />
         ))}
 
         {/* 헤드가 지나간 길 : 한 장면 = 한 줄 */}
         {Shown.map((s, i) => {
           if (i === 0) return null
           const Prev = Shown[i - 1]
-          return <line key={`l${i}`} x1={X(Prev.pos)} y1={Y(i - 1)} x2={X(s.pos)} y2={Y(i)} stroke={s.jump ? Dim : Primary} strokeWidth={2} strokeDasharray={s.jump ? '4 4' : undefined} />
+          // 마지막 구간만 지나온 점에서 새 점까지 뻗어 나간다
+          const F = i === Shown.length - 1 ? E : 1
+          return <line key={`l${i}`} x1={X(Prev.pos)} y1={Y(i - 1)} x2={X(Prev.pos) + (X(s.pos) - X(Prev.pos)) * F} y2={Y(i - 1) + (Y(i) - Y(i - 1)) * F} stroke={s.jump ? Dim : Primary} strokeWidth={2} strokeDasharray={s.jump ? '4 4' : undefined} />
         })}
         {Shown.map((s, i) => {
           const IsCur = i === Shown.length - 1
           const IsArrival = s.arrived !== undefined
           return (
-            <g key={`p${i}`}>
+            <g key={`p${i}`} className={IsCur && i > 0 ? FadeInClass : undefined}>
               {s.served !== null || i === 0 ? (
                 <circle cx={X(s.pos)} cy={Y(i)} r={IsCur ? 7 : 5} fill={IsCur ? NavyPoint : Primary} stroke={IsCur ? NavyText : Primary} strokeWidth={IsCur ? 2 : 1} />
               ) : (

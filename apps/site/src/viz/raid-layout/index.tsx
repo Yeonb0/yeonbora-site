@@ -1,8 +1,10 @@
 // RAID 0 · 1 · 4 · 5 의 블록 배치 : 블록 두 개를 고르면 각 요청이 건드리는 디스크와 디스크별 I/O 횟수가 보인다
 // 두 요청이 같은 디스크를 쓰면 서로 기다려야 한다 (RAID-4 의 패리티 디스크 병목, small-write 문제)
 import { useEffect, useState } from 'react'
+import { FadeInClass, fadeInCss, tween, tweenMs } from '../motion'
 import { contrast, Role } from '../palette'
 import type { VizProps } from '../types'
+import { useReducedMotion } from '../useReducedMotion'
 import { blockCount, cells, conflicts, diskCount, load, rowCount, touches, type Level, type Op } from './layout'
 
 const { bg: Bg, fg: Fg, dim: Dim, line: Line, primary: Primary, navyPoint: NavyPoint, navyText: NavyText } = Role
@@ -45,6 +47,10 @@ export default function RaidLayout({ values }: VizProps) {
   const OnAccent = contrast(Accent, Role.onPoint) >= contrast(Accent, Fg) ? Role.onPoint : Fg
   const Size = Number(values.size) || 460
   const Lab = readLabels(values.labels)
+  const Reduced = useReducedMotion()
+  // 전환 : 눌렀을 때 칸 색 · 막대 높이가 서서히 바뀌고, 레벨을 바꾸면 새 배치가 나타난다
+  const Ms = tweenMs(600, 1)
+  const Tr = tween(Reduced, Ms)
 
   const [Lv, setLv] = useState<Level | null>(null)
   const [O, setO] = useState<Op | null>(null)
@@ -114,6 +120,8 @@ export default function RaidLayout({ values }: VizProps) {
           </text>
         ))}
 
+        <style>{fadeInCss(Ms)}</style>
+        <g key={`grid${Level_}`} className={FadeInClass}>
         {Grid.map((c) => {
           const IsA = c.kind !== 'parity' && Number(c.label) === A && (c.kind === 'data' || hit(TouchA, c.disk, c.row))
           const IsB = c.kind !== 'parity' && Number(c.label) === B && (c.kind === 'data' || hit(TouchB, c.disk, c.row))
@@ -125,24 +133,27 @@ export default function RaidLayout({ values }: VizProps) {
           const Click = c.kind !== 'parity' ? () => pick(Number(c.label)) : undefined
           return (
             <g key={`${c.disk}:${c.row}`} onClick={Click} style={{ cursor: Click ? 'pointer' : 'default' }}>
-              <rect x={cellX(c.disk)} y={cellY(c.row)} width={CellW} height={CellH} rx={6} fill={Fill} stroke={Edge} strokeWidth={TA || TB ? 2.5 : 1} />
+              <rect x={cellX(c.disk)} y={cellY(c.row)} width={CellW} height={CellH} rx={6} strokeWidth={TA || TB ? 2.5 : 1} style={{ fill: Fill === 'none' ? 'transparent' : Fill, stroke: Edge, transition: Tr }} />
               <text x={cellX(c.disk) + CellW / 2} y={cellY(c.row) + CellH / 2 + 0.5} fill={Ink} fontSize={13} fontWeight={c.kind === 'parity' ? 600 : 400} textAnchor="middle" dominantBaseline="middle">
                 {c.label}
               </text>
             </g>
           )
         })}
+        </g>
 
         {/* 디스크마다 I/O 횟수 : A 요청 (포인트) 위에 B 요청 (남색) 을 쌓는다 */}
         {Array.from({ length: Disks }, (_, d) => {
           const Ha = (LoadA[d] / MaxLoad) * BarMax
           const Hb = (LoadB[d] / MaxLoad) * BarMax
           const Base = BarTop + BarMax
+          // 막대는 최대 높이로 그려 두고 아래를 기준으로 늘린다 (A 위에 B 를 쌓는다)
+          const bar = (h: number, lift: number, fill: string) => ({ fill, transformBox: 'fill-box' as const, transformOrigin: '50% 100%', transform: `translateY(${-lift}px) scaleY(${h / BarMax})`, transition: Tr })
           return (
             <g key={`l${d}`}>
               <line x1={cellX(d)} y1={Base} x2={cellX(d) + CellW} y2={Base} stroke={Line} strokeWidth={1} />
-              {Ha > 0 ? <rect x={cellX(d) + 12} y={Base - Ha} width={CellW - 24} height={Ha} fill={Accent} /> : null}
-              {Hb > 0 ? <rect x={cellX(d) + 12} y={Base - Ha - Hb} width={CellW - 24} height={Hb} fill={NavyPoint} /> : null}
+              <rect x={cellX(d) + 12} y={Base - BarMax} width={CellW - 24} height={BarMax} style={bar(Ha, 0, Accent)} />
+              <rect x={cellX(d) + 12} y={Base - BarMax} width={CellW - 24} height={BarMax} style={bar(Hb, Ha, NavyPoint)} />
               <text x={cellX(d) + CellW / 2} y={Base + 15} fill={Clash.includes(d) ? Accent : Dim} fontSize={11} textAnchor="middle" fontWeight={Clash.includes(d) ? 700 : 400}>
                 {`${Lab.io} ${Load[d]}`}
               </text>

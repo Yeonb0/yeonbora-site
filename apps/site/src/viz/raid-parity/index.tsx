@@ -1,6 +1,7 @@
 // RAID-4 패리티 : 디스크 하나가 고장나면 나머지 디스크와 패리티를 XOR 해 복구하고, 블록 하나를 쓰면 옛 패리티로 새 패리티를 만든다
 // 디스크는 세로 줄, 비트는 가로 행이라 한 행이 그대로 XOR 식이 된다
 import { useEffect, useMemo, useState } from 'react'
+import { FadeInClass, fadeInCss, tween, tweenMs } from '../motion'
 import { contrast, Role } from '../palette'
 import { StepControls } from '../StepControls'
 import { useSteps } from '../steps'
@@ -79,6 +80,9 @@ export default function RaidParity({ values }: VizProps) {
   const k = Math.min(Steps.k, Last)
 
   const replay = () => Steps.dispatch({ type: 'replay' })
+  // 장면 사이 전환 : 강조 띠는 행 사이를 미끄러지고, 복구된 비트 · 식은 나타나고, 테두리 색은 서서히 바뀐다
+  const Ms = tweenMs(StepMs, Speed)
+  const Tr = tween(Reduced, Ms)
   const X = (c: number) => PadX + c * (ColW + Gap)
   const Cols = 5
   const BoxH = Len * RowH + 10
@@ -134,7 +138,8 @@ export default function RaidParity({ values }: VizProps) {
         <Btn on={Mode_ === 'write'} label={Lab.write} onClick={() => { setPickMode('write'); replay() }} />
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${Mode_ === 'recover' ? Lab.recover : Lab.write} : ${Data.join(' · ')} → ${parityOf(Data)}`} style={{ display: 'block', width: '100%', height: 'auto', touchAction: 'manipulation' }}>
-        {HotRow >= 0 ? <rect x={X(0) - 6} y={Head + 5 + HotRow * RowH} width={X(4) + ColW - X(0) + 12} height={RowH} rx={6} fill="none" stroke={NavyText} strokeWidth={2} /> : null}
+        <style>{fadeInCss(Ms)}</style>
+        <rect x={X(0) - 6} y={Head + 5} width={X(4) + ColW - X(0) + 12} height={RowH} rx={6} fill="none" strokeWidth={2} style={{ stroke: NavyText, opacity: HotRow >= 0 ? 1 : 0, transform: `translateY(${Math.max(HotRow, 0) * RowH}px)`, transition: Tr }} />
         {Array.from({ length: Cols }, (_, c) => {
           const IsFailed = c === FailedCol
           const IsHot = HotCols.includes(c)
@@ -144,13 +149,13 @@ export default function RaidParity({ values }: VizProps) {
               <text x={X(c) + ColW / 2} y={Head - 12} fill={c === Disk && c < 4 ? NavyText : Dim} fontSize={12} textAnchor="middle" fontWeight={c === Disk && c < 4 ? 600 : 400}>
                 {Title(c)}
               </text>
-              <rect x={X(c)} y={Head} width={ColW} height={BoxH} rx={10} fill="none" stroke={IsHot ? NavyText : c === 4 ? Primary : Line} strokeWidth={IsHot ? 2 : 1} strokeDasharray={IsFailed ? '5 4' : undefined} opacity={IsFailed ? 0.8 : 1} />
+              <rect x={X(c)} y={Head} width={ColW} height={BoxH} rx={10} fill="none" strokeWidth={IsHot ? 2 : 1} strokeDasharray={IsFailed ? '5 4' : undefined} style={{ stroke: IsHot ? NavyText : c === 4 ? Primary : Line, opacity: IsFailed ? 0.8 : 1, transition: Tr }} />
               {Col(c).map((v, b) => {
                 const Hit = Changed.has(`${c}:${b}`)
                 return (
                   <g key={`b${b}`}>
-                    {Hit ? <rect x={X(c) + 14} y={Head + 8 + b * RowH} width={ColW - 28} height={RowH - 6} rx={5} fill={Accent} /> : null}
-                    <text x={X(c) + ColW / 2} y={Head + 5 + b * RowH + RowH / 2} fill={Hit ? OnAccent : v === '?' ? Dim : Fg} fontSize={16} fontFamily="ui-monospace, monospace" textAnchor="middle" dominantBaseline="middle">
+                    <rect x={X(c) + 14} y={Head + 8 + b * RowH} width={ColW - 28} height={RowH - 6} rx={5} style={{ fill: Accent, opacity: Hit ? 1 : 0, transition: Tr }} />
+                    <text key={`${v}${Hit}`} className={Hit ? FadeInClass : undefined} x={X(c) + ColW / 2} y={Head + 5 + b * RowH + RowH / 2} fill={Hit ? OnAccent : v === '?' ? Dim : Fg} fontSize={16} fontFamily="ui-monospace, monospace" textAnchor="middle" dominantBaseline="middle">
                       {v}
                     </text>
                   </g>
@@ -165,11 +170,11 @@ export default function RaidParity({ values }: VizProps) {
           )
         })}
 
-        <text x={W / 2} y={Head + BoxH + 44} fill={Fg} fontSize={13} textAnchor="middle" fontWeight={600}>
+        <text key={`n${k}${Note}`} className={FadeInClass} x={W / 2} y={Head + BoxH + 44} fill={Fg} fontSize={13} textAnchor="middle" fontWeight={600}>
           {Note}
         </text>
         {Eq.map((e, i) => (
-          <text key={`e${i}`} x={W / 2} y={Head + BoxH + 64 + i * (Mode_ === 'recover' ? 15 : 17)} fill={Mode_ === 'recover' ? NavyText : Fg} fontSize={Mode_ === 'recover' ? 14 : 12} fontFamily="ui-monospace, monospace" textAnchor="middle">
+          <text key={`e${k}-${i}`} className={FadeInClass} x={W / 2} y={Head + BoxH + 64 + i * (Mode_ === 'recover' ? 15 : 17)} fill={Mode_ === 'recover' ? NavyText : Fg} fontSize={Mode_ === 'recover' ? 14 : 12} fontFamily="ui-monospace, monospace" textAnchor="middle">
             {e}
           </text>
         ))}

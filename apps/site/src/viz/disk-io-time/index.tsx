@@ -1,5 +1,6 @@
 // 디스크 I/O 한 번 : 요청 섹터를 누르면 암이 탐색하고, 원판이 돌아 섹터가 헤드 밑에 올 때까지 기다린 뒤 전송한다
 import { useEffect, useMemo, useState } from 'react'
+import { easeOut, tween, tweenMs, useSceneTime } from '../motion'
 import { contrast, Role } from '../palette'
 import { StepControls } from '../StepControls'
 import { useSteps } from '../steps'
@@ -51,19 +52,28 @@ export default function DiskIoTime({ values }: VizProps) {
   const Last = Plan.frames.length - 1
   const k = Math.min(Steps.k, Last)
   const F = Plan.frames[k]
+  const Prev = Plan.frames[Math.max(k - 1, 0)]
+  // 장면 사이 전환 : 한 칸 앞으로 갈 때 원판 · 암 · 시간 커서가 이전 장면에서 이어서 움직인다
+  const Ms = tweenMs(StepMs, Speed)
+  const E = easeOut(useSceneTime(k, Ms, Reduced))
+  const Tr = tween(Reduced, Ms, ['stroke', 'fill', 'opacity'])
+  const mix = (a: number, b: number) => a + (b - a) * E
 
   // 헤드 : 왼쪽 (180도) 고정, 트랙 위치는 암이 정한다 (소수면 두 트랙 사이)
-  const ArmR = Mid[0] + (Mid[Tracks - 1] - Mid[0]) * (F.arm / (Tracks - 1))
+  const Arm = mix(Prev.arm, F.arm)
+  const ArmR = Mid[0] + (Mid[Tracks - 1] - Mid[0]) * (Arm / (Tracks - 1))
   const Head = at(ArmR, 180)
   const HeadTrack = Math.round(F.arm)
   // 전송 장면은 목표 섹터가 헤드 밑에 있는 순간 (한 칸 전) 의 원판을 그린다
-  const Shown = F.phase === 'transfer' ? F.t - 1 : F.t
+  const shownOf = (f: typeof F) => (f.phase === 'transfer' ? f.t - 1 : f.t)
+  const Shown = shownOf(F)
+  const ShownNow = mix(shownOf(Prev), Shown)
   const HeadIdx = underHead(Start, Shown)
-  const Settled = Number.isInteger(F.arm)
+  const Settled = Number.isInteger(F.arm) && E >= 1
   const Pivot = { x: 30, y: 318 }
 
   // 원판이 t 칸만큼 반시계로 돈 위치
-  const angle = (idx: number) => -30 * idx + 30 * Shown
+  const angle = (idx: number) => -30 * idx + 30 * ShownNow
 
   const PhaseText = F.phase === 'seek' ? Lab.seek : F.phase === 'rotation' ? Lab.rotation : F.phase === 'transfer' ? Lab.transfer : ''
   // 시간 막대 : 탐색 · 회전 대기 · 전송 칸 수에 비례
@@ -83,7 +93,7 @@ export default function DiskIoTime({ values }: VizProps) {
     return R
   })
   // 지금까지 지난 칸 수 (장면 번호) 에 맞춘 커서
-  const CursorX = BarX + Math.min(F.t, Plan.total) * Unit
+  const CursorX = BarX + Math.min(mix(Prev.t, F.t), Plan.total) * Unit
 
   return (
     <div style={{ width: `min(${Size}px, 100%)`, margin: '0 auto', background: Bg, borderRadius: 8, paddingBottom: 6 }}>
@@ -105,7 +115,7 @@ export default function DiskIoTime({ values }: VizProps) {
           const UnderHead = Settled && T === HeadTrack && I === HeadIdx
           return (
             <g key={`s${s}`} onClick={() => { setPicked(s); Steps.dispatch({ type: 'replay' }) }} style={{ cursor: 'pointer' }}>
-              <circle cx={P.x} cy={P.y} r={12} fill={IsTarget ? Accent : Bg} stroke={UnderHead ? NavyText : IsTarget ? Accent : Line} strokeWidth={UnderHead ? 2.5 : 1} />
+              <circle cx={P.x} cy={P.y} r={12} strokeWidth={UnderHead ? 2.5 : 1} style={{ fill: IsTarget ? Accent : Bg, stroke: UnderHead ? NavyText : IsTarget ? Accent : Line, transition: Tr }} />
               <text x={P.x} y={P.y + 0.5} fill={IsTarget ? OnAccent : Fg} fontSize={11} textAnchor="middle" dominantBaseline="middle">
                 {s}
               </text>
@@ -127,7 +137,7 @@ export default function DiskIoTime({ values }: VizProps) {
         {Placed.map((p, i) =>
           p.n > 0 ? (
             <g key={`b${i}`}>
-              <rect x={p.x} y={BarY} width={Math.max(p.w - 2, 1)} height={22} rx={4} fill={p.fill} opacity={F.t > 0 ? 1 : 0.55} />
+              <rect x={p.x} y={BarY} width={Math.max(p.w - 2, 1)} height={22} rx={4} style={{ fill: p.fill, opacity: F.t > 0 ? 1 : 0.55, transition: Tr }} />
               <text x={p.x + p.w / 2 - 1} y={BarY + 39} fill={Dim} fontSize={10} textAnchor="middle">
                 {`${p.name} ${p.n}`}
               </text>

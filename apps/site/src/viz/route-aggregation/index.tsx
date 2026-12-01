@@ -82,17 +82,17 @@ export default function RouteAggregation({ values }: VizProps) {
               <rect key={i} x={x0 + i * Cw + 0.5} y={StripY} width={Cw - 1} height={StripH} rx={2} strokeWidth={1} strokeDasharray={s.owner < 0 ? '3 2' : undefined} style={{ fill: s.owner < 0 ? 'transparent' : Deep, stroke: s.owner < 0 ? (k === 3 ? Point : Dim) : Primary, transition: T }} />
             ))}
             {Strip.Runs.filter((r) => r.owner >= 0 && r.to - r.from >= 2).map((r) => (
-              <text key={`n${r.from}`} x={x0 + ((r.from + r.to + 1) / 2) * Cw} y={StripY + StripH / 2 + 1} fill={Fg} fontSize={11} textAnchor="middle" dominantBaseline="middle">
+              <text key={`n${r.from}`} x={x0 + ((r.from + r.to + 1) / 2) * Cw} y={StripY + StripH / 2 + 1} fill={Fg} fontSize={12} textAnchor="middle" dominantBaseline="middle">
                 {r.owner + 1}
               </text>
             ))}
             <rect x={x0 - 2} y={StripY - 3} width={BitSize.width + 4} height={StripH + 6} rx={5} fill="none" strokeWidth={2} style={{ stroke: k === 2 ? Point : NavyText, transition: T }} />
             {Strip.Runs.map((r) => (
-              <text key={`t${r.from}`} x={x0 + r.from * Cw} y={TickY} fill={r.owner < 0 && k === 3 ? Point : Dim} fontSize={11} fontFamily="ui-monospace, monospace">
+              <text key={`t${r.from}`} x={x0 + r.from * Cw} y={TickY} fill={r.owner < 0 && k === 3 ? Point : Dim} fontSize={12} fontFamily="ui-monospace, monospace">
                 {octet(Strip.Slices[r.from].start)}
               </text>
             ))}
-            <text x={x0 + BitSize.width} y={TickY} fill={Dim} fontSize={11} fontFamily="ui-monospace, monospace" textAnchor="end">
+            <text x={x0 + BitSize.width} y={TickY} fill={Dim} fontSize={12} fontFamily="ui-monospace, monospace" textAnchor="end">
               {octet(prefixRange(Agg).last)}
             </text>
             <text x={x0 - 10} y={StripY + StripH / 2 + 1} fill={Dim} fontSize={12} textAnchor="end" dominantBaseline="middle">

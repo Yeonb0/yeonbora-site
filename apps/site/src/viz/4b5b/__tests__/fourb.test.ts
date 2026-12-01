@@ -4,6 +4,9 @@ import { encode4b5b, frontBackOk, maxZeroRun, Nibbles, splitNibbles } from '../f
 describe('4B5B 표', () => {
   it('4 bit 16개가 서로 다른 5 bit 로 바뀐다', () => {
     expect(Nibbles).toHaveLength(16)
+    expect(Nibbles[0]).toBe('0000')
+    expect(Nibbles[15]).toBe('1111')
+    expect(Nibbles).toEqual([...Nibbles].sort())
     expect(new Set(Nibbles.map(encode4b5b)).size).toBe(16)
     expect(encode4b5b('0000')).toBe('11110')
     expect(encode4b5b('0001')).toBe('01001')

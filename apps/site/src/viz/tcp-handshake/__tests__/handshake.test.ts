@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { buildHandshake } from '../handshake'
-import { bandFill, newRange } from '../timeline'
+import { bandFill, newRange, segSub } from '../timeline'
 
 describe('buildHandshake', () => {
   it('follows the note : SYN → ACK + SYN → ACK, then connection 완료', () => {
@@ -20,6 +20,25 @@ describe('buildHandshake', () => {
     expect(D.clientLabel).toBe('C')
     expect(D.Scenes[2].text).toBe('c')
     expect(D.doneText).toBe('d')
+  })
+})
+
+describe('seq · ack (원본 그림 Transport-Layer-14)', () => {
+  it('SYN seq 8000, ACK + SYN seq 15000 ack 8001, ACK seq 8000 ack 15001', () => {
+    const D = buildHandshake()
+    expect(D.Segs.map(segSub)).toEqual(['seq 8000', 'seq 15000 · ack 8001', 'seq 8000 · ack 15001'])
+    expect(D.Scenes[1].text).toBe('2. Server : ACK + SYN, ack = 8000 + 1')
+    expect(D.Scenes[2].text).toContain('ack = 15000 + 1')
+  })
+
+  it('start numbers can be changed', () => {
+    const D = buildHandshake(undefined, { client: 100, server: 500 })
+    expect(D.Segs.map(segSub)).toEqual(['seq 100', 'seq 500 · ack 101', 'seq 100 · ack 501'])
+    expect(D.Scenes[1].text).toContain('100 + 1')
+  })
+
+  it('segments without numbers have no sub line (teardown)', () => {
+    expect(segSub({ from: 'client', label: 'FIN', kind: 'ctrl' })).toBe('')
   })
 })
 

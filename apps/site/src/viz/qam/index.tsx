@@ -21,8 +21,8 @@ const BoxGap = 4
 // 새로 생긴 점은 포인트 노랑, 점 둘레의 점선 원은 포인트 남색 (noise 가 버틸 수 있는 거리)
 const { bg: Bg, fg: Fg, dim: Dim, line: Line, primary: Primary, primaryDeep: Deep, point: Point, navyText: NavyText } = Role
 
-type Labels = Record<'bits' | 'count' | 'tradeoff', string>
-const Default: Labels = { bits: '', count: '', tradeoff: '' }
+type Labels = Record<'bits' | 'count' | 'tradeoff' | 'margin', string>
+const Default: Labels = { bits: '', count: '', tradeoff: '', margin: '' }
 const readLabels = (v: unknown): Labels => ({ ...Default, ...((typeof v === 'object' && v ? v : {}) as Partial<Labels>) })
 const fill = (s: string, Vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k: string) => String(Vars[k] ?? ''))
 
@@ -80,9 +80,16 @@ export default function Qam({ values }: VizProps) {
           )
         })}
 
-        {/* noise 여유 : 한 점 둘레에서 이웃 점과 이어지기 전까지의 거리 (간격의 절반) */}
-        <g style={{ transform: `translate(${Cx + U}px, ${Cy - U}px)`, transition: T }}>
-          <circle r={1} fill="none" stroke={NavyText} strokeWidth={1.5} strokeDasharray="4 3" vectorEffect="non-scaling-stroke" style={{ transform: `scale(${U})`, transition: T }} />
+        {/* noise 여유 : 한 점 둘레에서 이웃 점과 이어지기 전까지의 거리 (간격의 절반)
+            n = 4 는 반지름이 svg 밖으로 나가므로 숨기고, 점이 늘어 원이 들어오는 장면부터 보인다 */}
+        <g style={{ opacity: N >= 16 ? 1 : 0, transition: T }}>
+          <g style={{ transform: `translate(${Cx + U}px, ${Cy - U}px)`, transition: T }}>
+            <circle r={1} fill="none" stroke={NavyText} strokeWidth={1.5} strokeDasharray="4 3" vectorEffect="non-scaling-stroke" style={{ transform: `scale(${U})`, transition: T }} />
+          </g>
+          <circle cx={W - 92} cy={16} r={6} fill="none" stroke={NavyText} strokeWidth={1.5} strokeDasharray="3 2" />
+          <text x={W - 82} y={16} fill={NavyText} fontSize={12} dominantBaseline="middle">
+            {Lab.margin}
+          </text>
         </g>
 
         {/* 한 Signal Element 가 나르는 bit 수 */}

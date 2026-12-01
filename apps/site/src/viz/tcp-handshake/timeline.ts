@@ -7,6 +7,17 @@ export interface Seg {
   from: Side
   label: string
   kind: SegKind
+  // 원본 그림의 번호 (없으면 화살표 아래 줄을 그리지 않는다)
+  seq?: number
+  ack?: number
+}
+
+// 화살표 아래 작은 줄 : `seq 8000 · ack 8001`
+export function segSub(s: Seg): string {
+  const Parts: string[] = []
+  if (s.seq !== undefined) Parts.push(`seq ${s.seq}`)
+  if (s.ack !== undefined) Parts.push(`ack ${s.ack}`)
+  return Parts.join(' · ')
 }
 
 export interface Scene {

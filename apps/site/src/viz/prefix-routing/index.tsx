@@ -74,7 +74,7 @@ export default function PrefixRouting({ values }: VizProps) {
               <text x={Pad + 86} y={y + (RowH - 4) / 2 + 1} fontSize={13} fontFamily={Mono} dominantBaseline="middle" style={{ fill: On ? Fg : Dim, transition: T }}>
                 {formatPrefix(r.p)}
               </text>
-              <text x={Pad + 206} y={y + (RowH - 4) / 2 + 1} fontSize={11} fontFamily={Mono} dominantBaseline="middle" style={{ fill: On ? NavyText : Dim, transition: T }}>
+              <text x={Pad + 206} y={y + (RowH - 4) / 2 + 1} fontSize={12} fontFamily={Mono} dominantBaseline="middle" style={{ fill: On ? NavyText : Dim, transition: T }}>
                 {formatIp(R.first)} ~ {formatIp(R.last)}
               </text>
             </g>

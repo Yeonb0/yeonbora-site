@@ -75,10 +75,24 @@ export default function CsmaCdMinFrame({ values }: VizProps) {
     }
   }
 
-  // 왼쪽 시간 눈금 : 겹치면 하나로 합친다
-  const Ticks: { t: number; text: string; color: string }[] = [{ t: Tp, text: `Tp ${fmt(Tp)}`, color: Dim }]
-  if (Math.abs(y(TFr) - y(2 * Tp)) < 15) Ticks.push({ t: 2 * Tp, text: `T = 2Tp = ${fmt(TFr)}`, color: NavyText })
-  else Ticks.push({ t: 2 * Tp, text: `2Tp ${fmt(2 * Tp)}`, color: NavyText }, { t: TFr, text: `T ${fmt(TFr)}`, color: Fg })
+  // 왼쪽 시간 눈금 : 값이 같으면 이름을 합치고 (T=2Tp), 가까우면 글자를 위아래로 어긋나게 둔다
+  const Raw = [
+    { t: Tp, name: 'Tp', color: Dim },
+    { t: 2 * Tp, name: '2Tp', color: NavyText },
+    { t: TFr, name: 'T', color: Fg },
+  ].sort((p, q) => p.t - q.t)
+  const Merged: { t: number; name: string; color: string }[] = []
+  for (const r of Raw) {
+    const Last = Merged[Merged.length - 1]
+    if (Last && Math.abs(Last.t - r.t) < 1e-9) Merged[Merged.length - 1] = { t: Last.t, name: `${r.name}=${Last.name}`, color: r.color === Fg ? Fg : Last.color }
+    else Merged.push(r)
+  }
+  let PrevY = -Infinity
+  const Ticks = Merged.map((m) => {
+    const Ly = Math.max(y(m.t) - 4, PrevY + 14)
+    PrevY = Ly
+    return { ...m, ly: Ly, text: `${m.name} ${fmt(m.t)} μs` }
+  })
 
   const Wave = k >= 2 ? (k === 2 ? easeOut(Prog) : 1) : 0
   const Verdict = k >= 3
@@ -94,7 +108,7 @@ export default function CsmaCdMinFrame({ values }: VizProps) {
         <text x={XB} y={Pad + 8} fill={Fg} fontSize={13} fontWeight={700} textAnchor="middle">
           {Lab.b}
         </text>
-        <text x={Pad} y={Top - 8} fill={Dim} fontSize={11}>
+        <text x={Pad} y={Top - 8} fill={Dim} fontSize={12}>
           시간 ↓
         </text>
         <line x1={XA} x2={XA} y1={Top - 18} y2={Bottom} stroke={Line} strokeWidth={1} strokeDasharray="3 3" />
@@ -102,10 +116,10 @@ export default function CsmaCdMinFrame({ values }: VizProps) {
 
         {/* 시간 눈금 */}
         {Ticks.map((t) => (
-          <g key={t.text}>
+          <g key={t.name}>
             <line x1={Pad + 4} x2={XB + 20} y1={y(t.t)} y2={y(t.t)} stroke={Line} strokeWidth={1} strokeDasharray="2 4" />
-            <text x={Pad} y={y(t.t) - 4} fill={t.color} fontSize={11} fontFamily={Mono}>
-              {t.text} μs
+            <text x={Pad} y={t.ly} fill={t.color} fontSize={12} fontFamily={Mono}>
+              {t.text}
             </text>
           </g>
         ))}
@@ -135,12 +149,12 @@ export default function CsmaCdMinFrame({ values }: VizProps) {
           <g key={`v${G.detect}`} className={FadeInClass}>
             <circle cx={XA} cy={y(2 * Tp)} r={8} fill="none" stroke={Point} strokeWidth={2.5} />
             {!G.detect && (
-              <text x={XA - 14} y={y(2 * Tp) + 4} fill={Point} fontSize={12} fontWeight={700} textAnchor="end">
+              <text x={XA + 14} y={y(2 * Tp) + 4} fill={Point} fontSize={13} fontWeight={700}>
                 ×
               </text>
             )}
             {G.detect && (
-              <text x={XA - 14} y={y(2 * Tp) + 4} fill={Point} fontSize={12} fontWeight={700} textAnchor="end">
+              <text x={XA + 14} y={y(2 * Tp) + 4} fill={Point} fontSize={13} fontWeight={700}>
                 ○
               </text>
             )}

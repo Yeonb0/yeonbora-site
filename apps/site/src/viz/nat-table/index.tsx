@@ -12,7 +12,7 @@ const StepMs = 1300
 const HoldMs = 2400
 const W = 520
 const Mono = 'ui-monospace, monospace'
-const NodeW = 124
+const NodeW = 142
 const NodeH = 70
 const ChipW = 196
 const ChipH = 44
@@ -99,7 +99,7 @@ export default function NatTable({ values }: VizProps) {
                 {n.name}
               </text>
               {n.lines.map((s, i) => (
-                <text key={s} x={Cx[n.at]} y={NodeY + 42 + i * 18} fill={Dim} fontSize={13} fontFamily={Mono} textAnchor="middle">
+                <text key={s} x={Cx[n.at]} y={NodeY + 42 + i * 18} fill={Dim} fontSize={14} fontFamily={Mono} textAnchor="middle">
                   {s}
                 </text>
               ))}
@@ -111,11 +111,11 @@ export default function NatTable({ values }: VizProps) {
         <g style={{ transform: `translate(${Cx[F.at] - ChipW / 2}px, ${ChipY}px)`, transition: T }}>
           <rect x={0} y={0} width={ChipW} height={ChipH} rx={8} strokeWidth={1.5} style={{ fill: Deep, stroke: Primary }} />
           <g key={`${fmt(F.header.src)}>${fmt(F.header.dst)}`} className={FadeInClass}>
-            <text x={10} y={18} fontSize={13} fontFamily={Mono} dominantBaseline="middle">
+            <text x={10} y={18} fontSize={14} fontFamily={Mono} dominantBaseline="middle">
               <tspan fill={Dim}>src </tspan>
               <tspan fill={F.hl === 'src' ? Point : Fg}>{fmt(F.header.src)}</tspan>
             </text>
-            <text x={10} y={35} fontSize={13} fontFamily={Mono} dominantBaseline="middle">
+            <text x={10} y={35} fontSize={14} fontFamily={Mono} dominantBaseline="middle">
               <tspan fill={Dim}>dst </tspan>
               <tspan fill={F.hl === 'dst' ? Point : Fg}>{fmt(F.header.dst)}</tspan>
             </text>
@@ -123,30 +123,31 @@ export default function NatTable({ values }: VizProps) {
         </g>
 
         {/* NAT table */}
-        <text x={TableX} y={TableY - 8} fill={Dim} fontSize={13}>
+        <text x={TableX} y={TableY - 8} fill={Dim} fontSize={14}>
           {L.table ?? 'NAT table'}
         </text>
         <rect x={TableX} y={TableY} width={TableW} height={TableH} rx={6} fill="none" stroke={Line} strokeWidth={1.5} />
-        <line x1={TableX + TableW / 2} y1={TableY} x2={TableX + TableW / 2} y2={TableY + TableH} stroke={Line} />
+        {/* 비어 있으면 세로선은 머리줄까지만 : '비어 있음' 글자를 가르지 않게 */}
+        <line x1={TableX + TableW / 2} y1={TableY} x2={TableX + TableW / 2} y2={Entry ? TableY + TableH : TableY + 24} stroke={Line} />
         <line x1={TableX} y1={TableY + 24} x2={TableX + TableW} y2={TableY + 24} stroke={Line} />
-        <text x={TableX + TableW / 4} y={TableY + 13} fill={Dim} fontSize={13} textAnchor="middle" dominantBaseline="middle">
+        <text x={TableX + TableW / 4} y={TableY + 13} fill={Dim} fontSize={14} textAnchor="middle" dominantBaseline="middle">
           LAN
         </text>
-        <text x={TableX + (TableW * 3) / 4} y={TableY + 13} fill={Dim} fontSize={13} textAnchor="middle" dominantBaseline="middle">
+        <text x={TableX + (TableW * 3) / 4} y={TableY + 13} fill={Dim} fontSize={14} textAnchor="middle" dominantBaseline="middle">
           WAN
         </text>
         {Entry ? (
           <g key="row" className={FadeInClass}>
             <rect x={TableX + 1} y={TableY + 25} width={TableW - 2} height={RowH - 2} rx={4} style={{ fill: F.row ? Deep : 'transparent', stroke: F.row ? Point : 'transparent', transition: T }} strokeWidth={1.5} />
-            <text x={TableX + TableW / 4} y={TableY + 24 + RowH / 2} fill={Fg} fontSize={13} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle">
+            <text x={TableX + TableW / 4} y={TableY + 24 + RowH / 2} fill={Fg} fontSize={14} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle">
               {fmt(Entry.lan)}
             </text>
-            <text x={TableX + (TableW * 3) / 4} y={TableY + 24 + RowH / 2} fill={Fg} fontSize={13} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle">
+            <text x={TableX + (TableW * 3) / 4} y={TableY + 24 + RowH / 2} fill={Fg} fontSize={14} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle">
               {fmt(Entry.wan)}
             </text>
           </g>
         ) : (
-          <text x={TableX + TableW / 2} y={TableY + 24 + RowH / 2} fill={Dim} fontSize={13} textAnchor="middle" dominantBaseline="middle">
+          <text x={TableX + TableW / 2} y={TableY + 24 + RowH / 2} fill={Dim} fontSize={14} textAnchor="middle" dominantBaseline="middle">
             {L.empty ?? '비어 있음'}
           </text>
         )}

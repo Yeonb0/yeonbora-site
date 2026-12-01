@@ -21,7 +21,8 @@ const Table: Record<string, string> = {
 }
 
 // 표의 순서대로 4 bit 16개
-export const Nibbles: string[] = Object.keys(Table)
+// 0000 부터 1111 까지 순서대로 (Object.keys 는 정수 모양 키를 먼저 돌려줘서 쓰지 않는다)
+export const Nibbles: string[] = Array.from({ length: 16 }, (_, i) => i.toString(2).padStart(4, '0'))
 
 export function encode4b5b(nibble: string): string {
   const Code = Table[nibble]

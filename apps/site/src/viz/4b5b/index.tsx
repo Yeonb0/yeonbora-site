@@ -93,7 +93,7 @@ export default function FourBFiveB({ values }: VizProps) {
     return (
       <g>
         <path d={`M${x1} ${BracketY - 3}V${BracketY}H${x2}V${BracketY - 3}`} fill="none" stroke={Navy} strokeWidth={1.5} />
-        <text x={(x1 + x2) / 2} y={BracketY + 14} fill={NavyText} fontSize={11} textAnchor="middle" dominantBaseline="middle">
+        <text x={(x1 + x2) / 2} y={BracketY + 14} fill={NavyText} fontSize={12} textAnchor="middle" dominantBaseline="middle">
           {label}
         </text>
       </g>

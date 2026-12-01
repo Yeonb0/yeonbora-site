@@ -15,8 +15,8 @@ const GraphH = 222
 const NodeR = 17
 const RowH = 22
 const ColStep = 34
-const ColSpt = 92
-const ColCell = 78
+const ColSpt = 70
+const ColCell = 82
 
 // 지금 SPT 에 넣은 선은 주 색 굵게, 이번에 갱신한 선은 남색, 다음에 고를 node 는 포인트 노랑
 const { bg: Bg, fg: Fg, dim: Dim, line: Line, primary: Primary, primaryDeep: Deep, point: Point, onPoint: OnPoint, navyText: NavyText } = Role
@@ -116,12 +116,12 @@ export default function DijkstraLinkState({ values }: VizProps) {
         {/* D · P 표 : 줄마다 한 단계 */}
         <g transform={`translate(0, ${TabY})`}>
           {[[0, Lab.step, ColStep], [ColStep, Lab.spt, ColSpt]].map(([x, t, w]) => (
-            <text key={String(t)} x={X0 + Number(x) + Number(w) / 2} y={RowH / 2 + 1} fill={Dim} fontSize={13} textAnchor="middle" dominantBaseline="middle">
+            <text key={String(t)} x={X0 + Number(x) + Number(w) / 2} y={RowH / 2 + 1} fill={Dim} fontSize={14} textAnchor="middle" dominantBaseline="middle">
               {t}
             </text>
           ))}
           {Targets.map((n, i) => (
-            <text key={n} x={ColX(i) + ColCell / 2} y={RowH / 2 + 1} fill={Dim} fontSize={13} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle">
+            <text key={n} x={ColX(i) + ColCell / 2} y={RowH / 2 + 1} fill={Dim} fontSize={14} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle">
               {`D(${n.toLowerCase()}),P(${n.toLowerCase()})`}
             </text>
           ))}
@@ -132,10 +132,10 @@ export default function DijkstraLinkState({ values }: VizProps) {
             const RowFinal = R.Pick === null
             return (
               <g key={s} className={Cur ? FadeInClass : undefined}>
-                <text x={X0 + ColStep / 2} y={y + RowH / 2 + 1} fill={Cur ? Fg : Dim} fontSize={13} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle">
+                <text x={X0 + ColStep / 2} y={y + RowH / 2 + 1} fill={Cur ? Fg : Dim} fontSize={14} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle">
                   {s}
                 </text>
-                <text x={X0 + ColStep + ColSpt / 2} y={y + RowH / 2 + 1} fontSize={13} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle" style={{ fill: Cur ? Fg : Dim, transition: T }}>
+                <text x={X0 + ColStep + ColSpt / 2} y={y + RowH / 2 + 1} fontSize={14} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle" style={{ fill: Cur ? Fg : Dim, transition: T }}>
                   {R.Spt.join('')}
                 </text>
                 {Targets.map((n, i) => {
@@ -150,7 +150,7 @@ export default function DijkstraLinkState({ values }: VizProps) {
                       <text
                         x={ColX(i) + ColCell / 2}
                         y={y + RowH / 2 + 1}
-                        fontSize={13}
+                        fontSize={14}
                         fontFamily={Mono}
                         fontWeight={IsPick ? 700 : 400}
                         textAnchor="middle"
@@ -170,7 +170,7 @@ export default function DijkstraLinkState({ values }: VizProps) {
         <text key={`l1${k}`} className={FadeInClass} x={W / 2} y={TabY + TabH + 18} fill={Final ? NavyText : Fg} fontSize={14} textAnchor="middle" dominantBaseline="middle">
           {Line1}
         </text>
-        <text x={W / 2} y={TabY + TabH + 40} fill={Dim} fontSize={13} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle">
+        <text x={W / 2} y={TabY + TabH + 40} fill={Dim} fontSize={14} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle">
           {Line2}
         </text>
       </svg>

@@ -6,7 +6,7 @@ import { StepControls } from '../StepControls'
 import { useSteps } from '../steps'
 import type { VizProps } from '../types'
 import { useReducedMotion } from '../useReducedMotion'
-import { buildHandshake, HandshakeDefaults, type HandshakeLabels } from './handshake'
+import { buildHandshake, HandshakeDefaults, type HandshakeLabels, type HandshakeSeq } from './handshake'
 import { TimelineScene } from './Timeline'
 
 const StepMs = 1100
@@ -24,7 +24,8 @@ export default function TcpHandshake({ values }: VizProps) {
   const Size = Number(values.size) || 480
   const Loop = values.loop === true
   const Reduced = useReducedMotion()
-  const Data = useMemo(() => buildHandshake(readLabels(values.labels)), [values.labels])
+  const Seq: HandshakeSeq = { client: Math.round(Number(values.clientSeq) || 8000), server: Math.round(Number(values.serverSeq) || 15000) }
+  const Data = useMemo(() => buildHandshake(readLabels(values.labels), Seq), [values.labels, Seq.client, Seq.server])
 
   const Steps = useSteps(Data.Scenes.length, { stepMs: StepMs, holdMs: HoldMs, speed: Speed, loop: Loop, reduced: Reduced })
   const LastIdx = Data.Scenes.length - 1

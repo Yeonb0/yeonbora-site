@@ -102,7 +102,7 @@ export default function BgpPolicy({ values }: VizProps) {
         <style>{fadeInCss(Ms)}</style>
 
         {Tiers.map((t, i) => (
-          <text key={i} x={8} y={TierY[i]} fill={Dim} fontSize={13} dominantBaseline="middle">
+          <text key={i} x={8} y={TierY[i]} fill={Dim} fontSize={14} dominantBaseline="middle">
             {Lab.tier} {i + 1}
           </text>
         ))}
@@ -146,7 +146,7 @@ export default function BgpPolicy({ values }: VizProps) {
           const Txt = String(LearnedText[B.learned])
           const Pos = Tier === 0 ? { x, y: y - NodeR - 11, a: 'middle' } : Tier === 1 ? { x: x + 11, y: y + NodeR + 12, a: 'start' } : { x, y: y + NodeR + 12, a: 'middle' }
           return (
-            <text key={`${n}-${B.learned}`} className={FadeInClass} x={Pos.x} y={Pos.y} fill={F.Changed.includes(n) ? NavyText : Dim} fontSize={13} fontFamily={Mono} textAnchor={Pos.a as 'start' | 'middle'} dominantBaseline="middle" stroke={Bg} strokeWidth={5} strokeLinejoin="round" paintOrder="stroke">
+            <text key={`${n}-${B.learned}`} className={FadeInClass} x={Pos.x} y={Pos.y} fill={F.Changed.includes(n) ? NavyText : Dim} fontSize={14} fontFamily={Mono} textAnchor={Pos.a as 'start' | 'middle'} dominantBaseline="middle" stroke={Bg} strokeWidth={5} strokeLinejoin="round" paintOrder="stroke">
               {Txt}
             </text>
           )
@@ -164,7 +164,7 @@ export default function BgpPolicy({ values }: VizProps) {
             <g key={kind}>
               <line x1={x} y1={LegendY} x2={x + 28} y2={LegendY} stroke={S.color} strokeWidth={3} strokeDasharray={S.dash} />
               <polygon points={arrowHead(x, LegendY, x + 30, LegendY)} fill={S.color} />
-              <text x={x + 38} y={LegendY + 1} fill={Dim} fontSize={13} dominantBaseline="middle">
+              <text x={x + 38} y={LegendY + 1} fill={Dim} fontSize={14} dominantBaseline="middle">
                 {t}
               </text>
             </g>
@@ -174,10 +174,10 @@ export default function BgpPolicy({ values }: VizProps) {
         <text key={`l1${k}`} className={FadeInClass} x={W / 2} y={LegendY + 28} fill={Fg} fontSize={14} textAnchor="middle" dominantBaseline="middle">
           {Line1}
         </text>
-        <text key={`l2${k}`} className={FadeInClass} x={W / 2} y={LegendY + 50} fill={Point} fontSize={13} textAnchor="middle" dominantBaseline="middle">
+        <text key={`l2${k}`} className={FadeInClass} x={W / 2} y={LegendY + 50} fill={Point} fontSize={14} textAnchor="middle" dominantBaseline="middle">
           {Line2}
         </text>
-        <text x={W / 2} y={LegendY + 72} fill={Dim} fontSize={13} textAnchor="middle" dominantBaseline="middle">
+        <text x={W / 2} y={LegendY + 72} fill={Dim} fontSize={14} textAnchor="middle" dominantBaseline="middle">
           {Lab.priority}
         </text>
       </svg>

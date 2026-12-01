@@ -87,7 +87,7 @@ export default function Fragmentation({ values }: VizProps) {
             <g key={j}>
               <rect x={xOf(f.start) + 0.5} y={BarY + 0.5} width={Math.max(W1 - 1, 1)} height={BarH - 1} rx={3} strokeWidth={Latest ? 2 : 1} style={{ fill: Fill, stroke: Latest ? Point : Done ? Primary : Line, transition: T }} />
               {Done && !Assembled && W1 >= 16 && (
-                <text x={xOf(f.start) + W1 / 2} y={BarY + BarH / 2 + 1} fontSize={11} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle" style={{ fill: Latest ? OnPoint : Fg, transition: T }}>
+                <text x={xOf(f.start) + W1 / 2} y={BarY + BarH / 2 + 1} fontSize={12} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle" style={{ fill: Latest ? OnPoint : Fg, transition: T }}>
                   {j + 1}
                 </text>
               )}
@@ -95,15 +95,15 @@ export default function Fragmentation({ values }: VizProps) {
           )
         })}
         {/* 눈금 : 처음 · 끝 byte */}
-        <text x={Pad} y={BarY + BarH + 13} fill={Dim} fontSize={11} fontFamily={Mono}>
+        <text x={Pad} y={BarY + BarH + 13} fill={Dim} fontSize={12} fontFamily={Mono}>
           0
         </text>
-        <text x={Pad + BarW} y={BarY + BarH + 13} fill={Dim} fontSize={11} fontFamily={Mono} textAnchor="end">
+        <text x={Pad + BarW} y={BarY + BarH + 13} fill={Dim} fontSize={12} fontFamily={Mono} textAnchor="end">
           {Payload - 1}
         </text>
 
         {/* 조각 표 */}
-        <g fill={Dim} fontSize={11}>
+        <g fill={Dim} fontSize={12}>
           <text x={Col.idx} y={HeadY}>
             #
           </text>

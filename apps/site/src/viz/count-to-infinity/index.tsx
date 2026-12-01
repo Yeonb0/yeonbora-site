@@ -160,7 +160,7 @@ export default function CountToInfinity({ values }: VizProps) {
             <line x1={Arrow.x1} y1={Arrow.y1} x2={Arrow.x2} y2={Arrow.y2} stroke={NavyText} strokeWidth={2.5} strokeDasharray={F.advertA === undefined ? '4 4' : undefined} />
             <polygon points={arrowHead(Arrow.x1, Arrow.y1, Arrow.x2, Arrow.y2)} fill={NavyText} />
             {AdvText && (
-              <text x={(Arrow.x1 + Arrow.x2) / 2 + (F.from === 'B' ? 12 : 8)} y={(Arrow.y1 + Arrow.y2) / 2 + (F.from === 'B' ? -14 : 24)} fill={NavyText} fontSize={14} fontFamily={Mono} textAnchor="start">
+              <text x={(Arrow.x1 + Arrow.x2) / 2 + 8} y={(Arrow.y1 + Arrow.y2) / 2 + 24} fill={NavyText} fontSize={14} fontFamily={Mono} textAnchor="start">
                 {AdvText}
               </text>
             )}
@@ -174,12 +174,12 @@ export default function CountToInfinity({ values }: VizProps) {
           return (
             <g key={n} transform={`translate(${x0}, ${TabY})`}>
               <rect x={0} y={0} width={TabW} height={TabH} rx={5} fill="none" stroke={Line} strokeWidth={1} />
-              <text x={TabW / 2} y={TitleH / 2 + 1} fontSize={13} textAnchor="middle" dominantBaseline="middle" style={{ fill: F.Changed.some((c) => c.node === n) ? NavyText : Fg, transition: T }}>
+              <text x={TabW / 2} y={TitleH / 2 + 1} fontSize={14} textAnchor="middle" dominantBaseline="middle" style={{ fill: F.Changed.some((c) => c.node === n) ? NavyText : Fg, transition: T }}>
                 {n}
                 {Lab.table}
               </text>
               {[Lab.dest, Lab.cost, Lab.next].map((t, c) => (
-                <text key={c} x={ColX[c] + ColW[c] / 2} y={TitleH + RowH / 2 + 1} fill={Dim} fontSize={13} textAnchor="middle" dominantBaseline="middle">
+                <text key={c} x={ColX[c] + ColW[c] / 2} y={TitleH + RowH / 2 + 1} fill={Dim} fontSize={14} textAnchor="middle" dominantBaseline="middle">
                   {t}
                 </text>
               ))}
@@ -197,7 +197,7 @@ export default function CountToInfinity({ values }: VizProps) {
                         className={On && c > 0 ? FadeInClass : undefined}
                         x={ColX[c] + ColW[c] / 2}
                         y={y + RowH / 2 + 1}
-                        fontSize={13}
+                        fontSize={14}
                         fontFamily={Mono}
                         textAnchor="middle"
                         dominantBaseline="middle"
@@ -214,22 +214,22 @@ export default function CountToInfinity({ values }: VizProps) {
         })}
 
         {/* 아래 그래프 : cost 가 번갈아 오르는 모양 */}
-        <text x={Cx0} y={ChartY + 8} fill={NavyText} fontSize={13}>
+        <text x={Cx0} y={ChartY + 8} fill={NavyText} fontSize={14}>
           {Lab.chartB}
         </text>
-        <text x={Cx0 + 110} y={ChartY + 8} fill={Primary} fontSize={13}>
+        <text x={Cx0 + 110} y={ChartY + 8} fill={Primary} fontSize={14}>
           {Lab.chartC}
         </text>
         <line x1={Cx0} y1={Cy1} x2={Cx1} y2={Cy1} stroke={Line} strokeWidth={1} />
         <line x1={Cx0} y1={Cy0} x2={Cx1} y2={Cy0} stroke={Line} strokeWidth={1} strokeDasharray="3 4" />
-        <text x={Cx0 - 6} y={Cy0 + 1} fill={Dim} fontSize={13} textAnchor="end" dominantBaseline="middle">
+        <text x={Cx0 - 6} y={Cy0 + 1} fill={Dim} fontSize={14} textAnchor="end" dominantBaseline="middle">
           ∞
         </text>
         <line x1={Cx0} y1={cy(LinkAC)} x2={Cx1} y2={cy(LinkAC)} stroke={Dim} strokeWidth={1} strokeDasharray="6 4" />
-        <text x={Cx0 - 6} y={cy(LinkAC)} fill={Dim} fontSize={13} textAnchor="end" dominantBaseline="middle">
+        <text x={Cx0 - 6} y={cy(LinkAC)} fill={Dim} fontSize={14} textAnchor="end" dominantBaseline="middle">
           {LinkAC}
         </text>
-        <text x={Cx1} y={cy(LinkAC) - 6} fill={Dim} fontSize={13} textAnchor="end">
+        <text x={Cx1} y={cy(LinkAC) - 6} fill={Dim} fontSize={14} textAnchor="end">
           {Lab.direct}
         </text>
         <path d={line(series('B'))} fill="none" stroke={NavyText} strokeWidth={2} strokeLinejoin="round" />

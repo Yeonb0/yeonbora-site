@@ -48,7 +48,8 @@
       "guard": "guard interval",
       "pilot": "pilot",
       "data": "data",
-      "unit": "개"
+      "unit": "개",
+      "partial": "일부만 그림"
     },
     "label": "라벨 문구"
   }

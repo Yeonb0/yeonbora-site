@@ -109,7 +109,7 @@ export default function SeqNumberCases({ values }: VizProps) {
           e.timeoutY !== undefined && j <= k ? (
             <g key={`to${j}`} className={j === k ? FadeInClass : undefined}>
               <line x1={Xs - 10} y1={y(e.timeoutY)} x2={Xs} y2={y(e.timeoutY)} stroke={NavyText} strokeWidth={2.5} />
-              <text x={Xs - 14} y={y(e.timeoutY)} fill={NavyText} fontSize={12} textAnchor="end" dominantBaseline="middle">
+              <text x={Xs - 14} y={y(e.timeoutY)} fill={NavyText} fontSize={13} textAnchor="end" dominantBaseline="middle">
                 timeout
               </text>
             </g>
@@ -129,8 +129,9 @@ export default function SeqNumberCases({ values }: VizProps) {
           const Bx = XA + (XB - XA) * Reach
           const By = y(M.y0) + (y(M.y1) - y(M.y0)) * Reach
           const Color = M.lost ? Point : M.dir === 'fwd' ? Primary : NavyText
-          const Mx = (XA + XB) / 2
-          const My = (y(M.y0) + y(M.y1)) / 2
+          // 라벨은 보낸 쪽에서 선 위 30% 지점에 둔다 (frame 은 왼쪽, ACK 는 오른쪽이라 서로 겹치지 않는다)
+          const Mx = XA + (XB - XA) * 0.3
+          const My = y(M.y0) + (y(M.y1) - y(M.y0)) * 0.3
           return (
             <g key={`m${j}`}>
               <line x1={Ax} y1={Ay} x2={Bx} y2={By} stroke={Color} strokeWidth={2.5} strokeLinecap="round" />

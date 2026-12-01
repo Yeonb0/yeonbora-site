@@ -14,11 +14,11 @@ const HoldMs = 2600
 // guard interval 은 포인트 노랑, pilot 은 포인트 남색, data 는 주 색
 const { bg: Bg, fg: Fg, dim: Dim, line: Line, primary: Primary, primaryDeep: Deep, point: Point, navyPoint: Navy, navyText: NavyText } = Role
 
-type Labels = { freq: string; time: string; guard: string; pilot: string; data: string; unit: string }
+type Labels = { freq: string; time: string; guard: string; pilot: string; data: string; unit: string; partial: string }
 
 const readLabels = (v: unknown): Labels => {
   const L = (typeof v === 'object' && v ? v : {}) as Partial<Labels>
-  return { freq: L.freq ?? '', time: L.time ?? '', guard: L.guard ?? '', pilot: L.pilot ?? '', data: L.data ?? '', unit: L.unit ?? '' }
+  return { freq: L.freq ?? '', time: L.time ?? '', guard: L.guard ?? '', pilot: L.pilot ?? '', data: L.data ?? '', unit: L.unit ?? '', partial: L.partial ?? '' }
 }
 
 const num = (n: number) => n.toLocaleString('en-US')
@@ -29,6 +29,8 @@ const GridW = 380
 const Top = 44
 const GridH = 170
 const Symbols = 4
+// 줄 하나가 1.5px 로 뭉치지 않게 격자는 이 줄 수만 그린다 (pilot 줄 수도 같은 비율로 줄인다)
+const ShownRows = 28
 // 아래 식 줄 (Bottom + 98) 이 잘리지 않게 여유를 둔다
 const H = Top + GridH + 98 + 22
 
@@ -43,7 +45,8 @@ export default function Ofdm({ values }: VizProps) {
   const Reduced = useReducedMotion()
 
   const P = useMemo(() => ofdmParams({ bandwidth: Bw, gi: Gi, streams: Streams }), [Bw, Gi, Streams])
-  const Pilots = useMemo(() => new Set(pilotRows(P.subcarriers, P.pilot)), [P.subcarriers, P.pilot])
+  const Rows = Math.min(P.subcarriers, ShownRows)
+  const Pilots = useMemo(() => new Set(pilotRows(Rows, Math.max(1, Math.round((P.pilot * Rows) / P.subcarriers)))), [Rows, P.subcarriers, P.pilot])
 
   // 장면 : 주파수 분할 · 시간 분할 · guard interval · pilot 과 data · data rate (· spatial multiplexing)
   const Count = Streams > 1 ? 6 : 5
@@ -55,8 +58,8 @@ export default function Ofdm({ values }: VizProps) {
 
   const SymW = GridW / Symbols
   const GiW = (SymW * P.giUs) / (P.symbolUs + P.giUs)
-  const RowH = GridH / P.subcarriers
-  const Gap = RowH >= 3 ? 0.6 : 0.35
+  const RowH = GridH / Rows
+  const Gap = 1.6
   const Bottom = Top + GridH
 
   const Desc = [
@@ -78,14 +81,14 @@ export default function Ofdm({ values }: VizProps) {
 
         {/* 격자 : subcarrier 줄마다 symbol 4칸 */}
         <g className={FadeInClass}>
-          {Array.from({ length: P.subcarriers }, (_, r) => {
+          {Array.from({ length: Rows }, (_, r) => {
             const y = Top + r * RowH
             return (
               <g key={r}>
                 {Array.from({ length: Symbols }, (_, s) => (
                   <g key={s}>
                     <rect x={X0 + s * SymW} y={y} width={SymW} height={RowH - Gap} style={{ fill: rowFill(r), transition: T }} />
-                    <rect x={X0 + s * SymW} y={y} width={GiW} height={RowH - Gap} style={{ fill: k >= 2 ? Point : rowFill(r), transition: T }} />
+                    {k >= 2 && <rect x={X0 + s * SymW} y={y} width={GiW} height={RowH - Gap} fill={Point} className={FadeInClass} />}
                   </g>
                 ))}
               </g>
@@ -111,7 +114,7 @@ export default function Ofdm({ values }: VizProps) {
         <g className={FadeInClass}>
           <line x1={X0 - 8} x2={X0 - 8} y1={Top} y2={Bottom} stroke={Dim} strokeWidth={1.5} />
           <text transform={`translate(${X0 - 16}, ${Top + GridH / 2}) rotate(-90)`} fill={Dim} fontSize={12} textAnchor="middle">
-            {Lab.freq} ↓ subcarrier {P.subcarriers}
+            {Lab.freq} ↓ subcarrier {P.subcarriers} ({Lab.partial})
           </text>
         </g>
 

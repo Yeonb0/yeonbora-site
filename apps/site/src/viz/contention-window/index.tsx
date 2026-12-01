@@ -10,7 +10,7 @@ import { schedule, type Round } from './schedule'
 
 const W = 440
 const Pad = 16
-const X0 = 62
+const X0 = 80
 const RowH = 38
 const BarH = 30
 const ChanH = 24
@@ -34,7 +34,10 @@ function captionOf(R: Round, p: number, ifsUs: number, Lab: Labels): string {
   const Who = R.winners.map((i) => Names[i]).join(' · ')
   if (p === 0) return `idle 이 되면 IFS ${ifsUs} μs 를 기다림`
   if (p === 1) return R.collision ? `idle 에서만 줄어듦 → ${Who} 가 함께 0` : `idle 에서만 줄어듦 → ${Who} 가 먼저 0`
-  return R.collision ? `${Who} 가 같이 ${Lab.send} → 충돌 · 나머지는 멈춤` : `${Who} ${Lab.send} 시작 → busy : 나머지는 초기화 없이 멈춤`
+  // 아직 안 보낸 station 이 남아 있을 때만 멈춤을 말한다
+  const Rest = R.after.some((a, i) => a !== null && !R.winners.includes(i))
+  if (R.collision) return Rest ? `${Who} 가 같이 ${Lab.send} → 충돌 · 나머지는 멈춤` : `${Who} 가 같이 ${Lab.send} → 충돌`
+  return Rest ? `${Who} ${Lab.send} 시작 → busy : 나머지는 초기화 없이 멈춤` : `${Who} ${Lab.send} 시작`
 }
 
 export default function ContentionWindow({ values }: VizProps) {
@@ -91,7 +94,7 @@ export default function ContentionWindow({ values }: VizProps) {
     })
   })
   const TickLabels: number[] = []
-  for (const t of Bounds) if (TickLabels.every((u) => Math.abs(x(u) - x(t)) >= 21)) TickLabels.push(t)
+  for (const t of Bounds) if (TickLabels.every((u) => Math.abs(x(u) - x(t)) >= 30)) TickLabels.push(t)
 
   return (
     <div style={{ width: `min(${Size}px, 100%)`, margin: '0 auto', background: Bg, borderRadius: 8, paddingBottom: 6 }}>
@@ -127,7 +130,7 @@ export default function ContentionWindow({ values }: VizProps) {
               <text x={Pad} y={Y + 11} fill={Fg} fontSize={14} fontWeight={700} fontFamily="ui-monospace, monospace">
                 {n}
               </text>
-              <text x={Pad} y={Y + 26} fill={Done ? NavyText : Dim} fontSize={11} style={{ transition: T }}>
+              <text x={Pad} y={Y + 26} fill={Done ? NavyText : Dim} fontSize={12} style={{ transition: T }}>
                 {Label}
               </text>
               <line x1={X0} x2={W - Pad} y1={Y + BarH + 3} y2={Y + BarH + 3} stroke={Line} strokeWidth={1} strokeDasharray="1 3" />
@@ -145,7 +148,7 @@ export default function ContentionWindow({ values }: VizProps) {
               {Pi !== null && (
                 <g>
                   <rect x={x(R.ifs[0])} y={RowY(0) - 3} width={(R.ifs[1] - R.ifs[0]) * S} height={RowY(Names.length - 1) + BarH + 6 - RowY(0)} rx={3} fill={Navy} opacity={0.6} style={{ ...grow(Pi), transition: 'none' }} />
-                  <text className={FadeInClass} x={x(R.ifs[0]) + ((R.ifs[1] - R.ifs[0]) * S) / 2} y={RowY(1) + BarH / 2} fill={NavyText} fontSize={11} textAnchor="middle" dominantBaseline="middle">
+                  <text className={FadeInClass} x={x(R.ifs[0]) + ((R.ifs[1] - R.ifs[0]) * S) / 2} y={RowY(1) + BarH / 2} fill={NavyText} fontSize={12} textAnchor="middle" dominantBaseline="middle">
                     IFS
                   </text>
                 </g>
@@ -197,12 +200,12 @@ export default function ContentionWindow({ values }: VizProps) {
         {TickLabels.map((t) => (
           <g key={t} className={FadeInClass}>
             <line x1={x(t)} x2={x(t)} y1={AxisY} y2={AxisY + 5} stroke={Dim} strokeWidth={1} />
-            <text x={x(t)} y={AxisY + 17} fill={Dim} fontSize={11} textAnchor="middle" fontFamily="ui-monospace, monospace">
+            <text x={x(t)} y={AxisY + 17} fill={Dim} fontSize={12} textAnchor="middle" fontFamily="ui-monospace, monospace">
               {t}
             </text>
           </g>
         ))}
-        <text x={W - Pad} y={AxisY + 30} fill={Dim} fontSize={11} textAnchor="end">
+        <text x={W - Pad} y={AxisY + 30} fill={Dim} fontSize={12} textAnchor="end">
           μs
         </text>
 

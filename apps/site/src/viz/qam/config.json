@@ -31,7 +31,8 @@
     "value": {
       "bits": "전송 bit",
       "count": "n = {n} → log₂ {n} = {b} bit / Signal Element",
-      "tradeoff": "점 수 ↑ → 속도 ↑ · 간격 ↓ → noise 취약"
+      "tradeoff": "점 수 ↑ → 속도 ↑ · 간격 ↓ → noise 취약",
+      "margin": "noise 여유"
     },
     "label": "화면 글자 ({n} {b} 는 값으로 바뀜)"
   }

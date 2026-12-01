@@ -12,11 +12,11 @@ const StepMs = 1100
 const HoldMs = 2400
 const W = 520
 const GraphH = 196
-const TabW = 96
-const TabGap = 9
+const TabW = 100
+const TabGap = 4
 const TitleH = 22
 const RowH = 20
-const ColW = [38, 29, 29]
+const ColW = [36, 32, 32]
 const NodeR = 17
 
 // 바뀐 칸은 포인트 노랑, 바뀐 table 의 제목과 node 는 포인트 남색
@@ -116,12 +116,12 @@ export default function DistanceVector({ values }: VizProps) {
           return (
             <g key={n} transform={`translate(${x0}, ${y0})`}>
               <rect x={0} y={0} width={TabW} height={TabH} rx={5} fill="none" stroke={Line} strokeWidth={1} />
-              <text x={TabW / 2} y={TitleH / 2 + 1} fontSize={13} textAnchor="middle" dominantBaseline="middle" style={{ fill: ChangedNodes.has(n) ? NavyText : Fg, transition: T }}>
+              <text x={TabW / 2} y={TitleH / 2 + 1} fontSize={14} textAnchor="middle" dominantBaseline="middle" style={{ fill: ChangedNodes.has(n) ? NavyText : Fg, transition: T }}>
                 {n}
                 {Lab.table}
               </text>
               {[Lab.dest, Lab.dist, Lab.next].map((t, c) => (
-                <text key={c} x={ColX[c] + ColW[c] / 2} y={TitleH + RowH / 2 + 1} fill={Dim} fontSize={13} textAnchor="middle" dominantBaseline="middle">
+                <text key={c} x={ColX[c] + ColW[c] / 2} y={TitleH + RowH / 2 + 1} fill={Dim} fontSize={14} textAnchor="middle" dominantBaseline="middle">
                   {t}
                 </text>
               ))}
@@ -141,7 +141,7 @@ export default function DistanceVector({ values }: VizProps) {
                           className={Fresh ? FadeInClass : undefined}
                           x={ColX[c] + ColW[c] / 2}
                           y={y + RowH / 2 + 1}
-                          fontSize={13}
+                          fontSize={14}
                           fontFamily={Mono}
                           textAnchor="middle"
                           dominantBaseline="middle"

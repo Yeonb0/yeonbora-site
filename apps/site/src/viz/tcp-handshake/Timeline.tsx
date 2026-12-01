@@ -2,7 +2,7 @@
 // tcp-handshake · tcp-teardown 이 같은 그림을 쓴다 (한 쌍으로 보이게)
 import { FadeInClass, clamp01, easeOut, fadeInCss, tween } from '../motion'
 import { Role } from '../palette'
-import { bandFill, newRange, type TimelineData } from './timeline'
+import { bandFill, newRange, segSub, type TimelineData } from './timeline'
 
 const W = 440
 const ClientX = 110
@@ -14,7 +14,7 @@ const Slope = 18
 const ArrowLen = 9
 const ArrowHalf = 4.5
 
-const { fg: Fg, line: Line, primary: Primary, point: Point, navyPoint: Navy, navyText: NavyText } = Role
+const { fg: Fg, dim: Dim, line: Line, primary: Primary, point: Point, navyPoint: Navy, navyText: NavyText } = Role
 
 interface Props {
   Data: TimelineData
@@ -106,6 +106,11 @@ export function TimelineScene({ Data, k, T, Ms, Reduced, label }: Props) {
             <text x={(x1 + x2) / 2} y={(y1 + y2) / 2 - 8} fontSize={13} textAnchor="middle" fontFamily="ui-monospace, monospace" style={{ fill: IsNew ? Point : Fg, opacity: IsNew ? clamp01((G - 0.4) / 0.6) : 1, transition: Tr }}>
               {s.label}
             </text>
+            {segSub(s) && (
+              <text x={(x1 + x2) / 2} y={(y1 + y2) / 2 + 20} fontSize={12} textAnchor="middle" fontFamily="ui-monospace, monospace" style={{ fill: IsNew ? Point : Dim, opacity: IsNew ? clamp01((G - 0.4) / 0.6) : 1, transition: Tr }}>
+                {segSub(s)}
+              </text>
+            )}
           </g>
         )
       })}

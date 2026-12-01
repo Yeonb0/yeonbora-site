@@ -1,6 +1,8 @@
 {
   "speed": { "type": "range", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "label": "속도" },
   "size": { "type": "range", "min": 300, "max": 680, "step": 10, "value": 480, "label": "크기 (px)" },
+  "clientSeq": { "type": "range", "min": 0, "max": 100000, "step": 1, "value": 8000, "label": "Client 시작 번호 (seq)" },
+  "serverSeq": { "type": "range", "min": 0, "max": 100000, "step": 1, "value": 15000, "label": "Server 시작 번호 (seq)" },
   "loop": { "type": "toggle", "value": false, "label": "반복" },
   "labels": {
     "type": "text",
@@ -8,8 +10,8 @@
       "client": "Client",
       "server": "Server",
       "s1": "1. Client : SYN",
-      "s2": "2. Server : ACK + SYN",
-      "s3": "3. Client : ACK → connection 완료",
+      "s2": "2. Server : ACK + SYN, ack = {c} + 1",
+      "s3": "3. Client : ACK, ack = {s} + 1 → connection 완료",
       "done": "connection 완료"
     },
     "label": "라벨 문구"

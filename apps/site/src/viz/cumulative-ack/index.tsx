@@ -12,7 +12,7 @@ const Cell = 30
 const Gap = 4
 const Pad = 16
 const LabelW = 64
-const MinW = 500
+const MinW = 340
 const StepMs = 900
 const HoldMs = 2200
 
@@ -81,7 +81,11 @@ export default function CumulativeAck({ values }: VizProps) {
   const RowA = RowC + Cell + 12
   const RowR = RowA + Cell + 12
   const RowEv = RowR + Cell + 30
-  const H = RowEv + 12 + Pad
+  // 설명 줄은 화살표 앞뒤로 나눠 두 줄까지
+  const EvLines = describe(F).split(' → ')
+  const H = RowEv + 12 + Pad + (EvLines.length - 1) * 16
+  // 360px 에서도 글자가 9px 이상 되도록 viewBox 가 넓어지면 글자도 키운다
+  const Fs = Math.max(12, Math.ceil((9.2 * W) / 336))
   const WinEnd = Math.min(F.sf + N, Total) - 1
   const Mono = 'ui-monospace, monospace'
   const ChipW = 26
@@ -101,7 +105,7 @@ export default function CumulativeAck({ values }: VizProps) {
           [Lab.ack, RowA],
           [Lab.receiver, RowR],
         ].map(([t, y]) => (
-          <text key={String(y)} x={Left} y={Number(y) + Cell / 2} fill={Dim} fontSize={12} dominantBaseline="middle">
+          <text key={String(y)} x={Left} y={Number(y) + Cell / 2} fill={Dim} fontSize={Fs} dominantBaseline="middle">
             {t}
           </text>
         ))}
@@ -110,7 +114,7 @@ export default function CumulativeAck({ values }: VizProps) {
         {F.sf < Total && (
           <g style={move(cellX(F.sf) - 3)}>
             <rect x={0} y={RowS - 4} width={(WinEnd - F.sf + 1) * (Cell + Gap) + 2} height={Cell + 8} rx={6} fill="none" stroke={Navy} strokeWidth={2} style={{ transition: Reduced ? 'none' : `width ${Ms}ms ease-in-out` }} />
-            <text x={0} y={RowS - 10} fill={NavyText} fontSize={11}>
+            <text x={0} y={RowS - 10} fill={NavyText} fontSize={Fs}>
               window (N = {N})
             </text>
           </g>
@@ -135,14 +139,14 @@ export default function CumulativeAck({ values }: VizProps) {
         {/* Sf · Sn 표시 */}
         {F.sf < Total && (
           <g style={move(cellX(F.sf) + Cell / 2)}>
-            <text x={0} y={RowMark} fill={NavyText} fontSize={11} fontFamily={Mono} textAnchor="middle">
+            <text x={0} y={RowMark} fill={NavyText} fontSize={Fs} fontFamily={Mono} textAnchor="middle">
               Sf
             </text>
           </g>
         )}
         {F.sn < Total && F.sn !== F.sf && (
           <g style={move(cellX(F.sn) + Cell / 2)}>
-            <text x={0} y={RowMark} fill={Dim} fontSize={11} fontFamily={Mono} textAnchor="middle">
+            <text x={0} y={RowMark} fill={Dim} fontSize={Fs} fontFamily={Mono} textAnchor="middle">
               Sn
             </text>
           </g>
@@ -156,7 +160,7 @@ export default function CumulativeAck({ values }: VizProps) {
             <g key={`c${f}`} style={move(cellX(j), RowC + 2)}>
               <g className={Newest ? FadeInClass : undefined}>
                 <rect x={0} y={0} width={ChipW} height={Cell - 4} rx={13} strokeWidth={Newest ? 2 : 1} style={{ fill: 'transparent', stroke: Newest ? NavyText : Gone ? Dim : Primary, transition: T }} />
-                <text x={ChipW / 2} y={(Cell - 4) / 2 + 1} fontSize={13} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle" style={{ fill: Gone ? Dim : Fg, transition: T }}>
+                <text x={ChipW / 2} y={(Cell - 4) / 2 + 1} fontSize={Math.max(13, Fs)} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle" style={{ fill: Gone ? Dim : Fg, transition: T }}>
                   {seq(f)}
                 </text>
               </g>
@@ -168,7 +172,7 @@ export default function CumulativeAck({ values }: VizProps) {
         {AckChip && (
           <g key={`ack${k}`} className={FadeInClass} style={{ transform: `translate(${cellX(0)}px, ${RowA + 2}px)` }}>
             <rect x={0} y={0} width={AckW} height={Cell - 4} rx={13} strokeWidth={2} style={{ fill: AckLost ? Point : 'transparent', stroke: AckLost ? Point : NavyText }} />
-            <text x={AckW / 2} y={(Cell - 4) / 2 + 1} fontSize={12} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle" style={{ fill: AckLost ? OnPoint : Fg }}>
+            <text x={AckW / 2} y={(Cell - 4) / 2 + 1} fontSize={Fs} fontFamily={Mono} textAnchor="middle" dominantBaseline="middle" style={{ fill: AckLost ? OnPoint : Fg }}>
               {AckLost ? `${seq(F.ack ?? 0)} ×` : `ACK ${seq(F.ack ?? 0)}`}
             </text>
           </g>
@@ -190,14 +194,18 @@ export default function CumulativeAck({ values }: VizProps) {
         })}
         {F.rn < Total && (
           <g style={move(cellX(F.rn) + Cell / 2)}>
-            <text x={0} y={RowR + Cell + 13} fill={NavyText} fontSize={11} fontFamily={Mono} textAnchor="middle">
+            <text x={0} y={RowR + Cell + 13} fill={NavyText} fontSize={Fs} fontFamily={Mono} textAnchor="middle">
               Rn
             </text>
           </g>
         )}
 
-        <text key={`ev${k}`} className={FadeInClass} x={W / 2} y={RowEv} fill={AckLost ? Point : Fg} fontSize={13} textAnchor="middle" dominantBaseline="middle">
-          {describe(F)}
+        <text key={`ev${k}`} className={FadeInClass} x={W / 2} y={RowEv} fill={AckLost ? Point : Fg} fontSize={Math.max(13, Fs)} textAnchor="middle" dominantBaseline="middle">
+          {EvLines.map((t, i) => (
+            <tspan key={i} x={W / 2} dy={i === 0 ? 0 : 16}>
+              {i === 0 && EvLines.length > 1 ? `${t} →` : t}
+            </tspan>
+          ))}
         </text>
       </svg>
       <StepControls k={k} last={LastIdx} playing={Steps.playing} dispatch={Steps.dispatch} accent={Primary} />

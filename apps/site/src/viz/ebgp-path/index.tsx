@@ -139,7 +139,7 @@ export default function EbgpPath({ values }: VizProps) {
           {k === 0 ? `${Origin} ${Lab.start}` : `${Lab.wave} ${F.wave}`}
         </text>
         {F.Msgs.map((m, i) => (
-          <text key={`m${k}-${i}`} className={FadeInClass} x={14} y={MsgY + i * RowH + RowH / 2} fontSize={13} fontFamily={Mono} dominantBaseline="middle" fill={m.status === 'sent' ? Fg : Dim}>
+          <text key={`m${k}-${i}`} className={FadeInClass} x={14} y={MsgY + i * RowH + RowH / 2} fontSize={14} fontFamily={Mono} dominantBaseline="middle" fill={m.status === 'sent' ? Fg : Dim}>
             {m.from} <tspan fill={m.status === 'sent' ? NavyText : Point}>{m.status === 'sent' ? '→' : '×'}</tspan> {m.to}
             <tspan dx={16}>{pathText(m.path)}</tspan>
             {m.status === 'blocked' && (
@@ -155,7 +155,7 @@ export default function EbgpPath({ values }: VizProps) {
           AS {Watch} {Lab.known}
         </text>
         {Known.length === 0 && (
-          <text x={14} y={WatchY + 26 + RowH / 2} fill={Dim} fontSize={13} dominantBaseline="middle">
+          <text x={14} y={WatchY + 26 + RowH / 2} fill={Dim} fontSize={14} dominantBaseline="middle">
             {Lab.none}
           </text>
         )}
@@ -164,7 +164,7 @@ export default function EbgpPath({ values }: VizProps) {
           .map((p, i) => {
             const IsBest = pathText(p) === BestText
             return (
-              <text key={pathText(p)} className={FadeInClass} x={14} y={WatchY + 26 + i * RowH + RowH / 2} fontSize={13} fontFamily={Mono} dominantBaseline="middle" fill={IsBest ? Fg : Dim}>
+              <text key={pathText(p)} className={FadeInClass} x={14} y={WatchY + 26 + i * RowH + RowH / 2} fontSize={14} fontFamily={Mono} dominantBaseline="middle" fill={IsBest ? Fg : Dim}>
                 {pathText(p)}
                 {IsBest && (
                   <tspan dx={12} fill={NavyText} fontFamily="inherit">

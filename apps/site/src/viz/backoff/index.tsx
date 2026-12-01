@@ -104,7 +104,7 @@ export default function Backoff({ values }: VizProps) {
                 </g>
               </g>
               {ShowR && (
-                <text x={Pad + 6} y={BarH + 29} fontSize={11} fontFamily={Mono} style={{ fill: IsCur ? Point : Dim, transition: T }}>
+                <text x={Pad + 62} y={10} fontSize={12} fontFamily={Mono} style={{ fill: IsCur ? Point : Dim, transition: T }}>
                   R = {r.r}
                 </text>
               )}
@@ -121,7 +121,7 @@ export default function Backoff({ values }: VizProps) {
             <rect x={0} y={16} width={BarW} height={14} rx={3} fill="none" stroke={Line} strokeWidth={1} />
             {CurRound.r > 0 && <rect x={0} y={16} width={(CurRound.r / (CurRound.max + 1)) * BarW} height={14} rx={3} fill={Navy} />}
             {CurRound.r === 0 && (
-              <text x={6} y={27} fill={Dim} fontSize={11}>
+              <text x={6} y={27} fill={Dim} fontSize={12}>
                 {Lab.none}
               </text>
             )}

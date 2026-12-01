@@ -1,0 +1,37 @@
+---
+// 타임라인 레이아웃 : 커밋 · 블로그 글 · 위키 노트를 날짜순으로 넘겨 보는 한 장짜리 화면
+import Base from '@/shared/Base.astro'
+import { findSection } from '@/sections/registry'
+import './tokens.css'
+import './home.css'
+
+const Me = findSection('timeline')
+---
+
+<Base title={`${Me.label} · 연보라`} description="그날 무엇을 쓰고 공부했는지 날짜순으로 넘겨 본다">
+  <Fragment slot="home">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7" /><path d="M5.5 9.5V20h13V9.5" /></svg>
+  </Fragment>
+  <main class="section-timeline" transition:name={`section-${Me.id}`}>
+    <h1 class="sr-only">{Me.label}</h1>
+    <slot />
+  </main>
+</Base>
+
+<style>
+  main {
+    position: fixed;
+    inset: 0;
+    background: var(--tl-bg);
+    color: var(--tl-fg);
+    font-family: var(--font-base);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

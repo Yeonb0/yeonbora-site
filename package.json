@@ -20,6 +20,7 @@
     "migrate:handwritten": "pnpm --filter site migrate:handwritten",
     "viz:backlog": "pnpm --filter site viz:backlog",
     "migrate:dupes": "pnpm --filter site migrate:dupes",
-    "demo:sync": "node scripts/demo-sync.mjs"
+    "demo:sync": "node scripts/demo-sync.mjs",
+    "timeline:commits": "pnpm --filter site timeline:commits"
   }
 }

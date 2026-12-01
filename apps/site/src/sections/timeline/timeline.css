@@ -1,0 +1,393 @@
+/* 타임라인 화면 : 위 46% 는 바늘에 걸린 날의 상세, 아래는 | 선 테이프 */
+.tl {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* ───── 상세 ───── */
+.tl-info {
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 auto;
+  height: 46%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 48px 28px;
+}
+.tl-detail {
+  width: min(980px, 100%);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  animation: tl-fade 0.18s var(--tl-ease) both;
+}
+@keyframes tl-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 날짜 : 큰 월.일 + 옆에 작게 연도 / 요일 */
+.tl-detail h2 {
+  grid-column: 1 / -1;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-weight: 400;
+}
+.tl-md {
+  font-family: var(--tl-date-font);
+  font-weight: 800;
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--tl-fg);
+}
+.tl-yw {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 14px;
+  border-left: 1px solid var(--tl-line-strong);
+  font-size: 13px;
+  line-height: 1.25;
+  color: var(--tl-dim);
+}
+.tl-yw span:last-child {
+  color: var(--tl-sub);
+}
+
+/* 하루 요약 : 한 일마다 한 줄, 앞의 짧은 선이 종류 색 */
+.tl-sum {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: grid;
+  gap: 7px;
+  margin: -8px 0 14px;
+  padding: 0;
+  list-style: none;
+  word-break: keep-all;
+}
+.tl-sum li {
+  display: grid;
+  grid-template-columns: 2px auto;
+  column-gap: 14px;
+  align-items: baseline;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--tl-text);
+  animation: tl-sum-in 0.45s var(--tl-ease) both;
+}
+.tl-sum li:nth-child(2) {
+  animation-delay: 0.05s;
+}
+.tl-sum li:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.tl-sum li:nth-child(4) {
+  animation-delay: 0.15s;
+}
+@keyframes tl-sum-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.tl-sum i {
+  align-self: center;
+  width: 2px;
+  height: 15px;
+  border-radius: 1px;
+}
+.tl-sum b {
+  font-family: var(--font-point);
+  font-weight: 400;
+  color: var(--tl-fg);
+}
+.tl-sum small {
+  margin-left: 10px;
+  font-size: 13px;
+  color: var(--tl-dim);
+  white-space: nowrap;
+}
+
+/* 커밋 · 블로그 · 위키 목록 : 넘치면 호버 (터치는 탭) 로 아래에 전체를 펼친다 */
+.tl-kind {
+  position: relative;
+  min-width: 0;
+  outline: none;
+}
+.tl-kind.empty {
+  opacity: 0.28;
+}
+.tl-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-family: var(--font-point);
+  font-size: 15px;
+  color: var(--tl-fg);
+}
+.tl-bar {
+  width: 2px;
+  height: 18px;
+  border-radius: 1px;
+}
+.tl-more {
+  margin-left: 2px;
+  font-family: var(--font-base);
+  font-size: 13px;
+  color: var(--tl-dim);
+}
+.tl-kind ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tl-kind > ul li {
+  overflow: hidden;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--tl-sub);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.tl-all {
+  position: absolute;
+  z-index: 20;
+  inset: 24px -14px auto;
+  max-height: 44vh;
+  overflow-y: auto;
+  padding: 8px 14px;
+  background: var(--tl-pane);
+  border: 1px solid var(--tl-line-strong);
+  border-radius: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.22s var(--tl-ease),
+    transform 0.22s var(--tl-ease),
+    visibility 0s 0.22s;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tl-line-strong) transparent;
+}
+.tl-kind.has-all:is(:hover, :focus-within, .open) .tl-all {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.22s var(--tl-ease),
+    transform 0.22s var(--tl-ease),
+    visibility 0s;
+}
+.tl-all li {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--tl-line);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--tl-sub);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.tl-all li:last-child {
+  border-bottom: 0;
+}
+.tl-all a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.tl-all a:is(:hover, :focus-visible) {
+  color: var(--tl-fg);
+  outline: none;
+}
+
+/* ───── 테이프 ───── */
+.tl-tape {
+  position: absolute;
+  inset: 46% 0 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.tl-tape::-webkit-scrollbar {
+  display: none;
+}
+.tl-row {
+  display: flex;
+  align-items: flex-start;
+  width: max-content;
+  height: 100%;
+  padding: 0 50vw;
+}
+.tl-it {
+  position: relative;
+  flex: none;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  scroll-snap-align: center;
+  cursor: pointer;
+}
+.tl-it:focus-visible {
+  outline: none;
+}
+.tl-it:focus-visible .tl-dl {
+  text-decoration: underline;
+}
+/* 들어올 때 최근 날부터 선이 위에서 자라 내려온다 */
+.tl-grow {
+  margin-top: 26px;
+  transform-origin: top center;
+  animation: tl-grow 0.7s var(--tl-ease) both;
+  animation-delay: min(calc(var(--i) * 18ms), 0.5s);
+}
+@keyframes tl-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+.tl-ln {
+  display: flex;
+  flex-direction: column;
+  width: 2px;
+  transform-origin: top center;
+}
+.tl-ln i {
+  display: block;
+  flex: none;
+  width: 100%;
+}
+.tl-yl {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--tl-dim);
+  white-space: nowrap;
+}
+.tl-dl {
+  position: absolute;
+  left: 50%;
+  font-family: 'NanumSquareNeoExtraBold', var(--font-point);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--tl-fg);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -6px);
+  transition:
+    opacity 0.3s var(--tl-ease),
+    transform 0.3s var(--tl-ease);
+  pointer-events: none;
+}
+.tl-it.cur .tl-dl {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.tl-gap {
+  flex: none;
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+  padding-top: 40px;
+}
+.tl-gap b {
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--tl-line-strong);
+}
+/* 바늘 */
+.tl-ph {
+  position: absolute;
+  top: calc(46% - 8px);
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(var(--tl-fg), transparent 70%);
+  opacity: 0.5;
+  pointer-events: none;
+  transform: translateX(-0.5px);
+}
+.tl-ph::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -4px;
+  border: 4.5px solid transparent;
+  border-top-color: var(--tl-fg);
+}
+
+/* ───── 모바일 : 목록은 제목 줄만 한 줄에 두고, 탭하면 아래로 펼친다 ───── */
+@media (max-width: 720px) {
+  .tl-info {
+    height: 56%;
+    padding: 64px 20px 20px;
+  }
+  .tl-tape {
+    top: 56%;
+  }
+  .tl-ph {
+    top: calc(56% - 8px);
+  }
+  .tl-detail {
+    position: relative;
+    gap: 12px 16px;
+  }
+  .tl-md {
+    font-size: 36px;
+  }
+  .tl-sum {
+    justify-self: stretch;
+    margin: 0 0 4px;
+  }
+  .tl-sum li {
+    font-size: 14.5px;
+  }
+  .tl-sum small {
+    display: block;
+    margin: 0;
+    white-space: normal;
+  }
+  .tl-kind {
+    position: static;
+  }
+  .tl-kind > ul {
+    display: none;
+  }
+  .tl-head {
+    margin: 0;
+    font-size: 14px;
+  }
+  .tl-all {
+    inset: auto 0 auto;
+    margin-top: 8px;
+    max-height: 40vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl *,
+  .tl *::before {
+    animation-duration: 0.01s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.05s !important;
+  }
+}

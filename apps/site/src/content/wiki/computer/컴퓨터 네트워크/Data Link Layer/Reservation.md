@@ -21,6 +21,10 @@ created: 2026-08-01
 2. 1 인 data station 에 reservation 시간 할당
 3. 보낼 station 無 -> 다시 reservation time 복귀
 
+```viz reservation
+caption: "예약 슬롯의 1 표시가 data 슬롯 순서가 된다"
+```
+
 ### 장점
 - station 간 [[Collision|충돌]] 위험 X
 - 매번 5개 대기 X -> 효율적

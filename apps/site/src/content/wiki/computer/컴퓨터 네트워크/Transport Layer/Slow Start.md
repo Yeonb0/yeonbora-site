@@ -16,6 +16,10 @@ created: 2026-08-03
 - Initial CWND = ==1 MSS==
 - `ACK` 받을 때마다 CWND++ -> 각 RTT 마다 2배 (exponential increase)
 
+```viz tcp-cwnd
+caption: "RTT 에 따른 CWND : 네 단계의 흐름"
+```
+
 ![[Transport-Layer-21.png]]
 
 ![[Transport-Layer-22.png]]

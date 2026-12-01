@@ -24,4 +24,8 @@ created: 2026-08-01
 	- 보낼 것 有 -> data 전송
 	- 보낼 것 無 -> NAK 전송
 
+```viz polling
+caption: "SEL · Poll 에 data 나 NAK 로 답하는 순서"
+```
+
 ![[Medium-Access-Control-02.png]]

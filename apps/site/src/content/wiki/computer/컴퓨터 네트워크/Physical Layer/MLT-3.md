@@ -17,6 +17,10 @@ created: 2026-07-31
 		- 현재 level 이 0 이 아님 -> 0
 		- 현재 level 이 0 임 -> 바로 직전 `+`, `-` 의 반대
 
+```viz mlt-3
+caption: "MLT-3 : 1 이 올 때마다 0 → + → 0 → - 순환"
+```
+
 ![[Digital-Transmission-09.png]]
 
 ### 특징

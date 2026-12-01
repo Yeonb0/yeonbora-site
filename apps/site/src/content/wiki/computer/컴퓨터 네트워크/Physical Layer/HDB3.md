@@ -17,4 +17,8 @@ created: 2026-07-31
 	- ==짝수== : 0000 -> B00V
 	-> 한쪽 polar 로 치우치지 않도록
 
+```viz hdb3
+caption: "HDB3 : 직전 V 이후 1 의 홀짝에 따라 치환"
+```
+
 ![[Digital-Transmission-14.png]]

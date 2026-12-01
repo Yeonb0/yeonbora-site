@@ -14,6 +14,10 @@ created: 2026-07-31
 - 정해진 bit 수 초과분을 하위로 되돌려 더하는 합 -> [[Checksum]] 계산에 사용
 - ==ex)== 36 -> `100100` -> 4-bit 초과 -> 초과분 wrap
 
+```viz wrapped-sum
+caption: "넘친 bit 를 아래로 되돌려 더하는 wrapped sum"
+```
+
 ![[Error-Detection-and-Correction-12.png]]
 
 ### Error Detection

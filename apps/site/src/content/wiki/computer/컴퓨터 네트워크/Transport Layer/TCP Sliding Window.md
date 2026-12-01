@@ -26,6 +26,10 @@ created: 2026-08-03
 
 - LastByteAcked ≤ LastByteSent ≤ LastByteWritten
 
+```viz tcp-sliding-window
+caption: "send window 의 세 포인터 움직여 보기"
+```
+
 ### Receive Window
 ![[Transport-Layer-18.png]]
 

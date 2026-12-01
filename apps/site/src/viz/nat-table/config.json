@@ -1,0 +1,31 @@
+{
+  "addr": {
+    "type": "text",
+    "value": {
+      "hostIp": "10.0.0.1",
+      "hostPort": "3345",
+      "routerIn": "10.0.0.4",
+      "publicIp": "138.76.29.7",
+      "publicPort": "5001",
+      "serverIp": "128.119.40.186",
+      "serverPort": "80"
+    },
+    "label": "주소 · port"
+  },
+  "speed": { "type": "range", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "label": "속도" },
+  "size": { "type": "range", "min": 300, "max": 680, "step": 10, "value": 480, "label": "크기 (px)" },
+  "loop": { "type": "toggle", "value": false, "label": "반복" },
+  "labels": {
+    "type": "text",
+    "value": {
+      "host": "Host",
+      "router": "NAT router",
+      "server": "공인 server",
+      "inside": "내부",
+      "outside": "외부",
+      "table": "NAT table",
+      "empty": "비어 있음"
+    },
+    "label": "라벨 문구"
+  }
+}

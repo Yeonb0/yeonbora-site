@@ -1,0 +1,55 @@
+{
+  "master": {
+    "type": "toggle",
+    "value": true,
+    "label": "master 가 보낼 data 있음 (SEL)"
+  },
+  "a": {
+    "type": "toggle",
+    "value": false,
+    "label": "slave A 가 보낼 것 있음"
+  },
+  "b": {
+    "type": "toggle",
+    "value": true,
+    "label": "slave B 가 보낼 것 있음"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "master": "master",
+      "a": "slave A",
+      "b": "slave B",
+      "sel": "SEL",
+      "poll": "Poll",
+      "data": "Data",
+      "nak": "NAK",
+      "ack": "ACK",
+      "selNote": "이제부터 전송한다고 알림",
+      "pollNote": "보낼 것 있는지 check",
+      "nakNote": "보낼 것 無"
+    },
+    "label": "라벨 문구"
+  }
+}

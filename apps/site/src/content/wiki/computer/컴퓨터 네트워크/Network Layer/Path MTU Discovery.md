@@ -19,6 +19,10 @@ created: 2026-08-03
 3. fragment size 줄여서 재확인
 4. 모두 통과하는 size 로 잘라서 전송
 
+```viz path-mtu
+caption: "막힐 때마다 size 를 줄여 경로 MTU 를 찾는 과정"
+```
+
 ### 특징
 - 요즘 가장 많이 사용하는 protocol -> [[Ethernet]]
 	- source 에서 ==1480== byte 씩 보내는 경우 多

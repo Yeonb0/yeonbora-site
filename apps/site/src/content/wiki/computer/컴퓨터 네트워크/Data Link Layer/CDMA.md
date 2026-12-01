@@ -29,6 +29,10 @@ created: 2026-08-01
 	- 1 -> +1
 	- 전송 X -> 0
 
+```viz cdma
+caption: "code 를 곱해 더한 channel 에서 각 bit 를 복원"
+```
+
 ![[Medium-Access-Control-09.png]]
 
 2. Common Channel 에 전부 더한 값 전송 -> 각 채널로 전파

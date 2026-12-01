@@ -26,6 +26,10 @@ created: 2026-07-31
 1. dataword 뒤에 `000` 부착
 2. divisior (generator) 로 나눔
 3. remainder 붙여 codeword 전송
+
+```viz crc-division
+caption: "modulo-2 나눗셈으로 remainder 를 구해 붙이기"
+```
 - ==ex)== Dataword `1001` / Divisor (Generator) `1011`
 
 ![[Error-Detection-and-Correction-14.png]]

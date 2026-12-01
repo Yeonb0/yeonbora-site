@@ -1,0 +1,93 @@
+{
+  "parts": {
+    "type": "range",
+    "min": 2,
+    "max": 3,
+    "step": 1,
+    "value": 3,
+    "label": "겹치는 sine 수"
+  },
+  "f1": {
+    "type": "range",
+    "min": 1,
+    "max": 4,
+    "step": 1,
+    "value": 1,
+    "label": "주파수 1 (Hz)"
+  },
+  "a1": {
+    "type": "range",
+    "min": 0.2,
+    "max": 1,
+    "step": 0.1,
+    "value": 1,
+    "label": "진폭 1"
+  },
+  "f2": {
+    "type": "range",
+    "min": 2,
+    "max": 8,
+    "step": 1,
+    "value": 3,
+    "label": "주파수 2 (Hz)"
+  },
+  "a2": {
+    "type": "range",
+    "min": 0.2,
+    "max": 1,
+    "step": 0.1,
+    "value": 0.6,
+    "label": "진폭 2"
+  },
+  "f3": {
+    "type": "range",
+    "min": 3,
+    "max": 12,
+    "step": 1,
+    "value": 5,
+    "label": "주파수 3 (Hz)"
+  },
+  "a3": {
+    "type": "range",
+    "min": 0.2,
+    "max": 1,
+    "step": 0.1,
+    "value": 0.4,
+    "label": "진폭 3"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "time": "시간 영역",
+      "freq": "주파수 영역",
+      "amp": "진폭",
+      "xtime": "시간 (초)",
+      "xfreq": "주파수 (Hz)",
+      "first": "sine 하나 : 막대도 하나",
+      "add": "{f} Hz 를 더하면 막대가 하나 더 생긴다",
+      "note": "같은 신호, x축만 시간 ↔ 주파수"
+    },
+    "label": "화면 글자 ({f} 는 값으로 바뀜)"
+  }
+}

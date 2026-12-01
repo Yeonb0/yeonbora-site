@@ -1,0 +1,40 @@
+{
+  "window": {
+    "type": "range",
+    "min": 1,
+    "max": 15,
+    "step": 1,
+    "value": 15,
+    "label": "send window 크기"
+  },
+  "sent": {
+    "type": "range",
+    "min": 0,
+    "max": 15,
+    "step": 1,
+    "value": 7,
+    "label": "처음에 보낸 frame 수"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 440,
+    "label": "크기 (px)"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "send": "frame 보내기",
+      "ack": "ACK 받기",
+      "reset": "처음으로",
+      "windowSize": "window size",
+      "outstanding": "outstanding",
+      "legendOut": "보냄 · ACK 못 받음",
+      "legendReady": "보낼 수 있음",
+      "legendOutside": "window 밖"
+    },
+    "label": "라벨 문구"
+  }
+}

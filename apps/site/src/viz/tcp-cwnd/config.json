@@ -1,0 +1,24 @@
+{
+  "ssthresh": { "type": "range", "min": 2, "max": 16, "step": 1, "value": 8, "label": "SSThresh 처음 값 (MSS)" },
+  "rtts": { "type": "range", "min": 6, "max": 24, "step": 1, "value": 14, "label": "보여 줄 RTT 수" },
+  "dupAckAt": { "type": "range", "min": -1, "max": 23, "step": 1, "value": 5, "label": "3 dup ACK 가 나는 RTT (-1 은 없음)" },
+  "timeoutAt": { "type": "range", "min": -1, "max": 23, "step": 1, "value": 9, "label": "timeout 이 나는 RTT (-1 은 없음)" },
+  "speed": { "type": "range", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "label": "속도" },
+  "size": { "type": "range", "min": 300, "max": 680, "step": 10, "value": 480, "label": "크기 (px)" },
+  "loop": { "type": "toggle", "value": false, "label": "반복" },
+  "labels": {
+    "type": "text",
+    "value": {
+      "cwnd": "CWND",
+      "ssthresh": "SSThresh",
+      "rtt": "RTT",
+      "ss": "slow start",
+      "ca": "congestion avoidance",
+      "fr": "fast recovery",
+      "to": "timeout",
+      "dup": "3 dup ACK",
+      "timeout": "timeout"
+    },
+    "label": "라벨 문구"
+  }
+}

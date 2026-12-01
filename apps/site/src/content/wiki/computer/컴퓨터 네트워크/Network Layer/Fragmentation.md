@@ -17,6 +17,10 @@ created: 2026-08-03
 1. 나눠진 각 frame 마다 [[IP Header]] 부착
 2. 최종 destination 에서 조립
 
+```viz fragmentation
+caption: "MTU 에 맞춰 조각마다 offset · M 이 정해진다"
+```
+
 ### 특징
 - 중간에 MTU 다시 커져도 재조립 X -> 최종 목적지에서만 조립
 - 모든 fragment 도착해야 합침 -> 하나라도 누락 시 버림

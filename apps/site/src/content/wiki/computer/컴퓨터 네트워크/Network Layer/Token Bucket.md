@@ -33,3 +33,7 @@ created: 2026-08-03
 	- 40 ~ 60ms : 10 kbps - 15kbps = -5 * 20 = -100 bit 필요 (얻음)
 	- 60 ~ 100ms : 20 kbps - 15kbps = 5 * 40 = 200 bit 필요
 	- 총 ==950 bits== 필요
+
+```viz token-bucket
+caption: "token 이 쌓여 있으면 burst 를 한꺼번에 보낼 수 있다"
+```

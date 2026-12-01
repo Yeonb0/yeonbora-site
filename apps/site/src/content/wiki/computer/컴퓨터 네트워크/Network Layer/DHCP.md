@@ -33,6 +33,10 @@ created: 2026-08-03
 3. REQUEST
 4. [[ACK]]
 
+```viz dhcp-dora
+caption: "DHCP DORA : DISCOVER 에서 ACK 까지"
+```
+
 ![[Other-Network-Layer-Related-Protocols-05.png]]
 
 ### 할당 정보

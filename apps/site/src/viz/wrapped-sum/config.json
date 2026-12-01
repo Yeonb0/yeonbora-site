@@ -1,0 +1,13 @@
+{
+  "value": { "type": "range", "min": 0, "max": 255, "step": 1, "value": 36, "label": "합 (십진수)" },
+  "bits": { "type": "range", "min": 2, "max": 8, "step": 1, "value": 4, "label": "bit 수" },
+  "complement": { "type": "toggle", "value": true, "label": "1's complement 까지" },
+  "speed": { "type": "range", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "label": "속도" },
+  "size": { "type": "range", "min": 300, "max": 680, "step": 10, "value": 480, "label": "크기 (px)" },
+  "loop": { "type": "toggle", "value": false, "label": "반복" },
+  "labels": {
+    "type": "text",
+    "value": { "over": "초과분", "low": "bit", "result": "wrapped sum" },
+    "label": "라벨 문구"
+  }
+}

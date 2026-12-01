@@ -23,6 +23,10 @@ created: 2026-08-03
 - 각 segment 첫 byte 의 번호
 - segment number + length -> 빠진 byte 파악
 
+```viz tcp-seq-number
+caption: "sequence number 로 빠진 byte 찾기"
+```
+
 ### Acknowledgement number
 - [[ACK]] 에 들어가는 순서
 - 다음 받아야 할 byte number -> 그 이전까지 수신 완료 의미

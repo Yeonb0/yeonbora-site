@@ -22,6 +22,10 @@ created: 2026-07-31
 ### Frequency Domain
 - x축 = 주파수(1초에 진동 횟수), y축 = 진폭(amplitude)
 
+```viz time-freq-domain
+caption: "같은 신호의 시간 영역 파형과 주파수 영역 막대"
+```
+
 ![[Data-and-Signals-06.png]]
 
 - Time Domain 보다 간단, 직관성 ↓

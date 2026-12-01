@@ -1,0 +1,44 @@
+{
+  "queues": {
+    "type": "text",
+    "value": {
+      "A": "4 4",
+      "B": "2 2 2 2",
+      "C": "8"
+    },
+    "label": "queue 별 packet 크기 (칸 띄워서, 1 ~ 9, 최대 6개)"
+  },
+  "lift": {
+    "type": "toggle",
+    "value": false,
+    "label": "use it or lose it"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "sent": "보낸 순서"
+    },
+    "label": "라벨 문구"
+  }
+}

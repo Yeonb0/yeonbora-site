@@ -1,0 +1,17 @@
+{
+  "data": { "type": "text", "value": "1011", "label": "data 4 bit (D3 D5 D6 D7)" },
+  "mode": { "type": "select", "options": ["부호화", "오류 찾기"], "value": "부호화", "label": "처음 모드" },
+  "size": { "type": "range", "min": 300, "max": 680, "step": 10, "value": 480, "label": "크기 (px)" },
+  "labels": {
+    "type": "text",
+    "value": {
+      "encode": "부호화",
+      "error": "오류 찾기",
+      "fix": "교정",
+      "reset": "처음으로",
+      "hintEncode": "check bit 를 누르면 덮는 위치가 켜진다",
+      "hintError": "bit 를 눌러 뒤집어 보세요"
+    },
+    "label": "라벨 문구"
+  }
+}

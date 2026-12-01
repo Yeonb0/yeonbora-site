@@ -1,0 +1,25 @@
+{
+  "mode": { "type": "select", "options": ["half-close", "기본"], "value": "half-close", "label": "해제 방식" },
+  "speed": { "type": "range", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "label": "속도" },
+  "size": { "type": "range", "min": 300, "max": 680, "step": 10, "value": 480, "label": "크기 (px)" },
+  "loop": { "type": "toggle", "value": false, "label": "반복" },
+  "labels": {
+    "type": "text",
+    "value": {
+      "client": "Client",
+      "server": "Server",
+      "done": "connection 종료",
+      "b1": "1. Client : FIN",
+      "b2": "2. Server : ACK + FIN",
+      "b3": "3. Client : ACK → connection 종료",
+      "h1": "Client : FIN 전송 (Server 는 data 전송 중)",
+      "h2": "Server : FIN 에 대한 ACK 먼저 전송",
+      "h3": "그동안 Server 의 단방향 data 전송",
+      "h4": "data 전송 완료 후 Server : FIN 전송",
+      "h5": "Client : ACK → connection 종료",
+      "half": "half-close",
+      "oneway": "단방향 data"
+    },
+    "label": "라벨 문구"
+  }
+}

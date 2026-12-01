@@ -6,10 +6,10 @@
     "anchor": "- [[Variable-size Framing]] 에서 data 가 flag 로 오인되지 않도록 bit 삽입\n- flag 제외, 1 이 연속 ==5 개== -> `0` stuffed bit 삽입\n\t- ==ex)== 1111110 → 11111`0`10\n- 수신 측에서 원래대로 복원",
     "reason": "1 이 5개 이어지면 0 을 끼우는 규칙이 글로만 설명됨",
     "idea": "bit 열을 입력하면 1 을 세다가 0 을 끼우고, 수신 측에서 빼는 과정을 한 칸씩 보여 주기 (jekyll framing 글의 bit-stuffing 과 같은 종류)",
-    "priority": "mid",
-    "status": "chosen",
-    "note": "",
-    "vizId": null
+    "priority": "low",
+    "status": "built",
+    "note": "bit-stuffing 재사용이라 하 로 옮김 (작업대에서 만들기 고름)",
+    "vizId": "bit-stuffing"
   },
   {
     "id": "net-0002",
@@ -19,9 +19,9 @@
     "reason": "7E · 7D 바꿔 쓰기 규칙이 글로만 있음",
     "idea": "byte 열을 넣으면 7E · 7D 가 escape 되는 송신 / 복원 과정",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "byte-stuffing"
   },
   {
     "id": "net-0003",
@@ -31,9 +31,9 @@
     "reason": "modulo-2 나눗셈 절차가 단계로만 적혀 있음",
     "idea": "1001 ÷ 1011 긴 나눗셈을 XOR 한 줄씩 진행하고 remainder 를 붙이기",
     "priority": "high",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "crc-division"
   },
   {
     "id": "net-0004",
@@ -43,9 +43,9 @@
     "reason": "check bit 가 어떤 위치를 덮는지 이진수 표로만 설명됨",
     "idea": "7칸 codeword 에서 check bit 를 누르면 덮는 위치가 켜지고, bit 하나를 뒤집으면 syndrome 으로 위치를 찾기",
     "priority": "high",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "hamming-code"
   },
   {
     "id": "net-0005",
@@ -55,9 +55,9 @@
     "reason": "행 · 열 parity 로 오류 위치를 잡는 원리",
     "idea": "격자에서 bit 를 눌러 뒤집으면 해당 행 · 열 parity 가 표시되고 4-bit 사각형 오류가 안 잡히는 경우까지",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "parity-2d"
   },
   {
     "id": "net-0006",
@@ -67,9 +67,9 @@
     "reason": "wrapped sum 과 1의 보수 단계",
     "idea": "4-bit 숫자 5개를 더하며 넘친 bit 를 되돌려 더하고 보수를 취하는 과정, 수신 측 0 확인",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "checksum"
   },
   {
     "id": "net-0007",
@@ -79,9 +79,9 @@
     "reason": "충돌마다 대기 범위가 두 배가 되는 흐름",
     "idea": "충돌 횟수 K 를 올리면 0 ~ 2^K-1 범위 막대가 늘어나고 뽑힌 R 만큼 대기",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "backoff"
   },
   {
     "id": "net-0008",
@@ -91,9 +91,9 @@
     "reason": "세 가지 persistent 방식의 차이가 글로 나열됨",
     "idea": "같은 busy 구간에서 세 방식이 언제 sensing 하고 언제 보내는지 시간축 세 줄로 비교",
     "priority": "high",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "csma-persistence"
   },
   {
     "id": "net-0009",
@@ -103,9 +103,9 @@
     "reason": "T ≥ 2 × T_p 조건이 글로만 설명됨",
     "idea": "두 station 사이 시간 - 거리 그림에서 frame 길이를 줄이면 충돌을 못 알아채는 경우",
     "priority": "high",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "csma-cd-min-frame"
   },
   {
     "id": "net-0010",
@@ -115,9 +115,9 @@
     "reason": "idle 에서만 줄고 busy 에서 멈추는 countdown",
     "idea": "A 5 / B 10 / C 15 window 가 함께 줄다가 누가 먼저 보내고 나머지가 멈췄다 이어가는지 재생",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "contention-window"
   },
   {
     "id": "net-0011",
@@ -127,9 +127,9 @@
     "reason": "두 throughput 식의 모양 차이",
     "idea": "G 슬라이더로 S = G e^{-2G} 와 S = G e^{-G} 곡선과 최대점 (1/2, 1) 보기",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "aloha-throughput"
   },
   {
     "id": "net-0012",
@@ -139,9 +139,9 @@
     "reason": "부호화 · 합산 · 복원 과정이 단계로만",
     "idea": "station 4개의 bit 를 바꾸면 code 를 곱해 합친 channel 값과, 각 code 로 곱해 4 로 나눈 복원값",
     "priority": "high",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "cdma"
   },
   {
     "id": "net-0013",
@@ -163,9 +163,9 @@
     "reason": "window 크기가 2^{m-1} 이하여야 하는 이유",
     "idea": "m 과 window 크기를 바꾸면 sequence number 가 겹쳐 잘못 받아들이는 경우가 생기는지 보기",
     "priority": "high",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "sr-window-size"
   },
   {
     "id": "net-0015",
@@ -175,9 +175,9 @@
     "reason": "S_f · S_n 과 칸 색 구분이 글로 설명됨",
     "idea": "0 ~ 15 원형 번호 위에서 frame 보내기 / ACK 받기 버튼으로 window 가 미끄러지는 모습",
     "priority": "high",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "sliding-window"
   },
   {
     "id": "net-0016",
@@ -187,9 +187,9 @@
     "reason": "ACK 하나가 사라져도 다음 ACK 로 회복되는 과정",
     "idea": "ACK 2 를 잃고 ACK 3 이 도착하며 window 가 두 칸 움직이는 타임라인",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "cumulative-ack"
   },
   {
     "id": "net-0017",
@@ -199,9 +199,9 @@
     "reason": "이웃에게 table 을 주고받으며 수렴하는 과정",
     "idea": "작은 graph 에서 라운드마다 각 node table 이 바뀌는 칸을 강조하며 수렴까지 재생",
     "priority": "high",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "distance-vector"
   },
   {
     "id": "net-0018",
@@ -211,9 +211,9 @@
     "reason": "cost 가 계속 오르는 과정이 글로만",
     "idea": "A - B 링크를 끊으면 B · C 의 A 행 cost 가 번갈아 오르는 라운드 재생, split horizon 켜고 끄기",
     "priority": "high",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "count-to-infinity"
   },
   {
     "id": "net-0019",
@@ -223,9 +223,9 @@
     "reason": "Dijkstra 선택 순서가 한 줄로만",
     "idea": "graph 에서 단계마다 최소 거리 node 를 고르고 D · P 표가 채워지는 과정",
     "priority": "high",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "dijkstra-link-state"
   },
   {
     "id": "net-0020",
@@ -235,9 +235,9 @@
     "reason": "두 범위가 모두 포함할 때 긴 prefix 를 고르는 이유",
     "idea": "주소를 bit 로 펼쳐 두 prefix 와 겹치는 길이를 비교",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "longest-prefix"
   },
   {
     "id": "net-0021",
@@ -247,9 +247,9 @@
     "reason": "끝 4 bit 를 0 으로 만드는 과정",
     "idea": "IP 와 /n 을 바꾸면 mask · first · last address 를 bit 로 보여 주기",
     "priority": "high",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "subnet-mask"
   },
   {
     "id": "net-0022",
@@ -259,9 +259,9 @@
     "reason": "주소 바꾸기 4단계가 글로만",
     "idea": "packet 이 router 를 지날 때 source / destination 이 바뀌고 NAT table 에 줄이 생기는 흐름",
     "priority": "high",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "nat-table"
   },
   {
     "id": "net-0023",
@@ -271,9 +271,9 @@
     "reason": "조각마다 header 와 offset 이 정해지는 방식",
     "idea": "payload 길이와 MTU 를 바꾸면 조각과 각 조각의 offset · M flag 를 표시",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "fragmentation"
   },
   {
     "id": "net-0024",
@@ -283,9 +283,9 @@
     "reason": "S 값 비교로 다음 queue 를 고르는 절차",
     "idea": "queue 세 개에 packet 크기를 두고 한 번 보낼 때마다 S_i 가 늘고 다음 queue 가 정해지는 과정",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "fair-queueing"
   },
   {
     "id": "net-0025",
@@ -295,9 +295,9 @@
     "reason": "구간별 token 소비 계산",
     "idea": "시간축에서 token 이 쌓이고 burst 로 빠지는 bucket 높이 그래프",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "token-bucket"
   },
   {
     "id": "net-0026",
@@ -307,9 +307,9 @@
     "reason": "SYN · SYN+ACK · ACK 순서와 상태",
     "idea": "client · server 두 줄 사이로 segment 가 오가며 상태가 바뀌는 타임라인",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "tcp-handshake"
   },
   {
     "id": "net-0027",
@@ -319,9 +319,9 @@
     "reason": "CWND 가 늘고 줄어드는 전체 흐름",
     "idea": "RTT 축 CWND 그래프에서 slow start · congestion avoidance · timeout · 3 dup ACK 를 버튼으로 일으키기",
     "priority": "high",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "tcp-cwnd"
   },
   {
     "id": "net-0028",
@@ -331,9 +331,9 @@
     "reason": "세 포인터 관계가 부등식으로만",
     "idea": "byte 띠 위 세 포인터를 보내기 / ACK / 쓰기 버튼으로 움직이기",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "tcp-sliding-window"
   },
   {
     "id": "net-0029",
@@ -355,9 +355,9 @@
     "reason": "sampling · quantizing · encoding 단계",
     "idea": "sine 파에 sampling 점, level 계단, bit code 를 단계별로 겹쳐 보여 주고 level 수 조절",
     "priority": "high",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "pcm"
   },
   {
     "id": "net-0031",
@@ -367,9 +367,9 @@
     "reason": "0 · 1 번갈아 쓰는 번호가 세 가지 오류에서 어떻게 구분되는지",
     "idea": "frame loss · ACK lost · 늦은 ACK 세 경우를 골라 번호가 바뀌는지 / 버리는지 보여 주기",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "seq-number-cases"
   },
   {
     "id": "net-0032",
@@ -379,9 +379,9 @@
     "reason": "slot 으로 vulnerable time 이 반으로 주는 이유",
     "idea": "Pure 와 Slotted 의 시간축을 겹쳐 겹치는 구간 표시",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "slotted-aloha"
   },
   {
     "id": "net-0033",
@@ -391,9 +391,9 @@
     "reason": "master · slave 주고받기 순서",
     "idea": "SEL · Poll · data / NAK 이 오가는 타임라인",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "polling"
   },
   {
     "id": "net-0034",
@@ -403,9 +403,9 @@
     "reason": "예약 슬롯 → data 슬롯 흐름",
     "idea": "station 5개가 예약 칸에 1 을 표시하면 그다음 data 칸이 배정되는 모습",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "reservation"
   },
   {
     "id": "net-0035",
@@ -415,9 +415,9 @@
     "reason": "표를 키워 가는 규칙",
     "idea": "2 × 2 → 4 × 4 → 8 × 8 로 블록을 복사 · 부호 반전하며 키우기",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "walsh-table"
   },
   {
     "id": "net-0036",
@@ -427,9 +427,9 @@
     "reason": "넘친 bit 를 되돌려 더하는 계산",
     "idea": "4-bit 칸에서 넘친 bit 가 아래로 돌아와 더해지는 과정",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "wrapped-sum"
   },
   {
     "id": "net-0037",
@@ -439,9 +439,9 @@
     "reason": "저장한 frame 과 재전송 frame 을 합치는 원리",
     "idea": "잡음 섞인 두 수신 신호를 합치면 오류 bit 가 줄어드는 모습",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "hybrid-arq"
   },
   {
     "id": "net-0038",
@@ -451,9 +451,9 @@
     "reason": "XOR 로 다른 bit 를 세는 과정",
     "idea": "두 codeword 를 위아래로 두고 다른 칸 강조",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "hamming-distance"
   },
   {
     "id": "net-0039",
@@ -463,9 +463,9 @@
     "reason": "들어오는 양과 나가는 양 차이",
     "idea": "불규칙 입력이 일정 속도 출력으로 바뀌는 bucket 애니메이션 (Token Bucket 과 비교)",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "leaky-bucket"
   },
   {
     "id": "net-0040",
@@ -475,9 +475,9 @@
     "reason": "flow 별 queue 를 차례로 도는 방식",
     "idea": "queue 세 개를 순서대로 하나씩 꺼내는 애니메이션",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "round-robin"
   },
   {
     "id": "net-0041",
@@ -487,9 +487,9 @@
     "reason": "weight 만큼 꺼내는 방식",
     "idea": "weight 를 바꾸면 한 바퀴에 꺼내는 개수가 달라지는 모습",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "weighted-round-robin"
   },
   {
     "id": "net-0042",
@@ -499,9 +499,9 @@
     "reason": "평균 길이 smoothing 과 drop 확률",
     "idea": "SampleLen 입력에 따라 Avglen 이 따라가고 threshold 사이에서 drop 확률이 오르는 그래프",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "red"
   },
   {
     "id": "net-0043",
@@ -511,9 +511,9 @@
     "reason": "여러 prefix 를 하나로 합치는 범위",
     "idea": "세 prefix 를 bit 로 펼쳐 공통 앞부분과 합친 /19 범위 표시",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "route-aggregation"
   },
   {
     "id": "net-0044",
@@ -523,9 +523,9 @@
     "reason": "같은 방향을 묶어 찾는 방식",
     "idea": "목적지 주소를 넣으면 맞는 prefix 가 켜지는 표",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "prefix-routing"
   },
   {
     "id": "net-0045",
@@ -535,9 +535,9 @@
     "reason": "TTL 을 키워 가며 경로를 찾는 방식",
     "idea": "TTL 마다 packet 이 한 칸 더 가서 ICMP 를 받는 애니메이션",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "traceroute"
   },
   {
     "id": "net-0046",
@@ -547,9 +547,9 @@
     "reason": "DORA 네 단계",
     "idea": "client · server 사이 broadcast / unicast 화살표 네 개",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "dhcp-dora"
   },
   {
     "id": "net-0047",
@@ -559,9 +559,9 @@
     "reason": "broadcast 질문과 한 명의 응답",
     "idea": "LAN 위 host 들에게 퍼지는 질문과 해당 host 만 답하는 모습",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "arp"
   },
   {
     "id": "net-0048",
@@ -571,9 +571,9 @@
     "reason": "size 를 줄여 가며 통과 크기를 찾는 과정",
     "idea": "경로의 MTU 가 다른 link 들을 packet 이 지나다 막히면 줄여서 다시 보내기",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "path-mtu"
   },
   {
     "id": "net-0049",
@@ -595,9 +595,9 @@
     "reason": "path 로 loop 를 막는 방식",
     "idea": "AS 번호가 붙어 가는 path 와 자기 번호를 보고 버리는 모습",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "ebgp-path"
   },
   {
     "id": "net-0051",
@@ -607,9 +607,9 @@
     "reason": "관계별로 어떤 경로를 알려 주는지",
     "idea": "Tier 그림에서 customer · peer · provider 쪽으로 퍼지는 광고 화살표",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "bgp-policy"
   },
   {
     "id": "net-0052",
@@ -619,9 +619,9 @@
     "reason": "3 dup ACK 뒤 CWND 처리",
     "idea": "Slow Start 후보 (net-0027) 그래프에 함께 넣을 수 있음",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "tcp-cwnd"
   },
   {
     "id": "net-0053",
@@ -631,9 +631,9 @@
     "reason": "half-close 동안 한쪽만 보내는 구간",
     "idea": "FIN · ACK · data · FIN 순서 타임라인",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "tcp-teardown"
   },
   {
     "id": "net-0054",
@@ -643,9 +643,9 @@
     "reason": "byte 번호로 빠진 구간을 찾는 방식",
     "idea": "segment 들을 byte 띠 위에 놓고 빠진 구간 강조",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "tcp-seq-number"
   },
   {
     "id": "net-0055",
@@ -655,9 +655,9 @@
     "reason": "ACK 마다 조금씩 늘어 RTT 당 1 MSS 가 되는 이유",
     "idea": "Slow Start 후보 (net-0027) 그래프에 함께 넣을 수 있음",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "tcp-cwnd"
   },
   {
     "id": "net-0056",
@@ -667,9 +667,9 @@
     "reason": "세 level 을 오가는 규칙",
     "idea": "bit 열 입력 → MLT-3 파형",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "mlt-3"
   },
   {
     "id": "net-0057",
@@ -679,9 +679,9 @@
     "reason": "4 bit 를 5 bit 로 바꾸는 표의 조건",
     "idea": "4 bit 를 넣으면 5 bit code 와 0 연속 길이 비교",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "4b5b"
   },
   {
     "id": "net-0058",
@@ -691,9 +691,9 @@
     "reason": "8개 0 을 바꾸는 규칙",
     "idea": "AMI 파형에서 0 8개가 000VB0VB 로 바뀌는 모습",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "b8zs"
   },
   {
     "id": "net-0059",
@@ -703,9 +703,9 @@
     "reason": "홀짝에 따라 바꾸는 규칙",
     "idea": "bit 열 입력 → HDB3 파형, 치환 위치 강조",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "hdb3"
   },
   {
     "id": "net-0060",
@@ -715,9 +715,9 @@
     "reason": "1 의 극성이 번갈아 바뀌는 방식",
     "idea": "bit 열 입력 → AMI 파형",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "ami"
   },
   {
     "id": "net-0061",
@@ -727,9 +727,9 @@
     "reason": "전이 유무로 bit 를 나타내는 방식",
     "idea": "Manchester 후보 (net-0029) 와 함께 그릴 수 있음",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "line-coding"
   },
   {
     "id": "net-0062",
@@ -739,9 +739,9 @@
     "reason": "2 bit 를 네 level 로 바꾸는 규칙",
     "idea": "bit 쌍 입력 → 2B1Q 파형",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "2b1q"
   },
   {
     "id": "net-0063",
@@ -751,9 +751,9 @@
     "reason": "점 수와 bit 수 관계",
     "idea": "n 을 4 · 16 · 64 로 바꾸면 constellation 점과 log2 n 표시",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "qam"
   },
   {
     "id": "net-0064",
@@ -763,9 +763,9 @@
     "reason": "위상 수에 따른 표현",
     "idea": "BPSK · QPSK 파형과 constellation 점",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "psk"
   },
   {
     "id": "net-0065",
@@ -775,9 +775,9 @@
     "reason": "2배보다 적게 sampling 하면 복구 못 하는 이유",
     "idea": "sampling rate 슬라이더로 점과 복원 파형이 달라지는 모습",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "nyquist"
   },
   {
     "id": "net-0066",
@@ -787,9 +787,9 @@
     "reason": "level 수와 오차 관계",
     "idea": "PCM 후보 (net-0030) 와 함께 그릴 수 있음",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "pcm"
   },
   {
     "id": "net-0067",
@@ -799,9 +799,9 @@
     "reason": "주파수 · 시간 격자 분할",
     "idea": "subcarrier × symbol 격자와 guard interval",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "ofdm"
   },
   {
     "id": "net-0068",
@@ -811,9 +811,9 @@
     "reason": "채널이 겹치는 모습",
     "idea": "2.4GHz 채널 1 ~ 13 막대를 겹쳐 1 · 6 · 11 강조",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "wifi-channels"
   },
   {
     "id": "net-0069",
@@ -823,9 +823,9 @@
     "reason": "같은 신호의 두 표현",
     "idea": "sine 두세 개를 더한 파형과 주파수 막대를 나란히",
     "priority": "mid",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "time-freq-domain"
   },
   {
     "id": "net-0070",
@@ -835,9 +835,9 @@
     "reason": "B · SNR 에 따른 capacity",
     "idea": "B · SNR 슬라이더와 C 그래프",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "shannon-capacity"
   },
   {
     "id": "net-0071",
@@ -847,9 +847,9 @@
     "reason": "pipe 를 채우는 bit 수",
     "idea": "pipe 길이 (delay) · 굵기 (bandwidth) 를 바꾸면 담긴 bit 수",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "bandwidth-delay"
   },
   {
     "id": "net-0072",
@@ -859,8 +859,8 @@
     "reason": "네 delay 의 차이",
     "idea": "packet 이 link 로 나가는 시간과 전파 시간을 나눠 보여 주는 타임라인",
     "priority": "low",
-    "status": "chosen",
+    "status": "built",
     "note": "",
-    "vizId": null
+    "vizId": "delay-types"
   }
 ]

@@ -26,6 +26,10 @@ created: 2026-08-03
 	- 해당 IP 맞음 -> 자신의 MAC 주소 회신
 		- ==ex)== `142.23.56.23` : MAC 주소 `A4:6E:F4:59:83:AB`
 
+```viz arp
+caption: "ARP : broadcast 로 묻고 해당 host 만 MAC 으로 답함"
+```
+
 ![[Other-Network-Layer-Related-Protocols-01.png]]
 
 ### 형태

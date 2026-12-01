@@ -23,6 +23,10 @@ created: 2026-07-31
 	- $\frac{\text{distance}}{\text{propagation speed}}$
 	- 송-수신자 거리에 비례
 
+```viz delay-types
+caption: "transmission · propagation 등 네 delay"
+```
+
 ![[Data-and-Signals-22.png]]
 
 - Queuing delay : [[queue]] 에서 줄 서는 시간

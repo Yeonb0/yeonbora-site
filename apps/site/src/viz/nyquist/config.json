@@ -1,0 +1,51 @@
+{
+  "over": {
+    "type": "range",
+    "min": 2.5,
+    "max": 6,
+    "step": 0.25,
+    "value": 4,
+    "label": "oversampling 의 fs / f"
+  },
+  "under": {
+    "type": "range",
+    "min": 0.25,
+    "max": 1.75,
+    "step": 0.25,
+    "value": 0.75,
+    "label": "undersampling 의 fs / f"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "original": "원래 신호",
+      "recon": "복원",
+      "over": "oversampling : fs = {fs} f|파형을 그대로 복구",
+      "nyquist": "fs = 2 f (최소)|파형을 복구",
+      "under": "undersampling : fs = {fs} f|복구 X : 주파수 {fa} f 짜리로 읽힘",
+      "time": "시간"
+    },
+    "label": "화면 글자 (| 는 줄바꿈, {fs} {fa} 는 값으로 바뀜)"
+  }
+}

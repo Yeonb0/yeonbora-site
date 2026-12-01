@@ -19,6 +19,10 @@ created: 2026-07-31
 	- SNR : signal-to-noise ration (not dB)
 	%% typo? : "ration" → "ratio" %%
 
+```viz shannon-capacity
+caption: "B · SNR 에 따른 channel capacity"
+```
+
 ![[Data-and-Signals-21.png]]
 
 ### signal level

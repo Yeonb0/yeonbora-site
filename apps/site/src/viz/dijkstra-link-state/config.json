@@ -1,0 +1,49 @@
+{
+  "source": {
+    "type": "select",
+    "options": ["A", "B", "C", "D", "E", "F"],
+    "value": "A",
+    "label": "출발 node"
+  },
+  "tie": {
+    "type": "select",
+    "options": ["나중에 정해진 node 먼저", "이름 순"],
+    "value": "나중에 정해진 node 먼저",
+    "label": "같은 거리일 때 고르는 순서"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "step": "step",
+      "spt": "SPT",
+      "order": "선택 순서",
+      "pick": "선택",
+      "start": "에서 시작 · 이웃 거리 적기",
+      "relax": "이웃 거리 갱신",
+      "tie": "같은 거리 → 임의 선택",
+      "all": "모두 선택됨"
+    },
+    "label": "라벨 문구"
+  }
+}

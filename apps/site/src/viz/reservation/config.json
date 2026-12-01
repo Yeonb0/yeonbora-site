@@ -1,0 +1,58 @@
+{
+  "s1": {
+    "type": "toggle",
+    "value": true,
+    "label": "station 1 이 보낼 것 있음"
+  },
+  "s2": {
+    "type": "toggle",
+    "value": false,
+    "label": "station 2 가 보낼 것 있음"
+  },
+  "s3": {
+    "type": "toggle",
+    "value": true,
+    "label": "station 3 이 보낼 것 있음"
+  },
+  "s4": {
+    "type": "toggle",
+    "value": true,
+    "label": "station 4 가 보낼 것 있음"
+  },
+  "s5": {
+    "type": "toggle",
+    "value": false,
+    "label": "station 5 가 보낼 것 있음"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "station": "station",
+      "reservation": "reservation 슬롯",
+      "data": "Data",
+      "dataSlots": "data 슬롯"
+    },
+    "label": "라벨 문구"
+  }
+}

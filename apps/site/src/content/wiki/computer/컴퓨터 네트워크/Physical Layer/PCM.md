@@ -21,6 +21,10 @@ created: 2026-07-31
 2. [[Quantizing]] : 연속적인 점의 높이를 discrete 하게 만들기 (양자화)
 3. Encoding : 양자화한 data 를 digital 로 만들기
 
+```viz pcm
+caption: "PCM : sampling → quantizing (level 계단 · 오차) → encoding"
+```
+
 ### Encoding
 - quantized 된 level 을 bit pattern 으로 변환
 - L 개 level -> $n_b = \log_2L$

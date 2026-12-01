@@ -1,0 +1,48 @@
+{
+  "input": {
+    "type": "text",
+    "value": "1100001000000000",
+    "label": "입력 비트 (16개까지)"
+  },
+  "show-ami": {
+    "type": "toggle",
+    "value": true,
+    "label": "AMI 파형 보이기"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "ami": "AMI",
+      "row": "HDB3",
+      "afterV": "직전 V 이후 1",
+      "odd": "홀수",
+      "even": "짝수",
+      "v": "V : AMI 규칙 위반 → 전 신호 그대로",
+      "b": "B : 원래 rule 대로",
+      "zero": "0 → 0V",
+      "one": "AMI 규칙"
+    },
+    "label": "라벨 문구"
+  }
+}

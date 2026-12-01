@@ -1,0 +1,54 @@
+{
+  "ab": {
+    "type": "range",
+    "min": 1,
+    "max": 9,
+    "step": 1,
+    "value": 7,
+    "label": "A - B 거리"
+  },
+  "be": {
+    "type": "range",
+    "min": 1,
+    "max": 12,
+    "step": 1,
+    "value": 8,
+    "label": "B - E 거리"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "table": "의 table",
+      "dest": "대상",
+      "dist": "거리",
+      "next": "다음",
+      "init": "처음 : 직접 연결된 정보만",
+      "round": "라운드",
+      "created": "새 항목",
+      "reduced": "거리 감소",
+      "done": "바뀌는 칸 없음 → 수렴"
+    },
+    "label": "라벨 문구"
+  }
+}

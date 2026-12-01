@@ -48,6 +48,10 @@ created: 2026-08-01
 		- 1-p 확률로 대기 후 전송
 	- 1 & 2 의 장단점 보완
 
+```viz csma-persistence
+caption: "같은 busy 구간에서 세 persistent 방식의 전송 시점"
+```
+
 ### 확장
 - [[CSMA-CD|CSMA/CD]] : 유선, 충돌 감지
 - [[CSMA-CA|CSMA/CA]] : 무선, 충돌 회피

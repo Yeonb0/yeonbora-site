@@ -1,0 +1,25 @@
+{
+  "hosts": { "type": "range", "min": 3, "max": 4, "step": 1, "value": 4, "label": "LAN 의 host 수" },
+  "target": { "type": "range", "min": 1, "max": 3, "step": 1, "value": 2, "label": "답하는 host 자리" },
+  "addr": {
+    "type": "text",
+    "value": { "ip": "141.23.56.23", "mac": "A4:6E:F4:59:83:AB" },
+    "label": "묻는 IP · 답하는 MAC"
+  },
+  "speed": { "type": "range", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "label": "속도" },
+  "size": { "type": "range", "min": 300, "max": 680, "step": 10, "value": 480, "label": "크기 (px)" },
+  "loop": { "type": "toggle", "value": false, "label": "반복" },
+  "labels": {
+    "type": "text",
+    "value": {
+      "asker": "묻는 host",
+      "host": "host",
+      "request": "Request",
+      "idle": "MAC 주소를 모르면 broadcast",
+      "ask": "있나요?",
+      "no": "해당 IP 아님 → 응답 X",
+      "yes": "해당 IP 맞음 → 자신의 MAC 주소 회신"
+    },
+    "label": "라벨 문구"
+  }
+}

@@ -15,6 +15,10 @@ created: 2026-07-31
 	- bit 0 -> 전이 없음
 	- bit 1 -> 전이 발생
 
+```viz line-coding
+caption: "NRZ-I : 1 이 오면 level 이 뒤집힌다"
+```
+
 ![[Digital-Transmission-05.png]]
 
 ### 특징

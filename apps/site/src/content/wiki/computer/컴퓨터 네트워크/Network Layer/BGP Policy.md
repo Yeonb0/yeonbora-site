@@ -30,3 +30,7 @@ created: 2026-08-03
 | to Customer | 모든 link 전송 |
 | to Peer | Customer link 만 전송 |
 | to Provider | Customer link 만 전송 |
+
+```viz bgp-policy
+caption: "관계별 경로 광고 : peer · provider 에게는 customer link 만"
+```

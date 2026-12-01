@@ -30,6 +30,10 @@ created: 2026-08-01
 | [[Pure ALOHA]] | $S = G \times e^{-2G}$ | $\frac{1}{2}$ (2 $T_\text{fr}$ 마다 1개) |
 | [[Slotted ALOHA]] | $S = G \times e^{-G}$ | 1 (1 $T_\text{fr}$ 마다 1개) |
 
+```viz aloha-throughput
+caption: "G 에 따른 Pure · Slotted ALOHA 의 throughput"
+```
+
 ### 식 유도
 - poisson 분포
 

@@ -1,0 +1,46 @@
+{
+  "origin": {
+    "type": "select",
+    "options": ["1", "2", "3", "4", "10", "11", "12", "13", "100", "200"],
+    "value": "1",
+    "label": "경로를 처음 알리는 AS"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "start": "에서 출발",
+      "wave": "전달",
+      "sent": "보냄",
+      "blocked": "막힘",
+      "rule": "peer · provider 에게는 customer link 만 전송",
+      "priority": "우선순위 : customer > peer > provider",
+      "origin": "출발",
+      "toCustomer": "to Customer",
+      "toPeer": "to Peer",
+      "toProvider": "to Provider",
+      "tier": "Tier"
+    },
+    "label": "라벨 문구"
+  }
+}

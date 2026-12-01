@@ -14,6 +14,10 @@ created: 2026-08-03
 - flow 별로 [[Queue]] 생성 후 순서대로 하나씩 전송
 	- src - dst pair 마다 [[queue]] 생성
 
+```viz round-robin
+caption: "queue 를 차례로 돌며 하나씩 꺼내 보낸다"
+```
+
 ![[Scheduling-and-Traffic-Shaping-05.png]]
 
 ### 장점

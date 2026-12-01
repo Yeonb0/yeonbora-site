@@ -1,0 +1,39 @@
+{
+  "dests": {
+    "type": "text",
+    "value": {
+      "a": "194.24.17.4",
+      "b": "194.24.3.9",
+      "c": "194.24.9.1",
+      "d": "194.24.13.5"
+    },
+    "label": "목적지 주소 (첫째가 처음 장면)"
+  },
+  "table": {
+    "type": "text",
+    "value": {
+      "Cambridge": "194.24.0.0/21",
+      "Edinburgh": "194.24.8.0/22",
+      "Oxford": "194.24.16.0/20"
+    },
+    "label": "prefix 표 (이름 : prefix)"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "dest": "목적지",
+      "chips": "목적지 고르기",
+      "go": "로 전송",
+      "none": "맞는 prefix 없음"
+    },
+    "label": "라벨 문구"
+  }
+}

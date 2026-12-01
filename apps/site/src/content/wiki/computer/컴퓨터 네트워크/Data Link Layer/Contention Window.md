@@ -25,3 +25,7 @@ created: 2026-08-01
 	![[Medium-Access-Control-25.png]]
 	![[Medium-Access-Control-26.png]]
 	- Window : A 5 / B 10 / C 15
+
+```viz contention-window
+caption: "idle 에서만 줄고 busy 에서는 멈췄다 이어가는 countdown"
+```

@@ -20,3 +20,7 @@ created: 2026-08-03
 	- London : `194.24.0.0` ~ `194.24.32.255`
 	- San Francisco : `194.24.12.0` ~ `194.24.16.0`
 	- 두 Destination 모두 목적지 포함 -> San Francisco 선택
+
+```viz longest-prefix
+caption: "두 prefix 가 모두 포함되면 더 긴 쪽을 고른다"
+```

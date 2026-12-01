@@ -15,6 +15,10 @@ created: 2026-07-31
 	- bit 0 -> 0V
 	- bit 1 -> +V, -V 교대 사용
 
+```viz ami
+caption: "AMI : 1 은 +V · -V 를 번갈아, 0 은 0V"
+```
+
 ### 특징
 - 1 은 극성 교대 -> 평균 0 -> [[DC Component]] 발생 X
 - 0 지속 -> 0V 유지 -> 전이 없음 -> [[Clock Drift]] 발생 가능

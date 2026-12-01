@@ -44,6 +44,10 @@ created: 2026-08-03
 3. 공인 server 가 받은 주소(`138.76.29.7:5001`) 로 packet 재전송
 4. router 가 받은 주소의 port(`5001`) 확인 -> 대상 host 판별 후 전달
 
+```viz nat-table
+caption: "NAT router 가 주소를 바꾸고 table 에 기록하는 흐름"
+```
+
 ### 한계
 - 내부 -> 외부 나가는 packet 있을 때만 NAT table 생성
 - 외부에서 먼저 접근 X -> [[Port Forwarding]] 필요

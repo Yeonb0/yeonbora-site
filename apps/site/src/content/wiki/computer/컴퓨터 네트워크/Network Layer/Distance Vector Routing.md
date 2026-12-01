@@ -24,6 +24,10 @@ created: 2026-08-03
 4. 기존 정보 O -> 거리 감소 시에만 vector 갱신
 5. 지속적 update -> 전체 최단 거리 수렴
 ![[Routing-13.png]]
+
+```viz distance-vector
+caption: "라운드마다 table 이 바뀌는 칸을 보며 최단 거리로 수렴"
+```
 - ==ex)== A -> C
 	- A -> B -> C (8) : X
 	- A -> E -> D -> C (5) : O

@@ -1,0 +1,84 @@
+{
+  "sizeKbit": {
+    "type": "range",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "value": 12,
+    "label": "message 크기 (kbit)"
+  },
+  "bandwidthMbps": {
+    "type": "range",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "value": 10,
+    "label": "bandwidth (Mbps)"
+  },
+  "distanceKm": {
+    "type": "range",
+    "min": 10,
+    "max": 2000,
+    "step": 10,
+    "value": 600,
+    "label": "송-수신자 거리 (km)"
+  },
+  "propSpeed": {
+    "type": "range",
+    "min": 100000,
+    "max": 300000,
+    "step": 10000,
+    "value": 200000,
+    "label": "전파 속도 (km/s)"
+  },
+  "queuingMs": {
+    "type": "range",
+    "min": 0,
+    "max": 10,
+    "step": 0.5,
+    "value": 2,
+    "label": "queuing delay (ms)"
+  },
+  "processingMs": {
+    "type": "range",
+    "min": 0,
+    "max": 5,
+    "step": 0.5,
+    "value": 1,
+    "label": "processing delay (ms)"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 680,
+    "step": 10,
+    "value": 480,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "sender": "송신",
+      "receiver": "수신",
+      "time": "시간",
+      "transmission": "transmission",
+      "propagation": "propagation",
+      "queuing": "queuing",
+      "processing": "processing"
+    },
+    "label": "라벨 문구"
+  }
+}

@@ -17,3 +17,7 @@ created: 2026-08-01
 - marker 제외 `7E` → `7D 5E`
 - 원래 data 에서 `7D` → `7D 5D`
 - 수신 측에서 원래대로 복원
+
+```viz byte-stuffing
+caption: "byte stuffing : 7E · 7D 를 바꿔 쓰고 복원하기"
+```

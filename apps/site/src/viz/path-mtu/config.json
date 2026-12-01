@@ -1,0 +1,20 @@
+{
+  "start": { "type": "range", "min": 500, "max": 1500, "step": 10, "value": 1480, "label": "처음 보내는 size (byte)" },
+  "mtu1": { "type": "range", "min": 500, "max": 1500, "step": 10, "value": 1500, "label": "첫 link MTU" },
+  "mtu2": { "type": "range", "min": 500, "max": 1500, "step": 10, "value": 1400, "label": "둘째 link MTU" },
+  "mtu3": { "type": "range", "min": 500, "max": 1500, "step": 10, "value": 1300, "label": "셋째 link MTU" },
+  "speed": { "type": "range", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "label": "속도" },
+  "size": { "type": "range", "min": 300, "max": 680, "step": 10, "value": 480, "label": "크기 (px)" },
+  "loop": { "type": "toggle", "value": false, "label": "반복" },
+  "labels": {
+    "type": "text",
+    "value": {
+      "source": "출발",
+      "router": "R",
+      "dest": "목적지",
+      "mtu": "MTU",
+      "icmp": "Fragmentation Needed"
+    },
+    "label": "라벨 문구"
+  }
+}

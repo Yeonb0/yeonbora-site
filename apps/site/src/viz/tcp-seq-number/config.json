@@ -1,0 +1,14 @@
+{
+  "start": { "type": "range", "min": 0, "max": 100000, "step": 100, "value": 1000, "label": "첫 byte 번호" },
+  "count": { "type": "range", "min": 3, "max": 6, "step": 1, "value": 4, "label": "segment 수" },
+  "length": { "type": "range", "min": 50, "max": 200, "step": 10, "value": 100, "label": "segment 길이 (byte)" },
+  "missing": { "type": "range", "min": 0, "max": 5, "step": 1, "value": 3, "label": "사라지는 segment 번호 (0 은 없음)" },
+  "speed": { "type": "range", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "label": "속도" },
+  "size": { "type": "range", "min": 300, "max": 680, "step": 10, "value": 480, "label": "크기 (px)" },
+  "loop": { "type": "toggle", "value": false, "label": "반복" },
+  "labels": {
+    "type": "text",
+    "value": { "seq": "seq", "length": "length", "gap": "빠진 byte" },
+    "label": "라벨 문구"
+  }
+}

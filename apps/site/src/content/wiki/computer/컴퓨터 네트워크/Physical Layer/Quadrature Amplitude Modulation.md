@@ -19,6 +19,10 @@ created: 2026-07-31
 - n-QAM : constellation diagram 에 ==n 개== 점 사용
 	- 한 [[Signal Element]] 당 $\log_2 n$ 개 bit 전송
 
+```viz qam
+caption: "n-QAM : 점 수가 늘면 bit 수 log2 n 도 는다"
+```
+
 ![[Analog-Transmission-12.png]]
 
 ### 특징

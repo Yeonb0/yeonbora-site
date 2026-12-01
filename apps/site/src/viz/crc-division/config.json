@@ -1,0 +1,14 @@
+{
+  "data": { "type": "text", "value": "1001", "label": "dataword" },
+  "gen": { "type": "text", "value": "1011", "label": "divisor (generator)" },
+  "receive": { "type": "toggle", "value": false, "label": "수신 측 검사" },
+  "flip": { "type": "range", "min": -1, "max": 15, "step": 1, "value": -1, "label": "수신 중 바뀌는 bit (-1 은 없음, 수신 측 검사일 때)" },
+  "speed": { "type": "range", "min": 0.2, "max": 3, "step": 0.1, "value": 1, "label": "속도" },
+  "size": { "type": "range", "min": 300, "max": 680, "step": 10, "value": 480, "label": "크기 (px)" },
+  "loop": { "type": "toggle", "value": false, "label": "반복" },
+  "labels": {
+    "type": "text",
+    "value": { "divisor": "divisor", "quotient": "몫", "remainder": "remainder", "codeword": "codeword", "received": "받은 codeword", "ok": "no error", "bad": "error" },
+    "label": "라벨 문구"
+  }
+}

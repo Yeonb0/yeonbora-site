@@ -1,0 +1,22 @@
+/* 타임라인 토큰 : 기술 블로그 · 위키와 같은 바탕 (sections/wiki/tokens.css) */
+:root:has(.section-timeline) {
+  --bg: #232236;
+  --fg: #eaeaea;
+  --home-fg: #aa93c2;
+}
+.section-timeline {
+  --tl-bg: #232236;
+  --tl-pane: #1c1b2d;
+  --tl-fg: #eaeaea;
+  --tl-text: #cfcde0;
+  --tl-sub: #b4b3c8;
+  --tl-dim: #8e8da6;
+  --tl-line: #3a3954;
+  --tl-line-strong: #565569;
+  --tl-commit: #aa93c2;
+  --tl-blog: #f0c674;
+  --tl-wiki: #7fc8b8;
+  --tl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* 큰 날짜 : 나눔스퀘어 네오 Heavy */
+  --tl-date-font: 'NanumSquareNeoHeavy', 'NanumSquareNeoExtraBold', var(--font-point);
+}

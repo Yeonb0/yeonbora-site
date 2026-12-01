@@ -9,12 +9,14 @@ export const Weeks: Week[] = [
   { week: 1, title: '문제 정의서' },
   { week: 2, title: '문제 정의서 수정, ReAct 흐름도' },
   { week: 3, title: 'Dify flow' },
+  { week: 4, title: '도구 연결' },
   { week: 5, title: '역할 통신 설계도' },
   { week: 6, title: '모델 선택 근거' },
   { week: 7, title: '설계 명세서' },
   { week: 8, title: 'MVP 개선 로드맵' },
   { week: 10, title: 'Hermes Agent' },
   { week: 11, title: '인용 기반 Q&A (Dify)' },
+  { week: 12, title: 'Paperclip 다역할 파이프라인' },
 ]
 
 export const RepoUrl = 'https://github.com/Yeonb0/layered-wiki-harness'

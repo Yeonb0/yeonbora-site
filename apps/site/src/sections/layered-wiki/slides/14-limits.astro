@@ -1,0 +1,40 @@
+---
+// 한계 : 발표에서 밝힐 것 (발표용 최신 사실, 1주 개정판 한계)
+---
+
+<div class="sl">
+  <p class="sl-kicker">한계</p>
+  <h2>지금 말할 수 있는 것과 없는 것</h2>
+  <ul class="list">
+    <li><b>시행 1회</b> 파일럿은 한 번 돌렸다. 조건 간 차이는 관측일 뿐, 분산은 아직이다</li>
+    <li><b>비교군</b> B1 은 15문서 중 7문서만, B0 · B2 는 아직 돌리지 않았다</li>
+    <li><b>비결정성</b> temperature 0 · 시드 고정에서도 실행마다 분해 성공 / 실패가 갈렸다</li>
+    <li><b>층이 어긋나는 사례가 적다</b> 파일럿 정답에서 출처 층과 다른 층으로 정해진 세그먼트는 176개 중 6개</li>
+    <li><b>일반화</b> 한 팀 · 한 학기 문서라 다른 조직으로 넓히지 못한다</li>
+    <li><b>속도</b> 로컬 8B 모델로 문서 한 건에 1 ~ 15분</li>
+  </ul>
+</div>
+
+<style>
+  .list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1.3cqw;
+  }
+  .list li {
+    display: grid;
+    grid-template-columns: 14cqw 1fr;
+    gap: 2cqw;
+    padding-bottom: 1.1cqw;
+    border-bottom: 1px solid var(--rule);
+    font-size: 1.55cqw;
+    line-height: 1.5;
+    color: var(--fg);
+  }
+  .list b {
+    font-family: var(--font-point);
+    color: var(--accent);
+  }
+</style>

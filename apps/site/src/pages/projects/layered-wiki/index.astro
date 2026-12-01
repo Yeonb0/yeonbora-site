@@ -120,7 +120,7 @@ const fmt = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.ge
                       <button class="lw-pane-head" type="button" data-edition={E.edition} disabled={!Both} aria-pressed="false">
                         {E.edition === 'submitted' ? '제출본' : '최신판'}
                         <time datetime={fmt(E.date)}>{fmt(E.date)}</time>
-                        {!Both && <small>제출본 그대로</small>}
+                        {!Both && <small>{E.edition === 'submitted' ? '제출본 그대로' : '수업 위키에 개정판만 있음'}</small>}
                         {Both && <small>눌러서 이 판만 보기</small>}
                       </button>
                       <div class="lw-prose">

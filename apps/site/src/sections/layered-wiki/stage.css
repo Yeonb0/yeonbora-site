@@ -289,6 +289,87 @@
   color: var(--quiet);
 }
 
+/* ---------- 슬라이드 공통 : 장마다 반복되는 머리표 · 표 · 각주 ---------- */
+.lw-slide .sl {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 2.4cqw;
+}
+.lw-slide .sl-kicker {
+  font: 700 1.15cqw/1 var(--font-point);
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.lw-slide .sl-foot {
+  font-size: 1.15cqw;
+  color: var(--quiet);
+}
+.lw-slide .sl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.45cqw;
+  line-height: 1.45;
+}
+.lw-slide .sl-table th,
+.lw-slide .sl-table td {
+  padding: 0.8cqw 1cqw;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+.lw-slide .sl-table th {
+  font-weight: 700;
+  color: var(--quiet);
+}
+.lw-slide .sl-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.lw-slide .sl-cols {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 2.4cqw;
+  align-items: start;
+}
+.lw-slide .sl-card {
+  padding: 1.8cqw 2cqw;
+  border-radius: 0.6cqw;
+  background: var(--raise);
+}
+.lw-slide .sl-card h3 {
+  margin: 0 0 0.8cqw;
+  font: 800 2cqw/1.25 var(--font-point);
+  color: var(--fg);
+}
+.lw-slide .sl-card p,
+.lw-slide .sl-card li {
+  font-size: 1.4cqw;
+  line-height: 1.55;
+  color: var(--quiet);
+}
+.lw-slide .sl-card ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.lw-slide .sl-tag {
+  display: inline-block;
+  padding: 0.2cqw 0.7cqw;
+  border-radius: 999px;
+  font-size: 1.05cqw;
+  font-weight: 700;
+  color: var(--bg);
+  background: var(--accent);
+}
+.lw-slide .sl-tag[data-tone='down'] {
+  background: var(--down);
+}
+.lw-slide .sl-tag[data-tone='quiet'] {
+  color: var(--fg);
+  background: var(--rule);
+}
+
 /* ---------- 시연 ---------- */
 .lw-demo-frame {
   position: absolute;

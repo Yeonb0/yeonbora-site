@@ -1,0 +1,59 @@
+---
+// 마무리 : 기여 네 가지 (지침 7절 방어선) 와 질문
+---
+
+<div class="end">
+  <h2>정리</h2>
+  <ol>
+    <li><b>층 인식 분해</b><span>단일 층 위키 빌더에는 없다</span></li>
+    <li><b>배치 판정</b><span>층이 하나뿐인 시스템에는 없다</span></li>
+    <li><b class="down">하향 조건부 링크</b><span>단일 사용자 시스템에는 없다</span></li>
+    <li><b>도달성 – 누출 평가</b><span>권한 인식 검색 연구가 다루지 않는다</span></li>
+  </ol>
+  <p class="q">질문 받겠습니다 · 주차별 산출물은 키보드 3</p>
+</div>
+
+<style>
+  .end {
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 3cqw;
+  }
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2cqw;
+    align-content: center;
+    counter-reset: c;
+  }
+  li {
+    counter-increment: c;
+    display: grid;
+    gap: 1cqw;
+    padding-top: 1.6cqw;
+    border-top: 0.35cqw solid var(--accent);
+  }
+  li::before {
+    content: counter(c);
+    font: 800 4cqw/1 var(--font-point);
+    color: var(--quiet);
+  }
+  b {
+    font: 800 2.2cqw/1.25 var(--font-point);
+  }
+  .down {
+    color: var(--down);
+  }
+  span {
+    font-size: 1.4cqw;
+    line-height: 1.5;
+    color: var(--quiet);
+  }
+  .q {
+    font-size: 1.6cqw;
+  }
+</style>

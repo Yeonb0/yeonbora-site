@@ -1,0 +1,31 @@
+---
+// 두 경로 : 실험 경로 (측정) 와 시연 경로 (메커니즘 시연). 같은 문서 1건 처리 코드를 공유
+---
+
+<div class="sl">
+  <p class="sl-kicker">구성</p>
+  <h2>실험 경로와 시연 경로, 처리 코드는 하나</h2>
+  <div class="sl-cols">
+    <section class="sl-card">
+      <span class="sl-tag">실험 경로</span>
+      <h3>측정 결과를 만든다</h3>
+      <ul>
+        <li>순차 성장 러너가 실제 코퍼스 (스냅샷 1차) 를 시드 순서로 투입</li>
+        <li>분해 · 배치 : Qwen3-8B Q4_K_M, llama.cpp 로컬 서빙</li>
+        <li>검색 : bge-m3 임베딩, 로컬</li>
+        <li>코퍼스 원문 · 볼트 · 로그는 원격 없는 로컬에만</li>
+      </ul>
+    </section>
+    <section class="sl-card">
+      <span class="sl-tag" data-tone="quiet">시연 경로</span>
+      <h3>지금 보여 드리는 것</h3>
+      <ul>
+        <li>이 페이지 → 시연 API (Google Cloud Run, 도쿄) → 같은 처리 코드</li>
+        <li>합성 시연 코퍼스 20건으로 미리 돌린 볼트 (로컬 Qwen3-8B)</li>
+        <li>라이브 투입 · Q&amp;A 는 OpenRouter 의 qwen3.5-9b</li>
+        <li>보는 사람별 거르기는 서버에서. 화면은 받은 것만 그린다</li>
+      </ul>
+    </section>
+  </div>
+  <p class="sl-foot">시연 경로의 변경은 실험 경로의 볼트 · 로그 · 테스트 · 입력 폴더를 건드리지 않는다. 공개 서버는 하루 LLM 호출 30회 · API 금액 상한으로 묶어 둔다</p>
+</div>

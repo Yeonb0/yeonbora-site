@@ -1,0 +1,71 @@
+---
+// 문서 1건 처리 흐름 (7주 설계 명세서 개정판의 데이터 흐름). 모델이 하는 일은 분해와 배치 판정 둘뿐
+---
+
+<div class="sl">
+  <p class="sl-kicker">파이프라인</p>
+  <h2>모델은 두 번만 판단하고, 나머지는 코드가 지킨다</h2>
+  <ol class="flow">
+    <li><b>원본 문서</b><span>규칙으로 미리 자른 세그먼트 (정답 단위)</span></li>
+    <li data-llm><b>분해</b><span>세그먼트를 노트로 묶는다</span></li>
+    <li><b>search_vault</b><span>노트마다 볼트 검색, 후보 4개 이하 (bge-m3 임베딩 코사인)</span></li>
+    <li data-llm><b>배치 판정</b><span>층 · 상향 / 하향 링크 · 근거를 JSON 스키마로</span></li>
+    <li><b>검수</b><span>규칙 코드. 지침 위반이면 멈춘다</span></li>
+    <li><b>볼트 + 판정 로그</b><span>JSONL 볼트, 볼트 밖 로그에 후보 · 근거 · 볼트 크기</span></li>
+  </ol>
+  <p class="sl-foot"><span class="sl-tag">LLM</span> 표시가 모델 호출. 출력은 JSON 스키마 문법으로 묶여 없는 층이나 후보 밖 링크를 쓸 수 없다. 형식 실패는 기록 후 계속, 지침 위반은 ValueError 로 멈춘다</p>
+</div>
+
+<style>
+  .flow {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.2cqw;
+    align-self: start;
+    align-items: stretch;
+  }
+  .flow li {
+    position: relative;
+    padding: 1.6cqw 1.3cqw;
+    border-radius: 0.6cqw;
+    background: var(--raise);
+    border: 1px solid var(--rule);
+    display: grid;
+    align-content: start;
+    gap: 0.8cqw;
+  }
+  .flow li[data-llm] {
+    border-color: var(--accent);
+  }
+  .flow li[data-llm]::before {
+    content: 'LLM';
+    position: absolute;
+    top: -0.9cqw;
+    left: 1.3cqw;
+    padding: 0.1cqw 0.6cqw;
+    border-radius: 999px;
+    font: 700 0.95cqw/1.4 var(--font-point);
+    color: var(--bg);
+    background: var(--accent);
+  }
+  .flow li + li::after {
+    content: '→';
+    position: absolute;
+    left: -1.05cqw;
+    top: 1.6cqw;
+    font-size: 1.4cqw;
+    color: var(--quiet);
+  }
+  .flow b {
+    font: 800 1.7cqw/1.25 var(--font-point);
+    color: var(--fg);
+  }
+  .flow span {
+    font-size: 1.25cqw;
+    line-height: 1.5;
+    color: var(--quiet);
+  }
+</style>

@@ -1,0 +1,43 @@
+{
+  "script": {
+    "type": "text",
+    "value": "echo hello > file; ln file file2; ln file2 file3; rm file; rm file2; rm file3",
+    "label": "명령 (; 또는 줄바꿈으로 구분 : echo 내용 > 이름 · ln 옛이름 새이름 · rm 이름)"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "accent": {
+    "type": "color",
+    "value": "#FFD94D",
+    "label": "해제 표시 색"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 640,
+    "step": 10,
+    "value": 440,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "inode": "아이노드",
+      "links": "연결 횟수",
+      "freed": "해제 (삭제)",
+      "data": "이름 → 아이노드"
+    },
+    "label": "라벨 문구"
+  }
+}

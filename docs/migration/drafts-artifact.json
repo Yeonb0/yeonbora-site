@@ -2,8 +2,21 @@
   "title": "시안 작업대",
   "url": "https://claude.ai/artifact/4ZtsXf6MTej5wADzZNfuwd",
   "accounts": [
-    { "name": "계정 1", "url": "https://claude.ai/artifact/4ZtsXf6MTej5wADzZNfuwd", "created": "2026-11-29" },
-    { "name": "계정 2", "url": "https://claude.ai/artifact/FMv4G6dQLEVzGDBe8rhPP7", "created": "2026-11-29" }
+    {
+      "name": "계정 1",
+      "url": "https://claude.ai/artifact/4ZtsXf6MTej5wADzZNfuwd",
+      "created": "2026-11-29"
+    },
+    {
+      "name": "계정 2",
+      "url": "https://claude.ai/artifact/FMv4G6dQLEVzGDBe8rhPP7",
+      "created": "2026-11-29"
+    },
+    {
+      "name": "계정 3",
+      "url": "https://claude.ai/artifact/Tjvk4cjsYoGnWMH6A3HqRZ",
+      "created": "2026-12-01"
+    }
   ],
   "note": "계정마다 작업대가 하나씩 있다. accounts 를 순서대로 열어 보고 (scope: files) 처음 열리는 것만 갱신한다. 모두 안 열리면 새로 만들지 말고 관리자에게 묻는다. url 은 계정 1 의 주소 (예전 형식 호환). 이전 작업대 9bJTyPpVc4KodkAMHavsfo 는 쓰지 않는다"
 }

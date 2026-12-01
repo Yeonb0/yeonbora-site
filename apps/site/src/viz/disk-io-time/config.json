@@ -1,0 +1,73 @@
+{
+  "target": {
+    "type": "range",
+    "min": 0,
+    "max": 35,
+    "step": 1,
+    "value": 11,
+    "label": "요청 섹터"
+  },
+  "start": {
+    "type": "range",
+    "min": 0,
+    "max": 35,
+    "step": 1,
+    "value": 30,
+    "label": "헤드가 처음 있는 섹터"
+  },
+  "perTrack": {
+    "type": "range",
+    "min": 1,
+    "max": 3,
+    "step": 1,
+    "value": 1,
+    "label": "트랙 하나 건너는 탐색 시간 (칸)"
+  },
+  "settle": {
+    "type": "range",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "value": 1,
+    "label": "안정화 시간 (칸)"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "accent": {
+    "type": "color",
+    "value": "#FFD94D",
+    "label": "요청 섹터 · 전송 색"
+  },
+  "size": {
+    "type": "range",
+    "min": 300,
+    "max": 640,
+    "step": 10,
+    "value": 440,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "seek": "탐색",
+      "rotation": "회전 대기",
+      "transfer": "전송",
+      "unit": "칸",
+      "total": "합계",
+      "request": "요청 섹터",
+      "spin": "이 방향으로 회전"
+    },
+    "label": "라벨 문구"
+  }
+}

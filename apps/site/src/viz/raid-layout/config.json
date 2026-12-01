@@ -1,0 +1,65 @@
+{
+  "level": {
+    "type": "select",
+    "options": [
+      "RAID-0",
+      "RAID-1",
+      "RAID-4",
+      "RAID-5"
+    ],
+    "value": "RAID-4",
+    "label": "처음 레벨"
+  },
+  "op": {
+    "type": "select",
+    "options": [
+      "읽기",
+      "쓰기"
+    ],
+    "value": "쓰기",
+    "label": "요청 종류"
+  },
+  "reqA": {
+    "type": "range",
+    "min": 0,
+    "max": 19,
+    "step": 1,
+    "value": 1,
+    "label": "요청 A 의 블록"
+  },
+  "reqB": {
+    "type": "range",
+    "min": 0,
+    "max": 19,
+    "step": 1,
+    "value": 10,
+    "label": "요청 B 의 블록"
+  },
+  "accent": {
+    "type": "color",
+    "value": "#FFD94D",
+    "label": "요청 A 색"
+  },
+  "size": {
+    "type": "range",
+    "min": 320,
+    "max": 640,
+    "step": 10,
+    "value": 460,
+    "label": "크기 (px)"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "read": "읽기",
+      "write": "쓰기",
+      "disk": "디스크",
+      "io": "I/O",
+      "parallel": "병렬로 처리",
+      "wait": "같은 디스크 : 기다려야 함",
+      "reqA": "요청 A : 블록",
+      "reqB": "요청 B : 블록"
+    },
+    "label": "라벨 문구"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "mode": {
+    "type": "select",
+    "options": [
+      "복구",
+      "작은 쓰기"
+    ],
+    "value": "복구",
+    "label": "처음 보여 줄 것"
+  },
+  "blocks": {
+    "type": "text",
+    "value": "1011, 0100, 1110, 0010",
+    "label": "데이터 블록 4개 (0 · 1, 길이 같게, 쉼표로 구분)"
+  },
+  "disk": {
+    "type": "range",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "value": 2,
+    "label": "고장나거나 쓰는 디스크"
+  },
+  "newBlock": {
+    "type": "text",
+    "value": "1100",
+    "label": "새로 쓸 블록"
+  },
+  "speed": {
+    "type": "range",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "accent": {
+    "type": "color",
+    "value": "#FFD94D",
+    "label": "복구 · 바뀐 비트 색"
+  },
+  "size": {
+    "type": "range",
+    "min": 320,
+    "max": 640,
+    "step": 10,
+    "value": 460,
+    "label": "크기 (px)"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": false,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "recover": "디스크 고장 복구",
+      "write": "작은 쓰기",
+      "disk": "디스크",
+      "parity": "패리티",
+      "failed": "디스크 고장",
+      "io": "I/O",
+      "compute": "나머지 비트를 XOR",
+      "computeWrite": "옛 데이터 ⊕ 새 데이터 ⊕ 옛 패리티 = 새 패리티",
+      "read": "옛 데이터와 옛 패리티를 읽음",
+      "writeStage": "새 데이터와 새 패리티를 씀"
+    },
+    "label": "라벨 문구"
+  }
+}

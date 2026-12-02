@@ -348,13 +348,12 @@
   background: var(--bp-h3);
 }
 
-/* 태그 · 출처 */
+/* 태그 */
 .bp-foot {
   margin-top: 2.4em;
   font-size: 0.85em;
 }
-.bp-tags,
-.bp-source {
+.bp-tags {
   display: flex;
   flex-wrap: wrap;
   align-items: center;

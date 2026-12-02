@@ -25,6 +25,8 @@ const Show = 3
 const GapDays = 14
 // 트랙패드 : 이만큼 (px) 밀 때마다 한 칸
 const PadStep = 40
+// 상세의 맨 위가 화면 위에서 이만큼 (px) 은 떨어져 있어야 한다
+const FitTop = 12
 
 const lg = (n: number) => Math.log2(1 + n)
 const dayNum = (d: string) => Date.parse(d + 'T00:00:00Z') / 864e5
@@ -51,6 +53,25 @@ function Detail({ day }: { day: Day }) {
     })
     setCut(Found)
     setOpen(null)
+  }, [day])
+
+  // 화면 높이 · 글꼴 · 확대 비율과 상관없이 날짜가 위로 잘리지 않게 : 실제로 넘치면 한 단계씩 줄인다
+  // 1 : 목록은 제목 줄만, 2 : 날짜 · 요약을 작게, 3 : 요약 덧붙임 (시리즈 · 주제 이름) 숨김
+  useLayoutEffect(() => {
+    const El = Ref.current
+    if (!El) return
+    const fit = () => {
+      El.classList.remove('fit-1', 'fit-2', 'fit-3')
+      // 위로 잘리거나, 아래 테이프를 덮으면 넘친 것
+      const Over = () => {
+        const R = El.getBoundingClientRect()
+        return R.top < FitTop || R.bottom > El.parentElement!.getBoundingClientRect().bottom - 4
+      }
+      for (let L = 1; L <= 3 && Over(); L++) El.classList.add(`fit-${L}`)
+    }
+    fit()
+    window.addEventListener('resize', fit)
+    return () => window.removeEventListener('resize', fit)
   }, [day])
 
   return (

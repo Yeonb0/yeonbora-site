@@ -36,7 +36,7 @@ export interface Day {
 // 직접 쓴 하루 요약 : 커밋 날처럼 자동 요약으로는 부족한 날에 쓴다. 있으면 그날 커밋 자동 요약을 대신한다
 export type Notes = Record<string, { text: string; sub?: string }[]>
 
-// 하루에 보이는 요약 줄 수 : 넘치면 마지막 줄을 "그 밖에 n가지" 로 묶는다
+// 하루에 보이는 요약 줄 수 : 위키는 늘 한 줄, 블로그 시리즈가 넘치면 한 줄로 묶는다
 export const MaxLines = 4
 
 const TopicNames: Record<string, string> = {
@@ -147,28 +147,45 @@ export const postLines = (posts: Entry[]): SumLine[] => {
   return Lines
 }
 
+// 이름 몇 개를 " · " 로 잇고, 넘치면 "외 n개" 를 붙인다
+const names = (list: string[], unit: string, show = 2) =>
+  list.length <= show ? list.join(' · ') : `${list.slice(0, show).join(' · ')} 외 ${list.length - show}개 ${unit}`
+
+// 위키는 늘 한 줄 : 노트 수 + 많은 주제 두 개
 export const wikiLines = (notes: Entry[]): SumLine[] => {
-  const Groups = new Map<string, Entry[]>()
+  if (!notes.length) return []
+  if (notes.length === 1) return [{ kind: 'w', text: `「${notes[0].title}」 노트를 더했다`, sub: topicLabel(notes[0].topic) || undefined }]
+  const Count = new Map<string, number>()
   for (const N of notes) {
     const Key = topicLabel(N.topic) || '위키'
-    Groups.set(Key, [...(Groups.get(Key) ?? []), N])
+    Count.set(Key, (Count.get(Key) ?? 0) + 1)
   }
-  return [...Groups]
-    .sort((a, b) => b[1].length - a[1].length)
-    .map(([Name, List]) => ({ kind: 'w', text: List.length === 1 ? `「${List[0].title}」 노트를 더했다` : `노트 ${List.length}개를 더했다`, sub: Name }))
+  const Topics = [...Count].sort((a, b) => b[1] - a[1]).map(([Name]) => Name)
+  return [{ kind: 'w', text: `노트 ${notes.length}개를 더했다`, sub: names(Topics, '주제') }]
 }
 
 export const summarize = (date: string, entries: Entry[], notes: Notes = {}): SumLine[] => {
   const Of = (k: Kind) => entries.filter((e) => e.kind === k)
   const Commits = Of('c')
-  const Lines: SumLine[] = [
-    ...(notes[date]?.map((n) => ({ kind: 'c' as const, ...n })) ?? (Commits.length ? commitLines(Commits.map((c) => c.title)) : [])),
-    ...postLines(Of('b')),
-    ...wikiLines(Of('w')),
-  ]
-  if (Lines.length <= MaxLines) return Lines
-  const Rest = Lines.length - (MaxLines - 1)
-  return [...Lines.slice(0, MaxLines - 1), { kind: Lines[MaxLines - 1].kind, text: `그 밖에 ${Rest}가지를 더 했다` }]
+  const Posts = Of('b')
+  const CommitPart: SumLine[] = notes[date]?.map((n) => ({ kind: 'c' as const, ...n })) ?? (Commits.length ? commitLines(Commits.map((c) => c.title)) : [])
+  const WikiPart = wikiLines(Of('w'))
+  let PostPart = postLines(Posts)
+  // 블로그 줄이 남은 자리보다 많으면, 넘치는 시리즈를 "글 n편을 더 정리했다" 한 줄로 묶는다
+  const Room = Math.max(1, MaxLines - CommitPart.length - WikiPart.length)
+  if (PostPart.length > Room) {
+    if (Room === 1) {
+      const Series = PostPart.map((l) => l.sub ?? '').filter(Boolean)
+      PostPart = [{ kind: 'b', text: `글 ${Posts.length}편을 썼다`, sub: names(Series, '시리즈') }]
+    } else {
+      const Keep = PostPart.slice(0, Room - 1)
+      const Rest = PostPart.slice(Room - 1).map((l) => l.sub ?? '').filter(Boolean)
+      const Shown = new Set(Keep.map((l) => l.sub))
+      const RestCount = Posts.filter((p) => !Shown.has(p.topic === 'boj' ? 'BOJ' : p.series || topicLabel(p.topic) || '글')).length
+      PostPart = [...Keep, { kind: 'b', text: `글 ${RestCount}편을 더 정리했다`, sub: names(Rest, '시리즈') }]
+    }
+  }
+  return [...CommitPart, ...PostPart, ...WikiPart]
 }
 
 // 기록이 있는 날만, 오래된 날부터

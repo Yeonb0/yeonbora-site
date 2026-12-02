@@ -25,21 +25,24 @@ describe('summarize', () => {
     const L = summarize('d', [post('d', 'a', 'boj'), post('d', 'b', 'boj'), post('d', 'Heaps', 'data-structure', '자료구조'), post('d', 'Trees', 'data-structure', '자료구조')])
     expect(L.map((l) => l.text)).toEqual(['문제 2개를 풀고 풀이를 남겼다', '「Heaps」 외 1편을 정리했다'])
   })
-  it('위키는 주제별 개수', () => {
-    const L = summarize('d', [note('d', 'x', 'network'), note('d', 'y', 'network'), note('d', 'z', 'ml')])
-    expect(L).toEqual([
-      { kind: 'w', text: '노트 2개를 더했다', sub: '네트워크' },
-      { kind: 'w', text: '「z」 노트를 더했다', sub: '머신러닝' },
-    ])
+  it('위키는 늘 한 줄 : 개수 + 많은 주제 두 개', () => {
+    const L = summarize('d', [note('d', 'x', 'network'), note('d', 'y', 'network'), note('d', 'z', 'ml'), note('d', 'w', 'web')])
+    expect(L).toEqual([{ kind: 'w', text: '노트 4개를 더했다', sub: '네트워크 · 머신러닝 외 1개 주제' }])
+    expect(summarize('d', [note('d', 'z', 'ml')])).toEqual([{ kind: 'w', text: '「z」 노트를 더했다', sub: '머신러닝' }])
   })
   it('직접 쓴 요약이 있으면 커밋 자동 요약 대신 쓴다', () => {
     const L = summarize('d', [commit('d', 'feat(hub) : x')], { d: [{ text: '허브를 만들었다' }] })
     expect(L).toEqual([{ kind: 'c', text: '허브를 만들었다' }])
   })
-  it(`${MaxLines}줄이 넘으면 마지막 줄을 묶는다`, () => {
-    const L = summarize('d', ['a', 'b', 'c', 'd', 'e'].map((t) => post('d', t, undefined, `시리즈 ${t}`)))
+  it(`${MaxLines}줄이 넘으면 넘치는 블로그 시리즈를 한 줄로 묶는다`, () => {
+    const L = summarize('d', [...['a', 'b', 'c', 'd', 'e'].map((t) => post('d', t, undefined, `시리즈 ${t}`)), post('d', 'e2', undefined, '시리즈 e'), note('d', 'n', 'ml')])
     expect(L).toHaveLength(MaxLines)
-    expect(L.at(-1)!.text).toBe('그 밖에 2가지를 더 했다')
+    expect(L[2]).toEqual({ kind: 'b', text: '글 4편을 더 정리했다', sub: '시리즈 c · 시리즈 d 외 1개 시리즈' })
+    expect(L.at(-1)!.kind).toBe('w')
+  })
+  it('커밋 줄이 많으면 블로그는 한 줄', () => {
+    const L = summarize('d', [post('d', 'a', undefined, 'A'), post('d', 'b', undefined, 'B')], { d: [{ text: '1' }, { text: '2' }, { text: '3' }] })
+    expect(L.at(-1)).toEqual({ kind: 'b', text: '글 2편을 썼다', sub: 'A · B' })
   })
 })
 

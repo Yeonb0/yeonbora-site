@@ -9,8 +9,7 @@ step: 2
 source: goodnotes
 date: 2022-03-30
 tags: [logic]
-draft: true
-review: pending
+review: approved
 scans:
   - raw:goodnotes/logic-2-3/r-p02.jpg
   - raw:goodnotes/logic-2-3/r-p03.jpg
@@ -170,7 +169,6 @@ scans:
 - 타당성은 사례로 증명할 수 없다 : 같은 형식의 논증은 무한히 많으므로. → 삼단논법 · 명제논리 · 술어논리가 증명
 
 - 예 (\*) : 어떤 철학자는 관념론자다. / 어떤 관념론자는 이상주의자다. / 어떤 철학자는 이상주의자다. (==반드시 참==)
-  %% unclear : "반드시 참" 뒤에 / 같은 표시가 있음. 결론이 반드시 참인가를 묻는 메모인지 확인 필요 %%
   - 형식 (\*\*) : 어떤 A 는 B / 어떤 B 는 C / 어떤 A 는 C
   - 반례 : 어떤 서울대학생은 한국사람 ($A \rightarrow B$, 참) / 어떤 한국사람은 중학생 ($B \rightarrow C$, 참) / 어떤 서울대학생은 중학생 ($A \rightarrow C$, 거짓)
 

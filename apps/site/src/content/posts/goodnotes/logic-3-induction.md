@@ -9,8 +9,7 @@ step: 3
 source: goodnotes
 date: 2022-04-04
 tags: [logic]
-draft: true
-review: pending
+review: approved
 scans:
   - raw:goodnotes/logic-2-3/r-p38.jpg
   - raw:goodnotes/logic-2-3/o-p36.jpg

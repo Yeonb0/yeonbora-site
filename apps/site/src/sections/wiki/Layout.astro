@@ -128,7 +128,7 @@ const { title, mode, topics, courses, open, current } = Astro.props
     user-select: none;
   }
 
-  /* 모바일 : 카테고리 칩 줄 아래로 그래프 (글 화면은 220px 띠) 와 글 */
+  /* 모바일 : 카테고리 칩 줄 아래로 그래프 (글 화면은 220px 띠, 낮은 화면은 더 얇게) 와 글 */
   @media (max-width: 860px) {
     main,
     main[data-mode='note'] {
@@ -137,7 +137,8 @@ const { title, mode, topics, courses, open, current } = Astro.props
       grid-template-areas: 'tree' 'center';
     }
     main[data-mode='note'] {
-      grid-template-rows: auto 220px minmax(0, 1fr);
+      /* 가로 휴대폰 (높이 390px 안팎) 에서는 그래프 띠가 글을 덮지 않게 화면 높이의 36% 까지만 */
+      grid-template-rows: auto min(220px, 36dvh) minmax(0, 1fr);
       grid-template-areas: 'tree' 'side' 'center';
     }
     .wiki-side {

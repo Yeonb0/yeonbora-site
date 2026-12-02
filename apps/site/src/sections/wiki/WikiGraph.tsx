@@ -623,6 +623,53 @@ export default function WikiGraph({ current }: Props) {
       settle()
     }
     let Busy = false
+    // 확대 · 축소 (화면 좌표 cx, cy 기준) : 휠과 두 손가락이 같이 쓴다
+    // 가장 가까이 : 1px = 0.3 좌표 (3배), 가장 멀리 : 전체가 보이는 범위의 2배
+    const zoomAt = (cx: number, cy: number, Z: number) => {
+      const R = Cv.getBoundingClientRect()
+      const px = (cx - R.left) / R.width
+      const py = (cy - R.top) / R.height
+      const W = Math.min(Fit.w * 2, Math.max(HW * 0.3, V.w * Z))
+      const H = (W * HH) / HW
+      setNow({ x: V.x + (V.w - W) * px, y: V.y + (V.h - H) * py, w: W, h: H })
+    }
+    // 두 손가락 : 손가락 사이가 벌어지면 확대, 좁아지면 축소, 가운데 점을 따라 옮긴다
+    // 캔버스가 touch-action : none 이라 브라우저 핀치가 막혀 있어 직접 받는다
+    const Touches = new Map<number, { x: number; y: number }>()
+    let Pinch: { d: number; mx: number; my: number } | null = null
+    // 한 번 핀치한 손짓은 손가락을 모두 뗄 때까지 노드 열기 · 끌기로 끝나지 않는다
+    let Pinched = false
+    const pinchOf = () => {
+      const [A, B] = [...Touches.values()]
+      return { d: Math.max(1, Math.hypot(A.x - B.x, A.y - B.y)), mx: (A.x + B.x) / 2, my: (A.y + B.y) / 2 }
+    }
+    Cv.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse') return
+      if (Touches.size === 0) Pinched = false
+      Touches.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (Touches.size === 2) {
+        Cv.setPointerCapture(e.pointerId)
+        Pinch = pinchOf()
+        Pinched = true
+        Cv.classList.remove('panning')
+      }
+    })
+    Cv.addEventListener('pointermove', (e) => {
+      if (!Touches.has(e.pointerId)) return
+      Touches.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (!Pinch || Touches.size < 2) return
+      const P = pinchOf()
+      const S = k()
+      setNow({ ...V, x: V.x - (P.mx - Pinch.mx) * S, y: V.y - (P.my - Pinch.my) * S })
+      zoomAt(P.mx, P.my, Pinch.d / P.d)
+      Pinch = P
+    })
+    const lift = (e: PointerEvent) => {
+      Touches.delete(e.pointerId)
+      if (Touches.size < 2) Pinch = null
+    }
+    Cv.addEventListener('pointerup', lift)
+    Cv.addEventListener('pointercancel', lift)
     Cv.addEventListener('pointermove', (e) => {
       if (!Busy && e.pointerType === 'mouse') setHover(hit(e))
     })
@@ -631,6 +678,8 @@ export default function WikiGraph({ current }: Props) {
     })
     Cv.addEventListener('pointerdown', (e) => {
       if (e.button !== 0) return
+      // 두 번째 손가락은 핀치만 한다 (위의 핀치 처리가 받는다)
+      if (Pinch) return
       const N = hit(e)
       Cv.setPointerCapture(e.pointerId)
       Busy = true
@@ -639,6 +688,12 @@ export default function WikiGraph({ current }: Props) {
       let X = e.clientX
       let Y = e.clientY
       const move = (ev: PointerEvent) => {
+        // 핀치 중에는 멈추고, 핀치가 끝난 자리에서 다시 이어 간다
+        if (Pinch) {
+          X = ev.clientX
+          Y = ev.clientY
+          return
+        }
         const S = k()
         setNow({ ...V, x: V.x - (ev.clientX - X) * S, y: V.y - (ev.clientY - Y) * S })
         X = ev.clientX
@@ -661,6 +716,7 @@ export default function WikiGraph({ current }: Props) {
       const Y0 = e.clientY
       if (e.pointerType !== 'mouse') focus(N.id)
       const move = (ev: PointerEvent) => {
+        if (Pinched) return
         if (Math.hypot(ev.clientX - X0, ev.clientY - Y0) > 3) Moved = true
         if (!Moved || N.kind === 'course') return
         const R = Cv.getBoundingClientRect()
@@ -683,7 +739,7 @@ export default function WikiGraph({ current }: Props) {
         Cv.removeEventListener('pointerup', up)
         Cv.removeEventListener('pointercancel', up)
         N.fx = N.fy = null
-        if (Moved) return layoutLabels()
+        if (Moved || Pinched) return layoutLabels()
         if (N.kind === 'ghost') return
         if (N.kind !== 'course') return void navigate(N.id)
         const Key = N.id.slice(1)
@@ -699,14 +755,7 @@ export default function WikiGraph({ current }: Props) {
       'wheel',
       (e) => {
         e.preventDefault()
-        const R = Cv.getBoundingClientRect()
-        const px = (e.clientX - R.left) / R.width
-        const py = (e.clientY - R.top) / R.height
-        const Z = Math.exp(e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0015))
-        // 가장 가까이 : 1px = 0.3 좌표 (3배), 가장 멀리 : 전체가 보이는 범위의 2배
-        const W = Math.min(Fit.w * 2, Math.max(HW * 0.3, V.w * Z))
-        const H = (W * HH) / HW
-        setNow({ x: V.x + (V.w - W) * px, y: V.y + (V.h - H) * py, w: W, h: H })
+        zoomAt(e.clientX, e.clientY, Math.exp(e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0015)))
       },
       { passive: false },
     )

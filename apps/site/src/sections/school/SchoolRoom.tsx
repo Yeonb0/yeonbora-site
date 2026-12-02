@@ -136,12 +136,13 @@ export default function SchoolRoom({ links = {} }: { links?: Record<string, stri
             </span>
           </button>
         ))}
+        {/* 높이가 낮은 화면 (가로 휴대폰) 에서는 원이 화면 위로 잘리지 않게 위에서 16px 아래까지만 올린다 */}
         <button
           ref={SunRef}
           className="sun"
           type="button"
           aria-label="활동"
-          style={{ bottom: `calc(${StepHeights[4]}% + clamp(80px, 16vh, 160px))`, background: ActivityColor }}
+          style={{ bottom: `min(calc(${StepHeights[4]}% + clamp(80px, 16vh, 160px)), calc(100% - var(--sun) - 16px))`, background: ActivityColor }}
           {...entryProps({ kind: 'activity' })}
         />
       </div>

@@ -25,8 +25,8 @@
   word-break: keep-all;
   overflow-wrap: break-word;
 }
-/* 아이콘용 : 시각화 (figure.viz) 안의 SVG 는 크기 · 색을 스스로 정하므로 제외 */
-.bora-post svg:not(figure.viz svg) {
+/* 아이콘용 : 시각화 (figure.viz) · 수식 (KaTeX 의 큰 괄호 · 루트 · 화살표) SVG 는 크기 · 색을 스스로 정하므로 제외 */
+.bora-post svg:not(figure.viz svg, .katex svg) {
   width: 1em;
   height: 1em;
   flex: none;

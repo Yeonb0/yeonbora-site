@@ -33,7 +33,10 @@ function svgTags(src: string): string[] {
 
 describe('viz svg size', () => {
   it.each(Files.map((f) => [f.slice(VizDir.length + 1), f]))('%s : svg 마다 style 에 height 가 있다', (_name, file) => {
-    const Tags = svgTags(readFileSync(file, 'utf8'))
+    const Src = readFileSync(file, 'utf8')
+    const Tags = svgTags(Src)
+    // SVG 없이 HTML 로만 그리는 시각화 (pivot-formula 등) 는 검사할 것이 없다
+    if (!Src.includes('<svg')) return
     expect(Tags.length).toBeGreaterThan(0)
     for (const t of Tags) expect(t, t).toMatch(/style=\{\{[^]*\bheight\s*:/)
   })

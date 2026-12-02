@@ -59,7 +59,7 @@ export default function LeftNullspace({ values }: VizProps) {
 
   return (
     <div style={{ width: `min(${Size}px, 100%)`, margin: '0 auto', background: Bg, borderRadius: 8, paddingBottom: 6 }}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${Lab.start} → ${Lab.end}`} style={{ display: 'block', width: '100%' }}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${Lab.start} → ${Lab.end}`} style={{ display: 'block', width: '100%', height: 'auto' }}>
         <text x={W / 2} y={18} fill={Fg} fontSize={14} textAnchor="middle" fontFamily="ui-monospace, monospace">
           {Title}
         </text>

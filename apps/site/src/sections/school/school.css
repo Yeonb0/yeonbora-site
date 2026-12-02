@@ -111,7 +111,10 @@
 .school .sun {
   position: absolute;
   left: 90%;
-  width: clamp(84px, 10.5vw, 148px);
+  /* 좁은 휴대폰 (5학년 막대 폭 20vw) 에서도 원이 막대 폭 안에 들어와 오른쪽이 잘리지 않게 18vw 로 묶는다
+     --sun 은 SchoolRoom.tsx 의 bottom 계산 (가로 휴대폰에서 위로 잘리지 않게) 에서도 쓴다 */
+  --sun: min(clamp(84px, 10.5vw, 148px), 18vw);
+  width: var(--sun);
   aspect-ratio: 1;
   margin: 0;
   padding: 0;

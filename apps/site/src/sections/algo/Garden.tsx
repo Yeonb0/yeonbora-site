@@ -1,15 +1,19 @@
 // 알고리즘 방 섬 : 꽃밭 (카테고리 하나 = 꽃 한 송이) 과, 꽃을 누르면 열리는 Algoristro 목록 화면
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Algorithms, Categories, ClassColors, Tiers, findCategory } from './data'
+import { CardPreview, type PreviewAt } from './CardPreview'
+import { Algorithms, Categories, ClassColors, Tiers, algoHref, findCategory, type AlgoRow } from './data'
 import { mountField, type Field } from './field'
 import { fieldFlowers, pickStage, placeFlowers, type FlowerSpot as Spot, type Stage } from './layout'
 import { Palettes, timeOfDay, type Palette, type TimeOfDay } from './palettes'
 import { catHash, parseCat, type CatView } from './route'
+import type { Preview } from './solved'
 import './garden.css'
 
 interface Props {
   // 카테고리 코드 → 꽃 그림 주소
   flowers: Record<string, string>
+  // 알고리즘 slug → 풀이 글 수와 미리보기 (글이 있는 항목만)
+  previews: Record<string, Preview>
 }
 
 interface HistoryState {
@@ -31,8 +35,14 @@ const Tabs: { id: ListView; label: string }[] = [
   { id: 'class', label: 'solved.ac class 기준' },
 ]
 const rgba = (hex: string, a: number) => `rgba(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(',')},${a})`
+// 미리보기 너비 (garden.css 의 .card-preview 와 같게) : 화면 오른쪽을 넘지 않게 왼쪽 위치를 당긴다
+const PREVIEW_W = 270
+// 미리보기 높이 어림값 (3줄 + 나머지 줄) : 이보다 아래 공간이 좁으면 위로 띄운다
+const PREVIEW_H = 150
+// 카드 테두리 · 배지 색 : 그 알고리즘 카테고리의 hover 색
+const catVar = (row: AlgoRow) => ({ '--c': findCategory(row[2])?.hover ?? '#5e7ce2' }) as React.CSSProperties
 
-export default function Garden({ flowers }: Props) {
+export default function Garden({ flowers, previews }: Props) {
   const RootRef = useRef<HTMLDivElement>(null)
   const BackRef = useRef<HTMLCanvasElement>(null)
   const FrontRef = useRef<HTMLCanvasElement>(null)
@@ -55,6 +65,8 @@ export default function Garden({ flowers }: Props) {
   )
   // 풀밭을 다 그렸는지 : 그리는 동안은 꽃밭을 숨긴다
   const [ready, setReady] = useState(false)
+  // 호버한 목록 카드 : 카드 수백 장을 다시 그리지 않게 memo 된 ListScreen 바깥에 둔다
+  const [peek, setPeek] = useState<PreviewAt | null>(null)
 
   const Stage: Stage = useMemo(() => pickStage(size.vw, size.vh), [size.vw, size.vh])
   const Spots = useMemo(() => placeFlowers(Stage), [Stage])
@@ -108,8 +120,34 @@ export default function Garden({ flowers }: Props) {
     setCat(null)
   }, [])
 
+  // 카드 위로 오면 (또는 키보드로 오면) 그 카드 아래에 미리보기를 띄운다. 카드가 아니면 닫는다
+  // 터치 기기 (hover: none) 에서는 띄우지 않는다 : 누르면 바로 상세 화면으로 간다
+  const peekAt = useCallback((target: EventTarget | null) => {
+    const El = target instanceof Element ? target.closest<HTMLElement>('[data-algo]') : null
+    if (!El || matchMedia('(hover: none)').matches) return setPeek(null)
+    const slug = El.dataset.algo!
+    setPeek((prev) => {
+      if (prev?.slug === slug) return prev
+      const R = El.getBoundingClientRect()
+      const left = Math.max(8, Math.min(R.left, window.innerWidth - PREVIEW_W - 8))
+      // 화면 아래쪽 카드는 미리보기를 카드 위로 올린다
+      return { slug, rect: { left, bottom: R.bottom, ...(R.bottom + PREVIEW_H > window.innerHeight ? { above: window.innerHeight - R.top } : {}) } }
+    })
+  }, [])
+  const unpeek = useCallback(() => setPeek(null), [])
+  useEffect(() => setPeek(null), [cat, view])
+
+  // 연출 없이 시작하면 (목록 주소로 바로 들어옴) 허브 칸 색 표시를 바로 지운다
+  useEffect(() => {
+    if (entering === null) document.documentElement.removeAttribute('data-enter-hub')
+    // 첫 값만 본다
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   useEffect(() => {
     const Root = RootRef.current
+    // 이 화면의 주소 : 상세 화면 (/algo/algorithm/...) 으로 옮겨 간 뒤의 popstate 는 받지 않는다
+    const Path = location.pathname
     // 목록 화면 주소로 바로 들어오면 : 확대 연출 없이 목록을 연다
     const { cat: Deep, canonical } = parseCat(location.hash)
     history.replaceState({ ...history.state, algoDepth: St().algoDepth ?? 0, algoCat: Deep }, '', location.pathname + canonical)
@@ -118,7 +156,7 @@ export default function Garden({ flowers }: Props) {
       setCat(Deep)
     }
     const onPop = (e: PopStateEvent) => {
-      if (!Root?.isConnected || !location.pathname.startsWith('/algo')) return
+      if (!Root?.isConnected || location.pathname !== Path) return
       const S = (e.state ?? {}) as HistoryState
       setZoomed(true)
       setCat(S.algoCat ?? null)
@@ -250,15 +288,37 @@ export default function Garden({ flowers }: Props) {
         </div>
       </div>
 
-      <ListScreen cat={cat} view={view} setView={setView} pick={pick} close={close} />
+      <ListScreen cat={cat} view={view} setView={setView} pick={pick} close={close} previews={previews} peekAt={peekAt} unpeek={unpeek} />
+      {cat && <CardPreview at={peek} previews={previews} />}
 
       {entering && <div className={`enter ${entering === 'reveal' ? 'go' : ''}`} aria-hidden="true" />}
     </div>
   )
 }
 
+// 목록 카드 · 칩 하나 : 글이 있으면 상세 화면 링크 + 글 수 배지, 없으면 누를 수 없는 흐린 이름표
+// focusable : 목록이 열려 있을 때만 탭으로 닿는다
+export const listItem = (a: AlgoRow, kind: 'card' | 'chip', Previews: Record<string, Preview>, focusable: boolean, style?: React.CSSProperties) => {
+  const P = Previews[a[0]]
+  if (!P) {
+    return (
+      <span key={a[0]} className={`${kind} off`} aria-disabled="true" style={style}>
+        {a[1]}
+      </span>
+    )
+  }
+  return (
+    <a key={a[0]} className={`${kind} on`} href={algoHref(a)} data-algo={a[0]} tabIndex={focusable ? 0 : -1} aria-label={`${a[1]} (풀이 글 ${P.count}편)`} style={{ ...style, ...catVar(a) }}>
+      <span className="name">{a[1]}</span>
+      <span className="count-badge" aria-hidden="true">
+        {P.count}
+      </span>
+    </a>
+  )
+}
+
 // 목록 화면 : Algoristro 의 Notion 다크 테마
-// 알고리즘 글은 아직 준비 중이라 카드 · 칩은 링크가 아니라 이름만 보인다 (글이 생기면 algoHref 로 다시 잇는다)
+// 풀이 글이 있는 카드 · 칩은 상세 화면 링크 (글 수 배지), 없는 것은 흐린 이름표 (aria-disabled)
 // 카드가 수백 장이라 꽃 호버 · 마우스 움직임으로 다시 그리지 않게 따로 떼어 memo 한다
 interface ListProps {
   cat: CatView
@@ -266,10 +326,23 @@ interface ListProps {
   setView: (v: ListView) => void
   pick: (c: string) => void
   close: () => void
+  previews: Record<string, Preview>
+  peekAt: (target: EventTarget | null) => void
+  unpeek: () => void
 }
-const ListScreen = memo(function ListScreen({ cat, view, setView, pick, close }: ListProps) {
+const ListScreen = memo(function ListScreen({ cat, view, setView, pick, close, previews, peekAt, unpeek }: ListProps) {
   const Pool = cat && cat !== 'all' ? Algorithms.filter((a) => a[2] === cat) : Algorithms
   const SelCat = cat && cat !== 'all' ? findCategory(cat) : undefined
+  const solvedCount = Pool.filter((a) => previews[a[0]]).length
+  // 미리보기를 여닫는 이벤트 : 보드 · 칩 묶음에 한 번만 단다 (스크롤은 거품이 일지 않아 capture 로 받는다)
+  const Peek = {
+    onPointerOver: (e: React.PointerEvent) => e.pointerType === 'mouse' && peekAt(e.target),
+    onPointerLeave: unpeek,
+    onFocus: (e: React.FocusEvent) => peekAt(e.target),
+    onBlur: unpeek,
+    onScrollCapture: unpeek,
+  }
+  const item = (a: AlgoRow, kind: 'card' | 'chip', style?: React.CSSProperties) => listItem(a, kind, previews, Boolean(cat), style)
   return (
     <section className="list" aria-hidden={cat ? undefined : true} onKeyDown={(e) => e.key === 'Escape' && close()}>
       <nav className="side">
@@ -304,6 +377,7 @@ const ListScreen = memo(function ListScreen({ cat, view, setView, pick, close }:
             {SelCat ? SelCat.letter : 'Σ'}
           </span>
           <h1>{SelCat ? SelCat.name : 'Algoristro'}</h1>
+          <p className="solved-count">풀이 글이 있는 알고리즘 {solvedCount}개</p>
         </header>
         <div className="tabs" role="tablist">
           {Tabs.map((t) => (
@@ -313,7 +387,7 @@ const ListScreen = memo(function ListScreen({ cat, view, setView, pick, close }:
           ))}
         </div>
         {view === 'boj' ? (
-          <div className="board" key={`boj-${cat}`}>
+          <div className="board" key={`boj-${cat}`} {...Peek}>
             {Tiers.map((t, ti) => {
               const Items = Pool.filter((a) => a[3] === ti)
               return (
@@ -324,18 +398,14 @@ const ListScreen = memo(function ListScreen({ cat, view, setView, pick, close }:
                     <small>{Items.length}</small>
                   </h2>
                   <div className="cards" style={{ background: rgba(t.color, 0.06) }}>
-                    {Items.map((a) => (
-                      <span key={a[0]} className="card" aria-disabled="true">
-                        {a[1]}
-                      </span>
-                    ))}
+                    {Items.map((a) => item(a, 'card'))}
                   </div>
                 </section>
               )
             })}
           </div>
         ) : (
-          <div className="classes" key={`class-${cat}`}>
+          <div className="classes" key={`class-${cat}`} {...Peek}>
             {ClassColors.map((color, i) => {
               const Items = Pool.filter((a) => a[4] === i + 1)
               if (!Items.length) return null
@@ -345,11 +415,7 @@ const ListScreen = memo(function ListScreen({ cat, view, setView, pick, close }:
                     Class {i + 1}
                   </span>
                   <div className="chips">
-                    {Items.map((a) => (
-                      <span key={a[0]} className="chip" aria-disabled="true" style={{ background: rgba(color, 0.1) }}>
-                        {a[1]}
-                      </span>
-                    ))}
+                    {Items.map((a) => item(a, 'chip', { background: rgba(color, 0.1) }))}
                   </div>
                 </div>
               )

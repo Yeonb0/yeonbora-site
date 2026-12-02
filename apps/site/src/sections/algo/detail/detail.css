@@ -1,0 +1,386 @@
+/* 알고리즘 상세 화면 (Notion 다크, 목록 화면과 같은 토큰) */
+.algo-page {
+  box-sizing: border-box;
+  height: 100dvh;
+  padding: 92px 48px 40px;
+  display: flex;
+  flex-direction: column;
+  background: #191919;
+  color: #e6e6e5;
+  font-family: var(--font-base);
+}
+.algo-page a {
+  color: #e6e6e5;
+  text-decoration: none;
+}
+.algo-page :focus-visible {
+  outline: 2px solid #5e7ce2;
+  outline-offset: 2px;
+}
+
+/* 위치 : 카테고리 목록으로 돌아가기 */
+.algo-page .crumb {
+  margin-bottom: 22px;
+}
+.algo-page .crumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #9b9b93;
+  transition: color 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.algo-page .crumb a:hover {
+  color: #ffffff;
+}
+
+/* 제목 줄 : 목록 화면 제목과 같은 크기 */
+.algo-page .title {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+.algo-page .title .badge {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-point);
+  font-size: 30px;
+}
+.algo-page .title .head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.algo-page .title h1 {
+  margin: 0;
+  font-family: var(--font-point);
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.algo-page .title .tags {
+  display: flex;
+  gap: 6px;
+  font-size: 12.5px;
+}
+.algo-page .title .tag {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--c) 16%, transparent);
+  color: color-mix(in srgb, var(--c) 70%, #ffffff);
+}
+
+/* 본문 : 시각화 | 분할선 | 풀이 기록 */
+.algo-detail {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.algo-detail .viz {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid #2e2e2e;
+  border-radius: 10px;
+  background: #1e1e1e;
+  overflow: hidden;
+}
+.algo-detail .viz-empty {
+  border-style: dashed;
+  border-color: #3a3a3a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.algo-detail .viz-empty p {
+  margin: 0;
+  font-size: 13px;
+  color: #9b9b93;
+}
+
+.algo-detail .split {
+  width: 20px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: col-resize;
+  touch-action: none;
+}
+.algo-detail .split:focus-visible {
+  outline: 2px solid #5e7ce2;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.algo-detail .split .grip {
+  width: 4px;
+  height: 44px;
+  border-radius: 2px;
+  background: #333333;
+  transition: background 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.algo-detail .split:hover .grip,
+.algo-detail .split:focus-visible .grip,
+.algo-detail .split.dragging .grip {
+  background: #5e7ce2;
+}
+
+.algo-detail .solved {
+  width: var(--side);
+  /* 시각화 칸이 300px 아래로 줄지 않게 */
+  max-width: calc(100% - 320px);
+  flex: none;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #2e2e2e;
+  border-radius: 10px;
+  background: #1e1e1e;
+}
+.algo-detail .solved h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  padding: 16px 18px 12px;
+  font-family: var(--font-point);
+  font-size: 15px;
+  border-bottom: 1px solid #2a2a2a;
+}
+.algo-detail .solved h2 span {
+  font-family: var(--font-base);
+  font-size: 12px;
+  color: #9b9b93;
+}
+
+/* 난이도 필터 칩 */
+.algo-detail .filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #2a2a2a;
+}
+.algo-detail .filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid #333333;
+  border-radius: 14px;
+  background: transparent;
+  color: #9b9b93;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    background 0.5s cubic-bezier(0.65, 0, 0.35, 1),
+    color 0.5s cubic-bezier(0.65, 0, 0.35, 1),
+    border-color 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.algo-detail .filter:hover {
+  border-color: #4a4a4a;
+}
+.algo-detail .filter[aria-pressed='true'] {
+  border-color: #4a4a4a;
+  background: #2e2e2e;
+  color: #e6e6e5;
+}
+.algo-detail .filter i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.algo-detail .filter .n {
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 티어 묶음과 행 */
+.algo-detail .groups {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px 8px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #373737 transparent;
+}
+.algo-detail .groups::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.algo-detail .groups::-webkit-scrollbar-track {
+  background: transparent;
+}
+.algo-detail .groups::-webkit-scrollbar-thumb {
+  background: #373737;
+  border-radius: 3px;
+}
+.algo-detail .group {
+  margin-top: 8px;
+  animation: algo-detail-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes algo-detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.algo-detail .group h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 10px;
+  font-family: var(--font-point);
+  font-size: 12px;
+}
+.algo-detail .group h3 i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.algo-detail .group h3 small {
+  font-family: var(--font-base);
+  font-size: inherit;
+  color: #8f8f87;
+}
+.algo-detail .item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #e6e6e5;
+  transition: background 0.15s ease;
+}
+.algo-detail .item:hover {
+  background: #262626;
+}
+.algo-detail .item .num {
+  flex: none;
+  width: 46px;
+  color: #9b9b93;
+  font-variant-numeric: tabular-nums;
+}
+.algo-detail .item .name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.algo-detail .item .date {
+  flex: none;
+  font-size: 11.5px;
+  color: #8f8f87;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 휴대폰 · 낮은 가로 화면 : 세로로 쌓고 분할선을 숨긴다, 페이지 전체가 스크롤된다 */
+@media (max-width: 767px), (max-height: 560px) {
+  .algo-page {
+    height: auto;
+    min-height: 100dvh;
+    padding: 84px 16px 32px;
+  }
+  .algo-page .crumb {
+    margin-bottom: 14px;
+  }
+  .algo-page .crumb a {
+    min-height: 44px;
+    font-size: 13px;
+  }
+  .algo-page .title {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .algo-page .title .badge {
+    width: 46px;
+    height: 46px;
+    font-size: 23px;
+  }
+  .algo-page .title .head {
+    gap: 6px;
+  }
+  .algo-page .title h1 {
+    font-size: 30px;
+  }
+  .algo-page .title .tags {
+    font-size: 11.5px;
+  }
+  .algo-detail {
+    flex-direction: column;
+  }
+  .algo-detail .viz {
+    flex: none;
+    height: 200px;
+    margin-bottom: 16px;
+  }
+  .algo-detail .split {
+    display: none;
+  }
+  .algo-detail .solved {
+    width: auto;
+    max-width: none;
+    padding: 0 6px 10px;
+  }
+  .algo-detail .solved h2 {
+    padding: 14px 10px 10px;
+  }
+  .algo-detail .filters {
+    padding: 10px 10px 8px;
+  }
+  .algo-detail .filter {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 18px;
+    font-size: 12.5px;
+  }
+  .algo-detail .groups {
+    overflow: visible;
+    padding: 0;
+  }
+  .algo-detail .group {
+    margin-top: 6px;
+  }
+  .algo-detail .group h3 {
+    padding: 8px 10px 4px;
+    font-size: 12.5px;
+  }
+  .algo-detail .item {
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 12px 10px;
+    font-size: 14px;
+  }
+  .algo-detail .item .date {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .algo-page .crumb a,
+  .algo-detail .split .grip,
+  .algo-detail .filter,
+  .algo-detail .item {
+    transition: none;
+  }
+  .algo-detail .group {
+    animation: none;
+  }
+}

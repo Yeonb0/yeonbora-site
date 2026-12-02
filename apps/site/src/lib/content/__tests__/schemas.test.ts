@@ -4,6 +4,13 @@ import { CourseSchema, PostSchema, WikiSchema } from '../schemas'
 const Post = { title: '[Network] Framing / Error Control', field: 'computer', context: 'self', source: 'jekyll', date: '2026-06-24' }
 
 describe('PostSchema', () => {
+  it('algos 는 Algoristro slug 만 받는다', () => {
+    const Base = { title: 't', field: 'computer', context: 'self', source: 'jekyll', date: '2026-01-18' }
+    expect(PostSchema.parse({ ...Base, algos: ['breadth-first-search'] }).algos).toEqual(['breadth-first-search'])
+    expect(PostSchema.parse(Base).algos).toEqual([])
+    expect(PostSchema.safeParse({ ...Base, algos: ['bfs'] }).success).toBe(false)
+  })
+
   it('post requires date', () => {
     const { date: _, ...NoDate } = Post
     expect(PostSchema.safeParse(NoDate).success).toBe(false)

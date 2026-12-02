@@ -1,6 +1,6 @@
 ---
 // 기술 블로그 글 본문 : 깃블로그 (Bora.log, Minimal Mistakes dark) 글 화면을 따른다
-// 제목 · 날짜 · 구분선 → 시리즈 목록 → 본문 → 태그 · 출처 → 시리즈 이전 / 다음 → 관련 개념
+// 제목 · 날짜 · 구분선 → 시리즈 목록 → 본문 → 태그 → 시리즈 이전 / 다음 → 관련 개념
 import 'katex/dist/katex.min.css'
 import '@/components/content/content-extras.css'
 import './post-article.css'
@@ -15,8 +15,6 @@ interface Props {
   title: string
   date: string
   tags: string[]
-  source: string
-  originalUrl?: string
   // 시리즈 글 전체 (순서대로) : 지금 글은 href 가 없다
   series?: { name: string; items: { href?: string; title: string }[] }
   prev?: Link
@@ -24,7 +22,7 @@ interface Props {
   related: Link[]
 }
 
-const { title, date, tags, source, originalUrl, series, prev, next, related } = Astro.props
+const { title, date, tags, series, prev, next, related } = Astro.props
 
 // 시리즈 목록 쪽 나누기 : 지금 글 위치 (없으면 -1)
 const total = series?.items.length ?? 0
@@ -106,11 +104,6 @@ const current = series ? series.items.findIndex((s) => !s.href) : -1
         </p>
       )
     }
-    <p class="bp-source">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l10-10M14 4h6v6M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" /></svg>
-      <span class="bp-label">출처 :</span>
-      {originalUrl ? <a href={originalUrl} rel="noopener">{source}</a> : <span>{source}</span>}
-    </p>
 
     {
       (prev || next) && (

@@ -5,10 +5,16 @@ import { findSection } from '@/sections/registry'
 import './tokens.css'
 import './home.css'
 
+interface Props {
+  title?: string
+  description?: string
+}
+
 const Me = findSection('algo')
+const { title = `${Me.label} · 연보라`, description } = Astro.props
 ---
 
-<Base title={`${Me.label} · 연보라`}>
+<Base title={title} description={description}>
   <Fragment slot="home">
     <span class="home-flower" aria-hidden="true">
       <svg viewBox="0 0 76 76">

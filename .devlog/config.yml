@@ -181,3 +181,26 @@ migration_phases:
       - 그 분야 후보 전부 skipped 또는 built + 승인
       - viz:backlog check 문제 0
       - pnpm build 통과
+  # 알고리즘 방 상세 화면 (docs/superpowers/specs/2026-12-02-algo-detail-design.md)
+  - id: A1
+    title: 분류 + 연결
+    goal: 글이 있는 81개 항목에 들어가 풀이 기록을 본다
+    done:
+      - algos 스키마
+      - 334편 frontmatter (본문 다름 0)
+      - 목록 카드 글 수 + 호버 + 링크
+      - 상세 페이지 81개 (시각화 칸 "준비 중")
+      - 출처 표시 제거
+      - 모바일 확인
+  - id: A2
+    title: 첫 시각화
+    goal: 톤이 정해진다
+    done:
+      - '시각화 1 ~ 2개 (후보 : Binary Search 는 Algoristro 에 이미 있음, BFS 는 글 28편) 목업 승인'
+      - drafts:bundle 이 알고리즘 시각화를 묶음
+      - 상세 화면에 붙음
+  - id: A3
+    title: 시각화 채우기
+    goal: 시각화 채우기
+    done:
+      - 글이 많은 순서대로 묶음 (카테고리 하나 = PR 하나) 승인

@@ -7,7 +7,7 @@
  * copy and its tests hold the two together.
  */
 
-export type FigureId = "school" | "laptop" | "bulb" | "lotus" | "relay" | "turntable";
+export type FigureId = "school" | "laptop" | "bulb" | "lotus" | "relay" | "turntable" | "books" | "terminal" | "window" | "nodes" | "person";
 
 /** Each figure's number at intensity 0, 0.5 and 1. Slow's falls: a slower clock is a stronger answer. */
 export const TABLE: Record<FigureId, readonly [number, number, number]> = {
@@ -17,6 +17,11 @@ export const TABLE: Record<FigureId, readonly [number, number, number]> = {
   lotus: [55, 74, 88], // opening of the outer petals, degrees from upright (yeonbora-site)
   relay: [40, 120, 220], // delay, ms per hop
   turntable: [200, 650, 1500], // coast, ms
+  books: [1, 2, 3.5], // reach of the pull, books (yeonbora-site)
+  terminal: [1, 2, 3.5], // spread, lines
+  window: [0, 0, 0], // takes no number (yeonbora-site)
+  nodes: [8, 14, 20], // rise of the tile, viewBox units (yeonbora-site)
+  person: [3, 6, 9], // lift of the head, viewBox units (yeonbora-site)
 };
 
 export const DEFAULT = 0.5;

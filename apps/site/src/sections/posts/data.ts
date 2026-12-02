@@ -16,6 +16,7 @@ const Circle = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 
 
 export const Glyphs = {
   recent: Circle(12, 12, 8) + 'M12 8v4l3 2',
+  featured: 'M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z',
   cpp: 'M13 8a5 5 0 1 0 0 8M16 12h5M18.5 9.5v5',
   pl: 'M8 8l-4 4l4 4M16 8l4 4l-4 4M14 5l-4 14',
   language: 'M4 5h16v11H10l-4 4v-4H4zM8 9h8M8 12h5',
@@ -59,9 +60,11 @@ export const Folders: Folder[] = [
 
 export const EtcFolder: Folder = { id: 'etc', name: '기타', topics: [], glyph: Glyphs.etc }
 export const RecentFolder = { id: 'recent', name: '최근 글', glyph: Glyphs.recent }
+// 추천 글 : 처음 들어오면 보이는 목록. 개발일지 · 운영체제처럼 깊이 있는 글을 이 폴더 순서대로 모은다
+export const FeaturedFolder = { id: 'featured', name: '추천 글', glyph: Glyphs.featured, folders: ['devlog', 'os'] }
 
 // 처음 열려 있는 폴더
-export const DefaultFolder = 'network'
+export const DefaultFolder = FeaturedFolder.id
 
 // 깃블로그 사이드바의 티어 색 : [선 · 글자, 어두운 바탕, 선택 바탕]
 export const TierColors: Record<Tier, [string, string, string]> = {

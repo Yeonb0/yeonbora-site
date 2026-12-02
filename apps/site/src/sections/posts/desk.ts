@@ -1,6 +1,6 @@
 // 기술 블로그 바탕화면의 계산 : 폴더 · 책 · 글 목록 · 주소 해시 (화면과 분리한 순수 함수)
 import { Tiers } from '../../lib/content/schemas'
-import { DefaultFolder, EtcFolder, Folders, RecentFolder, type Folder } from './data'
+import { DefaultFolder, EtcFolder, FeaturedFolder, Folders, RecentFolder, type Folder } from './data'
 
 export type Tier = (typeof Tiers)[number]
 
@@ -62,8 +62,11 @@ export const folderOf = (topic?: string): string => (topic && ByTopic.get(topic.
 export const visibleFolders = (posts: DeskPost[]): Folder[] =>
   posts.some((p) => folderOf(p.topic) === EtcFolder.id) ? [...Folders, EtcFolder] : Folders
 
+// 폴더처럼 고를 수 있지만 글을 직접 갖지 않는 목록 (최근 글 · 추천 글)
+export const Pseudo = [FeaturedFolder, RecentFolder]
+
 export const folderName = (id: string): string =>
-  id === RecentFolder.id ? RecentFolder.name : ([...Folders, EtcFolder].find((f) => f.id === id)?.name ?? id)
+  ([...Pseudo, ...Folders, EtcFolder] as { id: string; name: string }[]).find((f) => f.id === id)?.name ?? id
 
 const byStep = (a: DeskPost, b: DeskPost) => (a.step ?? Infinity) - (b.step ?? Infinity) || a.date.localeCompare(b.date) || a.id.localeCompare(b.id)
 const newest = (a: DeskPost, b: DeskPost) => b.date.localeCompare(a.date) || (b.step ?? 0) - (a.step ?? 0) || b.id.localeCompare(a.id, undefined, { numeric: true })
@@ -154,7 +157,29 @@ export const recent = (all: DeskPost[], n = 8): Row[] =>
       return postRow(all, p, i, Where)
     })
 
-const Known = new Set([RecentFolder.id, EtcFolder.id, ...Folders.map((f) => f.id)])
+// 추천 글 : 폴더 순서대로 (개발일지 → 운영체제), 폴더 안에서는 최신 글이 위, 같은 책은 편 순서대로
+export const featured = (all: DeskPost[]): Row[] =>
+  FeaturedFolder.folders.flatMap((f) => {
+    const Ps = all.filter((p) => folderOf(p.topic) === f)
+    // 책마다 가장 최근에 쓴 날짜로 책 순서를 정하고, 책 안에서는 편 순서대로
+    const Latest = new Map<string, string>()
+    for (const p of Ps) {
+      const K = p.series ?? p.id
+      if ((Latest.get(K) ?? '') < p.date) Latest.set(K, p.date)
+    }
+    return Ps.sort((a, b) => {
+      const Ka = a.series ?? a.id
+      const Kb = b.series ?? b.id
+      if (Ka !== Kb) return (Latest.get(Kb) ?? '').localeCompare(Latest.get(Ka) ?? '') || Ka.localeCompare(Kb)
+      return byStep(a, b)
+    })
+  }).map((p, i) => {
+    const Rank = rankInSeries(all, p)
+    const Where = [folderName(folderOf(p.topic)), ...(p.series ? [p.series, String(Rank)] : [])].join(' / ')
+    return postRow(all, p, i, Where)
+  })
+
+const Known = new Set([...Pseudo.map((f) => f.id), EtcFolder.id, ...Folders.map((f) => f.id)])
 
 // 옮겨 간 폴더의 옛 주소 : 이산수학은 Math 폴더 안으로 들어갔다
 const Moved: Record<string, [string, string | null]> = { dm: ['math', '이산수학'] }

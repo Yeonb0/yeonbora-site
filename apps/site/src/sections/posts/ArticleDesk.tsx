@@ -1,7 +1,7 @@
 // 기술 블로그 글 화면 : 목록과 같은 세 칸 (폴더 · 창 · 검색과 책) 안에서 글을 읽는다. 책 아래에 이전 / 다음 글
 // 정적으로만 그린다 (client 지시어 없음) : 폴더 · 책은 목록 주소 해시로 가는 링크
 import type { ReactNode } from "react";
-import { RecentFolder } from "./data";
+import { FeaturedFolder, RecentFolder } from "./data";
 import {
   cleanTitle,
   folderName,
@@ -68,7 +68,7 @@ export default function ArticleDesk({
   next,
   children,
 }: Props) {
-  const Folders = [RecentFolder, ...visibleFolders(posts)];
+  const Folders = [FeaturedFolder, RecentFolder, ...visibleFolders(posts)];
   const Here = folderOf(topic);
   const ListHref = `/posts/${toHash(Here, series ?? null)}`;
   return (

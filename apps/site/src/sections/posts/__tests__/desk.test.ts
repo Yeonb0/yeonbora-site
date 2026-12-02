@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cleanTitle, stripStep, folderOf, folderView, parseHash, rankInSeries, recent, summarize, toHash, visibleFolders, type DeskPost } from '../desk'
+import { cleanTitle, stripStep, featured, folderOf, folderView, parseHash, rankInSeries, recent, summarize, toHash, visibleFolders, type DeskPost } from '../desk'
 
 const P = (o: Partial<DeskPost> & { id: string }): DeskPost => ({ title: o.id, date: '2026-06-24', tags: [], summary: '', ...o })
 
@@ -96,8 +96,8 @@ describe('hash', () => {
   })
 
   it('없는 폴더면 기본 폴더', () => {
-    expect(parseHash('')).toEqual({ folder: 'network', book: null })
-    expect(parseHash('#nowhere/x')).toEqual({ folder: 'network', book: null })
+    expect(parseHash('')).toEqual({ folder: 'featured', book: null })
+    expect(parseHash('#nowhere/x')).toEqual({ folder: 'featured', book: null })
   })
 })
 
@@ -158,5 +158,24 @@ describe('Math 폴더', () => {
 
   it('옛 #dm 주소는 Math 의 이산수학으로 연다', () => {
     expect(parseHash('#dm')).toEqual({ folder: 'math', book: '이산수학' })
+  })
+})
+
+describe('featured', () => {
+  const All = [
+    P({ id: 'os1', topic: 'os', series: '혼공 OS', step: 1, date: '2026-03-01' }),
+    P({ id: 'os2', topic: 'os', series: '혼공 OS', step: 2, date: '2026-03-02' }),
+    P({ id: 'ostep', topic: 'os', series: 'OSTEP', step: 1, date: '2026-09-01' }),
+    P({ id: 'dev1', topic: 'devlog', date: '2026-11-06' }),
+    P({ id: 'dev2', topic: 'devlog', date: '2026-11-13' }),
+    P({ id: 'boj', topic: 'boj', date: '2026-12-01' }),
+    P({ id: 'net', topic: 'network', date: '2026-12-01' }),
+  ]
+  it('개발일지가 먼저, 운영체제가 다음이고 다른 폴더 글은 넣지 않는다', () => {
+    expect(featured(All).map((r) => (r.kind === 'post' ? r.id : ''))).toEqual(['dev2', 'dev1', 'ostep', 'os1', 'os2'])
+  })
+  it('글 위치를 폴더 / 책 / 편으로 보인다', () => {
+    const R = featured(All).find((r) => r.kind === 'post' && r.id === 'os2')
+    expect(R && R.kind === 'post' && R.where).toBe('Operating System / 혼공 OS / 2')
   })
 })

@@ -431,9 +431,9 @@
     background 0.15s,
     border-color 0.15s;
 }
-.algo-garden .card:hover {
-  background: #2f2f2f;
-  border-color: #444444;
+.algo-garden .card,
+.algo-garden .chip {
+  cursor: default;
 }
 .algo-garden .classes {
   flex: 1;
@@ -466,9 +466,6 @@
   color: #e6e6e5;
   font-size: 12px;
   text-decoration: none;
-}
-.algo-garden .chip:hover {
-  border-color: #555555;
 }
 @keyframes algo-show {
   from {

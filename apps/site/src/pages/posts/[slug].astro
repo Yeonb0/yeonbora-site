@@ -10,6 +10,7 @@ import PostArticle from '@/sections/posts/PostArticle.astro'
 import LinkList from '@/components/content/LinkList.astro'
 import VizMount from '@/components/content/VizMount.astro'
 import { formatDate, getSiteGraph } from '@/lib/content/site-graph'
+import { excerpt } from '@/lib/content/excerpt'
 
 export async function getStaticPaths() {
   return (await getPosts()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }))
@@ -44,7 +45,7 @@ const Prev = Here > 0 ? toLink(Siblings[Here - 1]) : undefined
 const Next = Here >= 0 ? toLink(Siblings[Here + 1]) : undefined
 ---
 
-<Layout>
+<Layout title={stripStep(entry.data.title)} description={excerpt(entry.body) || undefined}>
   {
     OnDesk ? (
       <ArticleDesk posts={DeskPosts} title={entry.data.title} topic={entry.data.topic} series={entry.data.series} prev={Prev} next={Next}>

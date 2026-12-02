@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config'
 import react from '@astrojs/react'
 import mdx from '@astrojs/mdx'
+import sitemap from '@astrojs/sitemap'
 import { unified } from '@astrojs/markdown-remark'
 import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'
@@ -41,7 +42,8 @@ export default defineConfig({
   prefetch: true,
   // 게임 방은 프로젝트 방이 되었다 : 옛 주소로 들어오면 넘긴다
   redirects: { '/games': '/projects' },
-  integrations: [react(), mdx(), brokenLinks],
+  // sitemap : site 주소 기준으로 /sitemap-index.xml 을 만든다. 옛 주소 (redirects) 는 뺀다
+  integrations: [react(), mdx(), sitemap({ filter: (page) => !page.includes('/games') }), brokenLinks],
   // Astro 7 기본 처리기 (Sätteri) 대신 remark 파이프라인 : 주석 → viz → HTML 실습 → 콜아웃 → 형광펜 → HTML 그림 → 수식 → 링크 순서 (content-rules)
   markdown: {
     // smartypants 는 ' " -- ... 를 바꿔 원문을 해치고 링크 대상도 어긋나게 한다 : 끈다

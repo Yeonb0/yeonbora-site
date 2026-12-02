@@ -7,9 +7,16 @@ interface Props {
   title: string
   description?: string
   showHome?: boolean
+  // 공유 미리보기 그림 (사이트 안 주소) : 없으면 og:image 를 넣지 않는다
+  image?: string
+  // 글 페이지는 article, 나머지는 website
+  type?: 'website' | 'article'
 }
 
-const { title, description = '연보라의 실험장', showHome = true } = Astro.props
+const { title, description = '연보라의 실험장', showHome = true, image, type = 'website' } = Astro.props
+// 공유 · 검색에 쓰는 이 페이지의 대표 주소 (site 기준)
+const PageUrl = new URL(Astro.url.pathname, Astro.site).href
+const ImageUrl = image ? new URL(image, Astro.site).href : undefined
 ---
 
 <!doctype html>
@@ -18,6 +25,16 @@ const { title, description = '연보라의 실험장', showHome = true } = Astro
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={PageUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:site_name" content="연보라" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={PageUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {ImageUrl && <meta property="og:image" content={ImageUrl} />}
+    <meta name="twitter:card" content={ImageUrl ? 'summary_large_image' : 'summary'} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin />
     <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square.css" />

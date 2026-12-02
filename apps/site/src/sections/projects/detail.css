@@ -44,6 +44,10 @@
     inset -4px -4px 0 #0e0a14,
     inset 4px 4px 0 #3a2d55;
 }
+.pixel-btn .pixel-text,
+.pp-nav .pixel-text {
+  align-self: center;
+}
 .pixel-btn svg:not(.pixel-text) {
   height: 14px;
   width: auto;
@@ -167,7 +171,6 @@
 
 /* 본문 단락 */
 .pp-body {
-  max-width: 760px;
   display: flex;
   flex-direction: column;
   gap: 40px;
@@ -183,6 +186,10 @@
 }
 .pp-body h2 .pixel-text {
   height: 18px;
+}
+.pp-body p,
+.pp-list {
+  max-width: 760px;
 }
 .pp-body p {
   margin: 0;
@@ -207,6 +214,23 @@
 .pp-list .n {
   font-family: var(--font-point);
   color: #8a7fa3;
+}
+
+/* 화면 사진 : 휴대폰 화면을 나란히 */
+.pp-shots {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.pp-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
 }
 
 /* 이전 · 다음 프로젝트 */
@@ -305,7 +329,8 @@
   .pp-line {
     font-size: 17px;
   }
-  .pp-facts {
+  .pp-facts,
+  .pp-shots {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .pp-nav .pixel-text {

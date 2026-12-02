@@ -252,7 +252,7 @@
   outline-offset: 2px;
 }
 .algo-garden .side {
-  width: 260px;
+  width: 290px;
   flex: none;
   box-sizing: border-box;
   padding: 96px 8px 16px;
@@ -267,13 +267,13 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 32px;
+  min-height: 38px;
   padding: 0 10px;
   border: 0;
   border-radius: 6px;
   background: transparent;
   color: #9b9b93 !important;
-  font-size: 13px;
+  font-size: 15px;
   text-align: left;
   cursor: pointer;
   transition:
@@ -292,14 +292,14 @@
   margin-bottom: 10px;
 }
 .algo-garden .row .mark {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   flex: none;
   border-radius: 4px;
   display: grid;
   place-items: center;
   font-family: var(--font-point);
-  font-size: 11px;
+  font-size: 12.5px;
   background: #2a2a2a;
 }
 .algo-garden .row .grow {
@@ -309,7 +309,7 @@
   text-overflow: ellipsis;
 }
 .algo-garden .row .count {
-  font-size: 11px;
+  font-size: 12.5px;
   color: #7a7a72;
 }
 
@@ -328,8 +328,8 @@
   margin-bottom: 28px;
 }
 .algo-garden .title .badge {
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
   flex: none;
   border-radius: 10px;
   display: grid;
@@ -337,14 +337,22 @@
   background: #1e2a4a;
   color: #5e7ce2;
   font-family: var(--font-point);
-  font-size: 26px;
+  font-size: 30px;
 }
 .algo-garden .title h1 {
   margin: 0;
   font-family: var(--font-point);
-  font-size: 40px;
+  font-size: 48px;
   line-height: 1.1;
   letter-spacing: -0.01em;
+}
+/* 상단 오른쪽 : 풀이 글이 있는 알고리즘 수 */
+.algo-garden .title .solved-count {
+  margin: 0 0 0 auto;
+  align-self: flex-end;
+  font-size: 13px;
+  color: #8f8f87;
+  white-space: nowrap;
 }
 .algo-garden .tabs {
   display: inline-flex;
@@ -356,13 +364,13 @@
   border-radius: 7px;
 }
 .algo-garden .tabs button {
-  height: 28px;
-  padding: 0 14px;
+  height: 34px;
+  padding: 0 16px;
   border: 0;
   border-radius: 5px;
   background: transparent;
   color: #7a7a72 !important;
-  font-size: 12px;
+  font-size: 14px;
   cursor: pointer;
   transition:
     background 0.15s,
@@ -377,7 +385,7 @@
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: repeat(6, minmax(140px, 1fr));
+  grid-template-columns: repeat(6, minmax(160px, 1fr));
   gap: 10px;
   overflow-x: auto;
   animation: algo-show 0.22s ease both;
@@ -391,19 +399,19 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 28px;
+  height: 34px;
   margin: 0;
   padding: 0 4px;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-point);
 }
 .algo-garden .col h2 i {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
 }
 .algo-garden .col h2 small {
-  font-size: 11px;
+  font-size: 12.5px;
   color: #7a7a72;
   font-family: var(--font-base);
 }
@@ -413,18 +421,22 @@
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   padding: 6px 4px 40px;
   border-radius: 8px 8px 0 0;
 }
 .algo-garden .card {
-  display: block;
-  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: none;
+  padding: 11px 14px;
   border: 1px solid #373737;
-  border-radius: 6px;
+  border-radius: 7px;
   background: #212121;
   color: #e6e6e5;
-  font-size: 12.5px;
+  font-size: 14.5px;
   line-height: 1.4;
   text-decoration: none;
   transition:
@@ -434,6 +446,45 @@
 .algo-garden .card,
 .algo-garden .chip {
   cursor: default;
+}
+/* 풀이 글이 있는 카드 · 칩 : 상세 화면 링크, 호버하면 테두리가 카테고리 색 (--c) */
+.algo-garden .card.on,
+.algo-garden .chip.on {
+  cursor: pointer;
+}
+.algo-garden .card.on:hover,
+.algo-garden .card.on:focus-visible,
+.algo-garden .chip.on:hover,
+.algo-garden .chip.on:focus-visible {
+  border-color: var(--c);
+}
+.algo-garden .card.on:hover {
+  background: #262626;
+}
+/* 풀이 글이 없는 카드 · 칩 : 흐린 이름표 */
+.algo-garden .card.off,
+.algo-garden .chip.off {
+  color: #6b6b65;
+  border-color: #2a2a2a;
+}
+/* 글 수 배지 : 카테고리 hover 색 16% 바탕 + 밝은 글자 */
+.algo-garden .count-badge {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--c) 16%, transparent);
+  color: color-mix(in srgb, var(--c) 40%, #ffffff);
+  font-size: 12px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.algo-garden .card .name {
+  min-width: 0;
 }
 .algo-garden .classes {
   flex: 1;
@@ -449,9 +500,9 @@
   border-bottom: 1px solid #2e2e2e;
 }
 .algo-garden .class-name {
-  width: 72px;
+  width: 90px;
   flex: none;
-  font-size: 13px;
+  font-size: 15px;
   font-family: var(--font-point);
 }
 .algo-garden .chips {
@@ -460,12 +511,80 @@
   gap: 6px;
 }
 .algo-garden .chip {
-  padding: 3px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
   border: 1px solid #373737;
   border-radius: 4px;
   color: #e6e6e5;
-  font-size: 12px;
+  font-size: 14px;
   text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+/* 카드 호버 미리보기 : 카드 칸 overflow 에 잘리지 않게 화면 기준으로 띄운다 */
+.algo-garden .card-preview {
+  position: fixed;
+  z-index: 4;
+  width: 270px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  background: #252525;
+  color: #e6e6e5;
+  font-family: var(--font-base);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  animation: algo-peek 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.algo-garden .card-preview ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.algo-garden .card-preview li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  min-width: 0;
+}
+.algo-garden .card-preview li i {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+}
+.algo-garden .card-preview .num {
+  flex: none;
+  color: #9b9b93;
+  font-variant-numeric: tabular-nums;
+}
+.algo-garden .card-preview .name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.algo-garden .card-preview .more {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #8f8f87;
+}
+@keyframes algo-peek {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes algo-show {
   from {
@@ -519,16 +638,24 @@
     gap: 12px;
     margin-bottom: 16px;
   }
+  .algo-garden .title {
+    flex-wrap: wrap;
+  }
   .algo-garden .title .badge {
-    width: 40px;
-    height: 40px;
-    font-size: 20px;
+    width: 46px;
+    height: 46px;
+    font-size: 23px;
   }
   .algo-garden .title h1 {
-    font-size: 26px;
+    font-size: 30px;
+  }
+  .algo-garden .title .solved-count {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 12.5px;
   }
   .algo-garden .board {
-    grid-template-columns: repeat(6, 150px);
+    grid-template-columns: repeat(6, 172px);
   }
 }
 
@@ -547,5 +674,12 @@
   }
   .algo-garden .enter.go {
     animation-duration: 0.25s;
+  }
+  .algo-garden .card-preview {
+    animation: none;
+  }
+  .algo-garden .card,
+  .algo-garden .chip {
+    transition: none;
   }
 }

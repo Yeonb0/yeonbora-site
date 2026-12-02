@@ -1,11 +1,12 @@
 // 기술 블로그 바탕화면 섬 : 왼쪽 카테고리 폴더 · 가운데 글 목록 창 · 오른쪽 책 (시리즈) 아이콘
 import { useEffect, useMemo, useState } from "react";
-import { Glyphs, RecentFolder, TierColors } from "./data";
+import { FeaturedFolder, Glyphs, RecentFolder, TierColors } from "./data";
 import {
   bookTitle,
   folderName,
   folderView,
   parseHash,
+  featured,
   recent,
   toHash,
   visibleFolders,
@@ -139,7 +140,7 @@ function PostRow({
 
 export default function Desktop({ posts }: Props) {
   const Folders = useMemo(
-    () => [RecentFolder, ...visibleFolders(posts)],
+    () => [FeaturedFolder, RecentFolder, ...visibleFolders(posts)],
     [posts],
   );
   const [Folder_, setFolder] = useState<string>(
@@ -153,10 +154,10 @@ export default function Desktop({ posts }: Props) {
 
   const View = useMemo(
     () =>
-      Folder_ === RecentFolder.id ? null : folderView(posts, Folder_, Book_),
+      Folder_ === RecentFolder.id || Folder_ === FeaturedFolder.id ? null : folderView(posts, Folder_, Book_),
     [posts, Folder_, Book_],
   );
-  const Rows: Row[] = View ? View.rows : recent(posts);
+  const Rows: Row[] = View ? View.rows : Folder_ === FeaturedFolder.id ? featured(posts) : recent(posts);
   const Count = View ? View.count : Rows.length;
   const Shown = View?.book ?? null;
 
@@ -180,7 +181,7 @@ export default function Desktop({ posts }: Props) {
     !!Shown && !!View?.books.length && View.books[0].kind === "all";
   const Scope =
     bookTitle(Shown) ??
-    (Folder_ === RecentFolder.id ? RecentFolder.name : "전체 글");
+    (Folder_ === RecentFolder.id || Folder_ === FeaturedFolder.id ? folderName(Folder_) : "전체 글");
 
   return (
     <div className="tech-desk">

@@ -1,5 +1,5 @@
 // 허브 칸의 hairline 피규어 : lucasmarkes/hairline (MIT, LICENSE 참고) 의 core 와 피규어 일부를 옮겨 오고
-// 학교 · 전구 · 연꽃 · 책은 같은 엔진으로 새로 그렸다 (figures/school.ts · bulb.ts · lotus.ts · books.ts)
+// 학교 · 전구 · 연꽃 · 책과 독의 단순 피규어는 같은 엔진으로 새로 그렸다 (figures/school.ts · bulb.ts · lotus.ts · books.ts · mini.ts)
 // 원본 : https://github.com/lucasmarkes/hairline (034f4bf, 0.5.1)
 import { create, type Figure, type HairlineOptions } from './mount'
 import { mount as schoolEngine } from './figures/school'
@@ -10,6 +10,7 @@ import { mount as relayEngine } from './figures/relay'
 import { mount as turntableEngine } from './figures/turntable'
 import { mount as booksEngine } from './figures/books'
 import { mount as terminalEngine } from './figures/terminal'
+import { windowMount, nodesMount, personMount } from './figures/mini'
 import type { FigureId } from './intensity'
 import type { FigureMount, Tour } from './core/stage'
 
@@ -24,6 +25,9 @@ const Specs: Record<FigureId, { label: string; rest: string; engine: FigureMount
   turntable: { label: 'Blocks on a turntable', rest: 'az 045° · el 30°', engine: turntableEngine },
   books: { label: 'Books on a shelf', rest: 'rest', engine: booksEngine },
   terminal: { label: 'A terminal window with its history in rows', rest: 'rest', engine: terminalEngine },
+  window: { label: 'A window with a prompt', rest: 'rest', engine: windowMount },
+  nodes: { label: 'Tiles linked to a centre tile', rest: 'rest', engine: nodesMount },
+  person: { label: 'A person', rest: 'rest', engine: personMount },
 }
 
 export const mountFigure = (id: FigureId, el: HTMLElement, options?: HairlineOptions): Figure =>

@@ -15,9 +15,9 @@ const Humanities = findSection('humanities')
 const Posts = findSection('posts')
 // 아래 떠 있는 독 : 기술 블로그 · 위키 · 프로필로 바로 간다. fill 은 누르면 화면을 채우는 방 색, hover 는 호버 때 칸 색
 const Dock = [
-  { ...Posts, name: 'Post', hover: Posts.fill },
-  { ...Wiki, name: 'Wiki', hover: '#3d3560' },
-  { ...Profile, name: 'Profile', hover: '#5a4320' },
+  { ...Posts, name: 'Post', hover: Posts.fill, figure: 'window' as const },
+  { ...Wiki, name: 'Wiki', hover: '#3d3560', figure: 'nodes' as const },
+  { ...Profile, name: 'Profile', hover: '#5a4320', figure: 'person' as const },
 ]
 const Blogs = [
   { id: Humanities.id, label: Humanities.label, en: Humanities.en, href: Humanities.href, fill: '#3a2a1c', tint: '#e3c27a', icon: Humanities.icon, figure: 'books' as const },
@@ -100,11 +100,13 @@ const Blogs = [
     {
       Dock.map((d) => (
         <a class="dock-item" draggable="false" href={d.href} aria-label={d.label} data-astro-prefetch="hover" style={`--fill: ${d.fill}; --hover: ${d.hover}; --tint: ${d.tint}`}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            {d.icon.map((p) => (
-              <path d={p} />
-            ))}
-          </svg>
+          <span class="fig" data-figure={d.figure} aria-hidden="true">
+            <svg class="flat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              {d.icon.map((p) => (
+                <path d={p} />
+              ))}
+            </svg>
+          </span>
           <span class="dock-name" aria-hidden="true">
             {d.name}
           </span>
@@ -235,10 +237,10 @@ const Blogs = [
     hintEdges()
   }
 
-  // 허브 칸과 블로그 화면의 반쪽마다 hairline 피규어를 띄운다 : 포인터를 따라 움직이고, 칸에 들어와 있지만 피규어 밖에 있는 동안은 스스로 움직인다 (play)
+  // 허브 칸, 블로그 화면의 반쪽, 아래 독마다 hairline 피규어를 띄운다 : 포인터를 따라 움직이고, 칸에 들어와 있지만 피규어 밖에 있는 동안은 스스로 움직인다 (play)
   // 다음 페이지로 넘어갈 때 피규어를 걷어 내 프레임 루프 · 관찰자가 남지 않게 한다
   const bindFigures = () => {
-    const Figures = [...document.querySelectorAll<HTMLElement>('.cell, .half')].flatMap((Cell) => {
+    const Figures = [...document.querySelectorAll<HTMLElement>('.cell, .half, .dock-item')].flatMap((Cell) => {
       const Fig = Cell.querySelector<HTMLElement>('.fig[data-figure]')
       if (!Fig) return []
       const Figure = mountFigure(Fig.dataset.figure as FigureId, Fig, { theme: 'dark' })
@@ -1154,9 +1156,16 @@ const Blogs = [
     position: relative;
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 11px;
+    width: var(--dock-w);
+    height: 68px;
+    border-radius: 12px;
+    --dock-w: 84px;
+    --hairline-stroke: var(--hub-stroke);
+    --hairline-plate: var(--hub-bg);
+    --hairline-hi: var(--tint);
+    --hairline-edge: color-mix(in srgb, var(--tint) 70%, var(--hub-bg));
+    --hairline-mid: color-mix(in srgb, var(--tint) 46%, var(--hub-bg));
+    --hairline-lo: color-mix(in srgb, var(--tint) 26%, var(--hub-bg));
     color: var(--tint);
     text-decoration: none;
     outline: none;
@@ -1164,11 +1173,15 @@ const Blogs = [
     transition:
       background 0.4s var(--hub-ease),
       color 0.4s,
-      transform 0.4s var(--hub-ease);
+      transform 0.4s var(--hub-ease),
+      width 0.4s var(--hub-ease);
   }
-  .dock-item svg {
+  /* 독의 피규어 : 칸 높이에 맞춘 5 : 4 (허브 칸의 .fig 크기 규칙을 덮어쓴다) */
+  .dock-item .fig {
+    width: 84px;
+  }
+  .dock-item .flat {
     width: 22px;
-    height: 22px;
   }
   .dock-name {
     position: absolute;
@@ -1188,9 +1201,15 @@ const Blogs = [
       transform 0.3s var(--hub-ease);
   }
   .dock-item:is(:hover, :focus-visible) {
+    --dock-w: 112px;
     background: var(--hover);
     color: var(--hub-icon-active);
     transform: translateY(-4px);
+    --hairline-plate: var(--hover);
+    --hairline-hi: var(--hub-icon-active);
+    --hairline-edge: color-mix(in srgb, var(--hub-icon-active) 80%, var(--hover));
+    --hairline-mid: color-mix(in srgb, var(--hub-icon-active) 52%, var(--hover));
+    --hairline-lo: color-mix(in srgb, var(--hub-icon-active) 30%, var(--hover));
   }
   .dock-item:is(:hover, :focus-visible) .dock-name {
     opacity: 1;
@@ -1199,16 +1218,30 @@ const Blogs = [
   /* 터치 기기 : 이름을 아이콘 아래에 늘 보이고, 허브 칸이 독에 가리지 않게 독 자리만큼 비운다 */
   @media (any-hover: none) {
     .hub {
-      height: calc(100dvh - 84px);
+      height: calc(100dvh - 100px);
     }
     .dock {
       bottom: 12px;
     }
-    .dock-item {
-      width: 58px;
-      height: 52px;
-      gap: 2px;
+    .dock-item,
+    .dock-item:is(:hover, :focus-visible) {
+      --dock-w: 68px;
+      height: 66px;
+      gap: 0;
       align-content: center;
+      transform: none;
+    }
+    .dock-item .fig {
+      width: 56px;
+    }
+    .dock-item:not(:active, :focus-visible) {
+      background: none;
+      color: var(--tint);
+      --hairline-plate: var(--hub-bg);
+      --hairline-hi: var(--tint);
+      --hairline-edge: color-mix(in srgb, var(--tint) 70%, var(--hub-bg));
+      --hairline-mid: color-mix(in srgb, var(--tint) 46%, var(--hub-bg));
+      --hairline-lo: color-mix(in srgb, var(--tint) 26%, var(--hub-bg));
     }
     .dock-name {
       position: static;
@@ -1219,7 +1252,7 @@ const Blogs = [
       opacity: 1;
       transform: none;
     }
-    .dock-item:active {
+    .dock-item:is(:active, :focus-visible) {
       background: var(--hover);
       color: var(--hub-icon-active);
     }

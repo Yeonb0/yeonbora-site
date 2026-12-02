@@ -33,6 +33,8 @@ export interface ProjectDetail {
   mine: string
   // 아직 쓰지 않았으면 단락을 숨긴다
   hard?: string
+  // 화면 사진 설명 : assets/shots/<id>/ 의 파일을 이름 순서대로 짝짓는다. 없으면 SCREENS 단락을 숨긴다
+  shots?: string[]
 }
 
 export type Weather = 'clear' | 'cloudy' | 'rain' | 'snow'

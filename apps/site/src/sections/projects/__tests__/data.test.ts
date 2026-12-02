@@ -44,3 +44,13 @@ describe('Details', () => {
     for (const d of Details) for (const l of d.links) expect(l.href).toMatch(/^https:\/\//)
   })
 })
+
+describe('화면 사진', () => {
+  const Files = Object.keys(import.meta.glob('../assets/shots/*/*.png'))
+  it('사진 설명 수와 assets/shots/<id>/ 파일 수가 같다', () => {
+    for (const d of Details) {
+      const N = Files.filter((f) => f.includes(`/shots/${d.id}/`)).length
+      expect(N, d.id).toBe(d.shots?.length ?? 0)
+    }
+  })
+})

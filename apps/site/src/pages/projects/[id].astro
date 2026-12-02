@@ -5,6 +5,8 @@ import DiscHero from '@/sections/projects/DiscHero.tsx'
 import PixelText from '@/sections/projects/PixelText.astro'
 import { Projects } from '@/sections/projects/data'
 import { Details } from '@/sections/projects/details'
+import { Image } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
 
 export const getStaticPaths = () => Details.map((d) => ({ params: { id: d.id } }))
 
@@ -15,6 +17,12 @@ const P = Projects.find((p) => p.id === id)!
 const I = Projects.indexOf(P)
 const Prev = Projects[(I + Projects.length - 1) % Projects.length]
 const Next = Projects[(I + 1) % Projects.length]
+// 화면 사진 : assets/shots/<id>/ 를 파일 이름 순서로 읽어 shots 설명과 짝짓는다
+const ShotFiles = import.meta.glob<{ default: ImageMetadata }>('/src/sections/projects/assets/shots/*/*.png', { eager: true })
+const Shots = Object.keys(ShotFiles)
+  .filter((k) => k.includes(`/shots/${id}/`))
+  .sort()
+  .map((k, i) => ({ src: ShotFiles[k].default, alt: D.shots?.[i] ?? `${P.en} 화면` }))
 const External = (href: string) => /^https?:/.test(href)
 const Sections = [
   { title: 'WHAT', body: D.what },
@@ -81,6 +89,22 @@ const Sections = [
           }
         </ol>
       </section>
+      {
+        Shots.length > 0 && (
+          <section>
+            <h2>
+              <PixelText text="SCREENS" />
+            </h2>
+            <ul class="pp-shots">
+              {Shots.map((s) => (
+                <li>
+                  <Image src={s.src} alt={s.alt} widths={[240, 480]} sizes="(max-width: 720px) 45vw, 240px" />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
       {
         Sections.slice(1).map((s) => (
           <section>

@@ -159,8 +159,11 @@ export default function Timeline({ days }: { days: Day[] }) {
     const Items = [...Tape.querySelectorAll<HTMLElement>('.tl-it')]
     const Lns = Items.map((it) => it.querySelector<HTMLElement>('.tl-ln')!)
 
-    // 바늘에 걸린 선의 길이 : 테이프 높이의 55 ~ 80%, 쓴 양이 많을수록 길게
-    const longH = (h: number) => (Tape.clientHeight - 80) * (0.55 + (0.25 * (h - MinH)) / (MaxH - MinH))
+    // 바늘에 걸린 선의 길이 : 테이프 높이의 55 ~ 80%, 쓴 양이 많을수록 길게. 선 끝 날짜가 화면 아래로 잘리지 않게 여유를 남긴다
+    const longH = (h: number) => {
+      const Room = Tape.clientHeight - 26 - 48
+      return Math.max(h * 1.6, Math.min(Room, (Tape.clientHeight - 80) * (0.55 + (0.25 * (h - MinH)) / (MaxH - MinH))))
+    }
 
     let Raf = 0
     const frame = () => {

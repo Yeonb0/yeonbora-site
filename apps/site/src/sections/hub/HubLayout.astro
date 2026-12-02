@@ -38,19 +38,21 @@ const Blogs = [
               data-section={s.id}
             >
               <span class="mark">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="0.9"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                {s.icon.map((d) => (
-                  <path d={d} />
-                ))}
-              </svg>
+                <span class="fig" data-figure={s.figure} aria-hidden="true">
+                  <svg
+                    class="flat"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="0.9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    {s.icon.map((d) => (
+                      <path d={d} />
+                    ))}
+                  </svg>
+                </span>
               <span class="en" aria-hidden="true">
                 {s.en}
               </span>
@@ -145,6 +147,7 @@ const Blogs = [
   import { navigate } from 'astro:transitions/client'
   import { prefetch } from 'astro:prefetch'
   import { searchItems, type SearchItem } from '@/lib/search/search'
+  import { mountFigure, type FigureId } from './hairline'
 
   const Reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const Duration = 550
@@ -180,6 +183,7 @@ const Blogs = [
     Hub.dataset.bound = 'true'
     Hub.classList.remove('leaving')
     document.querySelector('.hub-wipe')?.remove()
+    bindFigures(Hub)
     Hub.addEventListener('click', (e) => {
       const Cell = (e.target as HTMLElement).closest<HTMLAnchorElement>('.cell')
       // 새 탭 · 보조키 클릭은 브라우저에 맡긴다
@@ -205,6 +209,23 @@ const Blogs = [
     bindBlogs(Hub)
     bindSearch(Hub)
     hintEdges()
+  }
+
+  // 칸마다 hairline 피규어를 띄운다 : 포인터를 따라 움직이고, 칸에 들어와 있지만 피규어 밖에 있는 동안은 스스로 움직인다 (play)
+  // 다음 페이지로 넘어갈 때 피규어를 걷어 내 프레임 루프 · 관찰자가 남지 않게 한다
+  const bindFigures = (Hub: HTMLElement) => {
+    const Figures = [...Hub.querySelectorAll<HTMLElement>('.cell')].flatMap((Cell) => {
+      const Fig = Cell.querySelector<HTMLElement>('.fig[data-figure]')
+      if (!Fig) return []
+      const Figure = mountFigure(Fig.dataset.figure as FigureId, Fig, { theme: 'dark' })
+      const play = (on: boolean) => Figure.update({ play: on })
+      Cell.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && play(true))
+      Cell.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && play(false))
+      Cell.addEventListener('focus', () => play(true))
+      Cell.addEventListener('blur', () => play(false))
+      return [Figure]
+    })
+    document.addEventListener('astro:before-swap', () => Figures.forEach((f) => f.destroy()), { once: true })
   }
 
   // 처음 들어왔을 때 : 네 가장자리 띠가 차례로 차올랐다가 물러나 입구가 있다는 걸 알려 준다
@@ -576,13 +597,49 @@ const Blogs = [
     background: var(--fill);
     color: var(--hub-icon-active);
   }
-  .cell svg {
-    width: clamp(88px, 18vmin, 176px);
-    height: auto;
+  /* 피규어 : 칸을 채우는 hairline 선화 (5 : 4). 칸 크기를 따라 커지고 줄어든다 */
+  .cell {
+    container-type: size;
+    /* hairline 팔레트 : 쉴 때는 방 tint 계열의 선, 판은 허브 바탕 */
+    --hairline-plate: var(--hub-bg);
+    --hairline-hi: var(--tint);
+    --hairline-edge: color-mix(in srgb, var(--tint) 62%, var(--hub-bg));
+    --hairline-mid: color-mix(in srgb, var(--tint) 38%, var(--hub-bg));
+    --hairline-lo: color-mix(in srgb, var(--tint) 20%, var(--hub-bg));
+  }
+  .cell:is(:hover, :focus-visible) {
+    --hairline-plate: var(--fill);
+    --hairline-hi: var(--hub-icon-active);
+    --hairline-edge: color-mix(in srgb, var(--hub-icon-active) 78%, var(--fill));
+    --hairline-mid: color-mix(in srgb, var(--hub-icon-active) 48%, var(--fill));
+    --hairline-lo: color-mix(in srgb, var(--hub-icon-active) 26%, var(--fill));
+  }
+  .fig {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(74cqw, 62cqh * 1.25);
+    aspect-ratio: 5 / 4;
+    /* hairline 은 세로 스크롤 (pan-y) 을 남기지만, 허브는 쓸기를 pointer 이벤트로 받으므로 허브 값을 따른다 */
+    touch-action: inherit;
     transition: transform var(--hub-speed) var(--hub-ease);
   }
-  .cell:is(:hover, :focus-visible) svg {
-    transform: scale(1.12);
+  .cell:is(:hover, :focus-visible) .fig {
+    transform: scale(1.04);
+  }
+  /* 피규어가 뜨기 전 (스크립트 없이) 에는 평면 아이콘을 보여 준다 */
+  .flat {
+    width: 40%;
+    height: auto;
+  }
+  .fig[data-hairline] .flat {
+    display: none;
+  }
+  /* 판 색 · 선 색도 칸 색과 같은 속도로 번진다 (피규어 svg 는 스크립트가 그려 scoped 스타일이 닿지 않는다) */
+  .fig :global(svg :is(path, polygon, ellipse, line, circle)) {
+    transition:
+      fill var(--hub-speed) var(--hub-ease),
+      stroke var(--hub-speed) var(--hub-ease);
   }
   /* 아이콘을 칸 정중앙에 두고, 영어 이름은 그 아래에 겹쳐 띄워 아이콘이 밀리지 않게 한다 */
   .mark {
@@ -628,8 +685,15 @@ const Blogs = [
     .cell:not(:active, :focus-visible) {
       background: var(--hub-bg);
     }
-    .cell:not(:active, :focus-visible) svg {
+    .cell:not(:active, :focus-visible) .fig {
       transform: none;
+    }
+    .cell:not(:active, :focus-visible) {
+      --hairline-plate: var(--hub-bg);
+      --hairline-hi: var(--tint);
+      --hairline-edge: color-mix(in srgb, var(--tint) 62%, var(--hub-bg));
+      --hairline-mid: color-mix(in srgb, var(--tint) 38%, var(--hub-bg));
+      --hairline-lo: color-mix(in srgb, var(--tint) 20%, var(--hub-bg));
     }
     .en {
       opacity: 1;

@@ -1,5 +1,7 @@
 // 사이트의 섹션 (방) 목록
 // 새 섹션은 여기 한 줄 + src/sections/<id>/ 폴더 + src/pages/<id>/index.astro 로 끝난다
+import type { FigureId } from './hub/hairline'
+
 export interface Section {
   id: string
   label: string
@@ -12,8 +14,10 @@ export interface Section {
   fill: string
   // 호버 전 아이콘 색 : fill 과 같은 색 계열의 밝은 톤
   tint: string
-  // 24x24 stroke 아이콘의 path 목록
+  // 24x24 stroke 아이콘의 path 목록 : 허브 칸에서는 피규어가 뜨기 전 (스크립트 없이) 보이는 자리, 다른 곳에서는 섹션 아이콘
   icon: string[]
+  // 허브 칸에 놓이는 hairline 피규어 (hub 가 true 인 섹션만)
+  figure?: FigureId
 }
 
 export const Sections: Section[] = [
@@ -23,6 +27,7 @@ export const Sections: Section[] = [
     en: 'School',
     href: '/school/',
     hub: true,
+    figure: 'school',
     fill: '#3b2f8f',
     tint: '#9a9cf7',
     // 학사모
@@ -34,6 +39,7 @@ export const Sections: Section[] = [
     en: 'Computer',
     href: '/computer/',
     hub: true,
+    figure: 'laptop',
     fill: '#5530c0',
     tint: '#a8a0fb',
     icon: ['M3 4h18v12H3z', 'M8 20h8', 'M12 16v4'],
@@ -44,6 +50,7 @@ export const Sections: Section[] = [
     en: 'Philosophy',
     href: '/philosophy/',
     hub: true,
+    figure: 'bulb',
     fill: '#6d28d9',
     tint: '#b197fc',
     // 전구 : 유리구 + 받침 3줄 + 필라멘트
@@ -61,6 +68,7 @@ export const Sections: Section[] = [
     en: 'Religion',
     href: '/religion/',
     hub: true,
+    figure: 'lotus',
     fill: '#9333ea',
     tint: '#d09bfd',
     // 연꽃 : 좌우 대칭 꽃잎 5장 + 수면 2줄
@@ -80,6 +88,7 @@ export const Sections: Section[] = [
     en: 'Algorithm',
     href: '/algo/',
     hub: true,
+    figure: 'relay',
     fill: '#a21caf',
     tint: '#f09afb',
     icon: [
@@ -97,6 +106,7 @@ export const Sections: Section[] = [
     en: 'Project',
     href: '/projects/',
     hub: true,
+    figure: 'turntable',
     fill: '#86198f',
     tint: '#e7a3f5',
     // CD : 원판 + 가운데 구멍 + 빛 받은 호

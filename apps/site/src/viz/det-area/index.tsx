@@ -215,7 +215,7 @@ export default function DetArea({ values }: VizProps) {
 
   return (
     <div style={{ width: `min(${Size}px, 100%)`, margin: '0 auto', background: Bg, borderRadius: 8, padding: '8px 8px 10px', boxSizing: 'border-box' }}>
-      <svg viewBox={`0 0 ${View} ${View}`} role="img" aria-label={`${Lab.det} = ${fmt(det2(R))}`} style={{ display: 'block', width: '100%', touchAction: 'none' }}>
+      <svg viewBox={`0 0 ${View} ${View}`} role="img" aria-label={`${Lab.det} = ${fmt(det2(R))}`} style={{ display: 'block', width: '100%', height: 'auto', touchAction: 'none' }}>
         {Grid.map((g) => (
           <g key={g}>
             <line x1={toX(g)} y1={0} x2={toX(g)} y2={View} stroke={Line} strokeOpacity={g === 0 ? 1 : 0.35} />

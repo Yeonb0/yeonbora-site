@@ -255,6 +255,8 @@
   inset: 0;
   width: 100vw;
   height: 100vh;
+  /* 휴대폰 브라우저 주소창이 보이는 동안에도 보이는 화면 높이에 맞춘다 (100vh 는 주소창 아래까지 내려간다) */
+  height: 100dvh;
   z-index: 30;
   pointer-events: none;
   touch-action: none;

@@ -21,3 +21,6 @@ raw/
 
 # 에이전트 임시 작업 공간 (커밋하지 않음)
 .claude/worktrees/
+
+# git bundle : 브랜치를 옮길 때 만든 임시 파일은 올리지 않는다
+*.bundle

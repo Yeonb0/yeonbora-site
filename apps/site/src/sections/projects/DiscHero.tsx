@@ -9,6 +9,8 @@ interface Props {
   color: string
   // 화면 읽기용 이름
   name: string
+  // 돌리지 않고 한 장만 그린다 (프로필 작품 카드 : 호버하면 CSS 로 살짝 돌린다)
+  still?: boolean
 }
 
 // 초당 회전 각도 : 방에서 고른 CD 가 도는 빠르기와 비슷하게
@@ -16,13 +18,13 @@ const DegPerSec = 40
 // 빛은 왼쪽 위에서 온다
 const Light = -2.3
 
-export default function DiscHero({ id, color, name }: Props) {
+export default function DiscHero({ id, color, name, still = false }: Props) {
   const Ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const Cv = Ref.current
     const Ctx = Cv?.getContext('2d')
     if (!Cv || !Ctx) return
-    const Reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const Reduce = still || matchMedia('(prefers-reduced-motion: reduce)').matches
     const Img = Ctx.createImageData(DiscSize, DiscSize)
     let Art = blankArt(color)
     let Raf = 0
@@ -44,7 +46,7 @@ export default function DiscHero({ id, color, name }: Props) {
       Alive = false
       cancelAnimationFrame(Raf)
     }
-  }, [id, color])
+  }, [id, color, still])
 
   return <canvas className="disc-hero" ref={Ref} width={DiscSize} height={DiscSize} role="img" aria-label={`${name} CD`} />
 }

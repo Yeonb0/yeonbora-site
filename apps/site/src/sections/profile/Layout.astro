@@ -1,6 +1,6 @@
 ---
-// profile 섹션 레이아웃 : 허브 아래 가장자리에서 올라오는 한 장짜리 화면
-// 왼쪽에 아스키 행성 (D2Coding), 오른쪽에 자기소개 글
+// profile 섹션 레이아웃 : 허브 아래 가장자리 · 독에서 올라오는 포트폴리오 화면
+// 첫 화면은 왼쪽 소개 + 오른쪽 아스키 행성 (D2Coding), 내려가면 넓은 본문 (작품 · 사례 · 소개)
 // 돌아갈 때는 이 화면이 아래로 내려가며 허브가 드러난다 (view-transition-name : profile-sheet, 애니메이션은 Base.astro)
 import Base from '@/shared/Base.astro'
 import { findSection } from '@/sections/registry'
@@ -9,14 +9,17 @@ import './tokens.css'
 const Me = findSection('profile')
 ---
 
-<Base title={`${Me.label} · 연보라`} description="연보라 (Yeonb0) 소개">
+<Base title={`${Me.label} · 연보라`} description="실제 사용자가 쓰는 화면을 만들고 배운 것은 글로 남기는 프론트엔드 개발자 김보연 (Yeonb0) 의 포트폴리오">
   <main class="section-profile">
     <div class="back-edge" aria-hidden="true"></div>
-    <div class="layout">
-      <div class="art" aria-hidden="true"><pre class="planet"></pre></div>
-      <div class="doc">
-        <slot />
+    <section class="hero">
+      <div class="who">
+        <slot name="hero" />
       </div>
+      <div class="art" aria-hidden="true"><pre class="planet"></pre></div>
+    </section>
+    <div class="body">
+      <slot />
     </div>
   </main>
 </Base>
@@ -123,15 +126,20 @@ const Me = findSection('profile')
     height: 24px;
     z-index: 10;
   }
-  .layout {
+  .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    min-height: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 32px;
+    min-height: 100dvh;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 96px 64px 64px;
+  }
+  .who {
+    max-width: 580px;
   }
   .art {
-    position: sticky;
-    top: 0;
-    height: 100dvh;
     display: grid;
     place-items: center;
     overflow: hidden;
@@ -139,7 +147,7 @@ const Me = findSection('profile')
   .planet {
     margin: 0;
     font-family: 'D2CodingPlanet', monospace;
-    font-size: clamp(7px, 1.05vw, 12px);
+    font-size: clamp(7px, 0.85vw, 11px);
     line-height: 1;
     color: var(--fg);
     user-select: none;
@@ -147,48 +155,56 @@ const Me = findSection('profile')
   .planet :global(.star) {
     color: var(--profile-accent);
   }
-  .doc {
-    padding: 96px 56px 120px 8px;
-    max-width: 620px;
+  .body {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 32px 140px;
   }
-  /* 글은 아래에서 살짝 떠오르며 나타난다 */
-  .doc > :global(*) {
+  /* 첫 화면 글은 아래에서 살짝 떠오르며 나타나고, 본문은 그 뒤에 이어서 드러난다 */
+  .who > :global(*),
+  .body {
     opacity: 0;
     transform: translateY(12px);
     transition:
       opacity 0.6s var(--profile-ease),
       transform 0.6s var(--profile-ease);
   }
-  .shown .doc > :global(*) {
+  .shown .who > :global(*),
+  .shown .body {
     opacity: 1;
     transform: none;
   }
-  .shown .doc > :global(*:nth-child(2)) {
+  .shown .who > :global(*:nth-child(2)) {
     transition-delay: 0.06s;
   }
-  .shown .doc > :global(*:nth-child(3)) {
+  .shown .who > :global(*:nth-child(3)) {
     transition-delay: 0.12s;
   }
-  .shown .doc > :global(*:nth-child(n + 4)) {
+  .shown .who > :global(*:nth-child(n + 4)) {
     transition-delay: 0.18s;
   }
+  .shown .body {
+    transition-delay: 0.24s;
+  }
   @media (max-width: 760px) {
-    .layout {
+    .hero {
       grid-template-columns: 1fr;
+      min-height: 0;
+      padding: 88px 24px 40px;
     }
     .art {
-      position: relative;
-      height: 52vh;
+      order: -1;
     }
     .planet {
-      font-size: 9px;
+      font-size: 6.5px;
     }
-    .doc {
-      padding: 8px 24px 100px;
+    .body {
+      padding: 0 24px 120px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .doc > :global(*) {
+    .who > :global(*),
+    .body {
       transition: none;
     }
   }

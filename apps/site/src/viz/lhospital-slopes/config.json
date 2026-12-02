@@ -1,0 +1,6 @@
+{
+  "x": { "type": "range", "min": 0.3, "max": 2.9, "step": 0.01, "value": 2.5, "label": "처음 x" },
+  "accent": { "type": "color", "value": "#FFD94D", "label": "f(x) 높이 색" },
+  "size": { "type": "range", "min": 300, "max": 640, "step": 10, "value": 460, "label": "크기 (px)" },
+  "labels": { "type": "text", "value": { "f": "f(x) = ln x", "g": "g(x) = x − 1", "x": "x", "ratio": "f(x) / g(x)", "slope": "f′(x) / g′(x)" }, "label": "라벨 문구" }
+}

@@ -117,6 +117,10 @@ $$
 > [!tip] 필기
 > → 증명 불가
 
+```viz lhospital-slopes
+caption: x 를 1 쪽으로 움직이며 f(x) / g(x) 와 f′(x) / g′(x) 를 견준다
+```
+
 ### Example 1
 
 $\lim_{x \to 1} \dfrac{\ln x}{x - 1}$ 을 구한다.

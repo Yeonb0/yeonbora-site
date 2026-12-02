@@ -99,6 +99,10 @@ scans:
 >
 > $y = a\cosh(bx) + c$ (catenary) $\rightarrow$ hyperbolic
 
+```viz cosh-sinh-build
+caption: eˣ 와 e⁻ˣ 의 평균으로 cosh, 차의 절반으로 sinh 를 쌓는다
+```
+
 ### 쌍곡선 항등식
 
 쌍곡선 함수는 ==잘 알려진 삼각함수 항등식== 과 닮은 항등식을 많이 만족한다.
@@ -383,6 +387,10 @@ $$
 
 > [!tip] 필기
 > $f(2) = 6$, $f(0) = 0$, $2 f'(c)$. 그래프에 $\pm\frac{2}{\sqrt{3}}$ 에서 그은 두 접선이 할선과 평행.
+
+```viz mvt-secant
+caption: c 를 움직여 접선이 할선 OB 와 평행해지는 곳 (c = 2/√3) 을 찾는다
+```
 
 ### 평균값 정리의 증명 (via Rolle's Thm)
 

@@ -4,6 +4,8 @@
   "name": "yeonbora-site",
   "compatibility_date": "2026-11-01",
   "assets": {
-    "directory": "./apps/site/dist"
+    "directory": "./apps/site/dist",
+    // 없는 주소는 dist/404.html (아스키 404) 을 404 상태로 보여 준다
+    "not_found_handling": "404-page"
   }
 }

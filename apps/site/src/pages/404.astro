@@ -1,0 +1,117 @@
+---
+// 없는 주소 : 프로필 행성과 같은 문자 밝기로 그린 404. 마우스 쪽에서 빛이 오고, 커서가 지나가면 문자가 흩어졌다 돌아온다
+import Base from '@/shared/Base.astro'
+import { Cols, Rows, buildCells, buildStars, render } from '@/sections/notfound/ascii'
+import '@/sections/profile/tokens.css'
+
+// 스크립트가 돌기 전 · 움직임을 줄인 화면에서도 같은 그림이 보이게 첫 장면을 미리 그려 둔다
+const First = render(buildCells(), buildStars(), 0, { x: 0.6, y: -0.5 })
+---
+
+<Base title="404 · 연보라" description="찾는 페이지가 없습니다">
+  <main class="section-profile notfound">
+    <h1 class="sr-only">404 : 찾는 페이지가 없습니다</h1>
+    <pre class="ascii" aria-hidden="true" set:html={First} style={`--cols: ${Cols}; --rows: ${Rows}`} />
+  </main>
+</Base>
+
+<script>
+  import { buildCells, buildStars, render, step, Cols, Rows, type Light, type Pointer } from '@/sections/notfound/ascii'
+
+  const bind = () => {
+    const Main = document.querySelector<HTMLElement>('.notfound')
+    const Pre = Main?.querySelector<HTMLElement>('.ascii')
+    if (!Main || !Pre || Main.dataset.bound) return
+    Main.dataset.bound = 'true'
+    requestAnimationFrame(() => Main.classList.add('shown'))
+
+    const Reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const Cells = buildCells()
+    const Stars = buildStars()
+    const Sun: Light = { x: 0.6, y: -0.5 }
+    let Mouse: Pointer | null = null
+    let Frame = 0
+
+    const draw = (t: number) => {
+      step(Cells, Reduce ? null : Mouse)
+      Pre.innerHTML = render(Cells, Stars, Reduce ? 0 : t, Sun)
+      if (!Reduce) Frame = requestAnimationFrame(draw)
+    }
+
+    const onMove = (e: PointerEvent) => {
+      const R = Pre.getBoundingClientRect()
+      Mouse = { x: ((e.clientX - R.left) / R.width) * Cols, y: ((e.clientY - R.top) / R.height) * Rows }
+      // 마우스가 있는 쪽에서 빛이 온다
+      Sun.x = (e.clientX / window.innerWidth - 0.5) * 2
+      Sun.y = (e.clientY / window.innerHeight - 0.5) * 2
+      if (Reduce) requestAnimationFrame(draw)
+    }
+    const onLeave = () => (Mouse = null)
+    window.addEventListener('pointermove', onMove)
+    window.addEventListener('pointerdown', onMove)
+    window.addEventListener('pointerup', onLeave)
+    document.documentElement.addEventListener('pointerleave', onLeave)
+    Frame = requestAnimationFrame(draw)
+
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        cancelAnimationFrame(Frame)
+        window.removeEventListener('pointermove', onMove)
+        window.removeEventListener('pointerdown', onMove)
+        window.removeEventListener('pointerup', onLeave)
+        document.documentElement.removeEventListener('pointerleave', onLeave)
+      },
+      { once: true },
+    )
+  }
+  document.addEventListener('astro:page-load', bind)
+</script>
+
+<style>
+  main {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--fg);
+    cursor: crosshair;
+    touch-action: none;
+  }
+  .ascii {
+    margin: 0;
+    font-family: 'D2CodingPlanet', monospace;
+    /* 칸 수에 맞춰 화면 가로 90% · 세로 80% 안에 들어가는 크기 (D2Coding 한 칸 폭 = 0.5em) */
+    font-size: min(calc(90vw / (var(--cols) * 0.5)), calc(80dvh / var(--rows)), 14px);
+    line-height: 1;
+    white-space: pre;
+    user-select: none;
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.6s var(--profile-ease),
+      transform 0.6s var(--profile-ease);
+  }
+  .shown .ascii {
+    opacity: 1;
+    transform: none;
+  }
+  .ascii :global(.star) {
+    color: var(--profile-accent);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ascii {
+      transition: none;
+    }
+  }
+</style>

@@ -13,6 +13,17 @@ const DownFlashMs = 3000
 
 export type ApiState = 'unknown' | 'waking' | 'up' | 'down'
 
+// 시연 iframe 에 넣는 스크롤바 : stage.css 의 .lw 스크롤바와 같은 값 (iframe 은 부모 CSS 변수를 못 읽는다)
+export const FrameScrollbarCss = `
+:root { color-scheme: dark; }
+* { scrollbar-width: thin; scrollbar-color: #3a3744 transparent; }
+*:hover { scrollbar-color: #9592a0 transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 8px; background: #3a3744 padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: #9592a0; }
+`
+
 // 시연 카드 · 막대 점에 쓰는 상태 문구 : 모델 고지 (가이드 26쪽 AI 사용 고지, 설계 9.3)
 export const describeApi = (
   State: ApiState,
@@ -161,6 +172,14 @@ export function mountStage(Root: HTMLElement): () => void {
       }
       W.addEventListener('keydown', Fn)
       Off.push(() => W.removeEventListener('keydown', Fn))
+      // 시연 화면의 스크롤바도 무대와 같은 모양으로 : demo_ui 를 고치지 않고 부모가 스타일 한 장만 넣는다
+      const Doc = Frame?.contentDocument
+      if (Doc && !Doc.getElementById('lw-frame-scrollbar')) {
+        const S = Doc.createElement('style')
+        S.id = 'lw-frame-scrollbar'
+        S.textContent = FrameScrollbarCss
+        Doc.head.append(S)
+      }
     } catch {
       // 다른 출처면 붙일 수 없다 : 그때는 바깥을 한 번 눌러 포커스를 되찾는다
     }

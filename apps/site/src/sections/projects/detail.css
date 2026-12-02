@@ -1,0 +1,314 @@
+/* 프로젝트 페이지 : 방과 같은 밤 바탕 위에 도트 글씨 제목 · 도트 버튼, 본문은 나눔스퀘어 */
+.project-page {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-base);
+}
+
+.pp {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 48px 32px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+}
+
+/* 도트 글씨 : 높이만 정하면 폭은 글자 수를 따라간다 */
+.pixel-text {
+  display: block;
+  align-self: flex-start;
+  height: 18px;
+  width: auto;
+  max-width: 100%;
+}
+.pixel-text .fg {
+  fill: currentColor;
+}
+.pixel-text .sh {
+  fill: rgba(0, 0, 0, 0.55);
+}
+
+/* 도트 버튼 : 방의 CD 화살표처럼 윗면 빛 · 아랫면 그림자 */
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 12px 18px;
+  color: var(--fg);
+  text-decoration: none;
+  background: #1f1630;
+  box-shadow:
+    inset -4px -4px 0 #0e0a14,
+    inset 4px 4px 0 #3a2d55;
+}
+.pixel-btn svg:not(.pixel-text) {
+  height: 14px;
+  width: auto;
+  fill: currentColor;
+}
+.pixel-btn.primary {
+  background: var(--accent);
+  color: #0e0a14;
+  box-shadow:
+    inset -4px -4px 0 rgba(0, 0, 0, 0.3),
+    inset 4px 4px 0 rgba(255, 255, 255, 0.35);
+}
+.pixel-btn.primary .pixel-text .sh {
+  fill: rgba(255, 255, 255, 0.35);
+}
+.pixel-btn:active {
+  transform: translateY(2px);
+}
+.pixel-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (any-hover: hover) {
+  .pixel-btn:not(.primary):hover {
+    background: #86198f;
+    box-shadow:
+      inset -4px -4px 0 #4a0d50,
+      inset 4px 4px 0 #a83ab3;
+  }
+  .pixel-btn.primary:hover {
+    filter: brightness(1.1);
+  }
+}
+.pp-back {
+  /* 왼쪽 위는 공유 홈 버튼 자리라 오른쪽에 둔다 */
+  align-self: flex-end;
+}
+
+/* 머리 : 도는 CD + 제목 */
+.pp-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 48px;
+}
+.pp-disc {
+  flex: 0 0 auto;
+  width: min(300px, 72vw);
+  aspect-ratio: 1;
+}
+.disc-hero {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.pp-head {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.pp-kicker {
+  height: 14px;
+  color: var(--accent);
+}
+.pp-title {
+  margin: 0;
+  color: #ffffff;
+}
+.pp-title .pixel-text {
+  height: 54px;
+  max-width: 100%;
+}
+.pp-line {
+  margin: 0;
+  font-family: var(--font-point);
+  font-size: 19px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.pp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.pp-links .pixel-text {
+  height: 16px;
+}
+
+/* 정보 띠 : 네 칸을 1px 선으로만 나눈다 */
+.pp-facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  background: #2a2040;
+  border: 2px solid #2a2040;
+}
+.pp-facts > div {
+  background: #18121f;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pp-facts dt {
+  color: #a88bfa;
+}
+.pp-facts dt .pixel-text {
+  height: 12px;
+}
+.pp-facts dd {
+  margin: 0;
+  font-family: var(--font-point);
+  font-size: 15px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+/* 본문 단락 */
+.pp-body {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.pp-body section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pp-body h2 {
+  margin: 0;
+  color: var(--accent);
+}
+.pp-body h2 .pixel-text {
+  height: 18px;
+}
+.pp-body p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.85;
+  word-break: keep-all;
+}
+.pp-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  row-gap: 12px;
+  font-size: 16px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.pp-list li {
+  display: contents;
+}
+.pp-list .n {
+  font-family: var(--font-point);
+  color: #8a7fa3;
+}
+
+/* 이전 · 다음 프로젝트 */
+.pp-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 2px solid #2a2040;
+  padding-top: 24px;
+}
+.pp-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: #b9b0cc;
+  text-decoration: none;
+  transition: color 0.2s steps(2);
+}
+.pp-nav svg:not(.pixel-text) {
+  height: 14px;
+  width: auto;
+  fill: currentColor;
+}
+.pp-nav .pixel-text {
+  height: 14px;
+}
+.pp-nav a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (any-hover: hover) {
+  .pp-nav a:hover {
+    color: #ffffff;
+  }
+}
+
+/* 들어오기 : CD 가 먼저 커지며 떠오르고, 화면 전환 (0.6s) 이 끝난 뒤 글이 차례로 드러난다. 나가기 : 글이 먼저 가라앉는다 */
+.pp-disc {
+  opacity: 0;
+  transform: scale(0.6) rotate(-40deg);
+  transition:
+    opacity 0.5s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pp > :not(.pp-hero),
+.pp-head {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+.project-page.ready .pp-disc {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.15s;
+}
+.project-page.ready .pp > :not(.pp-hero),
+.project-page.ready .pp-head {
+  opacity: 1;
+  transform: none;
+  transition-duration: 0.5s;
+  transition-delay: 0.6s;
+}
+.project-page.ready .pp-facts {
+  transition-delay: 0.7s;
+}
+.project-page.ready .pp-body,
+.project-page.ready .pp-nav {
+  transition-delay: 0.8s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-disc,
+  .pp > :not(.pp-hero),
+  .pp-head {
+    transform: none;
+    transition-duration: 0.15s !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* 휴대폰 : 정보 띠는 두 칸씩, CD 는 위에 */
+@media (max-width: 720px) {
+  .pp {
+    padding: 72px 20px 56px;
+    gap: 40px;
+  }
+  .pp-hero {
+    gap: 28px;
+    justify-content: center;
+  }
+  .pp-title .pixel-text {
+    height: 40px;
+  }
+  .pp-line {
+    font-size: 17px;
+  }
+  .pp-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pp-nav .pixel-text {
+    height: 11px;
+  }
+}

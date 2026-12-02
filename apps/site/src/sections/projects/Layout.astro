@@ -17,9 +17,9 @@ const Me = findSection('projects')
       <path class="ic" d="M9 6h2v1h-2zM8 7h4v1h-4zM7 8h6v1h-6zM6 9h8v1h-8zM5 10h10v1h-10zM6 11h2v3h-2zM12 11h2v3h-2zM9 12h2v2h-2zM8 14h4v1h-4z" />
     </svg>
   </Fragment>
-  <!-- 허브에서 막 들어왔는지 (이 방에 들어온 기록이 아직 없음) : 뒤로가기 · 새로고침이면 방이 바로 보인다 -->
+  <!-- 허브에서 막 들어왔는지 (이 방에 들어온 기록이 아직 없음) : 뒤로가기 · 새로고침, 프로젝트 페이지에서 돌아올 때는 방이 바로 보인다 -->
   <script is:inline>
-    document.documentElement.toggleAttribute('data-enter-hub', history.state?.projectsSeen === undefined)
+    document.documentElement.toggleAttribute('data-enter-hub', history.state?.projectsSeen === undefined && !sessionStorage.getItem('projects:back'))
   </script>
   <main class="section-projects" transition:name={`section-${Me.id}`}>
     <slot />

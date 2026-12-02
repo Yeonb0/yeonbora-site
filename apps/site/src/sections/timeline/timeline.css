@@ -338,6 +338,30 @@
   border-top-color: var(--tl-fg);
 }
 
+/* ───── 넘칠 때 (Timeline.tsx 의 fit) : 단계마다 더 줄인다 ───── */
+.tl-detail.fit-1 {
+  row-gap: 14px;
+}
+.tl-detail.fit-1 .tl-kind > ul {
+  display: none;
+}
+.tl-detail.fit-1 .tl-head {
+  margin: 0;
+}
+.tl-detail.fit-2 .tl-md {
+  font-size: 34px;
+}
+.tl-detail.fit-2 .tl-sum {
+  gap: 3px;
+  margin: -6px 0 2px;
+}
+.tl-detail.fit-2 .tl-sum li {
+  font-size: 14px;
+}
+.tl-detail.fit-3 .tl-sum small {
+  display: none;
+}
+
 /* ───── 낮은 화면 (노트북 · 북마크 바) : 날짜와 요약을 줄이고, 목록은 제목 줄만 두고 호버로 펼친다 ───── */
 @media (max-height: 820px) and (min-width: 721px) {
   .tl {

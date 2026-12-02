@@ -1,5 +1,6 @@
 // collection frontmatter 스키마 : 규칙은 docs/content-rules.md
 import { z } from 'astro/zod'
+import { AlgoSlugs } from '../../sections/algo/data'
 
 export const Fields = ['computer', 'philosophy', 'religion', 'etc'] as const
 // site : 이 사이트에서 처음 쓴 글 (devlog 등). goodnotes · concepts · paper : 손글씨 정리본
@@ -44,6 +45,8 @@ export const PostSchema = z
     // 시리즈 안 순서 (깃블로그 step 그대로, 0 부터일 수 있다)
     step: z.number().int().min(0).optional(),
     tier: z.enum(Tiers).optional(),
+    // 알고리즘 방 상세 화면에 묶이는 알고리즘 (sections/algo/data.ts 의 slug)
+    algos: z.array(z.enum(AlgoSlugs)).default([]),
     // 목록 카드의 한 줄 요약 : 없으면 본문 앞부분을 쓴다
     description: z.string().optional(),
     // 인문 블로그 도서관의 책 id (sections/humanities/data.ts 의 Books) : 그 책을 펼치면 글 목록에 나온다

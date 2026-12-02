@@ -78,6 +78,7 @@ tags: [c, network]
 series: ''                  # 있으면 유지 (devlog 포함)
 step: 5                     # 시리즈 안 순서 (있을 때만)
 tier: Gold                  # BOJ 글의 티어 : Bronze · Silver · Gold · Platinum
+algos: [breadth-first-search]   # BOJ 글 : 이 풀이가 쓰는 알고리즘 (알고리즘 방 상세 화면)
 description: ''             # 기술 블로그 목록 카드의 요약 (없으면 본문 앞부분)
 book: cpr                   # 인문 블로그 도서관의 책 id (있을 때만)
 draft: true                 # 숨김 (있을 때만) : 빌드에서 빠지고 pnpm dev 에서만 보인다

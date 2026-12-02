@@ -13,6 +13,12 @@ const Wiki = findSection('wiki')
 const Humanities = findSection('humanities')
 // 기술 블로그 : 따로 섹션이 생기기 전까지는 서재 (모든 글 목록) 로 보낸다
 const Posts = findSection('posts')
+// 아래 떠 있는 독 : 기술 블로그 · 위키 · 프로필로 바로 간다. fill 은 누르면 화면을 채우는 방 색, hover 는 호버 때 칸 색
+const Dock = [
+  { ...Posts, name: 'Post', hover: Posts.fill },
+  { ...Wiki, name: 'Wiki', hover: '#3d3560' },
+  { ...Profile, name: 'Profile', hover: '#5a4320' },
+]
 const Blogs = [
   { id: Humanities.id, label: Humanities.label, en: Humanities.en, href: Humanities.href, fill: '#3a2a1c', tint: '#e3c27a', icon: Humanities.icon },
   { id: 'tech', label: '기술 블로그', en: 'Tech', href: Posts.href, fill: Posts.fill, tint: Posts.tint, icon: ['M8 7l-5 5 5 5', 'M16 7l5 5-5 5', 'M13.5 4.5l-3 15'] },
@@ -88,6 +94,22 @@ const Blogs = [
   <button class="edge edge-top" type="button" aria-label="검색" aria-expanded="false" aria-controls="search-panel" style="--fill: #2c2b42">
     <span class="edge-band" aria-hidden="true"></span>
   </button>
+  <nav class="dock" aria-label="바로 가기">
+    {
+      Dock.map((d) => (
+        <a class="dock-item" draggable="false" href={d.href} aria-label={d.label} data-astro-prefetch="hover" style={`--fill: ${d.fill}; --hover: ${d.hover}; --tint: ${d.tint}`}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            {d.icon.map((p) => (
+              <path d={p} />
+            ))}
+          </svg>
+          <span class="dock-name" aria-hidden="true">
+            {d.name}
+          </span>
+        </a>
+      ))
+    }
+  </nav>
   <div class="search" id="search-panel" inert>
     <div class="search-dim" aria-hidden="true"></div>
     <div class="search-bar" role="search">
@@ -273,6 +295,15 @@ const Blogs = [
         enterEdge(Hub, Edge)
       })
     }
+    // 독 : 누르면 아래에서 그 방 색이 차올라 화면을 채운 뒤 넘어간다 (가장자리 입구와 같은 연출)
+    document.querySelectorAll<HTMLAnchorElement>('.dock-item').forEach((Item) => {
+      Item.classList.remove('leaving')
+      Item.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+        e.preventDefault()
+        enterEdge(Hub, Item)
+      })
+    })
     // 쓸기 : 아래 가장자리에서 위로 쓸면 프로필로
     const isOpen = () => document.querySelector('.blog-panel.open, .search.open')
     onSwipe(Off.signal, (_, y) => !isOpen() && y > window.innerHeight - 90, (_, dy) => {
@@ -1048,6 +1079,97 @@ const Blogs = [
       pointer-events: none;
     }
   }
+  /* 독 : 화면 아래 가운데에 떠 있는 바로 가기 세 개. 이름은 호버 때 위에 뜬다 */
+  .dock {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    z-index: 55;
+    display: flex;
+    gap: 6px;
+    padding: 7px;
+    transform: translateX(-50%);
+    border: 1px solid var(--hub-line);
+    border-radius: 16px;
+    background: rgba(26, 26, 26, 0.86);
+  }
+  .dock-item {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    color: var(--tint);
+    text-decoration: none;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background 0.4s var(--hub-ease),
+      color 0.4s,
+      transform 0.4s var(--hub-ease);
+  }
+  .dock-item svg {
+    width: 22px;
+    height: 22px;
+  }
+  .dock-name {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: var(--hover);
+    color: var(--hub-icon-active);
+    font: 700 12px var(--hub-label-font);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 4px);
+    transition:
+      opacity 0.3s,
+      transform 0.3s var(--hub-ease);
+  }
+  .dock-item:is(:hover, :focus-visible) {
+    background: var(--hover);
+    color: var(--hub-icon-active);
+    transform: translateY(-4px);
+  }
+  .dock-item:is(:hover, :focus-visible) .dock-name {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  /* 터치 기기 : 이름을 아이콘 아래에 늘 보이고, 허브 칸이 독에 가리지 않게 독 자리만큼 비운다 */
+  @media (any-hover: none) {
+    .hub {
+      height: calc(100dvh - 84px);
+    }
+    .dock {
+      bottom: 12px;
+    }
+    .dock-item {
+      width: 58px;
+      height: 52px;
+      gap: 2px;
+      align-content: center;
+    }
+    .dock-name {
+      position: static;
+      padding: 0;
+      background: none;
+      color: var(--tint);
+      font-size: 10px;
+      opacity: 1;
+      transform: none;
+    }
+    .dock-item:active {
+      background: var(--hover);
+      color: var(--hub-icon-active);
+    }
+    .dock-item:active .dock-name {
+      color: var(--hub-icon-active);
+    }
+  }
   .sr-only {
     position: absolute;
     width: 1px;
@@ -1063,7 +1185,9 @@ const Blogs = [
     .en,
     .edge-band,
     .half,
-    .half svg {
+    .half svg,
+    .dock-item,
+    .dock-name {
       transition: none;
     }
     .blog-panel,

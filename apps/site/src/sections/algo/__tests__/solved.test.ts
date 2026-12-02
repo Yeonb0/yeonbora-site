@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseBojTitle, parseTierHash, previewOf, solvedByAlgo, type PostLite, type Solved, type TierName } from '../solved'
+import { parseBojTitle, parseTierHash, previewOf, solvedByAlgo, toPostLite, type PostLite, type Solved, type TierName } from '../solved'
 
 const P = (id: string, title: string, tier: TierName, algos: string[]): PostLite => ({ id, title, tier, algos, draft: false, date: new Date('2026-01-18') })
 const S: Solved = { id: 'x', num: 1, name: 'x', tier: 'Silver', date: '2026.01.18' }
@@ -30,5 +30,9 @@ describe('solved', () => {
     expect(parseTierHash('#tier=Silver', ['Bronze', 'Silver'])).toBe('Silver')
     expect(parseTierHash('#tier=Ruby', ['Bronze', 'Silver'])).toBe('all')
     expect(parseTierHash('', ['Bronze'])).toBe('all')
+  })
+  it('toPostLite : posts 항목에서 필요한 값만', () => {
+    const D = new Date('2026-01-18')
+    expect(toPostLite({ id: 'a', data: { title: 't', tier: 'Gold', date: D, algos: ['stack'], draft: false } })).toEqual({ id: 'a', title: 't', tier: 'Gold', date: D, algos: ['stack'], draft: false })
   })
 })

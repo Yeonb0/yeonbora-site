@@ -21,6 +21,16 @@ export interface PostLite {
   draft: boolean
 }
 
+// posts 항목 (astro:content) → PostLite : 목록 · 상세 화면이 같이 쓴다
+export const toPostLite = (p: { id: string; data: { title: string; tier?: TierName; date: Date; algos: string[]; draft: boolean } }): PostLite => ({
+  id: p.id,
+  title: p.data.title,
+  tier: p.data.tier,
+  date: p.data.date,
+  algos: p.data.algos,
+  draft: p.data.draft,
+})
+
 export interface Preview {
   count: number
   top: Solved[]

@@ -1,0 +1,56 @@
+---
+// 알고리즘 상세 : 풀이 글이 있는 알고리즘만 페이지를 만든다
+import Layout from '@/sections/algo/Layout.astro'
+// 확장자를 붙인다 : 윈도우는 대소문자를 구분하지 않는다
+import { AlgoDetail } from '@/sections/algo/detail/AlgoDetail.tsx'
+import '@/sections/algo/detail/detail.css'
+import { getPosts } from '@/lib/content/posts'
+import { Algorithms, ClassColors, Tiers, findCategory, type AlgoRow } from '@/sections/algo/data'
+import { solvedByAlgo, toPostLite, type Solved } from '@/sections/algo/solved'
+
+export async function getStaticPaths() {
+  const Posts = await getPosts((p) => p.data.topic === 'boj')
+  const BySlug = solvedByAlgo(Posts.map(toPostLite))
+  return Algorithms.filter((a) => BySlug[a[0]]?.length).map((a) => ({
+    params: { cat: findCategory(a[2])!.slug, slug: a[0] },
+    props: { row: a, rows: BySlug[a[0]] },
+  }))
+}
+
+interface Props {
+  row: AlgoRow
+  rows: Solved[]
+}
+
+const { row, rows } = Astro.props
+const [, name, letter, tierIndex, classNo] = row
+const Cat = findCategory(letter)!
+const Tier = Tiers[tierIndex]
+const rgba = (hex: string, a: number) => `rgba(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(',')},${a})`
+---
+
+<Layout>
+  <!-- 상세 화면은 허브에서 바로 들어오는 화면이 아니다 : 허브 칸 색 막을 쓰지 않는다 -->
+  <script is:inline>
+    document.documentElement.removeAttribute('data-enter-hub')
+  </script>
+  <div class="algo-page">
+    <nav class="crumb" aria-label="위치">
+      <a href={`/algo/#cat=${letter}`}>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+        {Cat.name}
+      </a>
+    </nav>
+    <header class="title">
+      <span class="badge" aria-hidden="true" style={`background:${rgba(Cat.hover, 0.14)};color:${Cat.hover}`}>{letter}</span>
+      <div class="head">
+        <h1>{name}</h1>
+        <div class="tags">
+          <span class="tag" style={`--c:${Tier.color}`}>{Tier.name}</span>
+          {classNo > 0 && <span class="tag" style={`--c:${ClassColors[classNo - 1]}`}>Class {classNo}</span>}
+        </div>
+      </div>
+    </header>
+    <AlgoDetail client:load rows={rows} />
+  </div>
+</Layout>

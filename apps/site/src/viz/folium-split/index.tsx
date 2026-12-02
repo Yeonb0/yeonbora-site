@@ -1,4 +1,6 @@
 // 데카르트 엽선 x³ + y³ = 6xy 에서 y 를 x 의 함수로 정하는 조각 셋을 하나씩 떼어 보인다 (교재 Figure 3)
+// 단계 사이 전환 : 새 조각은 앞으로 뻗어 나가며 그려지고, 함께 보이던 조각 · 글자는 나타난다
+import { easeOut, FadeInClass, fadeInCss, tween, tweenMs, useSceneTime } from '../motion'
 import { Role } from '../palette'
 import { StepControls } from '../StepControls'
 import { useSteps } from '../steps'
@@ -44,10 +46,15 @@ export default function FoliumSplit({ values }: VizProps) {
   const Show = (key: (typeof Keys)[number]) => k === 4 || Keys[k - 1] === key
   const Title = k === 0 ? Lab.whole : k === 4 ? Lab.all : Lab[Keys[k - 1]]
   const [Tx, Ty] = point(T0)
+  const Ms = tweenMs(StepMs, Speed)
+  const T = useSceneTime(k, Ms * 2, Reduced)
+  // 1 ~ 3 장면은 그 조각을 그리고, 4 장면은 앞서 그린 조각을 뺀 둘이 나타난다
+  const Draw = (key: (typeof Keys)[number]) => (k >= 1 && k <= 3 && Keys[k - 1] === key ? easeOut(T) : 1)
 
   return (
     <div style={{ width: `min(${Size}px, 100%)`, margin: '0 auto', background: Bg, borderRadius: 8, padding: '8px 8px 10px', boxSizing: 'border-box', color: Fg }}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={Title} style={{ display: 'block', width: '100%', height: 'auto' }}>
+        <style>{fadeInCss(Ms)}</style>
         <defs>
           <clipPath id="fs-plot">
             <rect x={Pad} y={Pad} width={W - 2 * Pad} height={H - 2 * Pad} />
@@ -57,18 +64,23 @@ export default function FoliumSplit({ values }: VizProps) {
         <line x1={Pad} y1={toY(0)} x2={W - Pad} y2={toY(0)} stroke={Dim} />
         <line x1={toX(0)} y1={Pad} x2={toX(0)} y2={H - Pad} stroke={Dim} />
         <g clipPath="url(#fs-plot)">
-          <path d={Whole} fill="none" stroke={Dim} strokeWidth={k === 0 ? 0 : 1.5} strokeDasharray="4 4" />
-          {k === 0 && <path d={Whole} fill="none" stroke={Role.primary} strokeWidth={2.5} />}
-          {Keys.map((key) => Show(key) && <path key={key} d={piecePath(key)} fill="none" stroke={Colors[key]} strokeWidth={3} />)}
-          {k > 0 && <line x1={toX(Tx)} y1={Pad} x2={toX(Tx)} y2={H - Pad} stroke={Dim} strokeDasharray="2 4" />}
+          <path d={Whole} fill="none" stroke={Dim} strokeWidth={1.5} strokeDasharray="4 4" />
+          <path d={Whole} fill="none" stroke={Role.primary} strokeWidth={2.5} style={{ opacity: k === 0 ? 1 : 0, transition: tween(Reduced, Ms) }} />
+          {Keys.map(
+            (key) =>
+              Show(key) && (
+                <path key={`${key}-${k === 4 && Keys[2] !== key ? 'all' : 'one'}`} className={k === 4 && Keys[2] !== key ? FadeInClass : undefined} d={piecePath(key)} fill="none" stroke={Colors[key]} strokeWidth={3} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - Draw(key)} />
+              ),
+          )}
+          {k > 0 && <line className={FadeInClass} x1={toX(Tx)} y1={Pad} x2={toX(Tx)} y2={H - Pad} stroke={Dim} strokeDasharray="2 4" />}
         </g>
-        <text x={W - Pad - 6} y={Pad + 18} fill={k === 0 ? Role.primary : k === 4 ? Fg : Colors[Keys[k - 1]]} fontSize={14} textAnchor="end">
+        <text key={k} className={FadeInClass} x={W - Pad - 6} y={Pad + 18} fill={k === 0 ? Role.primary : k === 4 ? Fg : Colors[Keys[k - 1]]} fontSize={14} textAnchor="end">
           {Title}
         </text>
       </svg>
 
       {k === 4 && (
-        <div style={{ display: 'flex', gap: 14, justifyContent: 'center', fontSize: 13, padding: '6px 4px 0' }}>
+        <div className={FadeInClass} style={{ display: 'flex', gap: 14, justifyContent: 'center', fontSize: 13, padding: '6px 4px 0' }}>
           {Keys.map((key) => (
             <span key={key} style={{ color: Colors[key] }}>
               ━ {Lab[key]}

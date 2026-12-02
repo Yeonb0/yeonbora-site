@@ -9,8 +9,7 @@ step: 4
 source: goodnotes
 date: 2024-03-26
 tags: [calculus]
-draft: true
-review: pending
+review: approved
 scans:
   - raw:goodnotes/calculus-3-11/p01.jpg
   - raw:goodnotes/calculus-3-11/p02.jpg
@@ -97,7 +96,6 @@ scans:
 > [!tip] 필기
 > Suspension Bridge : Golden Gate Bridge, 1937 (현수교)
 > %% fixed : 원래 "Suspensen" %%
-> %% unclear : "현수교" 다음 두 글자 %%
 >
 > $y = a\cosh(bx) + c$ (catenary) $\rightarrow$ hyperbolic
 
@@ -117,8 +115,8 @@ $$
 > [!tip] 필기
 > 삼각함수와 유사. 아래 두 줄은 덧셈 정리.
 >
-> cf. $(\cosh x)' = -\sinh x \cdot \ldots = -h \sinh x$
-> %% unclear : 이 줄 전체. 삼각함수 $(\cos x)' = -\sin x$ 와 견준 메모로 보이나, 실제로는 $(\cosh x)' = \sinh x$ %%
+> cf. $(\cosh x)' = \sinh x$
+> %% fixed : 원래 "(cosh x)' = −sinh x · … = −h sinh x" %%
 
 ### Example 1
 
@@ -188,7 +186,6 @@ $\sinh$ 와 $\tanh$ 는 ==일대일 함수== 라 역함수 $\sinh^{-1}$, $\tanh^
 > - $\tanh : \mathbb{R} \rightarrow (-1, 1)$ : 1-1 & onto
 >
 > (cosh 옆) 단사 1대1. (but 양수만 이면 역함수 존재)
-> %% unclear : "단사" %%
 
 $$
 \begin{aligned}

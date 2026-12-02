@@ -9,8 +9,7 @@ step: 5
 source: goodnotes
 date: 2024-03-29
 tags: [calculus]
-draft: true
-review: pending
+review: approved
 scans:
   - raw:goodnotes/calculus-4-4/p01.jpg
   - raw:goodnotes/calculus-4-4/p02.jpg
@@ -47,7 +46,6 @@ scans:
 > 4.2 Quiz I
 >
 > ==로피탈 정리== (정리 X 규칙 O)
-> %% unclear : "정리 X 규칙 O" %%
 
 로피탈 법칙은 프랑스 귀족 ==로피탈 후작 (Marquis de l'Hospital, 1661 - 1704)== 의 이름을 땄지만, 실제로 찾아낸 사람은 스위스 수학자 ==요한 베르누이 (John Bernoulli, 1667 - 1748)== 다. 이름은 ==l'Hôpital== 로도 쓴다.
 
@@ -283,4 +281,3 @@ $$
 > $$\lim_{x \to 0^+} x \ln x = \lim_{x \to 0^+} \frac{\ln x}{(1/x)} = \lim_{x \to 0^+} \frac{1/x}{-1/x^2} = \lim_{x \to 0^+} (-x) = 0$$
 >
 > $$\therefore \lim_{x \to 0^+} x^x = e^{\lim x \ln x} = e^0 = 1. \ \square$$
-> %% unclear : e 의 지수 부분 글씨 %%

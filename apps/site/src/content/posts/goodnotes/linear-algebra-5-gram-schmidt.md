@@ -104,7 +104,7 @@ $$
 \end{aligned}
 $$
 
-%% typo? : 셋째 줄 분모가 ‖r₁‖ 로 보임 (제곱 표시가 안 보임) %%
+%% fixed : 원래 셋째 줄 분모가 ‖r₁‖ (제곱 없음) %%
 
 ### Gram-Schmidt Process
 
@@ -255,9 +255,9 @@ $q_1 = \frac{1}{2}r_1$, $q_2 = \frac{1}{2}r_2$, $q_3 = \frac{1}{2}r_3$
 
 %% fixed : 원래 q₃ = ½ r₂ %%
 
-$$R = \begin{bmatrix} 1 & 1 & 1 \\ 1 & -1 & -1 \\ 1 & -1 & 1 \\ 1 & 1 & -1 \end{bmatrix} \qquad Q = \frac{1}{2}\begin{bmatrix} 1 & 1 & 1 \\ 1 & -1 & -1 \\ 1 & -1 & 1 \\ 1 & 1 & -1 \end{bmatrix}$$
+$$[\,\vec r_1\ \vec r_2\ \vec r_3\,] = \begin{bmatrix} 1 & 1 & 1 \\ 1 & -1 & -1 \\ 1 & -1 & 1 \\ 1 & 1 & -1 \end{bmatrix} \qquad Q = \frac{1}{2}\begin{bmatrix} 1 & 1 & 1 \\ 1 & -1 & -1 \\ 1 & -1 & 1 \\ 1 & 1 & -1 \end{bmatrix}$$
 
-%% typo? : 여기서 R 은 r₁ · r₂ · r₃ 을 열로 둔 행렬로 보임 (QR 의 위삼각 R 과 다름) %%
+%% fixed : 원래 이 행렬 이름이 R (QR 의 위삼각 R 과 겹침) %%
 
 $Q^TA\vec x = Q^T\vec b$ (양쪽의 $\frac{1}{2}$ 은 지움)
 

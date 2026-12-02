@@ -9,8 +9,7 @@ step: 3
 source: goodnotes
 date: 2024-03-23
 tags: [calculus]
-draft: true
-review: pending
+review: approved
 scans:
   - raw:goodnotes/calculus-3-5/p02.jpg
   - raw:goodnotes/calculus-3-5/p04.jpg
@@ -240,8 +239,8 @@ $$
 >
 > (2) 는 1차 근사식, 접선 근사는 접선의 방정식
 >
-> 오차는 $\frac{1}{100}$ 이내로 하기 위해선 $a$ 주변 범위가 어떻게 되야 하나?
-> %% typo? : "되야" → "돼야" %%
+> 오차는 $\frac{1}{100}$ 이내로 하기 위해선 $a$ 주변 범위가 어떻게 돼야 하나?
+> %% fixed : 원래 "되야" %%
 
 ### Example 1 : $\sqrt{x + 3}$ 의 선형화
 
@@ -376,7 +375,6 @@ $$
 
 > [!tip] 필기
 > 근사할수록 오차 ↓
-> %% unclear : "근사한 수록" 으로도 읽힘 %%
 
 ### 측정 오차 어림하기
 
@@ -394,7 +392,6 @@ $$
 
 > [!tip] 필기
 > 0.05 는 측정 한계 ($\Delta r$). $\Delta V$ 는 참, $dV$ 는 근사.
-> %% unclear : "측정 한계" 의 앞 글자 %%
 >
 > $$r = 21, \quad \Delta r = dr = 0.05, \quad \Delta V = V(r + \Delta r) - V(r) \simeq dV = V'(r)\,dr$$
 

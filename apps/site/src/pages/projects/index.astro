@@ -3,9 +3,49 @@ import Layout from '@/sections/projects/Layout.astro'
 // 확장자를 붙인다 : 윈도우는 대소문자를 구분하지 않는다
 import Room from '@/sections/projects/Room.tsx'
 import { Projects } from '@/sections/projects/data'
+import { Details } from '@/sections/projects/details'
 import Scene from '@/sections/projects/assets/room.webp'
+
+// 스크립트 없이 들어온 경우 (검색 로봇 · 스크립트를 끈 브라우저) 에 보일 글 목록
+const Lines: Record<string, string> = { 'layered-wiki': 'Layered Wiki 데모데이 발표 · 시연 · 설명' }
+const List = Projects.map((p) => ({ ...p, line: Details.find((d) => d.id === p.id)?.line ?? Lines[p.id] ?? '' }))
 ---
 
 <Layout>
   <Room client:only="react" projects={Projects} scene={Scene.src} />
+  <noscript>
+    <ul class="project-list">
+      {
+        List.map((p) => (
+          <li>
+            <a href={p.href}>{p.en}</a>
+            {p.line && <p>{p.line}</p>}
+          </li>
+        ))
+      }
+    </ul>
+  </noscript>
 </Layout>
+
+<style>
+  .project-list {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 96px 24px;
+    list-style: none;
+    color: #e0e0e0;
+  }
+  .project-list li + li {
+    margin-top: 20px;
+  }
+  .project-list a {
+    color: #e0e0e0;
+    font-family: var(--font-point);
+    font-size: 18px;
+  }
+  .project-list p {
+    margin: 6px 0 0;
+    color: #a0a0a0;
+    line-height: 1.6;
+  }
+</style>

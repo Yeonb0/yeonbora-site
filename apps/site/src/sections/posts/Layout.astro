@@ -5,10 +5,17 @@ import { findSection } from '@/sections/registry'
 import './tokens.css'
 import './home.css'
 
+interface Props {
+  // 글 화면 : 글 제목 · 본문 요약을 공유 미리보기에 쓴다
+  title?: string
+  description?: string
+}
+
 const Me = findSection('posts')
+const { title, description } = Astro.props
 ---
 
-<Base title={`${Me.label} · 연보라`}>
+<Base title={title ? `${title} · 연보라` : `${Me.label} · 연보라`} description={description} type={title ? 'article' : 'website'}>
   <Fragment slot="home">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7" /><path d="M5.5 9.5V20h13V9.5" /></svg>
   </Fragment>

@@ -1,6 +1,6 @@
 // 알고리즘 방 섬 : 꽃밭 (카테고리 하나 = 꽃 한 송이) 과, 꽃을 누르면 열리는 Algoristro 목록 화면
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Algorithms, Categories, ClassColors, Tiers, algoHref, findCategory } from './data'
+import { Algorithms, Categories, ClassColors, Tiers, findCategory } from './data'
 import { mountField, type Field } from './field'
 import { fieldFlowers, pickStage, placeFlowers, type FlowerSpot as Spot, type Stage } from './layout'
 import { Palettes, timeOfDay, type Palette, type TimeOfDay } from './palettes'
@@ -258,6 +258,7 @@ export default function Garden({ flowers }: Props) {
 }
 
 // 목록 화면 : Algoristro 의 Notion 다크 테마
+// 알고리즘 글은 아직 준비 중이라 카드 · 칩은 링크가 아니라 이름만 보인다 (글이 생기면 algoHref 로 다시 잇는다)
 // 카드가 수백 장이라 꽃 호버 · 마우스 움직임으로 다시 그리지 않게 따로 떼어 memo 한다
 interface ListProps {
   cat: CatView
@@ -324,9 +325,9 @@ const ListScreen = memo(function ListScreen({ cat, view, setView, pick, close }:
                   </h2>
                   <div className="cards" style={{ background: rgba(t.color, 0.06) }}>
                     {Items.map((a) => (
-                      <a key={a[0]} className="card" href={algoHref(a)} tabIndex={cat ? 0 : -1}>
+                      <span key={a[0]} className="card" aria-disabled="true">
                         {a[1]}
-                      </a>
+                      </span>
                     ))}
                   </div>
                 </section>
@@ -345,9 +346,9 @@ const ListScreen = memo(function ListScreen({ cat, view, setView, pick, close }:
                   </span>
                   <div className="chips">
                     {Items.map((a) => (
-                      <a key={a[0]} className="chip" href={algoHref(a)} style={{ background: rgba(color, 0.1) }} tabIndex={cat ? 0 : -1}>
+                      <span key={a[0]} className="chip" aria-disabled="true" style={{ background: rgba(color, 0.1) }}>
                         {a[1]}
-                      </a>
+                      </span>
                     ))}
                   </div>
                 </div>

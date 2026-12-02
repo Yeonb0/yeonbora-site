@@ -116,7 +116,9 @@
   touch-action: none;
 }
 .algo-detail .split:focus-visible {
-  outline: none;
+  outline: 2px solid #5e7ce2;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 .algo-detail .split .grip {
   width: 4px;
@@ -133,6 +135,8 @@
 
 .algo-detail .solved {
   width: var(--side);
+  /* 시각화 칸이 300px 아래로 줄지 않게 */
+  max-width: calc(100% - 320px);
   flex: none;
   min-height: 0;
   display: flex;
@@ -287,31 +291,8 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* 홈 버튼 : 목록 화면처럼 Notion 버튼으로 (home.css 의 목록 규칙과 같게) */
-:root:has(.algo-page) .home-flower {
-  opacity: 0;
-  transform: scale(0.6) rotate(-30deg);
-}
-:root:has(.algo-page) .home-notion {
-  opacity: 1;
-  transform: none;
-}
-:root:has(.algo-page) .home-button:focus-visible .home-notion {
-  color: #fff;
-  background: #2f2f2f;
-}
-:root:has(.algo-page) .home-button:focus-visible {
-  outline-color: #9b9b9b;
-}
-@media (any-hover: hover) {
-  :root:has(.algo-page) .home-button:hover .home-notion {
-    color: #fff;
-    background: #2f2f2f;
-  }
-}
-
-/* 휴대폰 : 세로로 쌓고 분할선을 숨긴다, 페이지 전체가 스크롤된다 */
-@media (max-width: 767px) {
+/* 휴대폰 · 낮은 가로 화면 : 세로로 쌓고 분할선을 숨긴다, 페이지 전체가 스크롤된다 */
+@media (max-width: 767px), (max-height: 560px) {
   .algo-page {
     height: auto;
     min-height: 100dvh;
@@ -355,6 +336,7 @@
   }
   .algo-detail .solved {
     width: auto;
+    max-width: none;
     padding: 0 6px 10px;
   }
   .algo-detail .solved h2 {

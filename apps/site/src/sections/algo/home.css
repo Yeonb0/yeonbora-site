@@ -41,20 +41,20 @@
 :root:has(.section-algo) .home-button:focus-visible .petals {
   transform: rotate(45deg) scale(1.08);
 }
-/* 목록이 열려 있으면 꽃 → Notion 버튼 */
-:root:has(.algo-garden.is-open) .home-flower {
+/* 목록이 열려 있거나 상세 화면이면 꽃 → Notion 버튼 */
+:root:has(.algo-garden.is-open, .algo-page) .home-flower {
   opacity: 0;
   transform: scale(0.6) rotate(-30deg);
 }
-:root:has(.algo-garden.is-open) .home-notion {
+:root:has(.algo-garden.is-open, .algo-page) .home-notion {
   opacity: 1;
   transform: none;
 }
-:root:has(.algo-garden.is-open) .home-button:focus-visible .home-notion {
+:root:has(.algo-garden.is-open, .algo-page) .home-button:focus-visible .home-notion {
   color: #fff;
   background: #2f2f2f;
 }
-:root:has(.algo-garden.is-open) .home-button:focus-visible {
+:root:has(.algo-garden.is-open, .algo-page) .home-button:focus-visible {
   outline-color: #9b9b9b;
 }
 @media (any-hover: hover) {
@@ -64,7 +64,7 @@
   :root:has(.section-algo) .home-button:hover .petals {
     transform: rotate(45deg) scale(1.08);
   }
-  :root:has(.algo-garden.is-open) .home-button:hover .home-notion {
+  :root:has(.algo-garden.is-open, .algo-page) .home-button:hover .home-notion {
     color: #fff;
     background: #2f2f2f;
   }

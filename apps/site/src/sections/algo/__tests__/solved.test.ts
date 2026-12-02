@@ -19,6 +19,9 @@ describe('solved', () => {
     const R = solvedByAlgo([P('a', '모음', 'Silver', ['stack']), P('b', '[Silver / 5] y', 'Silver', ['stack'])])
     expect(R.stack.map((s) => s.num)).toEqual([5, null])
   })
+  it('한 글에 같은 알고리즘이 겹쳐도 한 번만', () => {
+    expect(solvedByAlgo([P('a', '[Silver / 1] x', 'Silver', ['stack', 'stack'])]).stack).toHaveLength(1)
+  })
   it('draft 글은 세지 않는다', () => {
     expect(solvedByAlgo([{ ...P('a', '[Silver / 1] x', 'Silver', ['stack']), draft: true }])).toEqual({})
   })

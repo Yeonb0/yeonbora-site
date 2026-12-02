@@ -137,8 +137,17 @@ export default function Garden({ flowers, previews }: Props) {
   const unpeek = useCallback(() => setPeek(null), [])
   useEffect(() => setPeek(null), [cat, view])
 
+  // 연출 없이 시작하면 (목록 주소로 바로 들어옴) 허브 칸 색 표시를 바로 지운다
+  useEffect(() => {
+    if (entering === null) document.documentElement.removeAttribute('data-enter-hub')
+    // 첫 값만 본다
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   useEffect(() => {
     const Root = RootRef.current
+    // 이 화면의 주소 : 상세 화면 (/algo/algorithm/...) 으로 옮겨 간 뒤의 popstate 는 받지 않는다
+    const Path = location.pathname
     // 목록 화면 주소로 바로 들어오면 : 확대 연출 없이 목록을 연다
     const { cat: Deep, canonical } = parseCat(location.hash)
     history.replaceState({ ...history.state, algoDepth: St().algoDepth ?? 0, algoCat: Deep }, '', location.pathname + canonical)
@@ -147,7 +156,7 @@ export default function Garden({ flowers, previews }: Props) {
       setCat(Deep)
     }
     const onPop = (e: PopStateEvent) => {
-      if (!Root?.isConnected || !location.pathname.startsWith('/algo')) return
+      if (!Root?.isConnected || location.pathname !== Path) return
       const S = (e.state ?? {}) as HistoryState
       setZoomed(true)
       setCat(S.algoCat ?? null)
@@ -287,6 +296,27 @@ export default function Garden({ flowers, previews }: Props) {
   )
 }
 
+// 목록 카드 · 칩 하나 : 글이 있으면 상세 화면 링크 + 글 수 배지, 없으면 누를 수 없는 흐린 이름표
+// focusable : 목록이 열려 있을 때만 탭으로 닿는다
+export const listItem = (a: AlgoRow, kind: 'card' | 'chip', Previews: Record<string, Preview>, focusable: boolean, style?: React.CSSProperties) => {
+  const P = Previews[a[0]]
+  if (!P) {
+    return (
+      <span key={a[0]} className={`${kind} off`} aria-disabled="true" style={style}>
+        {a[1]}
+      </span>
+    )
+  }
+  return (
+    <a key={a[0]} className={`${kind} on`} href={algoHref(a)} data-algo={a[0]} tabIndex={focusable ? 0 : -1} aria-label={`${a[1]} (풀이 글 ${P.count}편)`} style={{ ...style, ...catVar(a) }}>
+      <span className="name">{a[1]}</span>
+      <span className="count-badge" aria-hidden="true">
+        {P.count}
+      </span>
+    </a>
+  )
+}
+
 // 목록 화면 : Algoristro 의 Notion 다크 테마
 // 풀이 글이 있는 카드 · 칩은 상세 화면 링크 (글 수 배지), 없는 것은 흐린 이름표 (aria-disabled)
 // 카드가 수백 장이라 꽃 호버 · 마우스 움직임으로 다시 그리지 않게 따로 떼어 memo 한다
@@ -312,25 +342,7 @@ const ListScreen = memo(function ListScreen({ cat, view, setView, pick, close, p
     onBlur: unpeek,
     onScrollCapture: unpeek,
   }
-  // 글이 있으면 링크 + 글 수 배지, 없으면 흐린 이름표
-  const item = (a: AlgoRow, kind: 'card' | 'chip', style?: React.CSSProperties) => {
-    const P = previews[a[0]]
-    if (!P) {
-      return (
-        <span key={a[0]} className={`${kind} off`} aria-disabled="true" style={style}>
-          {a[1]}
-        </span>
-      )
-    }
-    return (
-      <a key={a[0]} className={`${kind} on`} href={algoHref(a)} data-algo={a[0]} tabIndex={cat ? 0 : -1} aria-label={`${a[1]} (풀이 글 ${P.count}편)`} style={{ ...style, ...catVar(a) }}>
-        <span className="name">{a[1]}</span>
-        <span className="count-badge" aria-hidden="true">
-          {P.count}
-        </span>
-      </a>
-    )
-  }
+  const item = (a: AlgoRow, kind: 'card' | 'chip', style?: React.CSSProperties) => listItem(a, kind, previews, Boolean(cat), style)
   return (
     <section className="list" aria-hidden={cat ? undefined : true} onKeyDown={(e) => e.key === 'Escape' && close()}>
       <nav className="side">

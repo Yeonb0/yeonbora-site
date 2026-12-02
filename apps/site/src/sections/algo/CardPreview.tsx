@@ -21,7 +21,7 @@ export function CardPreview({ at, previews }: Props) {
   if (!at || !P) return null
   return (
     // slug 마다 새로 그려 등장 애니메이션을 다시 한다
-    <div key={at.slug} className="card-preview" role="tooltip" style={at.rect.above === undefined ? { left: at.rect.left, top: at.rect.bottom + 6 } : { left: at.rect.left, bottom: at.rect.above + 6 }}>
+    <div key={at.slug} className="card-preview" aria-hidden="true" style={at.rect.above === undefined ? { left: at.rect.left, top: at.rect.bottom + 6 } : { left: at.rect.left, bottom: at.rect.above + 6 }}>
       <ul>
         {P.top.map((s) => (
           <li key={s.id}>

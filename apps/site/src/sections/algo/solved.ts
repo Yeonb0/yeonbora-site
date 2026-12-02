@@ -64,7 +64,8 @@ export const solvedByAlgo = (Posts: PostLite[]): Record<string, Solved[]> => {
     if (p.draft || !p.tier) continue
     const { num, name } = parseBojTitle(p.title)
     const item: Solved = { id: p.id, num, name, tier: p.tier, date: formatDate(p.date).replaceAll('-', '.') }
-    for (const algo of p.algos) (Result[algo] ??= []).push(item)
+    // 한 글에 같은 알고리즘이 두 번 적혀도 한 번만
+    for (const Algo of new Set(p.algos)) (Result[Algo] ??= []).push(item)
   }
   for (const List of Object.values(Result)) List.sort(compare)
   return Result

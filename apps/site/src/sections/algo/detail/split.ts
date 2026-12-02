@@ -8,7 +8,14 @@ const Key = 'algo-split'
 
 export const clampSplit = (w: number): number => Math.min(SplitMax, Math.max(SplitMin, Math.round(w)))
 
-const defaultStore = (): Storage | undefined => (typeof localStorage === 'undefined' ? undefined : localStorage)
+// 저장소에 닿기만 해도 던지는 환경 (차단된 쿠키 등) 이면 없는 것으로 본다
+const defaultStore = (): Storage | undefined => {
+  try {
+    return typeof localStorage === 'undefined' ? undefined : localStorage
+  } catch {
+    return undefined
+  }
+}
 
 // 저장소가 막혔거나 값이 이상하면 기본값
 export const readSplit = (store: Pick<Storage, 'getItem'> | undefined = defaultStore()): number => {

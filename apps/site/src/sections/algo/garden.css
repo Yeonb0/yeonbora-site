@@ -635,11 +635,9 @@
     padding: 20px 16px 0;
   }
   .algo-garden .title {
+    flex-wrap: wrap;
     gap: 12px;
     margin-bottom: 16px;
-  }
-  .algo-garden .title {
-    flex-wrap: wrap;
   }
   .algo-garden .title .badge {
     width: 46px;

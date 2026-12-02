@@ -338,7 +338,7 @@ export const findCategory = (letter: string): Category | undefined => Categories
 
 export const inCategory = (letter: string): AlgoRow[] => Algorithms.filter((a) => a[2] === letter)
 
-// Algoristro 알고리즘 글 주소 (Algoristro 를 /algo 아래로 합치는 Phase 10 에서 살아난다)
+// 알고리즘 상세 화면 주소 (풀이 글이 있는 항목만 페이지가 있다)
 export const algoHref = (row: AlgoRow): string => `/algo/algorithm/${findCategory(row[2])?.slug ?? row[2].toLowerCase()}/${row[0]}/`
 
 // z.enum 에 쓰는 slug 목록 (비어 있지 않은 튜플)

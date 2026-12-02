@@ -1,7 +1,13 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { clampSplit, readSplit, writeSplit } from '../detail/split'
 
 describe('split', () => {
+  // 전역 localStorage 를 바꾼 테스트 뒤에 원래대로 돌린다
+  const Original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+  afterEach(() => {
+    if (Original) Object.defineProperty(globalThis, 'localStorage', Original)
+    else delete (globalThis as { localStorage?: Storage }).localStorage
+  })
   it('clampSplit', () => {
     expect(clampSplit(100)).toBe(260)
     expect(clampSplit(900)).toBe(640)
@@ -11,6 +17,11 @@ describe('split', () => {
     const Bad = { getItem: () => { throw new Error('blocked') }, setItem: () => { throw new Error('blocked') } }
     expect(readSplit(Bad)).toBe(380)
     expect(() => writeSplit(500, Bad)).not.toThrow()
+  })
+  it('전역 localStorage 에 닿기만 해도 던지면 기본값', () => {
+    Object.defineProperty(globalThis, 'localStorage', { configurable: true, get: () => { throw new Error('SecurityError') } })
+    expect(readSplit()).toBe(380)
+    expect(() => writeSplit(500)).not.toThrow()
   })
   it('저장된 이상값은 380', () => {
     expect(readSplit({ getItem: () => 'abc' })).toBe(380)

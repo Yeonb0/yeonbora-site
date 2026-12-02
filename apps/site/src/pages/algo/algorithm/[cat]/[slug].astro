@@ -29,7 +29,7 @@ const Tier = Tiers[tierIndex]
 const rgba = (hex: string, a: number) => `rgba(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(',')},${a})`
 ---
 
-<Layout>
+<Layout title={`${name} · 알고리즘 · 연보라`} description={`${name} 풀이 기록 ${rows.length}문제`}>
   <!-- 상세 화면은 허브에서 바로 들어오는 화면이 아니다 : 허브 칸 색 막을 쓰지 않는다 -->
   <script is:inline>
     document.documentElement.removeAttribute('data-enter-hub')

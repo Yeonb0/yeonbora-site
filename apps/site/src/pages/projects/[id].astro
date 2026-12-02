@@ -1,0 +1,107 @@
+---
+// 프로젝트 페이지 : 방 TV 에서 가운데 CD 를 누르면 넘어오는 소개 화면 (Layered Wiki 는 자체 페이지가 있다)
+import DetailLayout from '@/sections/projects/DetailLayout.astro'
+import DiscHero from '@/sections/projects/DiscHero.tsx'
+import PixelText from '@/sections/projects/PixelText.astro'
+import { Projects } from '@/sections/projects/data'
+import { Details } from '@/sections/projects/details'
+
+export const getStaticPaths = () => Details.map((d) => ({ params: { id: d.id } }))
+
+const { id } = Astro.params
+const D = Details.find((d) => d.id === id)!
+const P = Projects.find((p) => p.id === id)!
+// 이전 · 다음 : 방 TV 의 CD 순서 그대로, 양 끝은 반대쪽으로 이어진다
+const I = Projects.indexOf(P)
+const Prev = Projects[(I + Projects.length - 1) % Projects.length]
+const Next = Projects[(I + 1) % Projects.length]
+const External = (href: string) => /^https?:/.test(href)
+const Sections = [
+  { title: 'WHAT', body: D.what },
+  { title: 'MY PART', body: D.mine },
+  ...(D.hard ? [{ title: 'HARD PART', body: D.hard }] : []),
+]
+---
+
+<DetailLayout title={P.en} description={D.line} id={D.id}>
+  <article class="pp" style={`--accent: ${P.color}`}>
+    <a class="pp-back pixel-btn" href="/projects/" aria-label="프로젝트 방으로">
+      <svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h1v1H3zM2 1h1v1H2zM1 2h1v1H1zM0 3h7v1H0zM1 4h1v1H1zM2 5h1v1H2zM3 6h1v1H3z"></path></svg>
+      <PixelText text="Room" decorative />
+    </a>
+
+    <header class="pp-hero">
+      <div class="pp-disc">
+        <DiscHero client:load id={P.id} color={P.color} name={P.en} />
+      </div>
+      <div class="pp-head">
+        <PixelText class="pp-kicker" text={D.kicker} decorative />
+        <h1 class="pp-title"><PixelText text={P.en} /></h1>
+        <p class="pp-line">{D.line}</p>
+        <div class="pp-links">
+          {
+            D.links.map((l, k) => (
+              <a class:list={['pixel-btn', k === 0 && 'primary']} href={l.href} target={External(l.href) ? '_blank' : undefined} rel={External(l.href) ? 'noopener' : undefined} aria-label={l.label === 'PLAY' ? '서비스 열기' : l.label === 'GITHUB' ? '깃허브 저장소' : '개발일지'}>
+                <PixelText text={l.label === 'PLAY' ? 'Play' : l.label === 'GITHUB' ? 'GitHub' : 'Devlog'} decorative />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </header>
+
+    <dl class="pp-facts">
+      {
+        D.facts.map((f) => (
+          <div>
+            <dt>
+              <PixelText text={f.k} />
+            </dt>
+            <dd>{f.v}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <div class="pp-body">
+      <section>
+        <h2><PixelText text={Sections[0].title} /></h2>
+        <p>{Sections[0].body}</p>
+      </section>
+      <section>
+        <h2><PixelText text={D.listTitle} /></h2>
+        <ol class="pp-list">
+          {
+            D.list.map((t) => (
+              <li>
+                <span class="n">{t.n}</span>
+                <span>{t.text}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+      {
+        Sections.slice(1).map((s) => (
+          <section>
+            <h2>
+              <PixelText text={s.title} />
+            </h2>
+            <p>{s.body}</p>
+          </section>
+        ))
+      }
+    </div>
+
+    <nav class="pp-nav" aria-label="다른 프로젝트">
+      <a href={Prev.href} aria-label={`이전 프로젝트 : ${Prev.en}`}>
+        <svg viewBox="0 0 4 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h1v1H3zM2 1h1v1H2zM1 2h1v1H1zM0 3h1v1H0zM1 4h1v1H1zM2 5h1v1H2zM3 6h1v1H3z"></path></svg>
+        <PixelText text={Prev.en} decorative />
+      </a>
+      <a href={Next.href} aria-label={`다음 프로젝트 : ${Next.en}`}>
+        <PixelText text={Next.en} decorative />
+        <svg viewBox="0 0 4 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM2 4h1v1H2zM1 5h1v1H1zM0 6h1v1H0z"></path></svg>
+      </a>
+    </nav>
+  </article>
+</DetailLayout>

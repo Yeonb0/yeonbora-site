@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { Projects, ProjectIds } from '../data'
+import { Details } from '../details'
 import { Glyph, textWidth } from '../font'
 
 describe('Projects', () => {
@@ -20,5 +21,26 @@ describe('Projects', () => {
       for (const ch of p.en) expect(Glyph[ch], `${p.en} 의 '${ch}'`).toBeDefined()
       expect(textWidth(p.en) + 1).toBeLessThanOrEqual(200)
     }
+  })
+})
+
+describe('Details', () => {
+  it('Layered Wiki 를 뺀 CD 마다 프로젝트 페이지 내용이 있다', () => {
+    const Ids = Projects.filter((p) => p.id !== 'layered-wiki').map((p) => p.id)
+    expect(Details.map((d) => d.id).sort()).toEqual([...Ids].sort())
+  })
+
+  it('CD 는 같은 이름의 사이트 안 페이지로 넘어간다', () => {
+    for (const p of Projects) expect(p.href).toBe(`/projects/${p.id}/`)
+  })
+
+  it('도트 글씨로 쓰는 말 (머리말 · 정보 칸 · 목록 이름) 은 도트 글씨에 있는 글자로만', () => {
+    for (const d of Details)
+      for (const t of [d.kicker, d.listTitle, ...d.facts.map((f) => f.k)])
+        for (const ch of t) expect(Glyph[ch], `${d.id} : '${t}' 의 '${ch}'`).toBeDefined()
+  })
+
+  it('바깥 링크는 https', () => {
+    for (const d of Details) for (const l of d.links) expect(l.href).toMatch(/^https:\/\//)
   })
 })

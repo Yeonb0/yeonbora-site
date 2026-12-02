@@ -1,4 +1,5 @@
 // 프로젝트 방 : 도트로 그린 방 한 장. Room.tsx 가 그린 골격 (root) 위에서 TV 속 CD 고르기, 창밖 하늘 · 날씨, 방 연출을 돌린다
+import { navigate } from 'astro:transitions/client'
 import type { TransitionBeforePreparationEvent } from 'astro:transitions/client'
 import { blankArt, loadArt } from './art'
 import { DiscSize, drawDisc } from './disc'
@@ -36,6 +37,9 @@ const SpinMaxReduce = 0.375
 // 화면 속 이웃 CD 간격 (디스크 지름 대비)
 const Gap = 0.72
 const SeoulWeather = 'https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.978&current=weather_code'
+
+// 프로젝트 페이지 → 방으로 돌아갈 때 남기는 표시 : 값은 돌아온 프로젝트 id
+export const BackKey = 'projects:back'
 
 export const mountRoom = ({ root, projects, scene, fromHub }: RoomOptions): (() => void) => {
   const Reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -79,9 +83,13 @@ export const mountRoom = ({ root, projects, scene, fromHub }: RoomOptions): (() 
   setVar('--tvclip', tvClip())
 
   let Interactive = false
-  let Pos = 0
-  let Target = 0
-  let Index = 0
+  // 프로젝트 페이지에서 돌아왔으면 그 CD 를 가운데에 둔 채로 시작한다 (Layout.astro 가 같은 표시를 보고 허브 색 연출을 건너뛴다)
+  const BackId = sessionStorage.getItem(BackKey)
+  sessionStorage.removeItem(BackKey)
+  const Start = Math.max(0, projects.findIndex((p) => p.id === BackId))
+  let Pos = Start
+  let Target = Start
+  let Index = Start
   let Hover = false
   let Zoomed = false
   let Zs = 1
@@ -339,12 +347,10 @@ export const mountRoom = ({ root, projects, scene, fromHub }: RoomOptions): (() 
     if (e.key === 'Enter' && !T.closest('a, button')) openPage(Index)
   })
 
-  // ---------- 프로젝트 열기 : 가운데 CD 를 누르면 한 바퀴 힘차게 돌고, 저장소 · 서비스는 새 탭, 사이트 안 페이지는 같은 탭으로 연다 ----------
+  // ---------- 프로젝트 열기 : 가운데 CD 를 누르면 한 바퀴 힘차게 돌고, 방이 어두워지며 그 프로젝트 페이지로 넘어간다 ----------
   const openPage = (i: number) => {
     Cds[i].v = Spin * 3
-    const Href = projects[i].href
-    if (Href.startsWith('/')) location.assign(Href)
-    else window.open(Href, '_blank', 'noopener')
+    navigate(projects[i].href)
   }
 
   // ---------- 시간 · 날씨 ----------

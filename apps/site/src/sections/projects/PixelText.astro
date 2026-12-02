@@ -1,0 +1,38 @@
+---
+// 방 TV 의 CD 이름과 같은 도트 글씨 (font.ts) 를 SVG 로 굽는다 : 한 칸 = 1 단위, 오른쪽 아래 1 칸 그림자
+// 크기는 CSS 에서 height 로 정한다 (글자 높이 7 칸 + 내려오는 획 1 칸 + 그림자 1 칸 = 9 칸)
+import { Glyph, textWidth } from './font'
+
+interface Props {
+  text: string
+  class?: string
+  // 화면 읽기 프로그램에는 글자를 그대로 읽힌다. 장식이면 aria-hidden
+  decorative?: boolean
+}
+
+const { text, class: cls, decorative = false } = Astro.props
+const H = 9
+const W = textWidth(text) + 1
+
+let Fill = ''
+let X = 0
+for (const ch of text) {
+  const Rows = (Glyph[ch] ?? Glyph[' ']).split('/')
+  Rows.forEach((row, y) => [...row].forEach((c, x) => c === '#' && (Fill += `M${X + x} ${y}h1v1h-1z`)))
+  X += Rows[0].length + 1
+}
+---
+
+<svg
+  class:list={['pixel-text', cls]}
+  viewBox={`0 0 ${W} ${H}`}
+  shape-rendering="crispEdges"
+  preserveAspectRatio="xMinYMid meet"
+  style={`aspect-ratio: ${W} / ${H}`}
+  role={decorative ? undefined : 'img'}
+  aria-label={decorative ? undefined : text}
+  aria-hidden={decorative ? 'true' : undefined}
+>
+  <path class="sh" d={Fill} transform="translate(1 1)"></path>
+  <path class="fg" d={Fill}></path>
+</svg>

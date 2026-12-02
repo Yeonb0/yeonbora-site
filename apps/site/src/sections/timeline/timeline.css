@@ -1,5 +1,7 @@
 /* 타임라인 화면 : 위 46% 는 바늘에 걸린 날의 상세, 아래는 | 선 테이프 */
 .tl {
+  /* 상세 영역 높이 : 화면의 46% 이되, 요약 4줄 + 목록 3줄이 늘 들어가는 높이보다 작아지지 않는다 */
+  --tl-info: max(46%, 420px);
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -10,9 +12,10 @@
   position: absolute;
   z-index: 5;
   inset: 0 0 auto;
-  height: 46%;
+  height: var(--tl-info);
   display: flex;
-  align-items: flex-end;
+  /* 그래도 넘치면 위로 잘리지 않고 아래로 내려오게 (safe) */
+  align-items: safe flex-end;
   justify-content: center;
   padding: 0 48px 28px;
 }
@@ -212,7 +215,7 @@
 /* ───── 테이프 ───── */
 .tl-tape {
   position: absolute;
-  inset: 46% 0 0;
+  inset: var(--tl-info) 0 0;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
@@ -317,7 +320,7 @@
 /* 바늘 */
 .tl-ph {
   position: absolute;
-  top: calc(46% - 8px);
+  top: calc(var(--tl-info) - 8px);
   bottom: 0;
   left: 50%;
   width: 1px;
@@ -335,17 +338,48 @@
   border-top-color: var(--tl-fg);
 }
 
+/* ───── 낮은 화면 (노트북 · 북마크 바) : 날짜와 요약을 줄이고, 목록은 제목 줄만 두고 호버로 펼친다 ───── */
+@media (max-height: 820px) and (min-width: 721px) {
+  .tl {
+    --tl-info: max(42%, 300px);
+  }
+  .tl-info {
+    padding-bottom: 18px;
+  }
+  .tl-detail {
+    gap: 16px 28px;
+  }
+  .tl-md {
+    font-size: 38px;
+  }
+  .tl-sum {
+    gap: 4px;
+    margin: -4px 0 4px;
+  }
+  .tl-sum li {
+    font-size: 14.5px;
+  }
+  .tl-sum i {
+    height: 13px;
+  }
+  .tl-kind > ul {
+    display: none;
+  }
+  .tl-head {
+    margin: 0;
+  }
+  .tl-all {
+    max-height: 50vh;
+  }
+}
+
 /* ───── 모바일 : 목록은 제목 줄만 한 줄에 두고, 탭하면 아래로 펼친다 ───── */
 @media (max-width: 720px) {
+  .tl {
+    --tl-info: max(56%, 330px);
+  }
   .tl-info {
-    height: 56%;
     padding: 64px 20px 20px;
-  }
-  .tl-tape {
-    top: 56%;
-  }
-  .tl-ph {
-    top: calc(56% - 8px);
   }
   .tl-detail {
     position: relative;

@@ -9,8 +9,7 @@ source: goodnotes
 date: 2023-06-14
 tags: [kant]
 book: cj
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/western-philosophy-kant-practical/p25.jpg
 ---
@@ -31,4 +30,3 @@ scans:
 - 아름다움 → 조화에서 성립
 - 꽃잎에 대한 반성 → 이념에 도달
 - 규정되는 자연은 → '조화' 합목적적 법칙
-  %% unclear : "꽃잎에 대한 반성 → 이념에 도달" 과 "규정되는 자연은" %%

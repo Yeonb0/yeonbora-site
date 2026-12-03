@@ -9,8 +9,7 @@ source: goodnotes
 date: 2023-03-06
 tags: [philosophy-history]
 book: west-history
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/western-philosophy-intro/p02.jpg
   - goodnotes/western-philosophy-intro/p03.jpg
@@ -32,7 +31,6 @@ scans:
 - 엑스페리먼트 : 정해진 조건 안에서 관찰 (실험) → 경험과학 검증 or 폐기. 실험 도구의 정교함에 의존
 - meta-physics : ==경험 과학 도구 사용 불가!==
   - → 어느 시대나 동일 선상. 존재학적 우위 X, 사고방식 우위 X ↓ 철학사
-  %% unclear : "존재학적" %%
   - 명확한 사고 X, 경험과학적 X, 검증 방법 X → 종결 지점이 오지 않는가? (신, 영혼, 사후 …)
 - 칸트 : 어떤 문제는 이성 한계로 대답 X, 이성 본성으로 망각 X
   - 소질로서의 형이상학 → 학문으로서의 형이상학
@@ -44,12 +42,10 @@ scans:
 | 사고방식 (vs 유대인) | 진리와 친구 되려 함 | 진리로부터 벗어나려 함 (2세) |
 | 진리 소유 (vs 페르시아 제국) | 진리 소유자 X, ==친구들만 있음!== | 황제, 제사장 → 이들이 진리 독점 소유 ⇒ '왜?' 불가, 명령의 복종 |
 
-%% unclear : "(2세)" %%
 
 - sophia 의 친구가 되기 위해 노력 : 무지한 자들, ==무지의 자각==
 - 우정 공동체 — 철학자 공동체
   - 대화! by '말' (logos) → 의회 민주주의의 근간
-  %% unclear : "의회 민주주의" %%
   - Why? 서로 경쟁 (← 토론, 변증술). 침묵하다 ↔
   - 동일한 조건의 人끼리 경쟁 : 민주주의
 

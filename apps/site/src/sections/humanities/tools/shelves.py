@@ -286,8 +286,11 @@ Spec={
  'ancient':('ancient',[
    (c-6,{'id':'vorsokratiker','title':'소크라테스 이전 철학자들의 단편','by':'Diels & Kranz','orig':'Die Fragmente der Vorsokratiker'}),
    (c-5,{'id':'apology','title':'소크라테스의 변명','by':'Plato','orig':'Ἀπολογία Σωκράτους'}),
-   (c-4,{'id':'republic','title':'국가','by':'Plato','orig':'Πολιτεία'}),
-   (c-3,{'id':'metaphysics','title':'형이상학','by':'Aristotle','orig':'Τὰ μετὰ τὰ φυσικά'})],0.42),
+   (c-4,{'id':'phaedo','title':'파이돈','by':'Plato','orig':'Φαίδων'}),
+   (c-3,{'id':'republic','title':'국가','by':'Plato','orig':'Πολιτεία'}),
+   (c-2,{'id':'metaphysics','title':'형이상학','by':'Aristotle','orig':'Τὰ μετὰ τὰ φυσικά'}),
+   (c-1,{'id':'physics','title':'자연학','by':'Aristotle','orig':'Φυσικὴ ἀκρόασις'}),
+   (c,{'id':'nicomachean','title':'니코마코스 윤리학','by':'Aristotle','orig':'Ἠθικὰ Νικομάχεια'})],0.42),
  'medieval':('medieval',[
    (c+5,{'id':'confessions','title':'고백록','by':'Augustine','orig':'Confessiones'}),
    (c+6,{'id':'summa-theologiae','title':'신학대전','by':'Thomas Aquinas','orig':'Summa Theologiae'}),
@@ -307,17 +310,27 @@ Spec={
    (c+6,{'id':'cprac','title':'실천이성비판','by':'Immanuel Kant','orig':'Kritik der praktischen Vernunft'}),
    (c+7,{'id':'cj','title':'판단력비판','by':'Immanuel Kant','orig':'Kritik der Urteilskraft'})],0.62),
  # 강의 노트 칸 : 개론 수업 노트를 note 로 꽂는다 (term = 학기)
- 'history':('history',[(c,{'id':'west-history','title':'서양철학사','term':'2023 봄','note':True})],0.5),
+ 'history':('history',[
+   (c-1,{'id':'west-ancient-history','title':'서양고대철학사','term':'2022 가을','note':True}),
+   (c,{'id':'west-history','title':'서양철학사','term':'2023 봄','note':True})],0.5),
  'contemporary':('contemporary',[(c-7,{'id':'seinzeit','title':'존재와 시간','by':'Martin Heidegger','orig':'Sein und Zeit'})],0.5),
- 'confucian':('confucian',[(c+2,{'id':'yulei','title':'주자어류','by':'Zhu Xi','orig':'朱子語類'})],0.58),
- 'buddhist':('buddhist',[(c+6,{'id':'jingang','title':'금강경','by':'Kumarajiva','orig':'金剛般若波羅蜜經'})],0.48),
- 'taoist':('taoist',[(c-3,{'id':'daodejing','title':'도덕경','by':'Laozi','orig':'道德經'})],0.45),
+ 'confucian':('confucian',[
+   (c,{'id':'lunyu','title':'논어','by':'Confucius','orig':'論語'}),
+   (c+1,{'id':'mengzi','title':'맹자','by':'Mencius','orig':'孟子'}),
+   (c+2,{'id':'yulei','title':'주자어류','by':'Zhu Xi','orig':'朱子語類'})],0.58),
+ 'buddhist':('buddhist',[
+   (c+6,{'id':'jingang','title':'금강경','by':'Kumarajiva','orig':'金剛般若波羅蜜經'}),
+   (c+7,{'id':'gisillonso','title':'대승기신론소','by':'Wonhyo','orig':'大乘起信論疏'}),
+   (c+8,{'id':'susimgyeol','title':'수심결','by':'Jinul','orig':'修心訣'})],0.48),
+ 'taoist':('taoist',[
+   (c-3,{'id':'daodejing','title':'도덕경','by':'Laozi','orig':'道德經'}),
+   (c-2,{'id':'zhuangzi','title':'장자','by':'Zhuangzi','orig':'莊子'})],0.45),
  'won':('won',[(c+4,{'id':'jeongjeon','title':'정전','by':'Sotaesan','orig':'正典'})],0.5),
  'christian':('christian',[(c-1,{'id':'bible','title':'성서','by':'Biblia','orig':''})],0.5),
  'islam':('islam',[(c+3,{'id':'quran','title':'꾸란','by':'Quran','orig':''})],0.55),
  'judaism':('judaism',[(c-5,{'id':'talmud','title':'탈무드','by':'Talmud','orig':''})],0.45),
  'hindu':('hindu',[(c+1,{'id':'gita','title':'바가바드 기타','by':'Vyasa','orig':''})],0.58),
- 'baijia':('baijia',[],0.6),
+ 'baijia':('baijia',[(c,{'id':'east-intro','title':'동양철학개론','term':'2022 봄','note':True})],0.6),
  'plain1':('plain1',[],0.5),
  'plain2':('plain2',[],0.5),
  'plain3':('plain3',[],0.5),

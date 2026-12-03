@@ -75,15 +75,23 @@ const at = (x: number): Rect => [x, 354, 47, 249]
 
 // 책장 그림에 제목이 찍힌 책. 글은 posts frontmatter 의 book 필드로 이 id 에 연결한다
 export const Books: Book[] = [
+  { id: 'lunyu', title: '논어', orig: '論語', by: '공자의 제자들 엮음', year: '기원전 5 ~ 4세기', shelf: 'confucian', slot: at(744.5), thinker: 'confucius', spread: 'east' },
+  { id: 'mengzi', title: '맹자', orig: '孟子', by: '맹자', year: '기원전 4세기', shelf: 'confucian', slot: at(794.5), thinker: 'mencius', spread: 'east' },
   { id: 'yulei', title: '주자어류', orig: '朱子語類', by: '주희 강론 · 여정덕 엮음', year: '1270', shelf: 'confucian', slot: at(844.5), thinker: 'zhuxi', spread: 'east' },
   { id: 'jingang', title: '금강경', orig: '金剛般若波羅蜜經', by: '구마라집 옮김', year: '402', shelf: 'buddhist', slot: at(1044.5), spread: 'east' },
+  { id: 'gisillonso', title: '대승기신론소', orig: '大乘起信論疏', by: '원효', year: '7세기', shelf: 'buddhist', slot: at(1094.5), thinker: 'wonhyo', spread: 'east' },
+  { id: 'susimgyeol', title: '수심결', orig: '修心訣', by: '지눌', year: '12세기', shelf: 'buddhist', slot: at(1144.5), thinker: 'jinul', spread: 'east' },
   { id: 'daodejing', title: '도덕경', orig: '道德經', by: '노자', year: '', shelf: 'taoist', slot: at(594.5), spread: 'east' },
+  { id: 'zhuangzi', title: '장자', orig: '莊子', by: '장자', year: '기원전 4 ~ 3세기', shelf: 'taoist', slot: at(644.5), thinker: 'zhuangzi', spread: 'east' },
   { id: 'jeongjeon', title: '정전', orig: '正典', by: '소태산', year: '', shelf: 'won', slot: at(944.5), spread: 'east' },
   // 서양 철학 : 서양철학사 (2023 봄) 필기를 사상가별 대표 책에 꽂는다
   { id: 'vorsokratiker', title: '소크라테스 이전 철학자들의 단편', orig: 'Die Fragmente der Vorsokratiker', by: '헤르만 딜스 · 발터 크란츠 엮음', year: '1903', shelf: 'ancient', slot: at(444.5), thinker: 'presocratics', spread: 'west' },
   { id: 'apology', title: '소크라테스의 변명', orig: 'Ἀπολογία Σωκράτους', by: '플라톤', year: '기원전 4세기 초', shelf: 'ancient', slot: at(494.5), thinker: 'socrates', spread: 'west' },
-  { id: 'republic', title: '국가', orig: 'Πολιτεία', by: '플라톤', year: '기원전 375년경', shelf: 'ancient', slot: at(544.5), thinker: 'plato', spread: 'west' },
-  { id: 'metaphysics', title: '형이상학', orig: 'Τὰ μετὰ τὰ φυσικά', by: '아리스토텔레스', year: '기원전 4세기', shelf: 'ancient', slot: at(594.5), thinker: 'aristotle', spread: 'west' },
+  { id: 'phaedo', title: '파이돈', orig: 'Φαίδων', by: '플라톤', year: '기원전 4세기 초', shelf: 'ancient', slot: at(544.5), thinker: 'plato', spread: 'west' },
+  { id: 'republic', title: '국가', orig: 'Πολιτεία', by: '플라톤', year: '기원전 375년경', shelf: 'ancient', slot: at(594.5), thinker: 'plato', spread: 'west' },
+  { id: 'metaphysics', title: '형이상학', orig: 'Τὰ μετὰ τὰ φυσικά', by: '아리스토텔레스', year: '기원전 4세기', shelf: 'ancient', slot: at(644.5), thinker: 'aristotle', spread: 'west' },
+  { id: 'physics', title: '자연학', orig: 'Φυσικὴ ἀκρόασις', by: '아리스토텔레스', year: '기원전 4세기', shelf: 'ancient', slot: at(694.5), thinker: 'aristotle', spread: 'west' },
+  { id: 'nicomachean', title: '니코마코스 윤리학', orig: 'Ἠθικὰ Νικομάχεια', by: '아리스토텔레스', year: '기원전 4세기', shelf: 'ancient', slot: at(744.5), thinker: 'aristotle', spread: 'west' },
   { id: 'confessions', title: '고백록', orig: 'Confessiones', by: '아우구스티누스', year: '400년경', shelf: 'medieval', slot: at(994.5), thinker: 'augustine', spread: 'west' },
   { id: 'summa-theologiae', title: '신학대전', orig: 'Summa Theologiae', by: '토마스 아퀴나스', year: '1265 ~ 1274', shelf: 'medieval', slot: at(1044.5), thinker: 'aquinas', spread: 'west' },
   { id: 'summa-logicae', title: '논리학 대전', orig: 'Summa Logicae', by: '윌리엄 오캄', year: '1323년경', shelf: 'medieval', slot: at(1094.5), thinker: 'ockham', spread: 'west' },
@@ -103,7 +111,9 @@ export const Books: Book[] = [
   { id: 'cj', title: '판단력비판', orig: 'Critik der Urtheilskraft', by: '임마누엘 칸트', year: '1790', shelf: 'modern', slot: at(1094.5), thinker: 'kant', spread: 'west' },
   { id: 'seinzeit', title: '존재와 시간', orig: 'Sein und Zeit', by: '마르틴 하이데거', year: '1927', shelf: 'contemporary', slot: at(394.5), thinker: 'heidegger', spread: 'west' },
   // 강의 노트 : 개론 수업 필기. by 는 수업명 · 학기, 표지 · 펼친 면 모두 노트 (tools/shelves.py 의 note)
+  { id: 'west-ancient-history', title: '서양고대철학사', orig: '', by: '서양고대철학사 · 2022 가을', year: '', shelf: 'history', slot: at(694.5), spread: 'note' },
   { id: 'west-history', title: '서양철학사', orig: '', by: '서양철학사 · 2023 봄', year: '', shelf: 'history', slot: at(744.5), spread: 'note' },
+  { id: 'east-intro', title: '동양철학개론', orig: '', by: '동양철학개론 · 2022 봄', year: '', shelf: 'baijia', slot: at(744.5), spread: 'note' },
   { id: 'bible', title: '성서', orig: 'Biblia', by: '', year: '', shelf: 'christian', slot: at(694.5), spread: 'west' },
   { id: 'quran', title: '꾸란', orig: 'القرآن', by: '', year: '', shelf: 'islam', slot: at(894.5), spread: 'west' },
   { id: 'talmud', title: '탈무드', orig: 'תלמוד', by: '', year: '', shelf: 'judaism', slot: at(494.5), spread: 'west' },
@@ -148,9 +158,9 @@ export const Tabs: Tab[] = [
       {
         head: '동양',
         items: [
-          { key: 'ru', label: '유가', shelf: 'confucian', subs: [who('zhuxi', '주희', 'confucian')] },
-          { key: 'fo', label: '불가', shelf: 'buddhist', subs: [who('wonhyo', '원효', 'buddhist')] },
-          { key: 'dao', label: '도가', shelf: 'taoist' },
+          { key: 'ru', label: '유가', shelf: 'confucian', subs: [who('confucius', '공자', 'confucian'), who('mencius', '맹자', 'confucian'), who('zhuxi', '주희', 'confucian')] },
+          { key: 'fo', label: '불가', shelf: 'buddhist', subs: [who('wonhyo', '원효', 'buddhist'), who('jinul', '지눌', 'buddhist')] },
+          { key: 'dao', label: '도가', shelf: 'taoist', subs: [who('zhuangzi', '장자', 'taoist')] },
           { key: 'baijia', label: '제자백가', shelf: 'baijia' },
         ],
       },

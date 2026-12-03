@@ -14,10 +14,15 @@ export type DrawOptions = {
   stroke?: number
   // 첫 선부터 마지막 선이 시작될 때까지 퍼지는 시간
   spread?: number
+  // 그리기가 시작될 때 (또는 그리지 않기로 했을 때) 한 번 부른다
+  onStart?: () => void
 }
 
-export const drawIn = (Fig: HTMLElement, { delay = 0, stroke = 700, spread = 650 }: DrawOptions = {}) => {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+export const drawIn = (Fig: HTMLElement, { delay = 0, stroke = 700, spread = 650, onStart }: DrawOptions = {}) => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    onStart?.()
+    return
+  }
   Fig.classList.add('drawing')
   // 선 수와 전체 길이 : 엔진이 다 그렸는지 보는 지문
   const sign = (Svg: SVGSVGElement) => {
@@ -38,6 +43,7 @@ export const drawIn = (Fig: HTMLElement, { delay = 0, stroke = 700, spread = 650
     const Svg = Fig.querySelector<SVGSVGElement>(':scope > svg:not(.flat)')
     if (!Svg || !Fig.isConnected) {
       Fig.classList.remove('drawing')
+      onStart?.()
       return
     }
     const Now = sign(Svg)
@@ -81,6 +87,7 @@ export const drawIn = (Fig: HTMLElement, { delay = 0, stroke = 700, spread = 650
       )
     })
     Fig.classList.remove('drawing')
+    onStart?.()
     Promise.all(Runs.map((r) => r.finished))
       .catch(() => undefined)
       .finally(() => Runs.forEach((r) => r.cancel()))

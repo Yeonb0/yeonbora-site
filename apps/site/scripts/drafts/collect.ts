@@ -36,10 +36,10 @@ export function collectPending(siteDir: string): { Viz: DraftViz[]; postPaths: s
     if (!existsSync(ReviewPath)) continue
     const review = readJson<Review>(ReviewPath)
     if (review.status !== 'pending') continue
-    const Config = readJson<VizConfig>(join(VizDir, id, 'config.json'))
+    const readConfig = () => readJson<VizConfig>(join(VizDir, id, 'config.json'))
     if (review.algo !== undefined) {
       if (!AlgoSlugs.includes(review.algo)) throw new Error(`viz ${id} : 없는 알고리즘 (${review.algo})`)
-      Viz.push({ id, config: Config, review, algo: review.algo })
+      Viz.push({ id, config: readConfig(), review, algo: review.algo })
       continue
     }
     if (!review.post) throw new Error(`viz ${id} : review.json 에 post 나 algo 가 없음`)
@@ -47,7 +47,7 @@ export function collectPending(siteDir: string): { Viz: DraftViz[]; postPaths: s
     if (!existsSync(File)) throw new Error(`viz ${id} : 글이 없음 (${review.post})`)
     const BlockRe = new RegExp(`^\`\`\`viz[ \\t]+${id}[ \\t]*$`, 'm')
     if (!BlockRe.test(readFileSync(File, 'utf8'))) throw new Error(`viz ${id} : ${review.post} 에 viz 블록이 없음`)
-    Viz.push({ id, config: Config, review, post: review.post })
+    Viz.push({ id, config: readConfig(), review, post: review.post })
   }
   return { Viz, postPaths: [...new Set(Viz.flatMap((v) => (v.post ? [v.post] : [])))] }
 }

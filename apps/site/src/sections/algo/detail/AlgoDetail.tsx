@@ -37,14 +37,15 @@ export function AlgoDetail({ rows, vizId }: Props) {
   useEffect(() => {
     const El = vizRef.current
     if (!vizId || !El) return
-    // 로더가 못 찾으면 mountViz 는 조용히 끝나므로 먼저 확인한다
-    if (!siteLoader(vizId)) {
+    // 로더가 못 찾으면 mountViz 는 조용히 끝나므로 먼저 확인한다 (불러오기는 한 번만 하고 재사용)
+    const Loaded = siteLoader(vizId)
+    if (!Loaded) {
       setVizFailed(true)
       return
     }
     let stop: (() => void) | undefined
     let gone = false
-    mountViz(El, siteLoader)
+    mountViz(El, () => Loaded)
       .then((s) => {
         if (gone) s()
         else stop = s

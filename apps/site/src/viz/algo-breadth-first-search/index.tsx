@@ -149,7 +149,8 @@ export default function BreadthFirstSearch({ values }: VizProps) {
         </div>
       </div>
       <div style={{ flex: 'none', padding: '12px 18px 4px', borderTop: `1px solid ${Divider}`, background: Bar }}>
-        <p aria-live="polite" style={{ margin: 0, minHeight: '3em', fontSize: 13.5, lineHeight: 1.5 }}>
+        {/* 자동 재생 중에는 단계마다 읽지 않는다 */}
+        <p aria-live={Steps.playing ? 'off' : 'polite'} style={{ margin: 0, minHeight: '3em', fontSize: 13.5, lineHeight: 1.5 }}>
           {caption(F, k)}
         </p>
         <StepControls k={k} last={LastIdx} playing={Steps.playing} dispatch={Steps.dispatch} accent={Done} />

@@ -56,6 +56,14 @@ describe('applyEdits', () => {
     expect(R.Repo.Reviews.v).toEqual({ status: 'rejected', post: 'posts/a', note: '색이 어두움', updated: '2026-11-27' })
   })
 
+  it('review on an algo review keeps algo and adds no post', () => {
+    const Base = repo()
+    Base.Reviews.v = { status: 'pending', algo: 'breadth-first-search', note: '', updated: '2026-11-01' }
+    const R = applyEdits(Base, [E({ kind: 'review', status: 'rejected', note: '다시' }, '1')], '2026-11-27')
+    expect(R.Repo.Reviews.v).toEqual({ status: 'rejected', algo: 'breadth-first-search', note: '다시', updated: '2026-11-27' })
+    expect('post' in R.Repo.Reviews.v).toBe(false)
+  })
+
   it('ignores already applied edits', () => {
     const Done = { ...E({ kind: 'config', key: 'speed', value: 2 }, '1'), applied: { commit: 'abc', at: 'x' } } as Edit & { id: string }
     const R = applyEdits(repo(), [Done], '2026-11-27')

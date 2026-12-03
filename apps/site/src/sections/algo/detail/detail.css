@@ -99,6 +99,8 @@
 }
 .algo-detail .viz .viz-mount {
   width: 100%;
+  /* 데스크톱 : 시각화 전체 (그림 + 큐 + 설명 + 버튼) 가 칸 높이에 맞는다 */
+  height: 100%;
 }
 .algo-detail .viz-empty {
   border-style: dashed;
@@ -344,6 +346,10 @@
     height: auto;
     min-height: 200px;
     max-height: 70dvh;
+  }
+  /* 쌓인 배치에서는 칸 높이를 강제하지 않는다 */
+  .algo-detail .viz .viz-mount {
+    height: auto;
   }
   .algo-detail .split {
     display: none;

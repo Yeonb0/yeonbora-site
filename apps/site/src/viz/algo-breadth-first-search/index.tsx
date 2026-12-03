@@ -89,9 +89,9 @@ export default function BreadthFirstSearch({ values }: VizProps) {
   }
 
   return (
-    <div style={{ width: '100%', boxSizing: 'border-box', background: Panel, border: `1px solid ${Border}`, borderRadius: 10, overflow: 'hidden', color: Fg }}>
+    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', boxSizing: 'border-box', background: Panel, border: `1px solid ${Border}`, borderRadius: 10, overflow: 'hidden', color: Fg }}>
       <style>{Css}</style>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="너비 우선 탐색 진행 그림" style={{ display: 'block', width: '100%', height: 'auto' }}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="너비 우선 탐색 진행 그림" style={{ display: 'block', width: '100%', height: 'auto', flex: '1 1 auto', minHeight: 160 }}>
         {Edges.map(([a, b]) => {
           const Tree = F.parent[a] === b || F.parent[b] === a
           const Fresh = F.cur >= 0 && ((a === F.cur && F.pushed.includes(b)) || (b === F.cur && F.pushed.includes(a)))
@@ -123,7 +123,7 @@ export default function BreadthFirstSearch({ values }: VizProps) {
           )
         })}
       </svg>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 18px', borderTop: `1px solid ${Divider}` }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 'none', padding: '12px 18px', borderTop: `1px solid ${Divider}` }}>
         <span style={{ flex: 'none', minWidth: 28, fontSize: 12, color: Muted }}>{Lab.queue}</span>
         {/* 큐가 길어도 칸을 넘치지 않게 오른쪽을 자른다 (꺼낸 칸은 왼쪽 라벨 쪽으로 빠지며 사라진다) */}
         <div style={{ position: 'relative', flex: 1, minWidth: 0, height: Chip, clipPath: `inset(-4px 0 -4px -${Slot + 4}px)` }}>
@@ -148,7 +148,7 @@ export default function BreadthFirstSearch({ values }: VizProps) {
           {F.queue.length === 0 && <span style={{ position: 'absolute', left: 0, top: 7, fontSize: 12, color: Faint }}>{Lab.empty}</span>}
         </div>
       </div>
-      <div style={{ padding: '12px 18px 4px', borderTop: `1px solid ${Divider}`, background: Bar }}>
+      <div style={{ flex: 'none', padding: '12px 18px 4px', borderTop: `1px solid ${Divider}`, background: Bar }}>
         <p aria-live="polite" style={{ margin: 0, minHeight: '3em', fontSize: 13.5, lineHeight: 1.5 }}>
           {caption(F, k)}
         </p>

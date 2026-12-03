@@ -49,3 +49,13 @@ export function caption(F: Frame, k: number, Logs: number[], need: number): stri
     ? `${Head} ${need}조각 이상이니 ${F.mid} 이하는 모두 됩니다. ${range(F.lo, F.hi)}`
     : `${Head} ${need}조각보다 적으니 ${F.mid} 이상은 모두 안 됩니다. ${range(F.lo, F.hi)}`
 }
+
+// 금 · 조각 (통나무 log 의 index 번째) 이 k 단계에 보이면 그 단계의 mid
+// 숨어 있으면 보이는 가장 가까운 뒤 단계의 mid (이미 도착한 자리에서 나타나게), 없으면 마지막으로 보인 앞 단계의 mid (있던 자리에서 흐려지게)
+export function markMid(Frames: Frame[], k: number, log: number, index: number, Logs: number[]): number {
+  const Shows = (j: number) => Frames[j].mid > 0 && index < Math.floor(Logs[log] / Frames[j].mid)
+  if (Shows(k)) return Frames[k].mid
+  for (let j = k + 1; j < Frames.length; j++) if (Shows(j)) return Frames[j].mid
+  for (let j = k - 1; j >= 0; j--) if (Shows(j)) return Frames[j].mid
+  return Frames.find((f) => f.mid > 0)?.mid ?? 1
+}

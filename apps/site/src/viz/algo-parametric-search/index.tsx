@@ -1,11 +1,11 @@
 // 매개 변수 탐색 : 길이를 정해 가능 여부를 판정하고, 참 / 거짓 경계로 좁힌다
 import { useMemo } from 'react'
 import { AlgoPanel } from '../AlgoPanel'
-import { Accent, cellLook, color, CurStroke, Ease, Faint, HoldMs, Idle, Muted, rgba, StepMs, type CellKind } from '../algoTheme'
+import { Accent, cellLook, color, CurStroke, Ease, Faint, HoldMs, Muted, rgba, StepMs, type CellKind } from '../algoTheme'
 import { useSteps } from '../steps'
 import type { VizProps } from '../types'
 import { useReducedMotion } from '../useReducedMotion'
-import { caption, frames, type Frame } from './param'
+import { caption, frames, markMid, type Frame } from './param'
 
 export const Logs = [9, 7, 4]
 export const Need = 6
@@ -45,12 +45,6 @@ const readLabels = (v: unknown): Labels => {
   return { logs: L.logs ?? '', line: L.line ?? '' }
 }
 
-// k 단계까지 가장 최근에 판정한 길이 (없으면 처음 판정할 길이) : 숨은 조각 · 금이 마지막 자리를 지키게 한다
-const lastMid = (Frames: Frame[], k: number): number => {
-  for (let j = k; j >= 0; j--) if (Frames[j].mid > 0) return Frames[j].mid
-  return Frames.find((f) => f.mid > 0)?.mid ?? 1
-}
-
 export default function ParametricSearch({ values }: VizProps) {
   const Speed = Number(values.speed) || 1
   const Current = color(values.current, Accent.current)
@@ -65,7 +59,7 @@ export default function ParametricSearch({ values }: VizProps) {
   const k = Math.min(Steps.k, LastIdx)
   const F = Frames[k]
   const Active = F.mid > 0
-  const M = lastMid(Frames, k)
+  const Out = cellLook('out', Current, Done)
 
   const kindOf = (len: number): CellKind => {
     if (len === F.mid) return 'current'
@@ -89,12 +83,14 @@ export default function ParametricSearch({ values }: VizProps) {
         {Lab.logs}
       </text>
       {Logs.map((L, j) => {
-        const Count = Math.floor(L / M)
+        const Count = Active ? Math.floor(L / F.mid) : 0
         return (
           <g key={`l${j}`}>
-            <rect className="ps-log" x={BarX} y={BarY(j)} width={L * Unit} height={BarH} rx={6} style={{ fill: Idle.fill, stroke: Idle.stroke, strokeWidth: 1.5 }} />
+            <rect className="ps-log" x={BarX} y={BarY(j)} width={L * Unit} height={BarH} rx={6} style={{ fill: Out.fill, stroke: Out.stroke, strokeWidth: 1.5, opacity: Out.opacity }} />
             {/* 조각 : 자리와 폭이 길이를 따라 움직이고, 없는 조각은 제자리에서 흐려진다 */}
-            {Array.from({ length: L }, (_, c) => (
+            {Array.from({ length: L }, (_, c) => {
+              const Mc = markMid(Frames, k, j, c, Logs)
+              return (
               <rect
                 key={`p${j}-${c}`}
                 className="ps-piece"
@@ -102,14 +98,16 @@ export default function ParametricSearch({ values }: VizProps) {
                 y={BarY(j) + 2}
                 height={BarH - 4}
                 rx={4}
-                style={{ width: Math.max(M * Unit - 4, 0), fill: rgba(Current, 0.2), stroke: Current, strokeWidth: 1.5, transform: `translateX(${c * M * Unit}px)`, opacity: Active && c < Count ? 1 : 0 }}
+                style={{ width: Math.max(Mc * Unit - 4, 0), fill: rgba(Current, 0.2), stroke: Current, strokeWidth: 1.5, transform: `translateX(${c * Mc * Unit}px)`, opacity: c < Count ? 1 : 0 }}
               />
-            ))}
+              )
+            })}
             {/* 금 : (통나무, 번호) 로 키를 줘서 이어지는 금은 미끄러진다 */}
             {Array.from({ length: L }, (_, c) => {
-              const On = Active && c < Count
+              const On = c < Count
+              const Mc = markMid(Frames, k, j, c, Logs)
               return (
-                <g key={`x${j}-${c}`} className="ps-cut" style={{ transform: `translateX(${BarX + (c + 1) * M * Unit}px)`, opacity: On ? 1 : 0 }} aria-hidden>
+                <g key={`x${j}-${c}`} className="ps-cut" style={{ transform: `translateX(${BarX + (c + 1) * Mc * Unit}px)`, opacity: On ? 1 : 0 }} aria-hidden>
                   <rect x={-1.5} y={BarY(j) + BarH / 2 - CutH / 2} width={3} height={CutH} rx={1.5} style={{ fill: CurStroke, transform: `scaleY(${On ? 1 : 0})` }} />
                 </g>
               )

@@ -562,3 +562,32 @@
     transition-duration: 0.1s;
   }
 }
+
+/* 강의 노트 : 글 한 줄이 노트 한 줄 (쪽 높이의 6.5%) 에 앉는다. 줄 위치는 open-note.jpg (tools/shelves.py 의 note_spread) 와 맞춘다 */
+.humanities-library .reader.note .copy ol {
+  position: relative;
+  top: calc(var(--u) * 1.2);
+}
+.humanities-library .reader.note .copy li a {
+  padding: 0;
+  border-bottom: none;
+  line-height: calc(var(--u) * 6.5);
+  font-weight: 400;
+  color: #26222c;
+}
+.humanities-library .reader.note .copy li a:hover,
+.humanities-library .reader.note .copy li a:focus-visible {
+  color: #2d4f8a;
+}
+.humanities-library .reader.note .copy li time {
+  padding-top: 0;
+}
+.humanities-library .reader.note .copy li time,
+.humanities-library .reader.note .copy .orig,
+.humanities-library .reader.note .copy .by,
+.humanities-library .reader.note .folio {
+  color: #5a5660;
+}
+.humanities-library .reader.note .copy .by {
+  border-top-color: rgba(60, 70, 90, 0.3);
+}

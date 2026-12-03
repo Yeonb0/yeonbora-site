@@ -14,6 +14,7 @@ export const ShelfIds = [
   'medieval',
   'modern',
   'contemporary',
+  'history',
   'christian',
   'islam',
   'judaism',
@@ -24,6 +25,7 @@ export const ShelfIds = [
   'fr',
 ] as const
 export type ShelfId = (typeof ShelfIds)[number]
+// plain1 은 철학사 칸 (history) 에 자리를 내주었지만 여분 책장 타일 그림으로 남아 있다
 export type PlainId = 'plain1' | 'plain2' | 'plain3'
 export type RowId = ShelfId | PlainId
 
@@ -31,7 +33,7 @@ export type RowId = ShelfId | PlainId
 // 빈 칸은 무늬 없는 책으로 채워 두고, 분류가 늘면 그 자리에 새 칸을 끼운다
 export const Cases: RowId[][] = [
   ['confucian', 'buddhist', 'taoist', 'baijia', 'won'],
-  ['ancient', 'medieval', 'modern', 'contemporary', 'plain1'],
+  ['ancient', 'medieval', 'modern', 'contemporary', 'history'],
   ['christian', 'islam', 'judaism', 'hindu', 'plain2'],
   ['zh', 'ja', 'de', 'fr', 'plain3'],
 ]
@@ -51,6 +53,8 @@ export const Layout = {
   view: [300, 300, 936, 330] as Rect,
 }
 
+export type Spread = 'east' | 'west' | 'note'
+
 export interface Book {
   id: string
   title: string
@@ -63,8 +67,8 @@ export interface Book {
   slot: Rect
   // 왼쪽 목록의 학자 항목 key : 그 학자를 고르면 이 책이 가운데 온다
   thinker?: string
-  // 펼친 면 그림 : 동양 책은 한지, 서양 책은 양장
-  spread: 'east' | 'west'
+  // 펼친 면 그림 : 동양 책은 한지, 서양 책은 양장, 강의 노트는 줄 노트 (open-<spread>.jpg)
+  spread: Spread
 }
 
 const at = (x: number): Rect => [x, 354, 47, 249]
@@ -75,12 +79,31 @@ export const Books: Book[] = [
   { id: 'jingang', title: '금강경', orig: '金剛般若波羅蜜經', by: '구마라집 옮김', year: '402', shelf: 'buddhist', slot: at(1044.5), spread: 'east' },
   { id: 'daodejing', title: '도덕경', orig: '道德經', by: '노자', year: '', shelf: 'taoist', slot: at(594.5), spread: 'east' },
   { id: 'jeongjeon', title: '정전', orig: '正典', by: '소태산', year: '', shelf: 'won', slot: at(944.5), spread: 'east' },
+  // 서양 철학 : 서양철학사 (2023 봄) 필기를 사상가별 대표 책에 꽂는다
+  { id: 'vorsokratiker', title: '소크라테스 이전 철학자들의 단편', orig: 'Die Fragmente der Vorsokratiker', by: '헤르만 딜스 · 발터 크란츠 엮음', year: '1903', shelf: 'ancient', slot: at(444.5), thinker: 'presocratics', spread: 'west' },
+  { id: 'apology', title: '소크라테스의 변명', orig: 'Ἀπολογία Σωκράτους', by: '플라톤', year: '기원전 4세기 초', shelf: 'ancient', slot: at(494.5), thinker: 'socrates', spread: 'west' },
   { id: 'republic', title: '국가', orig: 'Πολιτεία', by: '플라톤', year: '기원전 375년경', shelf: 'ancient', slot: at(544.5), thinker: 'plato', spread: 'west' },
+  { id: 'metaphysics', title: '형이상학', orig: 'Τὰ μετὰ τὰ φυσικά', by: '아리스토텔레스', year: '기원전 4세기', shelf: 'ancient', slot: at(594.5), thinker: 'aristotle', spread: 'west' },
   { id: 'confessions', title: '고백록', orig: 'Confessiones', by: '아우구스티누스', year: '400년경', shelf: 'medieval', slot: at(994.5), thinker: 'augustine', spread: 'west' },
-  { id: 'cpr', title: '순수이성비판', orig: 'Critik der reinen Vernunft', by: '임마누엘 칸트', year: '1781', shelf: 'modern', slot: at(694.5), thinker: 'kant', spread: 'west' },
-  { id: 'cprac', title: '실천이성비판', orig: 'Critik der practischen Vernunft', by: '임마누엘 칸트', year: '1788', shelf: 'modern', slot: at(744.5), thinker: 'kant', spread: 'west' },
-  { id: 'cj', title: '판단력비판', orig: 'Critik der Urtheilskraft', by: '임마누엘 칸트', year: '1790', shelf: 'modern', slot: at(794.5), thinker: 'kant', spread: 'west' },
+  { id: 'summa-theologiae', title: '신학대전', orig: 'Summa Theologiae', by: '토마스 아퀴나스', year: '1265 ~ 1274', shelf: 'medieval', slot: at(1044.5), thinker: 'aquinas', spread: 'west' },
+  { id: 'summa-logicae', title: '논리학 대전', orig: 'Summa Logicae', by: '윌리엄 오캄', year: '1323년경', shelf: 'medieval', slot: at(1094.5), thinker: 'ockham', spread: 'west' },
+  // 근대 : 정치사상 · 합리론 · 경험론 · 칸트 순, 갈래 사이에 한 권씩 비운다
+  { id: 'principe', title: '군주론', orig: 'Il Principe', by: '니콜로 마키아벨리', year: '1532', shelf: 'modern', slot: at(394.5), thinker: 'machiavelli', spread: 'west' },
+  { id: 'leviathan', title: '리바이어던', orig: 'Leviathan', by: '토머스 홉스', year: '1651', shelf: 'modern', slot: at(444.5), thinker: 'hobbes', spread: 'west' },
+  { id: 'meditations', title: '성찰', orig: 'Meditationes de prima philosophia', by: '르네 데카르트', year: '1641', shelf: 'modern', slot: at(544.5), thinker: 'descartes', spread: 'west' },
+  // 조건부 : 필기 분량이 짧으면 빼고 그 글은 철학사 노트 (west-history) 로 보낸다
+  { id: 'recherche', title: '진리의 탐구', orig: 'De la recherche de la vérité', by: '니콜라 말브랑슈', year: '1674 ~ 1675', shelf: 'modern', slot: at(594.5), thinker: 'malebranche', spread: 'west' },
+  { id: 'ethica', title: '에티카', orig: 'Ethica', by: '바뤼흐 스피노자', year: '1677', shelf: 'modern', slot: at(644.5), thinker: 'spinoza', spread: 'west' },
+  { id: 'monadology', title: '모나드론', orig: 'Monadologie', by: '고트프리트 라이프니츠', year: '1714', shelf: 'modern', slot: at(694.5), thinker: 'leibniz', spread: 'west' },
+  { id: 'essay', title: '인간지성론', orig: 'An Essay Concerning Human Understanding', by: '존 로크', year: '1689', shelf: 'modern', slot: at(794.5), thinker: 'locke', spread: 'west' },
+  { id: 'principles', title: '인간 지식의 원리론', orig: 'A Treatise Concerning the Principles of Human Knowledge', by: '조지 버클리', year: '1710', shelf: 'modern', slot: at(844.5), thinker: 'berkeley', spread: 'west' },
+  { id: 'treatise', title: '인간 본성론', orig: 'A Treatise of Human Nature', by: '데이비드 흄', year: '1739 ~ 1740', shelf: 'modern', slot: at(894.5), thinker: 'hume', spread: 'west' },
+  { id: 'cpr', title: '순수이성비판', orig: 'Critik der reinen Vernunft', by: '임마누엘 칸트', year: '1781', shelf: 'modern', slot: at(994.5), thinker: 'kant', spread: 'west' },
+  { id: 'cprac', title: '실천이성비판', orig: 'Critik der practischen Vernunft', by: '임마누엘 칸트', year: '1788', shelf: 'modern', slot: at(1044.5), thinker: 'kant', spread: 'west' },
+  { id: 'cj', title: '판단력비판', orig: 'Critik der Urtheilskraft', by: '임마누엘 칸트', year: '1790', shelf: 'modern', slot: at(1094.5), thinker: 'kant', spread: 'west' },
   { id: 'seinzeit', title: '존재와 시간', orig: 'Sein und Zeit', by: '마르틴 하이데거', year: '1927', shelf: 'contemporary', slot: at(394.5), thinker: 'heidegger', spread: 'west' },
+  // 강의 노트 : 개론 수업 필기. by 는 수업명 · 학기, 표지 · 펼친 면 모두 노트 (tools/shelves.py 의 note)
+  { id: 'west-history', title: '서양철학사', orig: '', by: '서양철학사 · 2023 봄', year: '', shelf: 'history', slot: at(744.5), spread: 'note' },
   { id: 'bible', title: '성서', orig: 'Biblia', by: '', year: '', shelf: 'christian', slot: at(694.5), spread: 'west' },
   { id: 'quran', title: '꾸란', orig: 'القرآن', by: '', year: '', shelf: 'islam', slot: at(894.5), spread: 'west' },
   { id: 'talmud', title: '탈무드', orig: 'תלמוד', by: '', year: '', shelf: 'judaism', slot: at(494.5), spread: 'west' },
@@ -91,7 +114,11 @@ export const Books: Book[] = [
 export const SpineAspect = 0.1888
 export const CoverAspect = 0.6787
 // 펼친 면 그림에서 종이만 있는 부분 : 넘기는 한 장은 가죽 · 책 배 없이 종이만 움직인다
-export const PaperArea = { west: { frac: 0.86, inset: 0.025 }, east: { frac: 0.93, inset: 0.025 } }
+export const PaperArea: Record<Spread, { frac: number; inset: number }> = {
+  west: { frac: 0.86, inset: 0.025 },
+  east: { frac: 0.93, inset: 0.025 },
+  note: { frac: 0.97, inset: 0.02 },
+}
 
 // 왼쪽 목록 : 탭 → 구역 (동양 · 서양) → 갈래 (책장 칸) → 학자
 // 같은 칸을 여러 탭이 가리킬 수 있다 (유가 · 유교는 같은 칸)
@@ -130,10 +157,37 @@ export const Tabs: Tab[] = [
       {
         head: '서양',
         items: [
-          { key: 'ancient', label: '고대', shelf: 'ancient', subs: [who('plato', '플라톤', 'ancient')] },
-          { key: 'medieval', label: '중세', shelf: 'medieval', subs: [who('augustine', '아우구스티누스', 'medieval')] },
-          { key: 'modern', label: '근대', shelf: 'modern', subs: [who('kant', '칸트', 'modern')] },
+          {
+            key: 'ancient',
+            label: '고대',
+            shelf: 'ancient',
+            subs: [who('presocratics', '소크라테스 이전', 'ancient'), who('socrates', '소크라테스', 'ancient'), who('plato', '플라톤', 'ancient'), who('aristotle', '아리스토텔레스', 'ancient')],
+          },
+          {
+            key: 'medieval',
+            label: '중세',
+            shelf: 'medieval',
+            subs: [who('augustine', '아우구스티누스', 'medieval'), who('aquinas', '아퀴나스', 'medieval'), who('ockham', '오캄', 'medieval')],
+          },
+          {
+            key: 'modern',
+            label: '근대',
+            shelf: 'modern',
+            subs: [
+              who('descartes', '데카르트', 'modern'),
+              who('spinoza', '스피노자', 'modern'),
+              who('locke', '로크', 'modern'),
+              who('leibniz', '라이프니츠', 'modern'),
+              who('malebranche', '말브랑슈', 'modern'),
+              who('berkeley', '버클리', 'modern'),
+              who('hume', '흄', 'modern'),
+              who('machiavelli', '마키아벨리', 'modern'),
+              who('hobbes', '홉스', 'modern'),
+              who('kant', '칸트', 'modern'),
+            ],
+          },
           { key: 'contemporary', label: '현대', shelf: 'contemporary', subs: [who('heidegger', '하이데거', 'contemporary')] },
+          { key: 'history', label: '철학사', shelf: 'history' },
         ],
       },
     ],
@@ -191,3 +245,13 @@ export const viewX = (item: Item): number => {
 }
 
 export const allItems = (): Item[] => Tabs.flatMap((t) => t.groups.flatMap((g) => g.items.flatMap((i) => [i, ...(i.subs ?? [])])))
+
+// 항목이 있는 탭 (없으면 첫 탭)
+export const tabOf = (key: string): number => Math.max(0, Tabs.findIndex((t) => t.groups.some((g) => g.items.some((i) => i.key === key || i.subs?.some((c) => c.key === key)))))
+
+// 도서관 주소 ↔ 고른 항목 (?item=<key>). 종교학 방은 종교 id 를 그대로 쓴다 (불교 → ?item=buddhism)
+export const itemSearch = (key: string): string => `?item=${encodeURIComponent(key)}`
+export const parseItem = (search: string): Item | null => {
+  const Key = new URLSearchParams(search).get('item')
+  return (Key && allItems().find((i) => i.key === Key)) || null
+}

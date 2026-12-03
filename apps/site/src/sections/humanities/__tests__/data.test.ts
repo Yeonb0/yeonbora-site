@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Books, Cases, Layout, ShelfIds, Tabs, allItems, booksOf, viewX } from '../data'
+import { Books, Cases, Layout, ShelfIds, Tabs, allItems, booksOf, itemSearch, parseItem, tabOf, viewX } from '../data'
 
 describe('도서관 데이터', () => {
   it('그림이 있는 칸은 모두 도서관 어딘가에 한 번씩 놓인다', () => {
@@ -57,5 +57,55 @@ describe('보는 자리 (viewX)', () => {
 
   it('탭은 철학 · 종교 · 언어', () => {
     expect(Tabs.map((t) => t.name)).toEqual(['철학', '종교', '언어'])
+  })
+})
+
+describe('서양 철학 책장', () => {
+  const Find = (k: string) => allItems().find((i) => i.key === k)!
+
+  it('같은 칸의 책은 자리가 겹치지 않는다', () => {
+    for (const id of ShelfIds) {
+      const Xs = Books.filter((b) => b.shelf === id).map((b) => b.slot[0])
+      expect(new Set(Xs).size, id).toBe(Xs.length)
+    }
+  })
+
+  it('철학사 칸은 서양 철학 책장 5번째 칸이고 노트 한 권이 꽂혀 있다', () => {
+    expect(Cases[1][4]).toBe('history')
+    const Notes = Books.filter((b) => b.shelf === 'history')
+    expect(Notes.map((b) => [b.id, b.spread])).toEqual([['west-history', 'note']])
+    expect(Find('history').label).toBe('철학사')
+  })
+
+  it('근대 학자는 모두 자기 책이 있고, 그 책이 보는 자리 안에 들어온다', () => {
+    for (const it of Find('modern').subs!) {
+      const Mine = booksOf(it)
+      expect(Mine.length, it.key).toBeGreaterThan(0)
+      const X = viewX(it)
+      for (const b of Mine) {
+        expect(b.slot[0]).toBeGreaterThanOrEqual(X)
+        expect(b.slot[0] + b.slot[2]).toBeLessThanOrEqual(X + Layout.view[2])
+      }
+    }
+  })
+
+  it('근대 칸 전체가 한 화면 폭 안에 들어온다', () => {
+    const Xs = Books.filter((b) => b.shelf === 'modern').flatMap((b) => [b.slot[0], b.slot[0] + b.slot[2]])
+    expect(Math.max(...Xs) - Math.min(...Xs)).toBeLessThanOrEqual(Layout.view[2])
+  })
+})
+
+describe('도서관 주소 (?item=)', () => {
+  it('항목 key 를 왕복하고, 없는 key 는 무시한다', () => {
+    expect(parseItem(itemSearch('buddhism'))?.shelf).toBe('buddhist')
+    expect(parseItem(itemSearch('hume'))?.thinker).toBe('hume')
+    expect(parseItem('?item=nope')).toBeNull()
+    expect(parseItem('')).toBeNull()
+  })
+
+  it('항목이 있는 탭을 찾는다 (학자는 갈래의 탭)', () => {
+    expect(Tabs[tabOf('buddhism')].name).toBe('종교')
+    expect(Tabs[tabOf('hume')].name).toBe('철학')
+    expect(Tabs[tabOf('french')].name).toBe('언어')
   })
 })

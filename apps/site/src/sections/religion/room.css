@@ -269,6 +269,14 @@
   cursor: grabbing;
 }
 
+/* 도서관으로 넘어갈 때 제목 뱃지가 옅어진다 */
+.religion-room .lift3d.leaving {
+  opacity: 0;
+  transform: translateY(-12px) scale(0.96);
+  transition:
+    opacity 0.32s var(--ease),
+    transform 0.32s var(--ease);
+}
 /* 문서 화면 : 뱃지가 제목 자리에 앉고 그 아래로 그 종교의 글 목록 */
 .religion-room .docs {
   position: fixed;
@@ -283,6 +291,25 @@
 .religion-room .docs.on {
   opacity: 1;
   pointer-events: auto;
+}
+/* 제목 자리 뱃지 (Header : 가운데, 위에서 96px, 지름 100px) 위의 투명 버튼 */
+.religion-room .docs-badge {
+  position: fixed;
+  top: 46px;
+  left: calc(50% - 50px);
+  width: 100px;
+  height: 100px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.religion-room .docs-badge:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.4);
+  outline-offset: 6px;
 }
 /* 문서 화면에서 나가기 : 왼쪽 위 버튼, 또는 글 목록 밖 빈 곳 누르기 */
 .religion-room .docs-back {

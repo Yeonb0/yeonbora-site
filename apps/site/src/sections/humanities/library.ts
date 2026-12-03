@@ -1,6 +1,6 @@
 // 인문 블로그 도서관 : 책장 칸이 모두 모인 도서관에서 고른 칸으로 다가가고, 책을 꺼내 펼쳐 글 목록을 본다
 // 흐름 : 도서관 전체 → (왼쪽 목록 · 칸 클릭) 칸으로 다가감 → 책에 머물면 꺼냄 → 펼침 → 종이를 끌어 넘김 → 덮고 꽂음
-import { Books, Cases, CoverAspect, Layout, PaperArea, SpineAspect, Tabs, allItems, booksOf, viewX } from './data'
+import { Books, Cases, CoverAspect, Layout, PaperArea, SpineAspect, Tabs, allItems, booksOf, itemSearch, parseItem, tabOf, viewX } from './data'
 import type { Book, Item, Rect, RowId, ShelfId } from './data'
 
 export interface PostLink {
@@ -11,7 +11,7 @@ export interface PostLink {
 
 export interface LibraryOptions {
   root: HTMLElement
-  // 그림 주소 : shelf-<칸>, shelf-<칸>-v, book-<id>-spine, book-<id>-cover, open-west, open-east, spare-tile
+  // 그림 주소 : shelf-<칸>, shelf-<칸>-v, book-<id>-spine, book-<id>-cover, open-west, open-east, open-note, spare-tile
   urls: Record<string, string>
   // 책 id → 그 책에 연결된 글 (posts frontmatter 의 book)
   posts: Record<string, PostLink[]>
@@ -485,6 +485,7 @@ export function mountLibrary({ root, urls, posts }: LibraryOptions): () => void 
   async function overview() {
     if (!Focus || State !== 'idle') return
     Picked = null
+    history.replaceState(history.state, '', location.pathname)
     Nav.querySelectorAll('.item').forEach((b) => b.setAttribute('aria-current', 'false'))
     await fly(null)
   }
@@ -557,6 +558,8 @@ export function mountLibrary({ root, urls, posts }: LibraryOptions): () => void 
     if (!Item) return
     Nav.querySelectorAll('.item').forEach((b) => b.setAttribute('aria-current', String((b as HTMLElement).dataset.key === key)))
     Picked = key
+    // 주소에 고른 항목을 남긴다 : 글에서 돌아오거나 새로고침해도 같은 칸으로 온다
+    history.replaceState(history.state, '', location.pathname + itemSearch(key))
     clearTimeout(HoverTimer)
     // 책이 움직이는 중이면 끝날 때까지 기다렸다가 덮고 꽂은 뒤 옮긴다
     while (!['idle', 'pulled', 'open'].includes(State)) await wait(50)
@@ -716,7 +719,7 @@ export function mountLibrary({ root, urls, posts }: LibraryOptions): () => void 
     const Paper = (side: 'l' | 'r', html: string): Face => ({ bg: Src, size: '200% 100%', pos: side === 'l' ? '0% 0' : '100% 0', html })
 
     const Reader = document.createElement('div')
-    Reader.className = 'reader'
+    Reader.className = `reader ${B.spread}`
     Reader.style.setProperty('--u', `${R.h / 100}px`)
     Reader.style.perspective = `${R.h * 7}px`
     Reader.style.perspectiveOrigin = `${Gutter}px ${R.y + R.h / 2}px`
@@ -900,8 +903,10 @@ export function mountLibrary({ root, urls, posts }: LibraryOptions): () => void 
   const Sizer = new ResizeObserver(() => setCam())
   Sizer.observe(Room)
 
-  // 처음 : 도서관 전체
-  showTab(0)
+  // 처음 : 도서관 전체. 주소에 항목 (?item=<key>, 종교학 방 뱃지 등에서 들어옴) 이 있으면 그 탭을 열어 두었다가 보인 뒤 그 칸으로 다가간다
+  const Deep = parseItem(location.search)
+  showTab(Deep ? tabOf(Deep.key) : 0)
+  if (!Deep && location.search) history.replaceState(history.state, '', location.pathname)
   Scene.classList.add('hidden')
   View = Layout.view
   Scene.style.setProperty('--ratio', String(ViewW / ViewH))
@@ -919,6 +924,10 @@ export function mountLibrary({ root, urls, posts }: LibraryOptions): () => void 
     if (Off.signal.aborted) return
     setCam()
     Lib.classList.remove('wait')
+    if (Deep)
+      wait(T(500)).then(() => {
+        if (!Off.signal.aborted && !Picked) select(Deep.key)
+      })
   })
 
   return () => {

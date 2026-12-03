@@ -1,11 +1,12 @@
 // 종교학 방 : 뱃지 진열 상자. Room.tsx 가 그린 골격 (root) 위에서 three.js 장면과 상자 연출을 돌린다
 import * as THREE from 'three'
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js'
+import { navigate } from 'astro:transitions/client'
 import type { TransitionBeforePreparationEvent } from 'astro:transitions/client'
 import { Badges } from './badges'
 import { badgeGeometry, badgeShadowTex, makeBadge, makeEnv, makeMaterials, makeRenderer } from './materials'
 import type { BadgeParts } from './materials'
-import { docsSearch, parseDocs } from './route'
+import { docsSearch, libraryHref, parseDocs } from './route'
 import type { Religion, ReligionId, View } from './types'
 
 export interface RoomOptions {
@@ -626,6 +627,31 @@ export const mountRoom = ({ root, religions, velvet, fromHub }: RoomOptions): ((
     if (T.closest('.docs-back') || !T.closest('.docs-list, h1')) goBack()
   })
 
+  // 문서 화면의 제목 뱃지 : 두 번 누르면 인문 블로그 도서관의 그 종교 칸으로 넘어간다
+  // dblclick 대신 누름 간격으로 본다 : 휴대폰 두 번 탭은 브라우저에 따라 dblclick 이 오지 않는다
+  const DocsBadge = $<HTMLButtonElement>('.docs-badge')
+  let ToLibrary = false
+  let LastTap = { t: 0, x: 0, y: 0 }
+  const toLibrary = () => {
+    if (View !== 'docs' || !Picked || !Docs.classList.contains('ready') || ToLibrary) return
+    ToLibrary = true
+    navigate(libraryHref(Picked.r.id))
+  }
+  on(DocsBadge, 'pointerup', (e: PointerEvent) => {
+    const Now = performance.now()
+    const Near = Math.hypot(e.clientX - LastTap.x, e.clientY - LastTap.y) < 24
+    if (Now - LastTap.t < 380 && Near) {
+      LastTap.t = 0
+      toLibrary()
+    } else LastTap = { t: Now, x: e.clientX, y: e.clientY }
+  })
+  on(DocsBadge, 'click', (e: MouseEvent) => {
+    // 한 번 누름은 아무 일도 없다 (문서 화면 빈 곳 누르기 = 돌아가기로 번지지 않게). 키보드 (detail 0) 는 바로 넘어간다
+    e.stopPropagation()
+    if (e.detail === 0) toLibrary()
+  })
+  on(DocsBadge, 'dblclick', (e: MouseEvent) => e.preventDefault())
+
   // ---------- 열고 닫기 ----------
   const Box = $<HTMLElement>('.box')
   const Latches = [...root.querySelectorAll<HTMLElement>('.latch')]
@@ -663,7 +689,9 @@ export const mountRoom = ({ root, religions, velvet, fromHub }: RoomOptions): ((
       Interactive = false
       if (View === 'docs') {
         Docs.classList.remove('ready')
-        await wait(200)
+        // 도서관으로 갈 때는 제목 뱃지도 함께 옅어진다
+        if (ToLibrary) LiftCanvas.classList.add('leaving')
+        await wait(ToLibrary ? 320 : 200)
       } else {
         if (Picked) {
           putBack()

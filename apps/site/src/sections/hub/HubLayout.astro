@@ -7,7 +7,7 @@ import { HubSections, findSection } from '@/sections/registry'
 import './tokens.css'
 
 const Rows = [HubSections.slice(0, 3), HubSections.slice(3, 6)]
-// 가장자리 입구 : 아래는 프로필, 왼쪽은 블로그 (위 인문 · 아래 기술로 나뉜 화면이 가득 찬다), 오른쪽은 위키
+// 가장자리 입구 : 아래는 프로필, 왼쪽은 블로그 (위 인문 · 아래 기술로 나뉜 화면이 가득 찬다). 위키는 아래 독이 맡는다
 const Profile = findSection('profile')
 const Wiki = findSection('wiki')
 const Humanities = findSection('humanities')
@@ -79,20 +79,7 @@ const Blogs = [
   >
     <span class="edge-band" aria-hidden="true"></span>
   </a>
-  <a
-    class="edge edge-right"
-    draggable="false"
-    href={Wiki.href}
-    aria-label={Wiki.label}
-    data-astro-prefetch="hover"
-    data-from="right"
-    style={`--fill: ${Wiki.fill}`}
-  >
-    <span class="edge-band" aria-hidden="true"></span>
-  </a>
-  <button class="edge edge-left" type="button" aria-label="블로그" aria-expanded="false" aria-controls="blog-panel" style="--fill: #3a2a1c">
-    <span class="edge-band" aria-hidden="true"></span>
-  </button>
+  <button class="edge edge-left" type="button" aria-label="블로그" aria-expanded="false" aria-controls="blog-panel"></button>
   <button class="edge edge-top" type="button" aria-label="검색" aria-expanded="false" aria-controls="search-panel" style="--fill: #2c2b42">
     <span class="edge-band" aria-hidden="true"></span>
   </button>
@@ -254,7 +241,7 @@ const Blogs = [
     document.addEventListener('astro:before-swap', () => Figures.forEach((f) => f.destroy()), { once: true })
   }
 
-  // 처음 들어왔을 때 : 네 가장자리 띠가 차례로 차올랐다가 물러나 입구가 있다는 걸 알려 준다
+  // 처음 들어왔을 때 : 위 · 아래 가장자리 띠가 차례로 차올랐다가 물러나 입구가 있다는 걸 알려 준다
   // 탭마다 한 번만 (방에 갔다 허브로 돌아올 때는 다시 보여 주지 않는다)
   const hintEdges = () => {
     try {
@@ -266,9 +253,7 @@ const Blogs = [
     const Fast = Reduced()
     const Order: [string, 'width' | 'height', number][] = [
       ['top', 'height', 62],
-      ['right', 'width', 70],
       ['bottom', 'height', 70],
-      ['left', 'width', 70],
     ]
     Order.forEach(([Side, Prop, Size], i) => {
       const Band = document.querySelector<HTMLElement>(`.edge-${Side} .edge-band`)
@@ -297,29 +282,25 @@ const Blogs = [
     Wipe.className = 'hub-wipe'
     Wipe.style.cssText = `position:fixed;inset:0;z-index:200;pointer-events:none;background:${Edge.style.getPropertyValue('--fill')}`
     document.body.appendChild(Wipe)
-    const From = Edge.dataset.from === 'right' ? 'inset(0 0 0 100%)' : 'inset(100% 0 0 0)'
-    Wipe.animate({ clipPath: [From, 'inset(0 0 0 0)'] }, { duration: EdgeDuration, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }).finished.then(() => navigate(Href))
+    Wipe.animate({ clipPath: ['inset(100% 0 0 0)', 'inset(0 0 0 0)'] }, { duration: EdgeDuration, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }).finished.then(() => navigate(Href))
   }
   const bindEdges = (Hub: HTMLElement) => {
     const Bottom = document.querySelector<HTMLAnchorElement>('.edge-bottom')
-    const Right = document.querySelector<HTMLAnchorElement>('.edge-right')
-    if (!Bottom || !Right) return
+    if (!Bottom) return
     const Off = new AbortController()
     document.addEventListener('astro:before-swap', () => Off.abort(), { once: true })
-    for (const Edge of [Bottom, Right]) {
-      Edge.classList.remove('leaving')
-      let Timer = 0
-      Edge.addEventListener('pointerenter', (e) => {
-        if (e.pointerType === 'mouse') Timer = window.setTimeout(() => enterEdge(Hub, Edge), Hold)
-      })
-      Edge.addEventListener('pointerleave', () => clearTimeout(Timer))
-      Edge.addEventListener('click', (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
-        e.preventDefault()
-        clearTimeout(Timer)
-        enterEdge(Hub, Edge)
-      })
-    }
+    Bottom.classList.remove('leaving')
+    let Timer = 0
+    Bottom.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') Timer = window.setTimeout(() => enterEdge(Hub, Bottom), Hold)
+    })
+    Bottom.addEventListener('pointerleave', () => clearTimeout(Timer))
+    Bottom.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+      e.preventDefault()
+      clearTimeout(Timer)
+      enterEdge(Hub, Bottom)
+    })
     // 독 : 누르면 아래에서 그 방 색이 차올라 화면을 채운 뒤 넘어간다 (가장자리 입구와 같은 연출)
     document.querySelectorAll<HTMLAnchorElement>('.dock-item').forEach((Item) => {
       Item.classList.remove('leaving')
@@ -336,14 +317,8 @@ const Blogs = [
       enterEdge(Hub, Bottom)
       return true
     })
-    // 쓸기 : 오른쪽 가장자리에서 왼쪽으로 쓸면 위키로
-    onSwipe(Off.signal, (x) => !isOpen() && x > window.innerWidth - 30, (dx) => {
-      if (dx >= -40) return false
-      enterEdge(Hub, Right)
-      return true
-    })
   }
-  // 왼쪽 입구 : 마우스가 왼쪽 가장자리에 머물면 (또는 누르면) 블로그 화면이 왼쪽에서 밀려와 화면을 채운다
+  // 왼쪽 입구 : 왼쪽 가장자리를 누르거나 오른쪽으로 쓸면 블로그 화면이 왼쪽에서 밀려와 화면을 채운다 (호버로는 열지 않는다)
   // 블로그 화면은 위 (인문) · 아래 (기술) 로 나뉘고, 고른 쪽 색이 번진 뒤 넘어간다
   // 닫기 : 오른쪽 가장자리에 머물기 · Esc · 왼쪽으로 쓸기
   const bindBlogs = (Hub: HTMLElement) => {
@@ -368,15 +343,7 @@ const Blogs = [
       Left.setAttribute('aria-expanded', 'false')
       Left.focus({ preventScroll: true })
     }
-    let Timer = 0
-    Left.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse') Timer = window.setTimeout(open, Hold)
-    })
-    Left.addEventListener('pointerleave', () => clearTimeout(Timer))
-    Left.addEventListener('click', () => {
-      clearTimeout(Timer)
-      open()
-    })
+    Left.addEventListener('click', open)
     const Back = Panel.querySelector<HTMLElement>('.panel-edge')!
     let BackTimer = 0
     Back.addEventListener('pointerenter', (e) => {
@@ -705,6 +672,13 @@ const Blogs = [
     opacity: 1;
     transform: translate(-50%, 0);
   }
+  /* 맨 아래 줄 칸의 이름은 아래 독에 가리지 않게 아이콘 위에 띄운다 */
+  .row[data-row='1'] .en {
+    top: auto;
+    bottom: 100%;
+    margin-top: 0;
+    margin-bottom: clamp(12px, 2.4vmin, 24px);
+  }
   /* 좁은 화면에서는 행 묶음을 풀고 2 x 3 격자로 다시 배치한다 */
   @media (max-width: 640px) {
     .hub {
@@ -714,6 +688,13 @@ const Blogs = [
     }
     .row {
       display: contents;
+    }
+    /* 2 x 3 에서 둘째 줄 칸의 첫 칸은 가운데 줄에 놓이므로 이름을 다시 아이콘 아래로 */
+    .row[data-row='1'] .cell:first-child .en {
+      top: 100%;
+      bottom: auto;
+      margin-top: clamp(12px, 2.4vmin, 24px);
+      margin-bottom: 0;
     }
   }
   /* 호버가 없는 기기 (휴대폰) 에서는 이름을 항상 보여 준다 */
@@ -767,7 +748,7 @@ const Blogs = [
   .edge-bottom:is(:hover, :focus-visible) .edge-band {
     height: 70px;
   }
-  /* 왼쪽 가장자리 입구 : 아래 입구와 같은 띠가 왼쪽에서 살짝 차오른다 */
+  /* 왼쪽 가장자리 입구 : 누르면 블로그 화면이 열린다. 호버 띠는 두지 않는다 */
   .edge-left {
     left: 0;
     top: 0;
@@ -778,54 +759,23 @@ const Blogs = [
     background: none;
     cursor: pointer;
   }
-  .edge-left .edge-band {
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: auto;
-    width: 0;
-    height: auto;
-    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .edge-left:is(:hover, :focus-visible) .edge-band {
-    width: 70px;
-  }
-  /* 오른쪽 가장자리 입구 (위키) : 띠가 오른쪽에서 살짝 차오른다 */
-  .edge-right {
-    right: 0;
-    top: 0;
-    bottom: 0;
-    width: 64px;
-  }
-  .edge-right .edge-band {
-    top: 0;
-    bottom: 0;
-    left: auto;
-    right: 0;
-    width: 0;
-    height: auto;
-    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .edge-right:is(:hover, :focus-visible) .edge-band {
-    width: 70px;
-  }
   /* 위쪽 가장자리 입구 (검색) : 띠가 위에서 살짝 내려온다 */
   .edge-top {
     top: 0;
     left: 64px;
-    right: 64px;
+    right: 0;
     height: 56px;
     padding: 0;
     border: 0;
     background: none;
     cursor: pointer;
   }
-  /* 마우스가 닿는 자리는 양옆 입구와 겹치지 않게 비워 두고, 띠는 화면 끝까지 채운다 */
+  /* 마우스가 닿는 자리는 왼쪽 입구와 겹치지 않게 비워 두고, 띠는 화면 끝까지 채운다 */
   .edge-top .edge-band {
     top: 0;
     bottom: auto;
     left: -64px;
-    right: -64px;
+    right: 0;
     height: 0;
   }
   .edge-top:is(:hover, :focus-visible) .edge-band {

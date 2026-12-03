@@ -1,13 +1,14 @@
 // 알고리즘 상세 : 시각화 칸 | 분할선 | 풀이 기록 (난이도 필터 + 티어 묶음)
 import { useEffect, useRef, useState } from 'react'
 import { Tiers } from '../data'
+import { siteLoader, mountViz } from '../../../viz/mount'
 import { parseTierHash, type Solved, type TierName } from '../solved'
 import { SplitDefault, SplitMax, SplitMin, SplitStep, clampSplit, readSplit, writeSplit } from './split'
 import './detail.css'
 
 interface Props {
   rows: Solved[]
-  // 시각화 id (A1 에서는 없음 : 준비 중 칸을 보인다)
+  // 시각화 id (없거나 불러오지 못하면 준비 중 칸을 보인다)
   vizId?: string
 }
 
@@ -29,6 +30,29 @@ export function AlgoDetail({ rows, vizId }: Props) {
   const [side, setSide] = useState(SplitDefault)
   const sideRef = useRef(side)
   sideRef.current = side
+
+  // 시각화 : 칸이 그려지면 붙이고, 없거나 실패하면 준비 중 칸으로 돌아간다
+  const vizRef = useRef<HTMLElement>(null)
+  const [vizFailed, setVizFailed] = useState(false)
+  useEffect(() => {
+    const El = vizRef.current
+    if (!vizId || !El) return
+    let stop: (() => void) | undefined
+    let gone = false
+    mountViz(El, siteLoader)
+      .then((s) => {
+        if (gone) s()
+        else stop = s
+      })
+      .catch((err) => {
+        console.warn('[viz] 불러오지 못함', err)
+        if (!gone) setVizFailed(true)
+      })
+    return () => {
+      gone = true
+      stop?.()
+    }
+  }, [vizId])
 
   // 처음 그린 뒤 해시 · 저장된 너비를 읽는다 (서버 HTML 과 첫 화면을 맞추려고 effect 에서)
   useEffect(() => {
@@ -85,8 +109,10 @@ export function AlgoDetail({ rows, vizId }: Props) {
 
   return (
     <div className="algo-detail" style={{ '--side': `${side}px` } as React.CSSProperties}>
-      {vizId ? (
-        <section className="viz" aria-label="시각화" data-viz={vizId} />
+      {vizId && !vizFailed ? (
+        <section className="viz" aria-label="시각화" data-viz={vizId} ref={vizRef}>
+          <div className="viz-mount" />
+        </section>
       ) : (
         <section className="viz viz-empty" aria-label="시각화">
           <svg aria-hidden="true" width="56" height="64" viewBox="0 0 56 64" fill="none" stroke="#4a4a46" strokeWidth="2">

@@ -35,4 +35,10 @@ describe('병합 정렬 단계', () => {
     expect(caption(F[8], 8)).toBe('왼쪽 2, 5와 오른쪽 1, 7을 앞에서부터 비교하며 합칩니다 : 1, 2, 5, 7')
     expect(caption(F.at(-1)!, 11)).toBe('정렬이 끝났습니다 : 1, 2, 3, 4, 5, 6, 7, 8')
   })
+  it('다른 입력도 끝 문장을 단계에서 계산', () => {
+    const G = frames([3, 1, 2, 3])
+    const End = G.at(-1)!
+    expect(End.Place.every(([r]) => r === 0)).toBe(true)
+    expect(caption(End, G.length - 1)).toBe('정렬이 끝났습니다 : 1, 2, 3, 3')
+  })
 })

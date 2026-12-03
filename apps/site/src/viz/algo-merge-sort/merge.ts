@@ -16,6 +16,8 @@ export interface Frame {
   size: number
   // 한 번이라도 합쳐진 id
   Merged: boolean[]
+  // 입력 값 (id 로 찾는다)
+  Values: number[]
 }
 
 export function frames(Arr: number[]): Frame[] {
@@ -31,6 +33,7 @@ export function frames(Arr: number[]): Frame[] {
     Right,
     size,
     Merged: [...Merged],
+    Values: [...Arr],
   })
   const F: Frame[] = [snap('start', [], [], [], N)]
   // 나누기 : 모든 칸이 한 줄 아래로, 자리는 그대로
@@ -73,6 +76,6 @@ export function caption(F: Frame, k: number): string {
     const Out = [...F.Left, ...F.Right].sort((a, b) => a - b)
     return `왼쪽 ${join(F.Left)}${wa(L)} 오른쪽 ${join(F.Right)}${eul(R)} 앞에서부터 비교하며 합칩니다 : ${join(Out)}`
   }
-  const Row = F.Place.map(([, s], id) => [s, Start[id]]).sort((a, b) => a[0] - b[0]).map(([, v]) => v)
+  const Row = F.Place.map(([, s], id) => [s, F.Values[id]]).sort((a, b) => a[0] - b[0]).map(([, v]) => v)
   return `정렬이 끝났습니다 : ${join(Row)}`
 }

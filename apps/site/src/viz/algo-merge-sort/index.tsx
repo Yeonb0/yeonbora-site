@@ -70,7 +70,7 @@ export default function MergeSort({ values }: VizProps) {
           <g key={id} className="ms-cell" style={{ transform: `translate(${cellX(Row, Slot)}px, ${RowY[Row]}px)`, transitionDelay: `${Delay}ms` }}>
             {Kind === 'current' && !Reduced && <rect key={`r${k}`} className="ms-ring" width={Cell} height={Cell} rx={8} style={{ fill: 'none', stroke: CurStroke, strokeWidth: 2 }} />}
             <rect className="ms-box" width={Cell} height={Cell} rx={8} style={{ fill: S.fill, stroke: S.stroke, strokeWidth: 2, transform: `scale(${S.scale})`, transitionDelay: `${Delay}ms` }} />
-            <text className="ms-num" x={Cell / 2} y={Cell / 2 + 5} textAnchor="middle" style={{ fill: S.text, fontSize: 16, fontWeight: 800, pointerEvents: 'none' }}>
+            <text className="ms-num" x={Cell / 2} y={Cell / 2 + 5} textAnchor="middle" style={{ fill: S.text, fontSize: 16, fontWeight: 800, pointerEvents: 'none', transitionDelay: `${Delay}ms` }}>
               {V}
             </text>
           </g>

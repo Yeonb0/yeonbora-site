@@ -420,3 +420,17 @@ textarea {
 .post-body .anno-fixed {
   color: var(--ok);
 }
+.algo-title {
+  font-size: 1.3rem;
+  margin: 4px 0 12px;
+}
+@media (min-width: 900px) {
+  .panes-algo {
+    display: block;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .panes-algo .pane-viz {
+    position: static;
+  }
+}

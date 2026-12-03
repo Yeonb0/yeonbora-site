@@ -1,5 +1,6 @@
 // 매개 변수 탐색 : 길이를 정해 가능 여부를 판정하고, 참 / 거짓 경계로 좁힌다
 import { useMemo } from 'react'
+import { AlgoCell, cellCss } from '../AlgoCell'
 import { AlgoPanel } from '../AlgoPanel'
 import { Accent, cellLook, color, CurStroke, Ease, Faint, HoldMs, Muted, rgba, StepMs, type CellKind } from '../algoTheme'
 import { useSteps } from '../steps'
@@ -27,15 +28,11 @@ const CellY = 202
 const colX = (i: number) => X0 + i * (Cell + Gap)
 
 // 색 · 크기 · 자리 이동 · 금 나타남 · 파동
-const Css = `
-.ps-cell{transition:fill .5s ${Ease.color},stroke .5s ${Ease.color},opacity .5s ${Ease.color},transform .55s ${Ease.pop};transform-box:fill-box;transform-origin:center}
-.ps-num{transition:fill .5s ${Ease.color},opacity .5s ${Ease.color}}
+const Css = `${cellCss('ps')}
 .ps-piece{transition:transform .55s ${Ease.color},width .55s ${Ease.color},opacity .4s ${Ease.color},fill .5s ${Ease.color}}
 .ps-cut{transition:transform .55s ${Ease.color},opacity .4s ${Ease.color}}
 .ps-cut rect{transition:transform .5s ${Ease.rise};transform-box:fill-box;transform-origin:center}
-.ps-ring{animation:ps-ring 1.1s ease-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes ps-ring{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
-@media (prefers-reduced-motion:reduce){.ps-cell,.ps-num,.ps-piece,.ps-cut,.ps-cut rect{transition:none}.ps-ring{animation:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){.ps-piece,.ps-cut,.ps-cut rect{transition:none}}
 `
 
 type Labels = { logs: string; line: string }
@@ -79,7 +76,7 @@ export default function ParametricSearch({ values }: VizProps) {
       steps={{ k, last: LastIdx, playing: Steps.playing, dispatch: Steps.dispatch }}
       accent={Done}
     >
-      <text x={BarX} y={24} style={{ fill: Muted, fontSize: 12, fontWeight: 700 }}>
+      <text x={BarX} y={24} style={{ fill: Muted, fontSize: 14, fontWeight: 700 }}>
         {Lab.logs}
       </text>
       {Logs.map((L, j) => {
@@ -90,16 +87,18 @@ export default function ParametricSearch({ values }: VizProps) {
             {/* 조각 : 자리와 폭이 길이를 따라 움직이고, 없는 조각은 제자리에서 흐려진다 */}
             {Array.from({ length: L }, (_, c) => {
               const Mc = markMid(Frames, k, j, c, Logs)
+              const Pw = Math.max(Mc * Unit - 4, 0)
               return (
-              <rect
-                key={`p${j}-${c}`}
-                className="ps-piece"
-                x={BarX + 2}
-                y={BarY(j) + 2}
-                height={BarH - 4}
-                rx={4}
-                style={{ width: Math.max(Mc * Unit - 4, 0), fill: rgba(Current, 0.2), stroke: Current, strokeWidth: 1.5, transform: `translateX(${c * Mc * Unit}px)`, opacity: c < Count ? 1 : 0 }}
-              />
+                <rect
+                  key={`p${j}-${c}`}
+                  className="ps-piece"
+                  x={BarX + 2}
+                  y={BarY(j) + 2}
+                  width={Pw}
+                  height={BarH - 4}
+                  rx={4}
+                  style={{ width: Pw, fill: rgba(Current, 0.2), stroke: Current, strokeWidth: 1.5, transform: `translateX(${c * Mc * Unit}px)`, opacity: c < Count ? 1 : 0 }}
+                />
               )
             })}
             {/* 금 : (통나무, 번호) 로 키를 줘서 이어지는 금은 미끄러진다 */}
@@ -112,27 +111,22 @@ export default function ParametricSearch({ values }: VizProps) {
                 </g>
               )
             })}
-            <text x={BarX + L * Unit + 12} y={BarY(j) + BarH / 2 + 5} style={{ fill: Faint, fontSize: 13, fontWeight: 700 }}>
+            <text x={BarX + L * Unit + 12} y={BarY(j) + BarH / 2 + 5} style={{ fill: Faint, fontSize: 16, fontWeight: 700 }}>
               {L}
             </text>
           </g>
         )
       })}
-      <text x={X0} y={CellY - 14} style={{ fill: Muted, fontSize: 12, fontWeight: 700 }}>
+      <text x={X0} y={CellY - 14} style={{ fill: Muted, fontSize: 14, fontWeight: 700 }}>
         {Lab.line}
       </text>
       {Array.from({ length: Max }, (_, i) => {
         const Len = i + 1
         const Kind = kindOf(Len)
-        const S = cellLook(Kind, Current, Done)
         const Best = F.end && Len === F.best
         return (
           <g key={`c${i}`}>
-            {Kind === 'current' && !Reduced && <rect key={`r${k}`} className="ps-ring" x={colX(i)} y={CellY} width={Cell} height={Cell} rx={8} style={{ fill: 'none', stroke: CurStroke, strokeWidth: 2 }} />}
-            <rect className="ps-cell" x={colX(i)} y={CellY} width={Cell} height={Cell} rx={8} style={{ fill: S.fill, stroke: S.stroke, strokeWidth: Best ? 3 : 2, opacity: S.opacity, transform: `scale(${S.scale})` }} />
-            <text className="ps-num" x={colX(i) + Cell / 2} y={CellY + Cell / 2 + 5} textAnchor="middle" style={{ fill: S.text, fontSize: 15, fontWeight: 800, opacity: S.opacity, pointerEvents: 'none' }}>
-              {Len}
-            </text>
+            <AlgoCell x={colX(i)} y={CellY} size={Cell} kind={Kind} value={Len} ring={Kind === 'current'} k={k} reduced={Reduced} current={Current} done={Done} className="ps-cell" prefix="ps" strokeWidth={Best ? 3 : 2} />
           </g>
         )
       })}

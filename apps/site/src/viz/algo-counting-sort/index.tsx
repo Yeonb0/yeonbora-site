@@ -1,8 +1,9 @@
 // 계수 정렬 : 값별로 세고 누적합으로 바꾼 뒤 뒤에서부터 제자리에 놓는다
 import { useMemo } from 'react'
 import type { CSSProperties } from 'react'
+import { AlgoCell, cellCss } from '../AlgoCell'
 import { AlgoPanel } from '../AlgoPanel'
-import { Accent, cellLook, color, CurStroke, Ease, HoldMs, Muted, StepMs, type CellKind } from '../algoTheme'
+import { Accent, color, CurStroke, Ease, HoldMs, Ink, Muted, StepMs, type CellKind } from '../algoTheme'
 import { useSteps } from '../steps'
 import type { VizProps } from '../types'
 import { useReducedMotion } from '../useReducedMotion'
@@ -23,15 +24,13 @@ const aX = (i: number) => AX0 + i * (Cell + Gap)
 const cX = (v: number) => CX0 + v * (Cell + Gap)
 
 // 색 · 크기 · 날아가는 칩 · 도착 때 숫자 pop · 파동
-const Css = `
-.cs-cell{transition:fill .5s ${Ease.color},stroke .5s ${Ease.color},opacity .5s ${Ease.color},transform .55s ${Ease.pop};transform-box:fill-box;transform-origin:center}
-.cs-num{transition:fill .5s ${Ease.color},opacity .5s ${Ease.color}}
+const Css = `${cellCss('cs', ['cs-in', 'cs-count', 'cs-out'])}
 @keyframes cs-fly{from{opacity:1;transform:translate(var(--fx),var(--fy))}to{opacity:1;transform:translate(var(--tx),var(--ty))}}
 .cs-pop{animation:cs-pop .5s ${Ease.pop} .6s backwards;transform-box:fill-box;transform-origin:center}
 @keyframes cs-pop{0%{transform:scale(1)}50%{transform:scale(1.45)}100%{transform:scale(1)}}
-.cs-ring{animation:cs-ring 1.1s ease-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes cs-ring{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
-@media (prefers-reduced-motion:reduce){.cs-cell,.cs-num{transition:none}.cs-pop,.cs-ring{animation:none}.cs-ring{opacity:0}}
+.cs-land{animation:cs-land .4s ${Ease.color} .6s backwards}
+@keyframes cs-land{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.cs-pop,.cs-land{animation:none}}
 `
 
 type Labels = { input: string; count: string; output: string }
@@ -80,7 +79,7 @@ export default function CountingSort({ values }: VizProps) {
   }
 
   const rowLabel = (text: string, y: number) => (
-    <text x={AX0 - 20} y={y + Cell / 2 + 5} textAnchor="end" style={{ fill: Muted, fontSize: 15, fontWeight: 800 }}>
+    <text x={AX0 - 20} y={y + Cell / 2 + 6} textAnchor="end" style={{ fill: Muted, fontSize: 18, fontWeight: 800 }}>
       {text}
     </text>
   )
@@ -100,54 +99,77 @@ export default function CountingSort({ values }: VizProps) {
       {rowLabel(Lab.output, BY)}
       {Start.map((Val, i) => {
         const Kind = inKind(i)
-        const S = cellLook(Kind, Current, Done)
         return (
           <g key={`a${i}`}>
-            {Kind === 'current' && !Reduced && <rect key={`r${k}`} className="cs-ring" x={aX(i)} y={AY} width={Cell} height={Cell} rx={8} style={{ fill: 'none', stroke: CurStroke, strokeWidth: 2 }} />}
-            <rect className="cs-in" x={aX(i)} y={AY} width={Cell} height={Cell} rx={8} style={{ fill: S.fill, stroke: S.stroke, strokeWidth: 2, opacity: S.opacity, transform: `scale(${S.scale})` }} />
-            <text className="cs-num" x={aX(i) + Cell / 2} y={AY + Cell / 2 + 5} textAnchor="middle" style={{ fill: S.text, fontSize: 15, fontWeight: 800, opacity: S.opacity, pointerEvents: 'none' }}>
-              {Val}
-            </text>
-            <text x={aX(i) + Cell / 2} y={AY - 8} textAnchor="middle" style={{ fill: Muted, fontSize: 11 }}>
-              {i}
-            </text>
+            <AlgoCell x={aX(i)} y={AY} size={Cell} kind={Kind} value={Val} ring={Kind === 'current'} k={k} reduced={Reduced} current={Current} done={Done} className="cs-in" prefix="cs">
+              <text x={aX(i) + Cell / 2} y={AY - 8} textAnchor="middle" style={{ fill: Muted, fontSize: 14 }}>
+                {i}
+              </text>
+            </AlgoCell>
           </g>
         )
       })}
       {F.Count.map((N, v) => {
-        const S = cellLook(F.phase === 'prefix' ? 'range' : 'idle', Current, Done)
         // 이번 단계에 칩이 닿는 C 칸의 숫자만 단계마다 다시 그려 pop 을 한 번 돌린다
         const Pop = Moving && !Reduced && v === V
         return (
           <g key={`c${v}`}>
-            <rect className="cs-count" x={cX(v)} y={CY} width={Cell} height={Cell} rx={8} style={{ fill: S.fill, stroke: S.stroke, strokeWidth: 2, opacity: S.opacity, transform: `scale(${S.scale})` }} />
-            <text key={Pop ? `n${v}-${k}` : `n${v}`} className={Pop ? 'cs-num cs-pop' : 'cs-num'} x={cX(v) + Cell / 2} y={CY + Cell / 2 + 5} textAnchor="middle" style={{ fill: S.text, fontSize: 15, fontWeight: 800, pointerEvents: 'none' }}>
-              {N}
-            </text>
-            <text x={cX(v) + Cell / 2} y={CY + Cell + 18} textAnchor="middle" style={{ fill: Muted, fontSize: 11 }}>
-              {v}
-            </text>
+            <AlgoCell
+              x={cX(v)}
+              y={CY}
+              size={Cell}
+              kind={F.phase === 'prefix' ? 'range' : 'idle'}
+              value={N}
+              k={k}
+              reduced={Reduced}
+              current={Current}
+              done={Done}
+              className="cs-count"
+              prefix="cs"
+              numKey={Pop ? `n${v}-${k}` : `n${v}`}
+              numClass={Pop ? 'cs-pop' : undefined}
+              numOpacity={1}
+            >
+              <text x={cX(v) + Cell / 2} y={CY + Cell + 20} textAnchor="middle" style={{ fill: Muted, fontSize: 14 }}>
+                {v}
+              </text>
+            </AlgoCell>
           </g>
         )
       })}
       {F.Out.map((Val, j) => {
-        const S = cellLook(Val === null ? 'idle' : 'done', Current, Done)
+        // 이번 단계에 새로 채워진 B 칸 : 칩이 닿은 뒤 값과 색이 나타난다
+        const Fresh = Val !== null && !Reduced && F.phase === 'place' && F.to === j
         return (
           <g key={`b${j}`}>
-            <rect className="cs-out" x={aX(j)} y={BY} width={Cell} height={Cell} rx={8} style={{ fill: S.fill, stroke: S.stroke, strokeWidth: 2, opacity: S.opacity, transform: `scale(${S.scale})` }} />
-            <text className="cs-num" x={aX(j) + Cell / 2} y={BY + Cell / 2 + 5} textAnchor="middle" style={{ fill: S.text, fontSize: 15, fontWeight: 800, opacity: Val === null ? 0 : 1, pointerEvents: 'none' }}>
-              {Val ?? ''}
-            </text>
-            <text x={aX(j) + Cell / 2} y={BY - 8} textAnchor="middle" style={{ fill: Muted, fontSize: 11 }}>
-              {j}
-            </text>
+            <AlgoCell
+              x={aX(j)}
+              y={BY}
+              size={Cell}
+              kind={Val === null ? 'idle' : 'done'}
+              value={Val ?? ''}
+              k={k}
+              reduced={Reduced}
+              current={Current}
+              done={Done}
+              className="cs-out"
+              prefix="cs"
+              delayMs={Fresh ? 600 : 0}
+              numKey={Fresh ? `b${j}-${k}` : `b${j}`}
+              numClass={Fresh ? 'cs-land' : undefined}
+              numOpacity={Val === null ? 0 : 1}
+            >
+              <text x={aX(j) + Cell / 2} y={BY - 8} textAnchor="middle" style={{ fill: Muted, fontSize: 14 }}>
+                {j}
+              </text>
+            </AlgoCell>
           </g>
         )
       })}
       {Moving && !Reduced && (
         <g key={`chip${k}`} className="cs-chip" style={chipStyle()} aria-hidden>
           <rect width={Chip} height={Chip} rx={8} style={{ fill: Current, stroke: CurStroke, strokeWidth: 2 }} />
-          <text x={Chip / 2} y={Chip / 2 + 5} textAnchor="middle" style={{ fill: '#191919', fontSize: 14, fontWeight: 800 }}>
+          <text x={Chip / 2} y={Chip / 2 + 6} textAnchor="middle" style={{ fill: Ink, fontSize: 18, fontWeight: 800 }}>
             {V}
           </text>
         </g>

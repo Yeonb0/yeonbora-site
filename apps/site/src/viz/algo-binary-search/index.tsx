@@ -1,7 +1,8 @@
 // 이분 탐색 : 정렬된 칸에서 가운데를 비교해 답이 없는 쪽 절반을 버린다
 import { useMemo } from 'react'
+import { AlgoCell, cellCss } from '../AlgoCell'
 import { AlgoPanel } from '../AlgoPanel'
-import { Accent, cellLook, color, CurStroke, Ease, Fg, HoldMs, Muted, StepMs, type CellKind } from '../algoTheme'
+import { Accent, color, Ease, Fg, HoldMs, Muted, StepMs, type CellKind } from '../algoTheme'
 import { useSteps } from '../steps'
 import type { VizProps } from '../types'
 import { useReducedMotion } from '../useReducedMotion'
@@ -19,13 +20,9 @@ const CellY = 110
 const colX = (i: number) => X0 + i * (Cell + Gap)
 
 // 색 · 크기 · 자리 이동 · 파동 · 글자 나타남
-const Css = `
-.bs-cell{transition:fill .5s ${Ease.color},stroke .5s ${Ease.color},opacity .5s ${Ease.color},transform .55s ${Ease.pop};transform-box:fill-box;transform-origin:center}
-.bs-num{transition:fill .5s ${Ease.color},opacity .5s ${Ease.color}}
+const Css = `${cellCss('bs')}
 .bs-ptr{transition:transform .55s ${Ease.color},opacity .4s ${Ease.color}}
-.bs-ring{animation:bs-ring 1.1s ease-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes bs-ring{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
-@media (prefers-reduced-motion:reduce){.bs-cell,.bs-num,.bs-ptr{transition:none}.bs-ring{animation:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){.bs-ptr{transition:none}}
 `
 
 type Labels = { lo: string; hi: string; mid: string }
@@ -61,7 +58,7 @@ function Inner({ values, target }: VizProps & { target: number }) {
   const Valid = F.lo <= F.hi && F.lo >= 0 && F.hi < Sorted.length
   const ptr = (name: 'lo' | 'hi' | 'mid', y: number, on: boolean, fill: string) => (
     <g className="bs-ptr" style={{ transform: `translateX(${colX(pointerCol(Frames, k, name)) + Cell / 2}px)`, opacity: on ? 1 : 0 }} aria-hidden={on ? undefined : true}>
-      <text x={0} y={y} textAnchor="middle" style={{ fill, fontSize: 13, fontWeight: 800 }}>
+      <text x={0} y={y} textAnchor="middle" style={{ fill, fontSize: 16, fontWeight: 800 }}>
         {Lab[name]}
       </text>
     </g>
@@ -82,18 +79,13 @@ function Inner({ values, target }: VizProps & { target: number }) {
       {ptr('lo', 96, Valid, Muted)}
       {Sorted.map((V, i) => {
         const Kind = kindOf(i)
-        const S = cellLook(Kind, Current, Done)
-        const Cur = Kind === 'current'
         return (
           <g key={`c${i}`}>
-            {Cur && !Reduced && <rect key={`r${k}`} className="bs-ring" x={colX(i)} y={CellY} width={Cell} height={Cell} rx={8} style={{ fill: 'none', stroke: CurStroke, strokeWidth: 2 }} />}
-            <rect className="bs-cell" x={colX(i)} y={CellY} width={Cell} height={Cell} rx={8} style={{ fill: S.fill, stroke: S.stroke, strokeWidth: 2, opacity: S.opacity, transform: `scale(${S.scale})` }} />
-            <text className="bs-num" x={colX(i) + Cell / 2} y={CellY + Cell / 2 + 5} textAnchor="middle" style={{ fill: S.text, fontSize: 15, fontWeight: 800, opacity: S.opacity, pointerEvents: 'none' }}>
-              {V}
-            </text>
-            <text x={colX(i) + Cell / 2} y={CellY + Cell + 22} textAnchor="middle" style={{ fill: Found && i === F.mid ? Fg : Muted, fontSize: 11 }}>
-              {i}
-            </text>
+            <AlgoCell x={colX(i)} y={CellY} size={Cell} kind={Kind} value={V} ring={Kind === 'current'} k={k} reduced={Reduced} current={Current} done={Done} className="bs-cell" prefix="bs">
+              <text x={colX(i) + Cell / 2} y={CellY + Cell + 24} textAnchor="middle" style={{ fill: Found && i === F.mid ? Fg : Muted, fontSize: 14 }}>
+                {i}
+              </text>
+            </AlgoCell>
           </g>
         )
       })}

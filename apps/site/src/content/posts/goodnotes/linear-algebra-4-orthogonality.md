@@ -151,14 +151,14 @@ Let $\{\vec v_1, \cdots, \vec v_r\}$ and $\{\vec u_1, \cdots, \vec u_q\}$ be bas
 
 Since $V + V^\perp = \mathbb{R}^n$, $\text{span}\{\vec v_1, \cdots, \vec v_r, \vec u_1, \cdots, \vec u_q\} = \mathbb{R}^n$ ($\subset$ 은 자명)
 
-($\subset$ : span) Let $\vec x \in \mathbb{R}^n$, then there exist $\vec v \in V$ and $\vec u \in V^\perp$, s.t. $\vec x = \vec v + \vec u$ since $V + V^\perp = \mathbb{R}^n$.
+($\supset$ : span) Let $\vec x \in \mathbb{R}^n$, then there exist $\vec v \in V$ and $\vec u \in V^\perp$, s.t. $\vec x = \vec v + \vec u$ since $V + V^\perp = \mathbb{R}^n$.
 
 Moreover, there are $c_1, \cdots, c_r \in \mathbb{R}$ s.t. $\vec v = c_1\vec v_1 + \cdots + c_r\vec v_r$, since $\text{span}\{\vec v_1, \cdots, \vec v_r\} = V$.
 Similarly, $\vec u = d_1\vec u_1 + \cdots + d_q\vec u_q$ for some $d_1, \cdots, d_q \in \mathbb{R}$.
 
 Thus, $\vec x = \vec v + \vec u = c_1\vec v_1 + \cdots + c_r\vec v_r + d_1\vec u_1 + \cdots + d_q\vec u_q \in \text{span}\{\vec v_1, \cdots, \vec v_r, \vec u_1, \cdots, \vec u_q\}$
 
-%% typo? : 이 단락은 ℝⁿ ⊆ span 을 보이는데 (⊂) 로, 아래 일차독립 단락은 (⊃) 로 적혀 있음 %%
+%% fixed : 원래 (⊂ : span). 이 단락은 span ⊇ ℝⁿ 을 보임 %%
 
 ($\supset$ : linearly independent) It remains to show that $\vec v_1, \cdots, \vec v_r, \vec u_1, \cdots, \vec u_q$ are linearly independent.
 
@@ -240,8 +240,8 @@ $$T(\vec x) = T(x_1\vec e_1 + \cdots + x_n\vec e_n) = x_1T(\vec e_1) + \cdots + 
 
 → $\vec b$ 의 정사영이 $\vec p$ 인지 보이기 ⇒ $\vec p \in V$, $\vec b - \vec p \in V^\perp$ 인 것 보이기
 
-→ **linear 증명)** Let $V$ be a subspace of $\mathbb{R}^m$. Let $T : \mathbb{R}^m \rightarrow \mathbb{R}^n$ be defined by $T(\vec b) = \vec p$ → the orthogonal projection of $\vec b$ onto $V$
-%% typo? : T : ℝᵐ → ℝⁿ (정사영이므로 ℝᵐ → ℝᵐ 가 아닌지) %%
+→ **linear 증명)** Let $V$ be a subspace of $\mathbb{R}^m$. Let $T : \mathbb{R}^m \rightarrow \mathbb{R}^m$ be defined by $T(\vec b) = \vec p$ → the orthogonal projection of $\vec b$ onto $V$
+%% fixed : 원래 T : ℝᵐ → ℝⁿ %%
 
 To show : $T$ is a linear transformation,
 
@@ -381,7 +381,7 @@ $$P^T = \left(A(A^TA)^{-1}A^T\right)^T = A((A^TA)^{-1})^TA^T = A(A^TA)^{-1}A^T =
 
 ($((A^TA)^{-1})^T = ((A^TA)^T)^{-1} = (A^TA)^{-1}$)
 
-%% typo? : 셋째 식이 A(AᵀA⁻¹)ᵀ 처럼 적혀 있음 %%
+%% fixed : 원래 셋째 식이 A(AᵀA⁻¹)ᵀ %%
 
 $$
 \begin{aligned}

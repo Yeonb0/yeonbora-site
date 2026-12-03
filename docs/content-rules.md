@@ -139,6 +139,7 @@ caption: TLB 에서 주소를 찾는 과정
 - 사이트에서는 `client:visible` 로 화면에 보일 때만 불러온다.
 - SVG 크기는 컴포넌트가 inline style 로 직접 정한다 (`style={{ width: '100%', height: 'auto' }}`, 아이콘은 `{ width: 20, height: 20 }`). 글 페이지의 아이콘 규칙 `.bora-post svg` (1em · 선만 그리기) 가 모든 svg 에 닿기 때문이다. fill · stroke 는 `article.css` 의 `.viz-mount svg` 가 되돌린다. `src/viz/__tests__/svg-size.test.ts` 가 검사한다 (2026-11-30).
 - 모바일에서 조작 가능해야 하고, prefers-reduced-motion 이면 애니메이션을 짧게 줄이거나 정지 화면을 보여 준다.
+- 단계 사이 전환 (2026-11-30 관리자 결정) : 단계형 시각화는 장면이 뚝 바뀌지 않고 부드럽게 이어진다. 움직이는 것 (window · 표시 · 칩 · 강조 띠) 은 위치가 미끄러지고, 색은 서서히 바뀌고, 새로 생기는 것은 나타나고, 그려지는 선은 앞으로 뻗어 나간다. 전환 시간은 한 단계 시간보다 짧게 (`src/viz/motion.ts` 의 `tweenMs`). 위치는 SVG 속성 (x · d) 대신 CSS `transform` 으로 옮긴다 (Safari 에서도 이어지게). reduced-motion 이면 전환 없이 바로 바꾼다.
 - 설명글은 원문에 없는 내용을 새로 쓰지 않는다. 라벨 · 캡션 정도만 둔다.
 
 ### 색 (2026-11-27 결정)

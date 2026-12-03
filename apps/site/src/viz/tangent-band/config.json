@@ -1,0 +1,6 @@
+{
+  "tol": { "type": "range", "min": 0.05, "max": 1, "step": 0.05, "value": 0.5, "label": "처음 정확도 e" },
+  "accent": { "type": "color", "value": "#FFD94D", "label": "구간 색" },
+  "size": { "type": "range", "min": 300, "max": 640, "step": 10, "value": 460, "label": "크기 (px)" },
+  "labels": { "type": "text", "value": { "curve": "y = √(x + 3)", "tangent": "L(x) = 7/4 + x/4", "tol": "정확도", "ok": "근사가 e 안으로 정확한 x" }, "label": "라벨 문구" }
+}

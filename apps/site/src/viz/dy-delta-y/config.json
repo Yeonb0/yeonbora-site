@@ -1,0 +1,6 @@
+{
+  "dx": { "type": "range", "min": 0.01, "max": 1, "step": 0.01, "value": 0.5, "label": "처음 dx" },
+  "accent": { "type": "color", "value": "#FFD94D", "label": "Δy 색" },
+  "size": { "type": "range", "min": 300, "max": 640, "step": 10, "value": 460, "label": "크기 (px)" },
+  "labels": { "type": "text", "value": { "dx": "dx = Δx", "dy": "dy (접선)", "delta": "Δy (곡선)" }, "label": "라벨 문구" }
+}

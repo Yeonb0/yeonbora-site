@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { parse } from 'yaml'
 import type { Review, VizConfig } from '../../src/viz/types'
+import { AlgoSlugs } from '../../src/sections/algo/data'
 import { anchorBlock, readBacklog } from '../viz/backlog'
 import { postFile } from './paths'
 import { FrontRe } from './render-post'
@@ -11,7 +12,9 @@ export interface DraftViz {
   id: string
   config: VizConfig
   review: Review
-  post: string
+  // 글 시각화면 post, 알고리즘 시각화면 algo (둘 중 하나만)
+  post?: string
+  algo?: string
 }
 
 const readJson = <T>(p: string): T => JSON.parse(readFileSync(p, 'utf8')) as T
@@ -33,13 +36,20 @@ export function collectPending(siteDir: string): { Viz: DraftViz[]; postPaths: s
     if (!existsSync(ReviewPath)) continue
     const review = readJson<Review>(ReviewPath)
     if (review.status !== 'pending') continue
+    const Config = readJson<VizConfig>(join(VizDir, id, 'config.json'))
+    if (review.algo !== undefined) {
+      if (!AlgoSlugs.includes(review.algo)) throw new Error(`viz ${id} : 없는 알고리즘 (${review.algo})`)
+      Viz.push({ id, config: Config, review, algo: review.algo })
+      continue
+    }
+    if (!review.post) throw new Error(`viz ${id} : review.json 에 post 나 algo 가 없음`)
     const File = postFile(siteDir, review.post)
     if (!existsSync(File)) throw new Error(`viz ${id} : 글이 없음 (${review.post})`)
     const BlockRe = new RegExp(`^\`\`\`viz[ \\t]+${id}[ \\t]*$`, 'm')
     if (!BlockRe.test(readFileSync(File, 'utf8'))) throw new Error(`viz ${id} : ${review.post} 에 viz 블록이 없음`)
-    Viz.push({ id, config: readJson<VizConfig>(join(VizDir, id, 'config.json')), review, post: review.post })
+    Viz.push({ id, config: Config, review, post: review.post })
   }
-  return { Viz, postPaths: [...new Set(Viz.map((v) => v.post))] }
+  return { Viz, postPaths: [...new Set(Viz.flatMap((v) => (v.post ? [v.post] : [])))] }
 }
 
 // 손글씨 원본 그림 : file 은 절대 경로, 없으면 null (raw: 원본은 다른 PC 에만 있을 수 있다)

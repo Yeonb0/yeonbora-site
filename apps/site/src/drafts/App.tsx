@@ -141,7 +141,7 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
             <optgroup label="시각화">
               {manifest.Viz.map((v) => (
                 <option key={v.id} value={v.id}>
-                  {v.id} · {manifest.Posts[v.post]?.title ?? v.post}
+                  {v.id} · {v.post ? (manifest.Posts[v.post]?.title ?? v.post) : (v.algo ?? '')}
                 </option>
               ))}
             </optgroup>
@@ -208,7 +208,7 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
             {Post ? (
               <>
                 <h1>{Post.title}</h1>
-                <PostView post={Post} vizValues={(id) => (id === Viz.id ? values : undefined)} edited={(find) => latestBody(Edits, Viz.post, find)} onBlock={canWrite ? openBlock : () => {}} />
+                <PostView post={Post} vizValues={(id) => (id === Viz.id ? values : undefined)} edited={(find) => latestBody(Edits, Viz.post ?? '', find)} onBlock={canWrite ? openBlock : () => {}} />
               </>
             ) : (
               <div className="viz-loading" />

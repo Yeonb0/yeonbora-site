@@ -13,11 +13,12 @@ const Wiki = findSection('wiki')
 const Humanities = findSection('humanities')
 // 기술 블로그 : 따로 섹션이 생기기 전까지는 서재 (모든 글 목록) 로 보낸다
 const Posts = findSection('posts')
-// 아래 떠 있는 독 : 기술 블로그 · 위키 · 프로필로 바로 간다. fill 은 누르면 화면을 채우는 방 색, hover 는 호버 때 칸 색
+// 아래 떠 있는 독 : 블로그 · 위키 · 프로필 입구. fill 은 누르면 화면을 채우는 방 색, hover 는 호버 때 칸 색
+// from : 누르면 어느 쪽에서 화면이 밀려오는지. 블로그는 왼쪽에서 인문 · 기술 반반 화면이 열리고 (panel), 위키는 오른쪽, 프로필은 아래에서 방 색이 차오른다
 const Dock = [
-  { ...Posts, name: 'Post', hover: Posts.fill, figure: 'window' as const },
-  { ...Wiki, name: 'Wiki', hover: '#3d3560', figure: 'nodes' as const },
-  { ...Profile, name: 'Profile', hover: '#5a4320', figure: 'person' as const },
+  { ...Posts, label: '블로그', name: 'Blog', hover: Posts.fill, figure: 'window' as const, from: 'panel' },
+  { ...Wiki, name: 'Wiki', hover: '#3d3560', figure: 'nodes' as const, from: 'right' },
+  { ...Profile, name: 'Profile', hover: '#5a4320', figure: 'person' as const, from: 'bottom' },
 ]
 const Blogs = [
   { id: Humanities.id, label: Humanities.label, en: Humanities.en, href: Humanities.href, fill: '#3a2a1c', tint: '#e3c27a', icon: Humanities.icon, figure: 'books' as const },
@@ -86,7 +87,7 @@ const Blogs = [
   <nav class="dock" aria-label="바로 가기">
     {
       Dock.map((d) => (
-        <a class="dock-item" draggable="false" href={d.href} aria-label={d.label} data-astro-prefetch="hover" style={`--fill: ${d.fill}; --hover: ${d.hover}; --tint: ${d.tint}`}>
+        <a class="dock-item" draggable="false" href={d.href} aria-label={d.label} data-astro-prefetch="hover" data-from={d.from} style={`--fill: ${d.fill}; --hover: ${d.hover}; --tint: ${d.tint}`}>
           <span class="fig" data-figure={d.figure} aria-hidden="true">
             <svg class="flat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               {d.icon.map((p) => (
@@ -282,7 +283,8 @@ const Blogs = [
     Wipe.className = 'hub-wipe'
     Wipe.style.cssText = `position:fixed;inset:0;z-index:200;pointer-events:none;background:${Edge.style.getPropertyValue('--fill')}`
     document.body.appendChild(Wipe)
-    Wipe.animate({ clipPath: ['inset(100% 0 0 0)', 'inset(0 0 0 0)'] }, { duration: EdgeDuration, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }).finished.then(() => navigate(Href))
+    const From = Edge.dataset.from === 'right' ? 'inset(0 0 0 100%)' : 'inset(100% 0 0 0)'
+    Wipe.animate({ clipPath: [From, 'inset(0 0 0 0)'] }, { duration: EdgeDuration, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }).finished.then(() => navigate(Href))
   }
   const bindEdges = (Hub: HTMLElement) => {
     const Bottom = document.querySelector<HTMLAnchorElement>('.edge-bottom')
@@ -301,8 +303,8 @@ const Blogs = [
       clearTimeout(Timer)
       enterEdge(Hub, Bottom)
     })
-    // 독 : 누르면 아래에서 그 방 색이 차올라 화면을 채운 뒤 넘어간다 (가장자리 입구와 같은 연출)
-    document.querySelectorAll<HTMLAnchorElement>('.dock-item').forEach((Item) => {
+    // 독 : 누르면 그 쪽 (위키는 오른쪽, 프로필은 아래) 에서 방 색이 차올라 화면을 채운 뒤 넘어간다. 블로그는 bindBlogs 가 맡는다
+    document.querySelectorAll<HTMLAnchorElement>('.dock-item:not([data-from="panel"])').forEach((Item) => {
       Item.classList.remove('leaving')
       Item.addEventListener('click', (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
@@ -330,8 +332,11 @@ const Blogs = [
     const Off = new AbortController()
     document.addEventListener('astro:before-swap', () => Off.abort(), { once: true })
     const isOpen = () => Panel.classList.contains('open')
-    const open = () => {
+    // 닫으면 연 쪽 (왼쪽 입구 또는 독의 블로그) 으로 포커스를 돌려준다
+    let Opener: HTMLElement = Left
+    const open = (From: HTMLElement = Left) => {
       if (isOpen() || Hub.classList.contains('leaving')) return
+      Opener = From
       Panel.classList.add('open')
       Panel.inert = false
       Left.setAttribute('aria-expanded', 'true')
@@ -341,9 +346,16 @@ const Blogs = [
       Panel.classList.remove('open')
       Panel.inert = true
       Left.setAttribute('aria-expanded', 'false')
-      Left.focus({ preventScroll: true })
+      Opener.focus({ preventScroll: true })
     }
-    Left.addEventListener('click', open)
+    Left.addEventListener('click', () => open())
+    // 독의 블로그 : 누르면 왼쪽에서 반반 화면이 밀려온다 (새 탭 · 보조키 클릭은 기술 블로그 주소로)
+    const DockBlog = document.querySelector<HTMLAnchorElement>('.dock-item[data-from="panel"]')
+    DockBlog?.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+      e.preventDefault()
+      open(DockBlog)
+    })
     const Back = Panel.querySelector<HTMLElement>('.panel-edge')!
     let BackTimer = 0
     Back.addEventListener('pointerenter', (e) => {

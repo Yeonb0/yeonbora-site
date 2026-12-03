@@ -651,11 +651,12 @@ const Blogs = [
     display: grid;
     place-items: center;
   }
+  /* 이름은 아이콘 위에 띄운다 (아래 독에 가리지 않게 모든 칸을 같은 자리로) */
   .en {
     position: absolute;
-    top: 100%;
+    bottom: 100%;
     left: 50%;
-    margin-top: clamp(12px, 2.4vmin, 24px);
+    margin-bottom: clamp(12px, 2.4vmin, 24px);
     font-family: var(--hub-label-font);
     font-size: clamp(18px, 2.8vmin, 26px);
     font-weight: 400;
@@ -672,13 +673,6 @@ const Blogs = [
     opacity: 1;
     transform: translate(-50%, 0);
   }
-  /* 맨 아래 줄 칸의 이름은 아래 독에 가리지 않게 아이콘 위에 띄운다 */
-  .row[data-row='1'] .en {
-    top: auto;
-    bottom: 100%;
-    margin-top: 0;
-    margin-bottom: clamp(12px, 2.4vmin, 24px);
-  }
   /* 좁은 화면에서는 행 묶음을 풀고 2 x 3 격자로 다시 배치한다 */
   @media (max-width: 640px) {
     .hub {
@@ -688,13 +682,6 @@ const Blogs = [
     }
     .row {
       display: contents;
-    }
-    /* 2 x 3 에서 둘째 줄 칸의 첫 칸은 가운데 줄에 놓이므로 이름을 다시 아이콘 아래로 */
-    .row[data-row='1'] .cell:first-child .en {
-      top: 100%;
-      bottom: auto;
-      margin-top: clamp(12px, 2.4vmin, 24px);
-      margin-bottom: 0;
     }
   }
   /* 호버가 없는 기기 (휴대폰) 에서는 이름을 항상 보여 준다 */

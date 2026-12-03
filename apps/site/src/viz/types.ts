@@ -16,12 +16,11 @@ export type VizProps = { values: Values }
 export type VizComponent = ComponentType<VizProps>
 
 export type ReviewStatus = 'pending' | 'approved' | 'rejected'
-export interface Review {
-  status: ReviewStatus
-  post: string
-  note: string
-  updated: string
-}
+// 글 시각화는 post, 알고리즘 시각화는 algo (sections/algo/data.ts 의 slug) 중 하나만 가진다
+export type Review = { status: ReviewStatus; note: string; updated: string } & (
+  | { post: string; algo?: undefined }
+  | { algo: string; post?: undefined }
+)
 
 export type Validated = { ok: true; value: FieldValue } | { ok: false; reason: string }
 

@@ -26,6 +26,26 @@ describe('collectPending', () => {
   })
 })
 
+describe('collectPending algo', () => {
+  const Algo = (review: object) => makeSite({ ...Base, 'src/viz/algo-x/review.json': JSON.stringify(review), 'src/viz/algo-x/config.json': JSON.stringify({}) })
+  const Find = (R: ReturnType<typeof collectPending>) => R.Viz.find((v) => v.id === 'algo-x')!
+
+  it('알고리즘 시각화는 글 없이 모인다', () => {
+    const R = collectPending(Algo({ status: 'pending', algo: 'breadth-first-search', note: '', updated: '2026-12-03' }))
+    expect(Find(R).algo).toBe('breadth-first-search')
+    expect(Find(R).post).toBeUndefined()
+    expect(R.postPaths).toEqual(['posts/jekyll/sample'])
+  })
+
+  it('없는 slug 면 멈춘다', () => {
+    expect(() => collectPending(Algo({ status: 'pending', algo: 'bfs', note: '', updated: '' }))).toThrow('viz algo-x : 없는 알고리즘 (bfs)')
+  })
+
+  it('글도 알고리즘도 없으면 멈춘다', () => {
+    expect(() => collectPending(Algo({ status: 'pending', note: '', updated: '' }))).toThrow('viz algo-x : review.json 에 post 나 algo 가 없음')
+  })
+})
+
 describe('collectReviews', () => {
   it('collects pending handwritten posts with scans', () => {
     const Root = makeSite(Base)

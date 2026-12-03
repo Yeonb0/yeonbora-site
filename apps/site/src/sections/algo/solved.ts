@@ -82,3 +82,9 @@ export const parseTierHash = (hash: string, Present: TierName[]): TierName | 'al
   const Raw = new URLSearchParams(hash.replace(/^#/, '')).get('tier') as TierName | null
   return Raw && Present.includes(Raw) ? Raw : 'all'
 }
+
+// 알고리즘 slug 의 시각화 id : src/viz/algo-<slug> 가 있으면 그 id
+export const vizIdFor = (slug: string, Ids: string[]): string | undefined => {
+  const Id = `algo-${slug}`
+  return Ids.includes(Id) ? Id : undefined
+}

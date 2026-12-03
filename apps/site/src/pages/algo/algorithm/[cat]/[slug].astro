@@ -6,23 +6,26 @@ import { AlgoDetail } from '@/sections/algo/detail/AlgoDetail.tsx'
 import '@/sections/algo/detail/detail.css'
 import { getPosts } from '@/lib/content/posts'
 import { Algorithms, ClassColors, Tiers, findCategory, type AlgoRow } from '@/sections/algo/data'
-import { solvedByAlgo, toPostLite, type Solved } from '@/sections/algo/solved'
+import { solvedByAlgo, toPostLite, vizIdFor, type Solved } from '@/sections/algo/solved'
 
 export async function getStaticPaths() {
+  // src/viz/<id>/index.tsx 가 있는 시각화 id 목록 (getStaticPaths 는 바깥 변수를 못 쓴다)
+  const VizIds = Object.keys(import.meta.glob('/src/viz/*/index.tsx')).map((k) => k.split('/')[3])
   const Posts = await getPosts((p) => p.data.topic === 'boj')
   const BySlug = solvedByAlgo(Posts.map(toPostLite))
   return Algorithms.filter((a) => BySlug[a[0]]?.length).map((a) => ({
     params: { cat: findCategory(a[2])!.slug, slug: a[0] },
-    props: { row: a, rows: BySlug[a[0]] },
+    props: { row: a, rows: BySlug[a[0]], vizId: vizIdFor(a[0], VizIds) },
   }))
 }
 
 interface Props {
   row: AlgoRow
   rows: Solved[]
+  vizId?: string
 }
 
-const { row, rows } = Astro.props
+const { row, rows, vizId } = Astro.props
 const [, name, letter, tierIndex, classNo] = row
 const Cat = findCategory(letter)!
 const Tier = Tiers[tierIndex]
@@ -51,6 +54,6 @@ const rgba = (hex: string, a: number) => `rgba(${[1, 3, 5].map((i) => parseInt(h
         </div>
       </div>
     </header>
-    <AlgoDetail client:load rows={rows} />
+    <AlgoDetail client:load rows={rows} vizId={vizId} />
   </div>
 </Layout>

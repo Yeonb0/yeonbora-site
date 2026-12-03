@@ -91,6 +91,20 @@
   background: #1e1e1e;
   overflow: hidden;
 }
+.algo-detail .viz:not(.viz-empty) {
+  /* 시각화 : 테두리는 시각화 본체가 그린다 (겹치지 않게 칸은 없앤다), 안쪽 여백 없음, 칸보다 크면 세로로 스크롤 */
+  border: none;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.algo-detail .viz .viz-mount {
+  width: 100%;
+  /* 데스크톱 : 시각화 전체 (그림 + 큐 + 설명 + 버튼) 가 칸 높이에 맞는다 */
+  height: 100%;
+}
 .algo-detail .viz-empty {
   border-style: dashed;
   border-color: #3a3a3a;
@@ -330,6 +344,15 @@
     flex: none;
     height: 200px;
     margin-bottom: 16px;
+  }
+  .algo-detail .viz:not(.viz-empty) {
+    height: auto;
+    min-height: 200px;
+    max-height: 70dvh;
+  }
+  /* 쌓인 배치에서는 칸 높이를 강제하지 않는다 */
+  .algo-detail .viz .viz-mount {
+    height: auto;
   }
   .algo-detail .split {
     display: none;

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import type { DraftPost } from '../../scripts/drafts/render-post'
 import type { FieldValue, Values } from '../viz/types'
 import { Controls } from './Controls'
+import { AlgoView, vizLabel } from './AlgoView'
 import { CandidateBar, CandidateView } from './CandidateView'
 import { bodyEdit, candidateEdit, configEdit, latestBody, latestCandidate, latestPostReview, latestReview, overlay, pendingSorted, postReviewEdit, reviewEdit, type Edit } from './edits'
 import type { DraftsManifest } from './manifest'
@@ -141,7 +142,7 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
             <optgroup label="시각화">
               {manifest.Viz.map((v) => (
                 <option key={v.id} value={v.id}>
-                  {v.id} · {manifest.Posts[v.post]?.title ?? v.post}
+                  {v.id} · {vizLabel(v, manifest.Posts)}
                 </option>
               ))}
             </optgroup>
@@ -166,7 +167,7 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
           )}
         </select>
         <span className={`conn ${conn}`}>{conn === 'ready' ? '기록 연결됨' : conn === 'loading' ? '연결 중' : '기록할 수 없음'}</span>
-        {Viz && (
+        {Viz && !Viz.algo && (
           <nav className="tabs">
             <button type="button" className={tab === 'viz' ? 'on' : ''} onClick={() => setTab('viz')}>
               시각화
@@ -190,9 +191,9 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
         <CandidateView key={Cand.id} cand={Cand} post={Post} />
       )}
 
-      {Viz && (
-        <div className="panes" data-tab={tab}>
-          <section className="pane pane-viz">
+      {Viz && (() => {
+        const Stage = (
+          <>
             <div className="stage">
               <VizView id={Viz.id} values={values} />
             </div>
@@ -203,19 +204,26 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
               onPreview={(k, v: FieldValue) => setDrag((d) => ({ ...d, [k]: v }))}
               onCommit={(k, v) => void add(configEdit(Viz.id, k, v))}
             />
-          </section>
-          <section className="pane pane-post">
-            {Post ? (
-              <>
-                <h1>{Post.title}</h1>
-                <PostView post={Post} vizValues={(id) => (id === Viz.id ? values : undefined)} edited={(find) => latestBody(Edits, Viz.post, find)} onBlock={canWrite ? openBlock : () => {}} />
-              </>
-            ) : (
-              <div className="viz-loading" />
-            )}
-          </section>
-        </div>
-      )}
+          </>
+        )
+        // 알고리즘 시각화는 글 본문 없이 이름과 시각화만
+        if (Viz.algo) return <AlgoView algo={Viz.algo}>{Stage}</AlgoView>
+        return (
+          <div className="panes" data-tab={tab}>
+            <section className="pane pane-viz">{Stage}</section>
+            <section className="pane pane-post">
+              {Post ? (
+                <>
+                  <h1>{Post.title}</h1>
+                  <PostView post={Post} vizValues={(id) => (id === Viz.id ? values : undefined)} edited={(find) => latestBody(Edits, Viz.post ?? '', find)} onBlock={canWrite ? openBlock : () => {}} />
+                </>
+              ) : (
+                <div className="viz-loading" />
+              )}
+            </section>
+          </div>
+        )
+      })()}
 
       {block !== null && (
         <div className="sheet" role="dialog" aria-label="원문 수정">

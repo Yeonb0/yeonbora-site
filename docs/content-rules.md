@@ -168,7 +168,9 @@ caption: TLB 에서 주소를 찾는 과정
 ### review.json
 ```json
 { "status": "pending", "post": "posts/jekyll/2025-05-02-proxy", "note": "", "updated": "2026-11-27" }
+{ "status": "pending", "algo": "breadth-first-search", "note": "", "updated": "2026-12-03" }
 ```
+- post 와 algo 중 하나만 둔다. algo 는 알고리즘 방 (`sections/algo/data.ts`) 의 slug 이고, 글 없이 작업대에 올라간다.
 - status : pending (검토 대기) · approved · rejected
 - 반려 메모 (note) 는 다음 작업에서 가장 먼저 읽고 반영한다.
 - 작업대 (아티팩트) 에서 누른 승인 / 반려는 "시안 반영" 때 이 파일로 옮겨진다. 저장소에서는 이 파일이 최종 기록이다.

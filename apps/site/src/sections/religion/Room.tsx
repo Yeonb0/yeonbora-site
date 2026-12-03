@@ -42,6 +42,8 @@ export default function Room({ religions, velvet }: Props) {
         <button className="docs-back" type="button" aria-label="뱃지로 돌아가기">
           ← 돌아가기
         </button>
+        {/* 제목 자리에 앉은 뱃지 위 : 두 번 누르면 (키보드는 Enter) 인문 블로그 도서관의 그 종교 칸으로 */}
+        <button className="docs-badge" type="button" aria-label="인문 블로그 도서관에서 보기" />
         <div className="docs-inner">
           <h1 />
           <ol className="docs-list" />

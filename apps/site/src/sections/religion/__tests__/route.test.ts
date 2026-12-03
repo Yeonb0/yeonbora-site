@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { docsSearch, parseDocs } from '../route'
+import { docsSearch, libraryHref, parseDocs } from '../route'
+import { parseItem, tabOf, Tabs } from '../../humanities/data'
 import { ReligionIds } from '../data'
 
 describe('parseDocs', () => {
@@ -18,5 +19,17 @@ describe('parseDocs', () => {
   it('8개 종교 모두 왕복한다', () => {
     expect(ReligionIds).toHaveLength(8)
     for (const id of ReligionIds) expect(parseDocs(docsSearch(id)).id).toBe(id)
+  })
+})
+
+describe('libraryHref', () => {
+  it('8개 종교 모두 도서관 종교 탭의 같은 항목으로 간다', () => {
+    for (const id of ReligionIds) {
+      const Url = new URL(libraryHref(id), 'https://x')
+      expect(Url.pathname).toBe('/humanities/')
+      const It = parseItem(Url.search)
+      expect(It?.key, id).toBe(id)
+      expect(Tabs[tabOf(id)].name).toBe('종교')
+    }
   })
 })

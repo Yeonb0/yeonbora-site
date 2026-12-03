@@ -2,7 +2,8 @@
 # 칸마다 같은 책장 · 같은 크기 책 29권에 그림 한 장을 책등으로 나눠 그리고, 글이 있는 책에는 제목 · 저자를 찍는다
 # 결과 : ../assets/shelf-<칸>.jpg (옅은 그림, 칸 안), shelf-<칸>-v.jpg (진한 그림, 처음 화면), book-<id>-spine.jpg · book-<id>-cover.jpg
 # 쓰는 법 : python shelves.py && VIVID=1 python shelves.py   (그림 원본은 paintings/, plain*.jpg 는 plain.py 로 만든다)
-# 글꼴 : FONT_TITLE (국립박물관문화재단클래식 B), FONT_LATIN (Crimson Text SemiBold), FONT_ORIG (Noto Serif CJK Bold) 환경 변수로 경로를 준다
+# 글꼴 : FONT_TITLE (국립박물관문화재단클래식 B), FONT_LATIN (Crimson Text SemiBold), FONT_ORIG (Noto Serif CJK Bold), FONT_GREEK (Cardo Bold, 그리스어 원제) 환경 변수로 경로를 준다
+# 강의 노트 (note) : 그림 없는 크라프트 표지 + 검정 천 테이프 책등 + 흰 라벨. 펼친 면은 open-note.jpg (python shelves.py note)
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np, json, os, glob
 HERE=os.path.dirname(os.path.abspath(__file__))
@@ -11,6 +12,9 @@ painting=lambda n: glob.glob(os.path.join(HERE,'paintings',n+'.*'))[0]
 MODE='pale'
 import os; VIVID=os.environ.get('VIVID')=='1'
 SER=os.environ.get('FONT_ORIG','/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc')
+GRK=os.environ.get('FONT_GREEK','/usr/share/fonts/truetype/google-fonts/ofl/cardo/Cardo-Bold.ttf')
+SANS=os.environ.get('FONT_SANS','/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc')
+isGreek=lambda t: any(0x370<=ord(ch)<=0x3FF or 0x1F00<=ord(ch)<=0x1FFF for ch in t)
 K=2
 shelf=np.asarray(Image.open(painting('shelf')).convert('RGB').resize((1536*K,1024*K),Image.LANCZOS)).astype(float)
 FLOOR=603*K; TOP=326*K; XL,XR=44*K,1492*K
@@ -46,10 +50,13 @@ def build(scene, art, featured, band):
     seg*=lit
     b0=int(BH*0.76)
     seg[b0:]=acc*cyl[None,:,None]*1.15*(1.2 if i in fidx else 0.7)+rng.normal(0,3,(BH-b0,BW))[...,None]
-    seg[b0:b0+K]=np.array([201,164,92])*cyl[:,None]*(1 if i in fidx else 0.7)
+    if scene!='history':
+      seg[b0:b0+K]=np.array([201,164,92])*cyl[:,None]*(1 if i in fidx else 0.7)
+    else:
+      seg[b0:]=seg[int(BH*0.5):int(BH*0.5)+1].mean(0)[None]*np.ones((BH-b0,1,1))
     seg[-4*K:]*=0.6
     seg[:8*K]*=0.35
-    for yy in (int(BH*0.07),):
+    for yy in (int(BH*0.07),) if scene!='history' else ():
       seg[yy:yy+2*K]=seg[yy:yy+2*K]*0.4+np.array([190,155,90])*0.6*cyl[None,:,None]
     seg+=rng.normal(0,5,seg.shape[:2])[...,None]
     out[y:FLOOR,x:x+BW]=seg; out[y:FLOOR,x+BW:x+BW+GAP]*=0.2
@@ -79,7 +86,15 @@ def build(scene, art, featured, band):
   # 책등 제목은 모든 서재에서 검은색으로 통일
   SCOL=(18,15,13)
   for i,b in featured:
-    x=X0+i*(BW+GAP); a=np.asarray(img).astype(float)
+    x=X0+i*(BW+GAP)
+    if b.get('note'):
+      img=note_spine(img,x,y,b,MB); d=ImageDraw.Draw(img)
+      if not VIVID:
+        img.crop((x,y,x+BW,FLOOR)).save(os.path.join(ASSETS,f'book-{b["id"]}-spine.jpg'),quality=94)
+        note_cover(b,MB).save(os.path.join(ASSETS,f'book-{b["id"]}-cover.jpg'),quality=85,optimize=True)
+      slots[b['id']]=[round(x/K,1),round(y/K,1),round(BW/K,1),round(BH/K,1)]
+      continue
+    a=np.asarray(img).astype(float)
     seg=a[y:FLOOR,x:x+BW]
     b0,b1=int(BH*0.76),BH
     m=seg[b0+4*K:b0+20*K].reshape(-1,3).mean(0); acc=m/1.15/1.15
@@ -117,6 +132,9 @@ def build(scene, art, featured, band):
     title=b['title']
     size=int(BW*(0.33 if MODE=='colorbig' else 0.35 if MODE=='pale' else 0.27)); f=ImageFont.truetype(MB,size); step=size*1.08
     th=sum(step*0.55 if ch==' ' else step for ch in title)
+    Avail=int(BH*0.76)-int(BH*0.08)-int(BH*0.06)
+    if th>Avail:
+      size=int(size*Avail/th); f=ImageFont.truetype(MB,size); step=size*1.08; th=sum(step*0.55 if ch==' ' else step for ch in title)
     yc=y+int(BH*0.08)+(int(BH*0.76)-int(BH*0.08)-th)/2
     for ch in title:
       if ch==' ': yc+=step*0.55; continue
@@ -150,7 +168,6 @@ def build(scene, art, featured, band):
     cx=min(max(i*(BW+GAP)+BW//2-cw//2,0),tw-cw)
     H2,W2=2000,int(2000*0.68)
     cv=np.asarray(Image.fromarray(np.clip(art_[:,cx:cx+cw],0,255).astype('uint8')).resize((W2,H2),Image.BICUBIC)).astype(float)
-    yy=np.linspace(0,1,H2)[:,None,None]; cv*=1-0.45*np.clip(1-np.abs(yy-0.3)/0.28,0,1)
     cb0=int(H2*0.78); cv[cb0:]=acc*1.1; cv[cb0:cb0+4]=[201,164,92]
     cov=Image.fromarray(np.clip(cv,0,255).astype('uint8')); cd=ImageDraw.Draw(cov)
     tf=ImageFont.truetype(MB,int(W2*0.13))
@@ -158,21 +175,139 @@ def build(scene, art, featured, band):
     bb=cd.textbbox((0,0),b['title'],font=tf); tx=(W2-(bb[2]-bb[0]))/2-bb[0]; ty=H2*0.24-bb[1]
     cd.text((tx+4,ty+4),b['title'],font=tf,fill=(20,14,8)); cd.text((tx,ty),b['title'],font=tf,fill=CREAM)
     if b.get('orig'):
-      of=ImageFont.truetype(SER,int(W2*0.04),index=1); ow=cd.textlength(b['orig'],font=of)
-      cd.text(((W2-ow)/2,ty+(bb[3]-bb[1])+H2*0.04),b['orig'],font=of,fill=(226,206,160))
+      ofont=lambda n: ImageFont.truetype(GRK,n) if isGreek(b['orig']) else ImageFont.truetype(SER,n,index=1)
+      osz=int(W2*(0.048 if isGreek(b['orig']) else 0.04)); of=ofont(osz)
+      # 긴 원제는 가운데 가까운 띄어쓰기에서 두 줄로 나눈 뒤에도 넘치면 줄인다
+      Lines=[b['orig']]
+      if cd.textlength(b['orig'],font=of)>W2*0.84 and ' ' in b['orig']:
+        Ws=b['orig'].split(' '); k=min(range(1,len(Ws)),key=lambda k: abs(len(' '.join(Ws[:k]))-len(' '.join(Ws[k:]))))
+        Lines=[' '.join(Ws[:k]),' '.join(Ws[k:])]
+      while max(cd.textlength(t,font=of) for t in Lines)>W2*0.84: osz-=2; of=ofont(osz)
+      oy=ty+(bb[3]-bb[1])+H2*0.04
+      for t in Lines:
+        ow=cd.textlength(t,font=of)
+        cd.text(((W2-ow)/2+2,oy+2),t,font=of,fill=(20,14,8)); cd.text(((W2-ow)/2,oy),t,font=of,fill=(226,206,160)); oy+=osz*1.3
     af=ImageFont.truetype(LAT,int(W2*0.075)); au=b['by'].upper(); aw=spaced_w(cd,au,af,af.size*0.12)
     if aw>W2*0.86: af=ImageFont.truetype(LAT,int(af.size*W2*0.86/aw)); aw=spaced_w(cd,au,af,af.size*0.12)
     spaced(cd,((W2-aw)/2,cb0+(H2-cb0)/2-af.size*0.62),au,af,CREAM,af.size*0.12)
     if not VIVID: cov.save(os.path.join(ASSETS,f'book-{b["id"]}-cover.jpg'),quality=85,optimize=True)
     slots[b['id']]=[round(x/K,1),round(y/K,1),round(BW/K,1),round(BH/K,1)]
   (img.resize((img.width//2,img.height//2),Image.LANCZOS).save(os.path.join(ASSETS,f'shelf-{scene}-v.jpg'),quality=82,optimize=True,progressive=True) if VIVID else img.save(os.path.join(ASSETS,f'shelf-{scene}.jpg'),quality=82,optimize=True,progressive=True))
-  return slots, (cw/BH if featured else None)
+  return slots, (cw/BH if any(not b.get('note') for _,b in featured) else None)
+
+# ── 강의 노트 ──
+# 출판된 책과 구별되게 그림 없이 : 검정 천 테이프 책등 + 흰 라벨, 크라프트 표지. 수업 · 학기는 term ('2023 봄')
+TAPE=np.array([30,29,32]); KRAFT=np.array([170,134,92]); LABEL=np.array([238,233,221]); INK=(32,28,34)
+def cloth(h,w,base,seed):
+  rng=np.random.default_rng(seed)
+  a=np.ones((h,w,3))*base+rng.normal(0,4,(h,w,1))
+  a+=(np.sin(np.arange(h)*2.1)[:,None,None]*2.2)+(np.sin(np.arange(w)*1.9)[None,:,None]*1.6)
+  return a
+def fiber(h,w,base,seed):
+  rng=np.random.default_rng(seed)
+  n=Image.fromarray(np.clip(128+rng.normal(0,40,(h,w)),0,255).astype('uint8')).filter(ImageFilter.GaussianBlur(1.2))
+  n=(np.asarray(n).astype(float)-128)/128
+  return np.ones((h,w,3))*base*(1+n[...,None]*0.06)+rng.normal(0,2.5,(h,w,1))
+def vtitle(d,t,font_path,cx,top,bot,width,fill):
+  size=int(width*0.62)
+  while True:
+    f=ImageFont.truetype(font_path,size); step=size*1.08
+    th=sum(step*0.55 if ch==' ' else step for ch in t)
+    if th<=bot-top or size<10: break
+    size-=1
+  yc=top+(bot-top-th)/2
+  for ch in t:
+    if ch==' ': yc+=step*0.55; continue
+    bb=d.textbbox((0,0),ch,font=f); d.text((cx-(bb[2]-bb[0])/2-bb[0],yc+step/2-(bb[3]-bb[1])/2-bb[1]),ch,font=f,fill=fill); yc+=step
+def note_spine(img,x,y,b,MB):
+  a=np.asarray(img).astype(float)
+  xs=np.linspace(-1,1,BW); flat=0.8+0.2*np.cos(xs*np.pi/2)
+  seg=cloth(BH,BW,TAPE,len(b['id']))*flat[None,:,None]*(1.25 if VIVID else 1.0)
+  seg[:6*K]*=0.5; seg[-4*K:]*=0.6
+  # 라벨 : 위쪽 흰 종이, 가장자리에 옅은 그림자
+  lx0,lx1=int(BW*0.16),int(BW*0.84); ly0,ly1=int(BH*0.1),int(BH*0.64)
+  seg[ly0+K:ly1+2*K,lx0+K:lx1+K]*=0.55
+  lab=fiber(ly1-ly0,lx1-lx0,LABEL,7)*(0.97 if VIVID else 0.92)
+  seg[ly0:ly1,lx0:lx1]=lab
+  a[y:FLOOR,x:x+BW]=seg
+  img=Image.fromarray(np.clip(a,0,255).astype('uint8')); d=ImageDraw.Draw(img)
+  d.rectangle([x+lx0+3*K,y+ly0+3*K,x+lx1-3*K-1,y+ly1-3*K-1],outline=(150,144,136),width=1)
+  vtitle(d,b['title'],MB,x+BW/2,y+ly0+8*K,y+ly1-8*K,lx1-lx0,INK)
+  # 학기 : 라벨 아래 테이프 위에 작게, 한 단어씩 한 줄
+  sf=ImageFont.truetype(SANS,int(BW*0.2),index=1); yy=y+int(BH*0.72)
+  for w in b.get('term','').split():
+    tw=d.textlength(w,font=sf); d.text((x+(BW-tw)/2,yy),w,font=sf,fill=(196,190,182)); yy+=sf.size*1.35
+  return img
+def note_cover(b,MB):
+  W2,H2=int(2000*0.68),2000
+  cv=fiber(H2,W2,KRAFT,11)
+  yy=np.linspace(-1,1,H2)[:,None,None]; xx=np.linspace(-1,1,W2)[None,:,None]
+  cv*=1-0.12*(yy**2+xx**2)/2
+  tw=int(W2*0.11)
+  cv[:,:tw]=cloth(H2,tw,TAPE,5); cv[:,tw:tw+6]*=0.6
+  cov=Image.fromarray(np.clip(cv,0,255).astype('uint8')); cd=ImageDraw.Draw(cov)
+  # 라벨 : 테이프 오른쪽 면 가운데 위
+  area0=tw; lw=int((W2-area0)*0.64); lx=area0+((W2-area0)-lw)//2; ly=int(H2*0.2); lh=int(H2*0.2)
+  sh=Image.new('L',cov.size,0); ImageDraw.Draw(sh).rectangle([lx+10,ly+14,lx+lw+10,ly+lh+14],fill=110)
+  sh=sh.filter(ImageFilter.GaussianBlur(14)); cov=Image.composite(Image.new('RGB',cov.size,(40,28,16)),cov,sh)
+  lab=Image.fromarray(np.clip(fiber(lh,lw,LABEL,3),0,255).astype('uint8')); cov.paste(lab,(lx,ly)); cd=ImageDraw.Draw(cov)
+  cd.rectangle([lx+18,ly+18,lx+lw-18,ly+lh-18],outline=(150,144,136),width=3)
+  tf=ImageFont.truetype(MB,int(lw*0.15))
+  while cd.textlength(b['title'],font=tf)>lw*0.8: tf=ImageFont.truetype(MB,tf.size-2)
+  bb=cd.textbbox((0,0),b['title'],font=tf); tx=lx+(lw-(bb[2]-bb[0]))/2-bb[0]; ty=ly+lh*0.42-(bb[3]-bb[1])/2-bb[1]
+  cd.text((tx,ty),b['title'],font=tf,fill=INK)
+  ry=ly+lh*0.64; cd.line([lx+lw*0.2,ry,lx+lw*0.8,ry],fill=(170,164,156),width=2)
+  sf=ImageFont.truetype(SANS,int(lw*0.065),index=1); t=b.get('term',''); w=cd.textlength(t,font=sf)
+  cd.text((lx+(lw-w)/2,ry+lh*0.06),t,font=sf,fill=(96,90,86))
+  return cov
+# 펼친 노트 : 크라프트 안쪽 표지 위에 줄 노트 두 쪽. 줄 간격 · 위치는 library.css 의 .reader.note 글줄 (쪽 높이의 13% + 6.5% 간격) 과 맞춘다
+def note_spread():
+  W,H=1400,1031; m=16
+  a=fiber(H,W,KRAFT*0.92,21)
+  pap=fiber(H-2*m,W-2*m,np.array([242,238,229]),22)
+  a[m:H-m,m:W-m]=pap
+  g=W//2; xs=np.arange(W)
+  # 가운데 접힌 곳 그늘 · 바깥 쪽 종이 단면
+  sh=np.clip(1-np.abs(xs-g)/(W*0.06),0,1)**1.6*0.32; a[m:H-m]*=(1-sh)[None,:,None]
+  for e in (m,W-m-1): a[m:H-m,e-1:e+2]*=0.8
+  img=Image.fromarray(np.clip(a,0,255).astype('uint8')); d=ImageDraw.Draw(img,'RGBA')
+  for k in range(1,12):
+    yy=round(H*(0.13+0.065*k)); d.line([m+4,yy,W-m-4,yy],fill=(120,146,172,95),width=2)
+  yy=round(H*0.13); d.line([m+4,yy,W-m-4,yy],fill=(120,146,172,140),width=2)
+  # 실로 꿰맨 자리
+  for y0 in range(int(H*0.08),int(H*0.92),64): d.line([g,y0,g,y0+26],fill=(70,62,58,150),width=2)
+  img.save(os.path.join(ASSETS,'open-note.jpg'),quality=86,optimize=True)
+import sys
+if sys.argv[1:]==['note']:
+  note_spread(); sys.exit()
 c=N//2
 B=lambda i,t,**k:(i,{'id':i if isinstance(i,str) else None,'title':t,**k})
 Spec={
- 'ancient':('ancient',[(c-4,{'id':'republic','title':'국가','by':'Plato','orig':'Πολιτεία'})],0.42),
- 'medieval':('medieval',[(c+5,{'id':'confessions','title':'고백록','by':'Augustine','orig':'Confessiones'})],0.55),
- 'modern':('modern',[(c-1,{'id':'cpr','title':'순수이성비판','by':'Immanuel Kant','orig':'Kritik der reinen Vernunft'}),(c,{'id':'cprac','title':'실천이성비판','by':'Immanuel Kant','orig':'Kritik der praktischen Vernunft'}),(c+1,{'id':'cj','title':'판단력비판','by':'Immanuel Kant','orig':'Kritik der Urteilskraft'})],0.62),
+ 'ancient':('ancient',[
+   (c-6,{'id':'vorsokratiker','title':'소크라테스 이전 철학자들의 단편','by':'Diels & Kranz','orig':'Die Fragmente der Vorsokratiker'}),
+   (c-5,{'id':'apology','title':'소크라테스의 변명','by':'Plato','orig':'Ἀπολογία Σωκράτους'}),
+   (c-4,{'id':'republic','title':'국가','by':'Plato','orig':'Πολιτεία'}),
+   (c-3,{'id':'metaphysics','title':'형이상학','by':'Aristotle','orig':'Τὰ μετὰ τὰ φυσικά'})],0.42),
+ 'medieval':('medieval',[
+   (c+5,{'id':'confessions','title':'고백록','by':'Augustine','orig':'Confessiones'}),
+   (c+6,{'id':'summa-theologiae','title':'신학대전','by':'Thomas Aquinas','orig':'Summa Theologiae'}),
+   (c+7,{'id':'summa-logicae','title':'논리학 대전','by':'William of Ockham','orig':'Summa Logicae'})],0.55),
+ # 근대 : 정치사상 | 합리론 | 경험론 | 칸트, 갈래 사이는 한 권씩 비운다
+ 'modern':('modern',[
+   (c-7,{'id':'principe','title':'군주론','by':'Niccolò Machiavelli','orig':'Il Principe'}),
+   (c-6,{'id':'leviathan','title':'리바이어던','by':'Thomas Hobbes','orig':'Leviathan'}),
+   (c-4,{'id':'meditations','title':'성찰','by':'René Descartes','orig':'Meditationes de prima philosophia'}),
+   (c-3,{'id':'recherche','title':'진리의 탐구','by':'Nicolas Malebranche','orig':'De la recherche de la vérité'}),
+   (c-2,{'id':'ethica','title':'에티카','by':'Baruch Spinoza','orig':'Ethica'}),
+   (c-1,{'id':'monadology','title':'모나드론','by':'Gottfried Leibniz','orig':'Monadologie'}),
+   (c+1,{'id':'essay','title':'인간지성론','by':'John Locke','orig':'An Essay Concerning Human Understanding'}),
+   (c+2,{'id':'principles','title':'인간 지식의 원리론','by':'George Berkeley','orig':'A Treatise Concerning the Principles of Human Knowledge'}),
+   (c+3,{'id':'treatise','title':'인간 본성론','by':'David Hume','orig':'A Treatise of Human Nature'}),
+   (c+5,{'id':'cpr','title':'순수이성비판','by':'Immanuel Kant','orig':'Kritik der reinen Vernunft'}),
+   (c+6,{'id':'cprac','title':'실천이성비판','by':'Immanuel Kant','orig':'Kritik der praktischen Vernunft'}),
+   (c+7,{'id':'cj','title':'판단력비판','by':'Immanuel Kant','orig':'Kritik der Urteilskraft'})],0.62),
+ # 강의 노트 칸 : 개론 수업 노트를 note 로 꽂는다 (term = 학기)
+ 'history':('history',[(c,{'id':'west-history','title':'서양철학사','term':'2023 봄','note':True})],0.5),
  'contemporary':('contemporary',[(c-7,{'id':'seinzeit','title':'존재와 시간','by':'Martin Heidegger','orig':'Sein und Zeit'})],0.5),
  'confucian':('confucian',[(c+2,{'id':'yulei','title':'주자어류','by':'Zhu Xi','orig':'朱子語類'})],0.58),
  'buddhist':('buddhist',[(c+6,{'id':'jingang','title':'금강경','by':'Kumarajiva','orig':'金剛般若波羅蜜經'})],0.48),

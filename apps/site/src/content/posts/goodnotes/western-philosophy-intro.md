@@ -8,6 +8,7 @@ series: 서양철학사
 source: goodnotes
 date: 2023-03-06
 tags: [philosophy-history]
+book: west-history
 draft: true
 review: pending
 scans:

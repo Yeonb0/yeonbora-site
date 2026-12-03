@@ -8,6 +8,7 @@ series: 서양철학사
 source: goodnotes
 date: 2023-03-13
 tags: [presocratics]
+book: vorsokratiker
 draft: true
 review: pending
 scans:

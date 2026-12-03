@@ -1,7 +1,7 @@
 // 버블 정렬 : 이웃한 두 막대를 비교해 틀리면 바꾸고, 한 바퀴마다 가장 큰 막대가 끝에 놓인다
 import { useMemo } from 'react'
 import { AlgoPanel } from '../AlgoPanel'
-import { Accent, cellLook, color, Ease, HoldMs, StepMs, type CellKind } from '../algoTheme'
+import { Accent, cellLook, color, Ease, Faint, Fg, HoldMs, QueueText, StepMs, type CellKind } from '../algoTheme'
 import { useSteps } from '../steps'
 import type { VizProps } from '../types'
 import { useReducedMotion } from '../useReducedMotion'
@@ -55,11 +55,14 @@ export default function BubbleSort({ values }: VizProps) {
     >
       {Start.map((V) => {
         const i = F.Order.indexOf(V)
-        const S = cellLook(kindOf(i), Current, Done)
+        const Kind = kindOf(i)
+        const S = cellLook(Kind, Current, Done)
+        // 막대 밖 (판 위) 글자라 칸 안 글자색 대신 어두운 판에서 보이는 색을 쓴다
+        const Label = Kind === 'current' ? QueueText : Kind === 'done' ? Fg : Faint
         return (
           <g key={V} className="bb-item" style={{ transform: `translateX(${slotX(i)}px)` }}>
             <rect className="bb-bar" x={0} y={Base - V * Unit} width={BarW} height={V * Unit} rx={8} style={{ fill: S.fill, stroke: S.stroke, strokeWidth: 2 }} />
-            <text className="bb-num" x={BarW / 2} y={Base + 22} textAnchor="middle" style={{ fill: S.text, fontSize: 15, fontWeight: 800 }}>
+            <text className="bb-num" x={BarW / 2} y={Base + 28} textAnchor="middle" style={{ fill: Label, fontSize: 20, fontWeight: 800 }}>
               {V}
             </text>
           </g>

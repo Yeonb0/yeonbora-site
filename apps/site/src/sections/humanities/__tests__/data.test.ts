@@ -47,7 +47,8 @@ describe('보는 자리 (viewX)', () => {
   })
 
   it('책이 없는 학자는 칸 가운데, 칸 밖으로는 나가지 않는다', () => {
-    expect(Center(viewX(Find('wonhyo')))).toBe(768)
+    // 지금은 모든 학자에게 책이 있어 가짜 학자로 본다
+    expect(Center(viewX({ key: 'nobody', label: '', shelf: 'zh', thinker: 'nobody' }))).toBe(768)
     for (const it of allItems()) {
       const X = viewX(it)
       expect(X).toBeGreaterThanOrEqual(0)
@@ -70,10 +71,13 @@ describe('서양 철학 책장', () => {
     }
   })
 
-  it('철학사 칸은 서양 철학 책장 5번째 칸이고 노트 한 권이 꽂혀 있다', () => {
+  it('철학사 칸은 서양 철학 책장 5번째 칸이고 서양 개론 노트가 꽂혀 있다', () => {
     expect(Cases[1][4]).toBe('history')
     const Notes = Books.filter((b) => b.shelf === 'history')
-    expect(Notes.map((b) => [b.id, b.spread])).toEqual([['west-history', 'note']])
+    expect(Notes.map((b) => [b.id, b.spread])).toEqual([
+      ['west-ancient-history', 'note'],
+      ['west-history', 'note'],
+    ])
     expect(Find('history').label).toBe('철학사')
   })
 
@@ -107,5 +111,31 @@ describe('도서관 주소 (?item=)', () => {
     expect(Tabs[tabOf('buddhism')].name).toBe('종교')
     expect(Tabs[tabOf('hume')].name).toBe('철학')
     expect(Tabs[tabOf('french')].name).toBe('언어')
+  })
+})
+
+describe('동양 철학 책장 · 서양 고대', () => {
+  const Find = (k: string) => allItems().find((i) => i.key === k)!
+
+  it('동양철학개론 노트는 제자백가 칸에 꽂혀 있다', () => {
+    expect(Books.filter((b) => b.shelf === 'baijia').map((b) => [b.id, b.spread])).toEqual([['east-intro', 'note']])
+  })
+
+  it('모든 학자에게 책이 있고, 그 책이 보는 자리 안에 들어온다', () => {
+    for (const it of allItems().filter((i) => i.thinker)) {
+      const Mine = booksOf(it)
+      expect(Mine.length, it.key).toBeGreaterThan(0)
+      const X = viewX(it)
+      for (const b of Mine) {
+        expect(b.slot[0], it.key).toBeGreaterThanOrEqual(X)
+        expect(b.slot[0] + b.slot[2], it.key).toBeLessThanOrEqual(X + Layout.view[2])
+      }
+    }
+  })
+
+  it('유가 · 도가 · 불가 학자 항목', () => {
+    expect(Find('ru').subs!.map((i) => i.key)).toEqual(['confucius', 'mencius', 'zhuxi'])
+    expect(Find('dao').subs!.map((i) => i.key)).toEqual(['zhuangzi'])
+    expect(Find('fo').subs!.map((i) => i.key)).toEqual(['wonhyo', 'jinul'])
   })
 })

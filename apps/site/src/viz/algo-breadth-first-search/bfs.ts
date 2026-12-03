@@ -1,4 +1,5 @@
 // 너비 우선 탐색 단계 : 시작 (시작 정점을 큐에 넣음) → 꺼낼 때마다 한 단계 → 끝 (큐가 빔)
+import { eul, ro } from '../josa'
 
 export interface Frame {
   // 이번 단계에 꺼낸 정점 (시작 · 끝 단계는 -1)
@@ -50,11 +51,7 @@ export function frames(Pos: [number, number][], Edges: [number, number][], start
   return Out
 }
 
-// 숫자를 읽은 소리의 끝 받침으로 조사를 고른다 (영 일 이 삼 사 오 육 칠 팔 구, 0 으로 끝나면 십 · 백 · 천)
-const Final = ['ㅇ', 'ㄹ', '', 'ㅁ', '', '', 'ㄱ', 'ㄹ', 'ㄹ', '']
-const last = (n: number) => Final[Math.abs(n) % 10]
-export const eul = (n: number) => (last(n) ? '을' : '를')
-export const ro = (n: number) => (last(n) && last(n) !== 'ㄹ' ? '으로' : '로')
+export { eul, ro } from '../josa'
 
 export function caption(F: Frame, k: number): string {
   if (k === 0) {

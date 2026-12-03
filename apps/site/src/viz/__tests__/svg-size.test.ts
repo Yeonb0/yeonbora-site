@@ -10,6 +10,7 @@ const Files = [
     .filter((d) => d.isDirectory() && d.name !== '__tests__')
     .map((d) => join(VizDir, d.name, 'index.tsx')),
   join(VizDir, 'StepControls.tsx'),
+  join(VizDir, 'AlgoPanel.tsx'),
 ]
 
 // <svg ...> 여는 태그만 뽑는다 (속성 안의 > 는 => 뿐이라 { } 짝을 세며 끝을 찾는다)

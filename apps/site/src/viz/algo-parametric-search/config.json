@@ -1,0 +1,33 @@
+{
+  "speed": {
+    "type": "range",
+    "min": 0.5,
+    "max": 2,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "current": {
+    "type": "color",
+    "value": "#d45e20",
+    "label": "판정 중인 길이 · 조각 색"
+  },
+  "done": {
+    "type": "color",
+    "value": "#5e7ce2",
+    "label": "가능한 길이 색"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": true,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "logs": "통나무",
+      "line": "길이 후보"
+    },
+    "label": "라벨 문구"
+  }
+}

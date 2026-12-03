@@ -1,0 +1,6 @@
+{
+  "speed": { "type": "range", "min": 0.5, "max": 2, "step": 0.1, "value": 1, "label": "속도" },
+  "current": { "type": "color", "value": "#d45e20", "label": "합치는 칸 색" },
+  "done": { "type": "color", "value": "#5e7ce2", "label": "합쳐진 칸 색" },
+  "loop": { "type": "toggle", "value": true, "label": "반복" }
+}

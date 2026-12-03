@@ -5,7 +5,7 @@ import { Accent, cellLook, color, CurStroke, Ease, Fg, HoldMs, Muted, StepMs, ty
 import { useSteps } from '../steps'
 import type { VizProps } from '../types'
 import { useReducedMotion } from '../useReducedMotion'
-import { caption, frames, type Frame } from './search'
+import { caption, frames, pointerCol, type Frame } from './search'
 
 export const Sorted = [2, 5, 8, 12, 16, 23, 38, 45, 56, 72, 81, 91]
 
@@ -59,8 +59,8 @@ function Inner({ values, target }: VizProps & { target: number }) {
 
   // lo · hi 가 칸 밖이면 (빈 범위) 숨긴다
   const Valid = F.lo <= F.hi && F.lo >= 0 && F.hi < Sorted.length
-  const ptr = (name: 'lo' | 'hi' | 'mid', idx: number, y: number, on: boolean, fill: string) => (
-    <g className="bs-ptr" style={{ transform: `translateX(${colX(Math.max(idx, 0)) + Cell / 2}px)`, opacity: on ? 1 : 0 }} aria-hidden={on ? undefined : true}>
+  const ptr = (name: 'lo' | 'hi' | 'mid', y: number, on: boolean, fill: string) => (
+    <g className="bs-ptr" style={{ transform: `translateX(${colX(pointerCol(Frames, k, name)) + Cell / 2}px)`, opacity: on ? 1 : 0 }} aria-hidden={on ? undefined : true}>
       <text x={0} y={y} textAnchor="middle" style={{ fill, fontSize: 13, fontWeight: 800 }}>
         {Lab[name]}
       </text>
@@ -77,9 +77,9 @@ function Inner({ values, target }: VizProps & { target: number }) {
       steps={{ k, last: LastIdx, playing: Steps.playing, dispatch: Steps.dispatch }}
       accent={Done}
     >
-      {ptr('mid', F.mid, 44, F.mid >= 0, Current)}
-      {ptr('hi', F.hi, 70, Valid, Muted)}
-      {ptr('lo', F.lo, 96, Valid, Muted)}
+      {ptr('mid', 44, F.mid >= 0, Current)}
+      {ptr('hi', 70, Valid, Muted)}
+      {ptr('lo', 96, Valid, Muted)}
       {Sorted.map((V, i) => {
         const Kind = kindOf(i)
         const S = cellLook(Kind, Current, Done)

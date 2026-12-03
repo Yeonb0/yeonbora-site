@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { caption, frames } from '../search'
+import { caption, frames, pointerCol } from '../search'
 
 const A = [2, 5, 8, 12, 16, 23, 38, 45, 56, 72, 81, 91]
 
@@ -28,5 +28,17 @@ describe('이분 탐색 단계', () => {
     const G = frames(A, 40)
     expect(caption(G[4], 4, A, 40)).toBe('가운데 7번 칸 45는 40보다 크니 남은 칸이 없습니다.')
     expect(caption(G[5], 5, A, 40)).toBe('범위가 비었습니다. 40은 배열에 없습니다.')
+  })
+})
+
+describe('포인터 자리', () => {
+  it('숨은 포인터는 마지막으로 보인 칸에 머문다', () => {
+    const G = frames(A, 40)
+    expect(pointerCol(G, 5, 'mid')).toBe(7)
+    expect(pointerCol(G, 5, 'lo')).toBe(7)
+    expect(pointerCol(G, 5, 'hi')).toBe(7)
+  })
+  it('시작 단계의 mid 는 첫 비교 칸에서 나타난다', () => {
+    expect(pointerCol(frames(A, 72), 0, 'mid')).toBe(5)
   })
 })

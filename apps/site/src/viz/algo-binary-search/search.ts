@@ -43,3 +43,13 @@ export function caption(F: Frame, k: number, Arr: number[], target: number): str
   }
   return F.lo > F.mid - 1 ? `${Head} 크니 남은 칸이 없습니다.` : `${Head} 크니 왼쪽 ${span(F.lo, F.mid - 1)}만 남깁니다.`
 }
+
+// 포인터가 보일 때만 값이 의미 있다 (mid 는 -1 이면, lo · hi 는 lo > hi 이면 숨김)
+const shown = (f: Frame, key: 'lo' | 'hi' | 'mid') => (key === 'mid' ? f.mid >= 0 : f.lo <= f.hi)
+
+// 숨은 포인터는 가장 가까운 이전 단계의 칸에 머물게 하고 (없으면 처음 보이는 칸) 투명도만 바뀌게 한다
+export function pointerCol(Fs: Frame[], k: number, key: 'lo' | 'hi' | 'mid'): number {
+  for (let i = k; i >= 0; i--) if (shown(Fs[i], key)) return Fs[i][key]
+  for (let i = k + 1; i < Fs.length; i++) if (shown(Fs[i], key)) return Fs[i][key]
+  return 0
+}

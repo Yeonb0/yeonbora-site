@@ -1,0 +1,34 @@
+{
+  "speed": {
+    "type": "range",
+    "min": 0.5,
+    "max": 2,
+    "step": 0.1,
+    "value": 1,
+    "label": "속도"
+  },
+  "current": {
+    "type": "color",
+    "value": "#d45e20",
+    "label": "지금 보는 칸 색"
+  },
+  "done": {
+    "type": "color",
+    "value": "#5e7ce2",
+    "label": "놓은 칸 색"
+  },
+  "loop": {
+    "type": "toggle",
+    "value": true,
+    "label": "반복"
+  },
+  "labels": {
+    "type": "text",
+    "value": {
+      "input": "A",
+      "count": "C",
+      "output": "B"
+    },
+    "label": "라벨 문구"
+  }
+}

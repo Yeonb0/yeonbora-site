@@ -102,36 +102,36 @@ export default function BreadthFirstSearch({ values }: VizProps) {
         </>
       }
     >
-          {Edges.map(([a, b]) => {
-            const Tree = F.parent[a] === b || F.parent[b] === a
-            const Fresh = F.cur >= 0 && ((a === F.cur && F.pushed.includes(b)) || (b === F.cur && F.pushed.includes(a)))
-            // 새 간선은 꺼낸 정점에서 이웃 쪽으로 그린다
-            const From = a === F.cur ? a : b
-            const To = From === a ? b : a
-            return (
-              <g key={`e${a}-${b}`}>
-                <line className="bfs-edge" x1={Pos[a][0]} y1={Pos[a][1]} x2={Pos[b][0]} y2={Pos[b][1]} style={{ stroke: Fresh ? EdgeIdle : Tree ? Done : EdgeIdle, strokeWidth: Tree && !Fresh ? 3 : 2, strokeLinecap: 'round' }} />
-                {Fresh && (
-                  <line key={`d${k}`} className="bfs-draw" pathLength={1} x1={Pos[From][0]} y1={Pos[From][1]} x2={Pos[To][0]} y2={Pos[To][1]} style={{ stroke: CurStroke, strokeWidth: 3, strokeLinecap: 'butt', strokeDasharray: 1 }} />
-                )}
-              </g>
-            )
-          })}
-          {Pos.map(([x, y], i) => {
-            const N = node(i)
-            return (
-              <g key={`n${i}`}>
-                {N.Cur && !Reduced && <circle key={`r${k}`} className="bfs-ring" cx={x} cy={y} r={R} style={{ fill: 'none', stroke: CurStroke, strokeWidth: 2 }} />}
-                <circle className="bfs-node" cx={x} cy={y} r={R} style={{ fill: N.fill, stroke: N.stroke, strokeWidth: 2, transform: `scale(${N.scale})` }} />
-                <text className="bfs-label" x={x} y={y + 5} textAnchor="middle" style={{ fill: N.text, fontSize: 15, fontWeight: 800, pointerEvents: 'none' }}>
-                  {i}
-                </text>
-                <text className="bfs-dist" x={x} y={y + 40} textAnchor="middle" style={{ fill: Muted, fontSize: 11, transform: `translateY(${N.Seen ? 0 : -6}px)`, opacity: N.Seen ? 1 : 0 }}>
-                  {N.Seen ? `d = ${F.dist[i]}` : ''}
-                </text>
-              </g>
-            )
-          })}
+      {Edges.map(([a, b]) => {
+        const Tree = F.parent[a] === b || F.parent[b] === a
+        const Fresh = F.cur >= 0 && ((a === F.cur && F.pushed.includes(b)) || (b === F.cur && F.pushed.includes(a)))
+        // 새 간선은 꺼낸 정점에서 이웃 쪽으로 그린다
+        const From = a === F.cur ? a : b
+        const To = From === a ? b : a
+        return (
+          <g key={`e${a}-${b}`}>
+            <line className="bfs-edge" x1={Pos[a][0]} y1={Pos[a][1]} x2={Pos[b][0]} y2={Pos[b][1]} style={{ stroke: Fresh ? EdgeIdle : Tree ? Done : EdgeIdle, strokeWidth: Tree && !Fresh ? 3 : 2, strokeLinecap: 'round' }} />
+            {Fresh && (
+              <line key={`d${k}`} className="bfs-draw" pathLength={1} x1={Pos[From][0]} y1={Pos[From][1]} x2={Pos[To][0]} y2={Pos[To][1]} style={{ stroke: CurStroke, strokeWidth: 3, strokeLinecap: 'butt', strokeDasharray: 1 }} />
+            )}
+          </g>
+        )
+      })}
+      {Pos.map(([x, y], i) => {
+        const N = node(i)
+        return (
+          <g key={`n${i}`}>
+            {N.Cur && !Reduced && <circle key={`r${k}`} className="bfs-ring" cx={x} cy={y} r={R} style={{ fill: 'none', stroke: CurStroke, strokeWidth: 2 }} />}
+            <circle className="bfs-node" cx={x} cy={y} r={R} style={{ fill: N.fill, stroke: N.stroke, strokeWidth: 2, transform: `scale(${N.scale})` }} />
+            <text className="bfs-label" x={x} y={y + 5} textAnchor="middle" style={{ fill: N.text, fontSize: 15, fontWeight: 800, pointerEvents: 'none' }}>
+              {i}
+            </text>
+            <text className="bfs-dist" x={x} y={y + 40} textAnchor="middle" style={{ fill: Muted, fontSize: 11, transform: `translateY(${N.Seen ? 0 : -6}px)`, opacity: N.Seen ? 1 : 0 }}>
+              {N.Seen ? `d = ${F.dist[i]}` : ''}
+            </text>
+          </g>
+        )
+      })}
     </AlgoPanel>
   )
 }

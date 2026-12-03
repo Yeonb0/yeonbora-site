@@ -7,7 +7,7 @@ import { HubSections, findSection } from '@/sections/registry'
 import './tokens.css'
 
 const Rows = [HubSections.slice(0, 3), HubSections.slice(3, 6)]
-// 가장자리 입구 : 아래는 프로필, 왼쪽은 블로그 (위 인문 · 아래 기술로 나뉜 화면이 가득 찬다). 위키는 아래 독이 맡는다
+// 가장자리 입구 : 왼쪽은 블로그 (위 인문 · 아래 기술로 나뉜 화면이 가득 찬다), 위쪽은 검색. 위키 · 프로필은 아래 독이 맡는다
 const Profile = findSection('profile')
 const Wiki = findSection('wiki')
 const Humanities = findSection('humanities')
@@ -70,16 +70,6 @@ const Blogs = [
       ))
     }
   </nav>
-  <a
-    class="edge edge-bottom"
-    draggable="false"
-    href={Profile.href}
-    aria-label={Profile.label}
-    data-astro-prefetch="hover"
-    style={`--fill: ${Profile.fill}`}
-  >
-    <span class="edge-band" aria-hidden="true"></span>
-  </a>
   <button class="edge edge-left" type="button" aria-label="블로그" aria-expanded="false" aria-controls="blog-panel"></button>
   <button class="edge edge-top" type="button" aria-label="검색" aria-expanded="false" aria-controls="search-panel" style="--fill: #2c2b42">
     <span class="edge-band" aria-hidden="true"></span>
@@ -246,7 +236,7 @@ const Blogs = [
     document.addEventListener('astro:before-swap', () => Figures.forEach((f) => f.destroy()), { once: true })
   }
 
-  // 처음 들어왔을 때 : 위 · 아래 가장자리 띠가 차례로 차올랐다가 물러나 입구가 있다는 걸 알려 준다
+  // 처음 들어왔을 때 : 위쪽 가장자리 띠가 차올랐다가 물러나 검색 입구가 있다는 걸 알려 준다
   // 탭마다 한 번만 (방에 갔다 허브로 돌아올 때는 다시 보여 주지 않는다)
   const hintEdges = () => {
     try {
@@ -258,7 +248,6 @@ const Blogs = [
     const Fast = Reduced()
     const Order: [string, 'width' | 'height', number][] = [
       ['top', 'height', 62],
-      ['bottom', 'height', 70],
     ]
     Order.forEach(([Side, Prop, Size], i) => {
       const Band = document.querySelector<HTMLElement>(`.edge-${Side} .edge-band`)
@@ -269,8 +258,7 @@ const Blogs = [
     })
   }
 
-  // 가장자리 입구 : 마우스가 가장자리에 머물면 (또는 누르면) 그 쪽에서 방 색이 차올라 화면을 채운 뒤 넘어간다
-  // 터치는 가장자리 근처에서 화면 안쪽으로 쓸면 들어간다
+  // 독 입구 : 누르면 그 쪽에서 방 색이 차올라 화면을 채운 뒤 넘어간다
   const Hold = 450
   const EdgeDuration = 700
   const enterEdge = (Hub: HTMLElement, Edge: HTMLAnchorElement) => {
@@ -291,22 +279,6 @@ const Blogs = [
     Wipe.animate({ clipPath: [From, 'inset(0 0 0 0)'] }, { duration: EdgeDuration, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }).finished.then(() => navigate(Href))
   }
   const bindEdges = (Hub: HTMLElement) => {
-    const Bottom = document.querySelector<HTMLAnchorElement>('.edge-bottom')
-    if (!Bottom) return
-    const Off = new AbortController()
-    document.addEventListener('astro:before-swap', () => Off.abort(), { once: true })
-    Bottom.classList.remove('leaving')
-    let Timer = 0
-    Bottom.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse') Timer = window.setTimeout(() => enterEdge(Hub, Bottom), Hold)
-    })
-    Bottom.addEventListener('pointerleave', () => clearTimeout(Timer))
-    Bottom.addEventListener('click', (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
-      e.preventDefault()
-      clearTimeout(Timer)
-      enterEdge(Hub, Bottom)
-    })
     // 독 : 누르면 그 쪽 (위키는 오른쪽, 프로필은 아래) 에서 방 색이 차올라 화면을 채운 뒤 넘어간다. 블로그는 bindBlogs 가 맡는다
     document.querySelectorAll<HTMLAnchorElement>('.dock-item:not([data-from="panel"])').forEach((Item) => {
       Item.classList.remove('leaving')
@@ -315,13 +287,6 @@ const Blogs = [
         e.preventDefault()
         enterEdge(Hub, Item)
       })
-    })
-    // 쓸기 : 아래 가장자리에서 위로 쓸면 프로필로
-    const isOpen = () => document.querySelector('.blog-panel.open, .search.open')
-    onSwipe(Off.signal, (_, y) => !isOpen() && y > window.innerHeight - 90, (_, dy) => {
-      if (dy >= -40) return false
-      enterEdge(Hub, Bottom)
-      return true
     })
   }
   // 왼쪽 입구 : 왼쪽 가장자리를 누르거나 오른쪽으로 쓸면 블로그 화면이 왼쪽에서 밀려와 화면을 채운다 (호버로는 열지 않는다)
@@ -676,14 +641,15 @@ const Blogs = [
     display: grid;
     place-items: center;
   }
-  /* 이름은 아이콘 위에 띄운다 (아래 독에 가리지 않게 모든 칸을 같은 자리로) */
+  /* 이름은 아이콘 위에 띄운다 (아래 독에 가리지 않게 모든 칸을 같은 자리로)
+     피규어 상자 (5 : 4) 위쪽은 비어 있으므로 상자 높이 (min(59.2cqw, 62cqh)) 의 일부만큼 안으로 내려 그림에 붙인다 */
   .en {
     position: absolute;
     bottom: 100%;
     left: 50%;
-    margin-bottom: clamp(12px, 2.4vmin, 24px);
+    margin-bottom: calc(min(59.2cqw, 62cqh) * -0.1);
     font-family: var(--hub-label-font);
-    font-size: clamp(18px, 2.8vmin, 26px);
+    font-size: clamp(22px, 3.6vmin, 34px);
     font-weight: 400;
     letter-spacing: 0.02em;
     white-space: nowrap;
@@ -707,6 +673,10 @@ const Blogs = [
     }
     .row {
       display: contents;
+    }
+    /* 좁은 칸에서는 피규어가 상자를 거의 채우므로 이름을 상자 바로 위에 둔다 */
+    .en {
+      margin-bottom: 4px;
     }
   }
   /* 호버가 없는 기기 (휴대폰) 에서는 이름을 항상 보여 준다 */
@@ -734,17 +704,11 @@ const Blogs = [
       color: var(--hub-icon-active);
     }
   }
-  /* 아래 가장자리 입구 : 투명한 띠 위에 마우스가 닿으면 방 색 띠가 살짝 차오른다 */
+  /* 가장자리 입구 : 투명한 띠 위에 마우스가 닿으면 방 색 띠가 살짝 차오른다 (지금은 위쪽 검색만) */
   .edge {
     position: fixed;
     z-index: 50;
     outline: none;
-  }
-  .edge-bottom {
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 64px;
   }
   .edge-band {
     position: absolute;
@@ -756,9 +720,6 @@ const Blogs = [
     /* 띠는 보이기만 하고 마우스는 입구 자리에서만 받는다 (띠가 커지며 커서 밑으로 들어와도 입구가 열리지 않게) */
     pointer-events: none;
     transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .edge-bottom:is(:hover, :focus-visible) .edge-band {
-    height: 70px;
   }
   /* 왼쪽 가장자리 입구 : 누르면 블로그 화면이 열린다. 호버 띠는 두지 않는다 */
   .edge-left {

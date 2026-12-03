@@ -9,8 +9,7 @@ source: goodnotes
 date: 2023-06-14
 tags: [kant]
 book: cprac
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/western-philosophy-kant-practical/p25.jpg
 ---
@@ -34,7 +33,6 @@ scans:
 > 1. 너의 의지의 준칙이 항상 보편적 입법의 원리에 부합하도록 하라 (준칙이 보편적일 수 있도록)
 > 1. 너의 인격에 있어서나 다른 사람의 인격에 있어서나 (인간을) 단지 수단으로서 X, 언제나 목적으로서 대하기
 > 1. 자연의 왕국처럼 가능한 목적의 왕국에 일치
-> %% unclear : "목적의 왕국에 일치" %%
 
 - 선의지 : 스스로 자발적으로 법을 따름. 스스로 입법함. 자율. ==의지의 자기 입법성==
   - 자율과 자유는 같은 것을 의미한다 : 자기 입법성 = 자율 = 자유

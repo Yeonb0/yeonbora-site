@@ -9,8 +9,7 @@ source: goodnotes
 date: 2023-03-13
 tags: [presocratics]
 book: vorsokratiker
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/western-philosophy-milesian/p03.jpg
   - raw:goodnotes/western-philosophy-milesian/p07.jpg
@@ -39,9 +38,7 @@ scans:
 - 만물의 원천 : =='물'==
 - 수학, 천문학 : 과학적 세계 파악 노력
 - 원시적 관심, 경험적 세계 서투름
-  %% unclear : "원시적 관심, 경험적 세계 서투름" %%
 - an - arche 원리
-  %% unclear : "an - arche" %%
 - 아리스토텔레스 : 틀렸다고 X, but 평가절하
   - 『영혼에 관하여』 : 근원 = 물. Why? 씨앗 = 축축 (미약). 소박한 자연 과학적 추측
   - 『형이상학』 : 물 → 오직 질료적 차원 (→ 아리스토텔레스 사원인설 : 질료 · 형상 · 작용 · 목적, but 탈레스는 질료만!)
@@ -52,7 +49,6 @@ scans:
 ### 2) 아낙시만드로스
 
 - 탈레스의 혈족 · 제자 · 후계자, 친구 (전문가)
-  %% unclear : "(전문가)" %%
 - 생명의 근원 '바다' → 만물의 원천 물 (탈레스) 근접
 - ==고차원적 철학 사유==
 - 물 → 근원 X. Why? 불과 대립하므로 ($P \land \neg P$)
@@ -73,7 +69,6 @@ scans:
 - 만물의 원천 = ==공기==. 공기가 응축 · 희박 → 다른 물질
 - 공기인 우리의 혼이 우리를 결속. 바람 · 공기 → 세계 전체를 감쌈
 - *pneuma* (… 사도 바울, 영혼에 따라 사는 사람) / *pnoie* 공기. 칸트, 헤겔, 유신론
-  %% unclear : "칸트, 헤겔, 유신론" %%
   - 물질적 요소보다 정신적 요소 ↑ (pneuma ┆ psyche)
 - 『일리아스』 : pneuma 공기 → 육체의 근원, 우리를 살아 있게 하는 영혼, 숨. 靈, 정신 — 바람
 - 아낙시만드로스 → 오직 정신적 세계, 추상적 ↓ 아낙시메네스 → 다시 물질적, 퇴보?
@@ -105,7 +100,6 @@ scans:
 ### 2) 만물의 arche : 수
 
 - 수 = *peras* (경계, 한계, 한정자) : 한정시켜 주는 역할 (이탈리아적 사유) ↔ 이오니아 *apeiron* 무한정자
-  %% unclear : "한정시켜 주는" %%
 - ex) 홀수 → 정사각형, 짝수 → 직사각형
 
 ![홀수 · 짝수 점 배열 (필기)](../../_assets/goodnotes/western-philosophy-milesian/crops/figurate-numbers.jpg)
@@ -117,12 +111,10 @@ scans:
   1. 원천으로서 '한정자' 제시 (↔ 무한정자)
   1. 만물의 생성 변화 : 조화 cosmos (아낙시만드로스 — 긴장 관계)
   1. 질료적인 것 (바람) : 무규정적으로 오는 것, 수가 질서 정연하게 함
-  %% unclear : "무규정적으로 오는 것" %%
 
 - mythos (신화) — logos (철학) : arche
   - Ionia : 질료 / 긴장, 흐름 → Heraclitus
   - Pythagorean : 형상 / 한정성, 정적 → Parmenides
-  %% unclear : "한정성" %%
 
 ## ③ 헤라클레이토스
 

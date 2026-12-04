@@ -9,8 +9,7 @@ source: goodnotes
 date: 2023-05-22
 tags: [spinoza]
 book: ethica
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/western-philosophy-spinoza/p10.jpg
   - goodnotes/western-philosophy-spinoza/p11.jpg

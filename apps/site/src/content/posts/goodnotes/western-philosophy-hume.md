@@ -9,8 +9,7 @@ source: goodnotes
 date: 2023-06-07
 tags: [hume]
 book: treatise
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/western-philosophy-hume/p19.jpg
 ---

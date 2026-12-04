@@ -9,8 +9,7 @@ source: goodnotes
 date: 2023-05-08
 tags: [philosophy-history]
 book: west-history
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/western-philosophy-modern-intro/p02.jpg
   - goodnotes/western-philosophy-modern-intro/p03.jpg

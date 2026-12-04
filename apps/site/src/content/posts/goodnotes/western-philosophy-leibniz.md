@@ -9,8 +9,7 @@ source: goodnotes
 date: 2023-05-24
 tags: [leibniz]
 book: monadology
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/western-philosophy-leibniz/p13.jpg
   - goodnotes/western-philosophy-leibniz/p14.jpg

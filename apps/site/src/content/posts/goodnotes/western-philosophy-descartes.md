@@ -9,8 +9,7 @@ source: goodnotes
 date: 2023-05-15
 tags: [descartes]
 book: meditations
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/western-philosophy-descartes/p06.jpg
   - goodnotes/western-philosophy-descartes/p07.jpg

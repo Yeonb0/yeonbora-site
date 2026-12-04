@@ -9,8 +9,7 @@ source: goodnotes
 date: 2023-06-12
 tags: [political-philosophy]
 book: west-history
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/western-philosophy-political/p20.jpg
 ---

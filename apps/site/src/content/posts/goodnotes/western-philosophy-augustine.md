@@ -9,8 +9,7 @@ source: goodnotes
 date: 2023-04-12
 tags: [augustine]
 book: confessions
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/western-philosophy-augustine/p22.jpg
   - goodnotes/western-philosophy-augustine/p23.jpg

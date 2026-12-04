@@ -9,8 +9,7 @@ source: goodnotes
 date: 2023-04-03
 tags: [aristotle]
 book: metaphysics
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/western-philosophy-aristotle/p17.jpg
   - goodnotes/western-philosophy-aristotle/p18.jpg
@@ -42,7 +41,7 @@ scans:
 - 운동 : ==잠재태 → 현실태로 이행==
   - *dynamis* (잠재태) : 실현되지 않을 수 있는 가능성
   - *energeia* (현실태) : *en* + *ergon*
-  - *entelecheia* : *en* + *telos*. 가능태가 목적 (*telos*) 을 실현한 완성 상태
+  - *entelecheia* : *en* + *telos*. 기능은 목적, 현실태는 그 기능
 - 제일질료 : 개념적으로만 형상과 구분
 - ==부동의 원동자==, 신, 신들, 순수현실태 (energeia) → 운동의 원인 설명
   - 현실태. 잠재태 X, 변하지 X, 물질적 X (변화), 이성적 · 정신적, 자기 자신만을 사유

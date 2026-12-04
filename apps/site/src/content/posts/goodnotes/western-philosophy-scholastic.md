@@ -9,8 +9,7 @@ source: goodnotes
 date: 2023-04-17
 tags: [aquinas]
 book: summa-theologiae
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/western-philosophy-scholastic/p25.jpg
   - goodnotes/western-philosophy-scholastic/p26.jpg

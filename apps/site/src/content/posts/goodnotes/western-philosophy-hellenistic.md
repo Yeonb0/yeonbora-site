@@ -9,8 +9,7 @@ source: goodnotes
 date: 2023-04-03
 tags: [philosophy-history]
 book: west-history
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/western-philosophy-hellenistic/p20.jpg
   - goodnotes/western-philosophy-hellenistic/p21.jpg

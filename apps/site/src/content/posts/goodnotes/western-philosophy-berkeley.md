@@ -9,8 +9,7 @@ source: goodnotes
 date: 2023-06-05
 tags: [berkeley]
 book: principles
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/western-philosophy-berkeley/p17.jpg
   - goodnotes/western-philosophy-berkeley/p18.jpg

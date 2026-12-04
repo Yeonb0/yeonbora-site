@@ -9,8 +9,7 @@ source: goodnotes
 date: 2023-06-05
 tags: [locke]
 book: essay
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/western-philosophy-locke/p16.jpg
   - goodnotes/western-philosophy-locke/p17.jpg

@@ -45,8 +45,7 @@ scans:
 - 제일성질 : 객관적으로 물질에 귀속. 대상 자체에 귀속
 - 제이성질 : 주관적으로 물질에 귀속
 - sensation 감각 / reflection 반성 (비교, 결합, 추상)
-- 상정된 것, 알려져 있지 않다 → ==지지체로서 경험되지 않는 실체 인정== (*substantia*, *substratum*, standing under)
-%% unclear : "상정된 것, 알려져 있지 않다" %%
+- 무엇인지 알 수 없는 것 (something I know not what) 으로 상정 → ==지지체로서 경험되지 않는 실체 인정== (*substantia*, *substratum*, standing under)
 - 추상화 → 집합적 실체
 - 실체 : 상상의 산물 X, 실제 존재
 - (cf) 칸트 : 물 자체 — 조건, 물리적 세계 (substance)

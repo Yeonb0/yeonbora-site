@@ -3,8 +3,8 @@ import { z } from 'astro/zod'
 import { AlgoSlugs } from '../../sections/algo/data'
 
 export const Fields = ['computer', 'philosophy', 'religion', 'etc'] as const
-// site : 이 사이트에서 처음 쓴 글 (devlog 등). goodnotes · concepts · paper : 손글씨 정리본
-export const Sources = ['jekyll', 'velog', 'tistory', 'notion', 'obsidian', 'paper', 'goodnotes', 'concepts', 'site'] as const
+// site : 이 사이트에서 처음 쓴 글 (devlog 등). goodnotes · concepts · paper : 손글씨 정리본. docx : 타이핑 필기 (Word) 를 다시 쓴 글
+export const Sources = ['jekyll', 'velog', 'tistory', 'notion', 'obsidian', 'paper', 'goodnotes', 'concepts', 'docx', 'site'] as const
 // 손글씨 글의 검토 상태 : pending · rejected 는 draft 여야 한다
 export const ReviewStates = ['pending', 'approved', 'rejected'] as const
 // BOJ 글의 티어 : 기술 블로그 BOJ 폴더에서 책 대신 놓인다

@@ -9,8 +9,7 @@ source: goodnotes
 date: 2022-04-15
 tags: [laozi]
 book: daodejing
-draft: true
-review: pending
+review: approved
 scans:
   - raw:goodnotes/east-intro-4/p01.jpg
   - raw:goodnotes/east-intro-4/p03.jpg

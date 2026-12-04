@@ -9,8 +9,7 @@ source: goodnotes
 date: 2022-04-29
 tags: [confucius]
 book: lunyu
-draft: true
-review: pending
+review: approved
 scans:
   - raw:goodnotes/east-intro-6/p02.jpg
   - raw:goodnotes/east-intro-6/p03.jpg

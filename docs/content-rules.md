@@ -6,7 +6,7 @@
 - 원본은 하나 : `apps/site/src/content/` 가 모든 글의 원본이다. Obsidian은 이 폴더를 볼트로 연다.
 - 파일은 `.md` 로 유지한다. `.mdx` 는 쓰지 않는다 (Obsidian에서 열리지 않으므로).
 - 원문은 그대로 옮긴다. 문장을 다듬거나 요약하지 않는다. Claude가 더하는 것은 시각화 블록과 주석 (아래) 뿐이다.
-  - 손글씨 출처 (goodnotes · concepts · paper) 는 아래 "손글씨 정리" 절을 따른다.
+  - 손글씨 출처 (goodnotes · concepts · paper) 는 아래 "손글씨 정리" 절을, 타이핑 필기 (docx) 는 "타이핑 필기 다시 쓰기" 절을 따른다.
 
 ## 손글씨 정리 (2026-11-29 결정)
 손글씨 (GoodNotes 필기 · Concepts 캔버스 · 종이 정리본) 는 글자 그대로 옮길 수 없으므로 "원문 그대로" 원칙의 예외다. Claude 가 필기를 읽고 다시 쓰고, 관리자가 시안 작업대에서 원본과 나란히 보며 고쳐 승인한 글만 공개한다.
@@ -23,6 +23,14 @@
 - 원본 받기 : GoodNotes 는 PDF 로 내보내 `pnpm migrate:handwritten pages <pdf> <폴더>` 로 쪽별 PNG, Concepts 는 PNG (또는 PDF), 종이는 스캔 · 사진. 흐리면 추측하지 않고 먼저 묻는다.
 - 커밋 전 `pnpm migrate:handwritten check` : scans 의 `_assets` 그림이 모두 있음 · 본문 그림이 모두 scans 또는 그 옆 crops/ 에 있음 (슬라이드 그림이 `_assets` 로 들어오지 않게) · 승인된 글에 unclear 없음.
 
+## 타이핑 필기 다시 쓰기 (2026-12-04 관리자 결정)
+수업 시간에 Word 로 받아 친 긴 산문 필기 (출처 `docx`) 는 원문 그대로 옮기지 않고 손글씨 정리와 같은 방식으로 다시 쓴다. 첫 묶음은 서양현대철학사 필기 2 파일 (2023년 2학기, 9/7 ~ 12/14).
+- 문체 · 표시 (`fixed` · `typo?` · `check` · `unclear`) · 필기에 없는 내용을 더하지 않는 것은 위 "손글씨 정리" 와 같다. 사람 이름 · 책 제목의 분명한 오기는 고치고 `fixed` 로 남긴다.
+- 글 단위 : 사상가 (또는 사조) 1명 = 글 1편. 작성일은 그 사상가를 처음 다룬 강의 날짜.
+- 같은 강의가 두 파일에 겹치면 (빈칸 `~` 이 적은) 완전한 판을 쓴다.
+- `review: pending` + `draft: true` 로 올려 시안 작업대에서 승인받는다. `scans` 는 없다 (원본 docx 는 커밋하지 않는다).
+- 도서관 책 (`book`) 은 Books 에 이미 있는 책만 단다. 새 책은 디자인 쪽에 요청한다.
+
 ## 폴더
 ```
 apps/site/src/content/
@@ -37,7 +45,7 @@ apps/site/src/viz/<id>/
   review.json                  검토 상태 (저장소 쪽 기록)
 ```
 - 분야 : computer · philosophy · religion · etc
-- 출처 : jekyll · velog · tistory · notion · obsidian · paper · goodnotes · concepts · site (이 사이트에서 처음 쓴 글, devlog 등)
+- 출처 : jekyll · velog · tistory · notion · obsidian · paper · goodnotes · concepts · docx (타이핑 필기) · site (이 사이트에서 처음 쓴 글, devlog 등)
 - wiki 는 원래 출처의 폴더 구조를 그대로 둔다 : `wiki/<분야>/<원래 출처의 폴더 경로>/<제목>.md` (obsidian 은 Main 상대 경로 그대로). 주소는 파일명 slug 이므로 폴더를 옮겨도 주소는 바뀌지 않는다 (2026-11-27 결정).
 - 이름 충돌 : 같은 slug 가 둘 이상이면 파일명 뒤에 ` (<폴더>)` 를 붙이고, 원래 이름을 aliases 맨 앞에 넣는다. 폴더는 파일명과 이름이 다른 가장 가까운 상위 폴더이고 `_MOC` 는 `MOC` 로 쓴다. 새 이름도 slug 가 겹치면 멈추고 알린다.
 

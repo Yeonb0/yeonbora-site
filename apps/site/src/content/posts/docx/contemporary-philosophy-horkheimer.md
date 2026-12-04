@@ -9,8 +9,7 @@ step: 19
 source: docx
 date: 2023-11-23
 tags: [frankfurt-school, horkheimer]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 프랑크푸르트 학파를 읽는 이유

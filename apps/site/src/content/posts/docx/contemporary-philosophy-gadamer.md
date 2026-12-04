@@ -9,8 +9,7 @@ step: 17
 source: docx
 date: 2023-11-16
 tags: [hermeneutics, heidegger, gadamer]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 해석학이란

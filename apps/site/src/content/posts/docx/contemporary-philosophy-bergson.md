@@ -9,8 +9,7 @@ step: 9
 source: docx
 date: 2023-10-31
 tags: [bergson]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 베르그손의 자리

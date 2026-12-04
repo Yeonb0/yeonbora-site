@@ -9,8 +9,7 @@ step: 10
 source: docx
 date: 2023-10-31
 tags: [phenomenology, husserl, brentano]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 현상학이라는 운동

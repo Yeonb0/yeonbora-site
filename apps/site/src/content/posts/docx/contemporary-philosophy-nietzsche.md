@@ -9,8 +9,7 @@ step: 7
 source: docx
 date: 2023-10-17
 tags: [nietzsche]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 니체의 자리

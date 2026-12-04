@@ -9,8 +9,7 @@ step: 15
 source: docx
 date: 2023-11-14
 tags: [marion, phenomenology]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 마리옹의 자리

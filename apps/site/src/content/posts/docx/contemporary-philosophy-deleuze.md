@@ -9,8 +9,7 @@ step: 28
 source: docx
 date: 2023-12-14
 tags: [deleuze, ontology]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 삶과 저작

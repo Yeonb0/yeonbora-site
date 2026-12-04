@@ -9,8 +9,7 @@ step: 1
 source: docx
 date: 2023-09-07
 tags: [german-idealism, fichte]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 독일 관념론의 배경

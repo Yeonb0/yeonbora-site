@@ -9,8 +9,7 @@ step: 26
 source: docx
 date: 2023-12-07
 tags: [foucault, habermas, post-structuralism]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 푸코 · 데리다 · 들뢰즈

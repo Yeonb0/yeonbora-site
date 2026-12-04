@@ -9,8 +9,7 @@ step: 16
 source: docx
 date: 2023-11-16
 tags: [existentialism, marcel, jaspers]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 실존주의라는 이름

@@ -9,8 +9,7 @@ step: 5
 source: docx
 date: 2023-10-05
 tags: [feuerbach, marx, engels]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 헤겔 우파와 좌파

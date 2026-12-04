@@ -9,8 +9,7 @@ step: 2
 source: docx
 date: 2023-09-19
 tags: [german-idealism, schelling]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 셸링의 삶과 저작

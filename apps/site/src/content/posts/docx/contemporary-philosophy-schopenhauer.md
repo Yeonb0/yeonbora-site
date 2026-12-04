@@ -9,8 +9,7 @@ step: 4
 source: docx
 date: 2023-09-28
 tags: [schopenhauer]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 쇼펜하우어의 자리

@@ -9,8 +9,7 @@ step: 14
 source: docx
 date: 2023-11-09
 tags: [levinas, phenomenology]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 삶과 저작

@@ -9,8 +9,7 @@ step: 8
 source: docx
 date: 2023-10-19
 tags: [neo-kantianism, cassirer, dilthey]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 신칸트주의

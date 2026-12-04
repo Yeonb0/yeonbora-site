@@ -9,8 +9,7 @@ step: 3
 source: docx
 date: 2023-09-21
 tags: [german-idealism, hegel]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 헤겔의 자리

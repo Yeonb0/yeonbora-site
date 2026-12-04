@@ -9,8 +9,7 @@ step: 24
 source: docx
 date: 2023-11-30
 tags: [structuralism, levi-strauss]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 구조주의라는 사조

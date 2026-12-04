@@ -9,8 +9,7 @@ step: 13
 source: docx
 date: 2023-11-09
 tags: [merleau-ponty, phenomenology]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 삶과 저작

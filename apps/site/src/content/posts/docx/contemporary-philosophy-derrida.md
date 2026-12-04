@@ -9,8 +9,7 @@ step: 27
 source: docx
 date: 2023-12-12
 tags: [derrida, deconstruction]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 삶과 저작

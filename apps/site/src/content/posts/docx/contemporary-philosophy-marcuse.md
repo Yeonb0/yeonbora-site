@@ -9,8 +9,7 @@ step: 21
 source: docx
 date: 2023-11-28
 tags: [frankfurt-school, marcuse]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 삶

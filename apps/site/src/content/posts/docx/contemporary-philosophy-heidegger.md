@@ -10,8 +10,7 @@ source: docx
 date: 2023-11-02
 tags: [heidegger, phenomenology, cassirer]
 book: seinzeit
-draft: true
-review: pending
+review: approved
 ---
 
 ## 하이데거의 자리

@@ -9,8 +9,7 @@ step: 18
 source: docx
 date: 2023-11-21
 tags: [hermeneutics, ricoeur]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 해석의 먼 길

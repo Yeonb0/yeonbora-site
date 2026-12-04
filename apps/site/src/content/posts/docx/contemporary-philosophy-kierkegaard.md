@@ -9,8 +9,7 @@ step: 6
 source: docx
 date: 2023-10-12
 tags: [kierkegaard, existentialism]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 키르케고르의 삶과 저작

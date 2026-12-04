@@ -9,8 +9,7 @@ step: 12
 source: docx
 date: 2023-11-07
 tags: [sartre, existentialism, phenomenology]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 현상학의 프랑스 전파
@@ -88,4 +87,3 @@ review: pending
 
 - 하이데거 · 이후 구조주의의 반인간주의와 구별되지만 통상적 인간주의도 아니다
 - 정해진 인간 본질을 말하는 인간주의와 다르다 (『실존주의는 휴머니즘이다』) → ==인간은 선택을 통해 형성된다==
-  - %% unclear : 비교 대상으로 든 인간주의 이름이 오비스 퐁트뷰로 적혀 있음 %%

@@ -9,8 +9,7 @@ step: 22
 source: docx
 date: 2023-11-30
 tags: [frankfurt-school, habermas]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 의사소통 행위 이론

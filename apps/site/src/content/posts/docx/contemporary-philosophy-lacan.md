@@ -9,8 +9,7 @@ step: 25
 source: docx
 date: 2023-12-05
 tags: [structuralism, lacan, psychoanalysis]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 저작

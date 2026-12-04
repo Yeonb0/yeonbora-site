@@ -9,8 +9,7 @@ step: 23
 source: docx
 date: 2023-11-30
 tags: [frankfurt-school, honneth, benjamin]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 악셀 호네트 : 인정 투쟁

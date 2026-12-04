@@ -9,8 +9,7 @@ step: 20
 source: docx
 date: 2023-11-28
 tags: [frankfurt-school, adorno]
-draft: true
-review: pending
+review: approved
 ---
 
 ## 삶과 저작

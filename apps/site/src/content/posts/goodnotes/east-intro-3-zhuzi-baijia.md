@@ -9,8 +9,7 @@ source: goodnotes
 date: 2022-03-31
 tags: [zhuzi-baijia]
 book: east-intro
-draft: true
-review: pending
+review: approved
 scans:
   - raw:goodnotes/east-intro-3/p01.jpg
   - raw:goodnotes/east-intro-3/p02.jpg
@@ -37,8 +36,7 @@ scans:
 | 신분 · 정치 제도 | 귀족제 | ==관료제== |
 | 정치 체제 | 봉건제 (분봉제) | ==군현제== |
 
-- 군주 개인이 귀족을 누르고 관료를 직접 거느림 (귀족은 원래 군주를 보호하기도 하고 공격하기도 하는 세력)
-%% unclear : 군주 옆 파란 글씨 "귀족 ○누름" %%
+- 군주 개인이 ==귀족 세력을 억누르고== 관료를 직접 거느림 (귀족은 원래 군주를 보호하기도 하고 공격하기도 하는 세력)
 - 관료들이 ==변법 (變法) 운동==을 이끔 → 초기 법가
 - 목적 : ==군주 권력 강화==, ==부국강병==, ==패권 경쟁에서 이기기==
 - 이런 경제적 · 정치적 변화가 사인 계층이 생겨날 조건이 됨

@@ -9,8 +9,7 @@ source: goodnotes
 date: 2022-03-17
 tags: [east-philosophy-intro]
 book: east-intro
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/east-intro-1/p01.jpg
   - raw:goodnotes/east-intro-1/p02.jpg

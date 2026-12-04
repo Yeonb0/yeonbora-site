@@ -63,7 +63,64 @@ export default function SchoolRoom({ links = {} }: { links?: Record<string, stri
     }
   }, [])
 
-  const close = () => setOpened((o) => (o && !o.closing ? { ...o, closing: true } : o))
+  // 뒤로 가기 (브라우저 버튼 · 휴대폰 제스처) 로도 펼친 화면을 닫는다
+  // 열 때 같은 주소로 기록을 하나 쌓고 (Pushed), 닫을 때 그 기록을 되돌린다
+  // 이 기록의 popstate 는 Astro 라우터보다 먼저 받아 막는다 : 그대로 두면 같은 페이지를 다시 불러온다
+  const Pushed = useRef(false)
+  // 직접 history.back() 을 불렀다 : 돌아오는 popstate 를 조용히 삼킨다
+  const SelfBack = useRef(false)
+  // 책을 눌러 블로그로 갈 때 : 쌓은 기록을 먼저 되돌린 뒤 넘어간다
+  const PendingNav = useRef<string | null>(null)
+  // 펼친 채로 새로고침해 남은 기록 : 다음 뒤로 가기 한 번은 그 기록을 지우는 데 쓴다
+  const Stale = useRef(false)
+
+  const unpush = () => {
+    if (!Pushed.current) return false
+    Pushed.current = false
+    SelfBack.current = true
+    history.back()
+    return true
+  }
+
+  const close = () => {
+    setOpened((o) => (o && !o.closing ? { ...o, closing: true } : o))
+    unpush()
+  }
+
+  const leaveTo = (href: string) => {
+    PendingNav.current = href
+    if (!unpush()) {
+      PendingNav.current = null
+      navigate(href)
+    }
+  }
+
+  useEffect(() => {
+    Stale.current = !!history.state?.schoolFlood
+    const onPop = (e: PopStateEvent) => {
+      if (SelfBack.current) {
+        SelfBack.current = false
+        e.stopImmediatePropagation()
+        const Href = PendingNav.current
+        PendingNav.current = null
+        if (Href) navigate(Href)
+        return
+      }
+      if (Pushed.current) {
+        Pushed.current = false
+        e.stopImmediatePropagation()
+        setOpened((o) => (o && !o.closing ? { ...o, closing: true } : o))
+        return
+      }
+      if (Stale.current) {
+        Stale.current = false
+        e.stopImmediatePropagation()
+      }
+    }
+    // capture : 같은 window 리스너 중 Astro 라우터 (bubble) 보다 먼저 불린다
+    window.addEventListener('popstate', onPop, { capture: true })
+    return () => window.removeEventListener('popstate', onPop, { capture: true })
+  }, [])
 
   useEffect(() => {
     if (!opened) return
@@ -74,9 +131,18 @@ export default function SchoolRoom({ links = {} }: { links?: Record<string, stri
     return () => window.removeEventListener('keydown', onKey)
   }, [opened])
 
+  const push = () => {
+    if (Pushed.current) return
+    // Astro 기록 (index · 스크롤) 은 그대로 두고 표시만 더한다
+    history.pushState({ ...history.state, schoolFlood: true }, '')
+    Pushed.current = true
+    Stale.current = false
+  }
+
   const open = (target: Target, viaHover: boolean) => {
     if (opened) return
     if (viaHover && Blocked.current === keyOf(target)) return
+    push()
     const W = window.innerWidth
     const H = window.innerHeight
     if (target.kind === 'year') {
@@ -144,7 +210,12 @@ export default function SchoolRoom({ links = {} }: { links?: Record<string, stri
           aria-label="활동"
           style={{ bottom: `min(calc(${StepHeights[4]}% + clamp(80px, 16vh, 160px)), calc(100% - var(--sun) - 16px))`, background: ActivityColor }}
           {...entryProps({ kind: 'activity' })}
-        />
+        >
+          {/* 누를 수 있다는 신호 : 원 둘레로 번지는 빛 (::before) + 돌아가며 반짝이는 별 셋 */}
+          <span className="spark spark-1" aria-hidden="true" />
+          <span className="spark spark-2" aria-hidden="true" />
+          <span className="spark spark-3" aria-hidden="true" />
+        </button>
       </div>
       {opened && (
         <Flood
@@ -159,7 +230,13 @@ export default function SchoolRoom({ links = {} }: { links?: Record<string, stri
           onClose={close}
           onClosed={finishClose}
         >
-          {(lock) => (opened.target.kind === 'year' ? <Shelf year={Years[opened.target.index]} lock={lock} links={links} /> : <Shelf year={ActivityYear} activity lock={lock} />)}
+          {(lock) =>
+            opened.target.kind === 'year' ? (
+              <Shelf year={Years[opened.target.index]} lock={lock} links={links} onNavigate={leaveTo} />
+            ) : (
+              <Shelf year={ActivityYear} activity lock={lock} onNavigate={leaveTo} />
+            )
+          }
         </Flood>
       )}
     </div>
@@ -202,6 +279,15 @@ function Flood({
       Root.removeProperty('--home-icon')
     }
   }, [ink, color])
+  // 펼친 동안 홈 버튼 자리는 뒤로 가기 버튼이 맡는다 : 홈 버튼은 숨기고, 닫기 시작하면 다시 나온다 (school/home.css)
+  useEffect(() => {
+    const Root = document.documentElement
+    if (opened.closing) delete Root.dataset.schoolFlood
+    else Root.dataset.schoolFlood = ''
+    return () => {
+      delete Root.dataset.schoolFlood
+    }
+  }, [opened.closing])
   const leave = () => {
     if (!Locked.current) onClose()
   }
@@ -238,7 +324,14 @@ function Flood({
   const Style = { background: color, color: ink, '--from': opened.from, '--to': opened.to } as CSSProperties
   return (
     <section className={`flood${opened.closing ? ' closing' : ''}`} style={Style} aria-label={label} onAnimationEnd={onEnd}>
-      <button className="edge edge-top" type="button" aria-label="계단으로 돌아가기" onMouseEnter={leave} onClick={onClose} />
+      {/* 홈 버튼 자리의 뒤로 가기 : 누르면 계단으로 돌아간다 */}
+      <button className="flood-back" type="button" aria-label="계단으로 돌아가기" onClick={onClose}>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M19 12H5" />
+          <path d="M11 6l-6 6 6 6" />
+        </svg>
+      </button>
+      <button className="edge edge-top" type="button" tabIndex={-1} aria-hidden="true" onMouseEnter={leave} onClick={onClose} />
       {!touch && (
         <>
           <div className="edge edge-right" aria-hidden="true" onMouseEnter={leave} />
@@ -277,7 +370,19 @@ interface Held {
 // left · top 대신 transform 으로 옮겨 레이아웃을 다시 하지 않는다 (기울기는 school.css 의 rotate(-3deg) 와 같다)
 const heldTransform = (h: Held) => `translate3d(${h.x - h.offX}px, ${h.y - h.offY}px, 0) rotate(-3deg)`
 
-function Shelf({ year, activity, lock, links = {} }: { year: Year; activity?: boolean; lock: (on: boolean) => void; links?: Record<string, string> }) {
+function Shelf({
+  year,
+  activity,
+  lock,
+  links = {},
+  onNavigate,
+}: {
+  year: Year
+  activity?: boolean
+  lock: (on: boolean) => void
+  links?: Record<string, string>
+  onNavigate: (href: string) => void
+}) {
   const Source: { key: string; label: string; books: string[] }[] = activity
     ? ActivityCategories.map((c) => ({ ...c, books: Activities[c.key] }))
     : Categories.map((c) => ({ ...c, books: year.courses.filter((name) => categoryOf(name) === c.key) }))
@@ -346,7 +451,7 @@ function Shelf({ year, activity, lock, links = {} }: { year: Year; activity?: bo
       (ev) => (ev as TransitionBeforeSwapEvent).newDocument.querySelector<HTMLElement>('main.section-posts')?.style.setProperty('view-transition-name', 'school-book'),
       { once: true },
     )
-    navigate(Href)
+    onNavigate(Href)
   }
 
   const onKey = (e: ReactKeyboardEvent<HTMLLIElement>, name: string) => {

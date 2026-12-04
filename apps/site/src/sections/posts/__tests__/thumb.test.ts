@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { firstImage, resolveImage } from '../thumb'
+import { firstImage, images, isDecoration, resolveImage } from '../thumb'
 
 describe('firstImage', () => {
   it('본문의 첫 이미지를 찾는다', () => {
@@ -10,6 +10,25 @@ describe('firstImage', () => {
   it('코드 · 주석 · 노트 임베드 안의 것은 건너뛴다', () => {
     expect(firstImage('```\n![](no.png)\n```\n%% ![](no2.png) %%\n![[노트]]\n![](yes.png)')).toEqual({ url: 'yes.png', embed: false })
     expect(firstImage('이미지 없음')).toBeNull()
+  })
+})
+
+describe('images', () => {
+  it('본문 그림을 나온 순서대로 모두 돌려준다', () => {
+    expect(images('![](line.png)\n글\n![[그림.png]]\n![[노트]]')).toEqual([
+      { url: 'line.png', embed: false },
+      { url: '그림.png', embed: true },
+    ])
+    expect(images('이미지 없음')).toEqual([])
+  })
+})
+
+describe('isDecoration', () => {
+  it('구분선처럼 납작한 그림은 장식으로 본다', () => {
+    expect(isDecoration(2096, 58)).toBe(true)
+    expect(isDecoration(40, 900)).toBe(true)
+    expect(isDecoration(1200, 800)).toBe(false)
+    expect(isDecoration(800, 200)).toBe(false)
   })
 })
 

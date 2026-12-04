@@ -6,6 +6,7 @@
   background: var(--home-circle, #ffb400);
   box-shadow: 0 0 0 0 color-mix(in srgb, var(--home-circle, #ffb400) 15%, transparent);
   transition:
+    opacity 0.3s ease,
     transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1),
     background 0.6s cubic-bezier(0.22, 1, 0.36, 1),
@@ -24,4 +25,10 @@
     transform: scale(1.1);
     box-shadow: 0 0 0 10px color-mix(in srgb, var(--home-circle, #ffb400) 15%, transparent);
   }
+}
+/* 학년 · 활동을 펼친 동안 : 같은 자리에 뒤로 가기 버튼 (SchoolRoom.tsx flood-back) 이 나오므로 홈 버튼은 숨긴다 */
+:root[data-school-flood]:has(.section-school) .home-button {
+  opacity: 0;
+  transform: scale(0.6) rotate(-90deg);
+  pointer-events: none;
 }

@@ -9,8 +9,7 @@ source: goodnotes
 date: 2023-03-22
 tags: [socrates]
 book: apology
-draft: true
-review: pending
+review: approved
 scans:
   - goodnotes/western-philosophy-sophists/p13.jpg
   - goodnotes/western-philosophy-sophists/p14.jpg

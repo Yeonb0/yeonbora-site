@@ -6,7 +6,7 @@ course: 동양철학개론
 topic: eastern-philosophy
 series: 동양철학개론
 source: goodnotes
-date: 2022-03-17
+date: 2022-03-25
 tags: [east-philosophy-intro]
 book: east-intro
 review: approved

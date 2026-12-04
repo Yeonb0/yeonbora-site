@@ -6,7 +6,7 @@ course: 동양철학개론
 topic: eastern-philosophy
 series: 동양철학개론
 source: goodnotes
-date: 2022-03-31
+date: 2022-04-08
 tags: [zhuzi-baijia]
 book: east-intro
 review: approved

@@ -171,9 +171,18 @@ def build(scene, art, featured, band):
     cb0=int(H2*0.78); cv[cb0:]=acc*1.1; cv[cb0:cb0+4]=[201,164,92]
     cov=Image.fromarray(np.clip(cv,0,255).astype('uint8')); cd=ImageDraw.Draw(cov)
     tf=ImageFont.truetype(MB,int(W2*0.13))
-    while cd.textlength(b['title'],font=tf)>W2*0.8: tf=ImageFont.truetype(MB,tf.size-2)
-    bb=cd.textbbox((0,0),b['title'],font=tf); tx=(W2-(bb[2]-bb[0]))/2-bb[0]; ty=H2*0.24-bb[1]
-    cd.text((tx+4,ty+4),b['title'],font=tf,fill=(20,14,8)); cd.text((tx,ty),b['title'],font=tf,fill=CREAM)
+    # 긴 제목은 가운데 가까운 띄어쓰기에서 두 줄로 나눈 뒤에도 넘치면 줄인다
+    TLines=[b['title']]
+    if cd.textlength(b['title'],font=tf)>W2*0.8 and ' ' in b['title']:
+      Ws=b['title'].split(' '); k=min(range(1,len(Ws)),key=lambda k: abs(len(' '.join(Ws[:k]))-len(' '.join(Ws[k:]))))
+      TLines=[' '.join(Ws[:k]),' '.join(Ws[k:])]
+    while max(cd.textlength(t,font=tf) for t in TLines)>W2*0.8: tf=ImageFont.truetype(MB,tf.size-2)
+    Top=H2*0.24
+    for t in TLines:
+      bb=cd.textbbox((0,0),t,font=tf); tx=(W2-(bb[2]-bb[0]))/2-bb[0]; ty=Top-cd.textbbox((0,0),'가',font=tf)[1]
+      cd.text((tx+4,ty+4),t,font=tf,fill=(20,14,8)); cd.text((tx,ty),t,font=tf,fill=CREAM)
+      Top+=tf.size*1.18
+    ty=Top-tf.size*1.18-cd.textbbox((0,0),'가',font=tf)[1]; bb=cd.textbbox((0,0),'가',font=tf)
     if b.get('orig'):
       ofont=lambda n: ImageFont.truetype(GRK,n) if isGreek(b['orig']) else ImageFont.truetype(SER,n,index=1)
       osz=int(W2*(0.048 if isGreek(b['orig']) else 0.04)); of=ofont(osz)
@@ -313,7 +322,35 @@ Spec={
  'history':('history',[
    (c-1,{'id':'west-ancient-history','title':'서양고대철학사','term':'2022 가을','note':True}),
    (c,{'id':'west-history','title':'서양철학사','term':'2023 봄','note':True})],0.5),
- 'contemporary':('contemporary',[(c-7,{'id':'seinzeit','title':'존재와 시간','by':'Martin Heidegger','orig':'Sein und Zeit'})],0.5),
+ # 현대 (서양현대철학사) : 독일 관념론 ~ 니체 | 신칸트 · 생철학 · 현상학 · 실존 · 해석학 | 비판 이론 · 구조주의 이후, 갈래 사이 한 권씩 비움
+ 'contemporary':('contemporary',[
+   (c-14,{'id':'wissenschaftslehre','title':'전 지식학의 기초','by':'Johann Gottlieb Fichte','orig':'Grundlage der gesammten Wissenschaftslehre'}),
+   (c-13,{'id':'transzendental-idealismus','title':'초월적 관념론의 체계','by':'Friedrich Schelling','orig':'System des transscendentalen Idealismus'}),
+   (c-12,{'id':'phaenomenologie-geist','title':'정신현상학','by':'G. W. F. Hegel','orig':'Phänomenologie des Geistes'}),
+   (c-11,{'id':'welt-wille','title':'의지와 표상으로서의 세계','by':'Arthur Schopenhauer','orig':'Die Welt als Wille und Vorstellung'}),
+   (c-10,{'id':'kapital','title':'자본론','by':'Karl Marx','orig':'Das Kapital'}),
+   (c-9,{'id':'entweder-oder','title':'이것이냐 저것이냐','by':'Søren Kierkegaard','orig':'Enten – Eller'}),
+   (c-8,{'id':'zarathustra','title':'차라투스트라는 이렇게 말했다','by':'Friedrich Nietzsche','orig':'Also sprach Zarathustra'}),
+   (c-6,{'id':'symbolische-formen','title':'상징 형식의 철학','by':'Ernst Cassirer','orig':'Philosophie der symbolischen Formen'}),
+   (c-5,{'id':'matiere-memoire','title':'물질과 기억','by':'Henri Bergson','orig':'Matière et mémoire'}),
+   (c-4,{'id':'ideen','title':'이념들 1','by':'Edmund Husserl','orig':'Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie I'}),
+   (c-3,{'id':'seinzeit','title':'존재와 시간','by':'Martin Heidegger','orig':'Sein und Zeit'}),
+   (c-2,{'id':'etre-neant','title':'존재와 무','by':'Jean-Paul Sartre','orig':'L\'Être et le néant'}),
+   (c-1,{'id':'phenomenologie-perception','title':'지각의 현상학','by':'Maurice Merleau-Ponty','orig':'Phénoménologie de la perception'}),
+   (c,{'id':'totalite-infini','title':'전체성과 무한','by':'Emmanuel Levinas','orig':'Totalité et infini'}),
+   (c+1,{'id':'etant-donne','title':'주어진 것','by':'Jean-Luc Marion','orig':'Étant donné'}),
+   (c+2,{'id':'philosophie-jaspers','title':'철학','by':'Karl Jaspers','orig':'Philosophie'}),
+   (c+3,{'id':'wahrheit-methode','title':'진리와 방법','by':'Hans-Georg Gadamer','orig':'Wahrheit und Methode'}),
+   (c+4,{'id':'temps-recit','title':'시간과 이야기','by':'Paul Ricœur','orig':'Temps et récit'}),
+   (c+6,{'id':'dialektik-aufklaerung','title':'계몽의 변증법','by':'Horkheimer & Adorno','orig':'Dialektik der Aufklärung'}),
+   (c+7,{'id':'eros-zivilisation','title':'에로스와 문명','by':'Herbert Marcuse','orig':'Eros and Civilization'}),
+   (c+8,{'id':'kommunikatives-handeln','title':'의사소통 행위 이론','by':'Jürgen Habermas','orig':'Theorie des kommunikativen Handelns'}),
+   (c+9,{'id':'kampf-anerkennung','title':'인정 투쟁','by':'Axel Honneth','orig':'Kampf um Anerkennung'}),
+   (c+10,{'id':'tristes-tropiques','title':'슬픈 열대','by':'Claude Lévi-Strauss','orig':'Tristes Tropiques'}),
+   (c+11,{'id':'ecrits','title':'에크리','by':'Jacques Lacan','orig':'Écrits'}),
+   (c+12,{'id':'mots-choses','title':'말과 사물','by':'Michel Foucault','orig':'Les Mots et les Choses'}),
+   (c+13,{'id':'grammatologie','title':'그라마톨로지에 대하여','by':'Jacques Derrida','orig':'De la grammatologie'}),
+   (c+14,{'id':'difference-repetition','title':'차이와 반복','by':'Gilles Deleuze','orig':'Différence et répétition'})],0.5),
  'confucian':('confucian',[
    (c,{'id':'lunyu','title':'논어','by':'Confucius','orig':'論語'}),
    (c+1,{'id':'mengzi','title':'맹자','by':'Mencius','orig':'孟子'}),

@@ -139,3 +139,19 @@ describe('동양 철학 책장 · 서양 고대', () => {
     expect(Find('fo').subs!.map((i) => i.key)).toEqual(['wonhyo', 'jinul'])
   })
 })
+
+describe('현대 서가', () => {
+  const Find = (k: string) => allItems().find((i) => i.key === k)!
+  const Mine = Books.filter((b) => b.shelf === 'contemporary')
+
+  it('서양현대철학사 책 27권이 사상가 하나에 한 권씩 꽂혀 있다', () => {
+    expect(Mine).toHaveLength(27)
+    expect(new Set(Mine.map((b) => b.thinker)).size).toBe(27)
+    expect(Find('contemporary').subs!.map((i) => i.key)).toEqual(Mine.sort((a, b) => a.slot[0] - b.slot[0]).map((b) => b.thinker))
+  })
+
+  it('하이데거는 그대로 존재와 시간, 호르크하이머 · 아도르노는 계몽의 변증법 한 권', () => {
+    expect(booksOf(Find('heidegger')).map((b) => b.id)).toEqual(['seinzeit'])
+    expect(booksOf(Find('horkheimer-adorno')).map((b) => b.id)).toEqual(['dialektik-aufklaerung'])
+  })
+})

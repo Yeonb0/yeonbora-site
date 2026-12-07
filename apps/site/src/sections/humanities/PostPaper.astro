@@ -1,0 +1,51 @@
+---
+// 인문 글 화면 : 크림색 종이 한 장 (본문) + 오른쪽 시리즈 목차, 모바일에서는 목차가 본문 아래 한 줄로
+import 'katex/dist/katex.min.css'
+import '@/components/content/content-extras.css'
+import './post-paper.css'
+import type { PaperSeries } from './paper'
+
+interface Props {
+  title: string
+  date: string
+  series?: PaperSeries
+}
+
+const { title, date, series } = Astro.props
+---
+
+<div class:list={['paper-wrap', { 'has-rail': series }]}>
+  <article class="paper">
+    <header>
+      <h1>{title}</h1>
+      <span class="paper-rule" aria-hidden="true"></span>
+      <p class="paper-date">{date}</p>
+    </header>
+    <div class="article-body paper-body">
+      <slot />
+    </div>
+    {
+      series && (series.prev || series.next) && (
+        <nav class="paper-pager">
+          {series.prev ? <a href={series.prev.href}>← {series.prev.label}</a> : <span />}
+          {series.next ? <a href={series.next.href}>{series.next.label} →</a> : <span />}
+        </nav>
+      )
+    }
+  </article>
+  {
+    series && (
+      <aside class="paper-rail">
+        <p class="rail-name">{series.name}</p>
+        <p class="rail-count">
+          {series.items[series.index]?.label} · {series.index + 1} / {series.total}
+        </p>
+        <ol class="rail-list">
+          {series.items.map((item) => (
+            <li>{item.href ? <a href={item.href}>{item.label}</a> : <span aria-current="page">{item.label}</span>}</li>
+          ))}
+        </ol>
+      </aside>
+    )
+  }
+</div>

@@ -2,12 +2,13 @@
 import { getPosts } from '@/lib/content/posts'
 import { getCollection, render } from 'astro:content'
 import Layout from '@/sections/posts/Layout.astro'
+import LibraryLayout from '@/sections/humanities/Layout.astro'
+import PostPaper from '@/sections/humanities/PostPaper.astro'
+import { paperSeries } from '@/sections/humanities/paper'
 // 확장자를 붙인다 : 윈도우는 대소문자를 구분하지 않는다
 import ArticleDesk from '@/sections/posts/ArticleDesk.tsx'
-import { folderOf, stripStep, type DeskPost } from '@/sections/posts/desk'
-import Article from '@/components/content/Article.astro'
+import { cleanTitle, folderOf, stripStep, type DeskPost } from '@/sections/posts/desk'
 import PostArticle from '@/sections/posts/PostArticle.astro'
-import LinkList from '@/components/content/LinkList.astro'
 import VizMount from '@/components/content/VizMount.astro'
 import { formatDate, getSiteGraph } from '@/lib/content/site-graph'
 import { excerpt } from '@/lib/content/excerpt'
@@ -20,7 +21,6 @@ const { entry } = Astro.props
 const { Content } = await render(entry)
 const Graph = await getSiteGraph()
 const Related = Graph.related(entry.id).map((n) => ({ href: `/wiki/${n.slug}`, title: n.title }))
-const Meta = [{ text: formatDate(entry.data.date) }]
 
 // 컴퓨터 글은 기술 블로그 바탕화면 창 안에서 읽는다 : 폴더 목록 · 글 수는 목록 화면과 같은 기준
 const OnDesk = entry.data.field === 'computer'
@@ -43,11 +43,20 @@ const Here = Siblings.findIndex((p) => p.id === entry.id)
 const toLink = (p: (typeof Siblings)[number] | undefined) => (p ? { href: `/posts/${p.id}/`, title: stripStep(p.data.title) } : undefined)
 const Prev = Here > 0 ? toLink(Siblings[Here - 1]) : undefined
 const Next = Here >= 0 ? toLink(Siblings[Here + 1]) : undefined
+
+// 인문 글 : 같은 분야 글 중 같은 시리즈를 오른쪽 목차로
+const Humanities = OnDesk ? [] : await getPosts((p) => p.data.field === entry.data.field)
+const Paper = OnDesk
+  ? undefined
+  : paperSeries(
+      Humanities.map((p) => ({ id: p.id, title: p.data.title, series: p.data.series ?? undefined, step: p.data.step ?? undefined, date: p.data.date })),
+      entry.id,
+    )
 ---
 
-<Layout title={stripStep(entry.data.title)} description={excerpt(entry.body) || undefined}>
-  {
-    OnDesk ? (
+{
+  OnDesk ? (
+    <Layout title={stripStep(entry.data.title)} description={excerpt(entry.body) || undefined}>
       <ArticleDesk posts={DeskPosts} title={entry.data.title} topic={entry.data.topic} series={entry.data.series} prev={Prev} next={Next}>
         <PostArticle
           title={stripStep(entry.data.title)}
@@ -61,12 +70,14 @@ const Next = Here >= 0 ? toLink(Siblings[Here + 1]) : undefined
           <Content />
         </PostArticle>
       </ArticleDesk>
-    ) : (
-      <Article title={entry.data.title} meta={Meta}>
+      <VizMount />
+    </Layout>
+  ) : (
+    <LibraryLayout title={stripStep(entry.data.title)} description={excerpt(entry.body) || undefined}>
+      <PostPaper title={Paper ? cleanTitle(entry.data.title) : stripStep(entry.data.title)} date={formatDate(entry.data.date)} series={Paper}>
         <Content />
-        <LinkList slot="after" heading="관련 개념" items={Related} />
-      </Article>
-    )
-  }
-  <VizMount />
-</Layout>
+      </PostPaper>
+      <VizMount />
+    </LibraryLayout>
+  )
+}

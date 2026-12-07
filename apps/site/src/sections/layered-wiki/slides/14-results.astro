@@ -1,49 +1,22 @@
 ---
-// 측정 결과 자리 : 14주 평가 리포트가 나오면 채운다. 그 전에는 수치를 넣지 않는다 (지침 3절 12 · 19)
+// 측정 결과 : 14주 평가 리포트 (228 · 232단계). 파일럿 정답 176 세그먼트, 제안 × 두 모드, 개선 전 3회 · 후 2회
+// 숫자는 gold_eval 집계 그대로 (평균, 괄호는 시행 간 분산). 파일럿 관측이며 본실험 측정이 아니다 (지침 3절 19)
 ---
 
 <div class="sl">
-  <p class="sl-kicker">측정 결과 · 14주 평가 리포트</p>
-  <h2>정답 대조 지표</h2>
-  <div class="grid">
-    {
-      [
-        ['배치 정확도', '%'],
-        ['도달성', '%'],
-        ['누출', '건'],
-        ['분해 품질', '%'],
-      ].map(([Name, Unit]) => (
-        <section class="slot">
-          <b>{Name}</b>
-          <span class="sl-tag" data-tone="quiet">측정 예정</span>
-          <small>볼트 크기에 대한 곡선 · 단위 {Unit}</small>
-        </section>
-      ))
-    }
-  </div>
-  <p class="sl-foot">결과가 나오면 이 장에 조건 × 모드 곡선과 시행 간 분산을 함께 넣는다. 개선 전 / 후는 같은 봉인 정답셋 · 같은 시드 규칙으로 비교한다</p>
+  <p class="sl-kicker">측정 결과 · 14주 평가 리포트 (파일럿 정답)</p>
+  <h2>분해 개선 1가지 : 놓이는 내용은 늘고, 층 판단은 그대로</h2>
+  <table class="sl-table">
+    <thead>
+      <tr><th>지표 (평균, 괄호 = 시행 간 분산)</th><th>전 층 열람 : 전 → 후</th><th>층별 분리 : 전 → 후</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>커버리지 · 전체 176</td><td>0.53 (0.002) → <b>0.95</b> (0.003)</td><td>0.51 (0) → <b>0.92</b> (0)</td></tr>
+      <tr><td>분해 실패 문서 · 15건 중</td><td>3.7 → <b>0.5</b></td><td>4 → <b>1</b></td></tr>
+      <tr><td>층 정확도 · 전체</td><td>0.93 → 0.96</td><td>0.93 → 0.96</td></tr>
+      <tr><td>층 정확도 · 사람 라벨 33</td><td>0.69 → 0.70</td><td>0.68 → 0.68</td></tr>
+      <tr><td>정답 층 ≠ 출처 층 6개 중 맞힘</td><td>0 → 0</td><td>0 → 0</td></tr>
+    </tbody>
+  </table>
+  <p class="sl-foot">개선 전 3회 · 후 2회, 같은 시드 규칙. 전체 정확도가 오른 것은 새로 놓인 자동 전사 세그먼트 덕분이고, 사람 라벨 정확도는 분산 안에서 그대로다. 남은 실패 1건은 이번 개선 범위 밖 유형. 도달성 · 분해 품질은 정답 링크 · 참조 분해가 없어 측정하지 않았다</p>
 </div>
-
-<style>
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.6cqw;
-  }
-  .slot {
-    padding: 2cqw;
-    border: 1px dashed var(--rule);
-    border-radius: 0.6cqw;
-    display: grid;
-    gap: 0.9cqw;
-    align-content: center;
-    justify-items: start;
-  }
-  .slot b {
-    font: 800 2.2cqw/1.2 var(--font-point);
-  }
-  .slot small {
-    font-size: 1.2cqw;
-    color: var(--quiet);
-  }
-</style>

@@ -391,6 +391,7 @@
 }
 .lw-slide .sl-tag {
   display: inline-block;
+  white-space: nowrap;
   padding: 0.2cqw 0.7cqw;
   border-radius: 999px;
   font-size: 1.05cqw;

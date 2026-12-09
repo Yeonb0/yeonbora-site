@@ -105,6 +105,18 @@ textarea:disabled {
 .review-panes[data-tab='post'] .pane-scan {
   display: none;
 }
+.fig-where {
+  margin: 0 0 8px;
+  color: var(--dim);
+  font-size: 13px;
+}
+.fig-original {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  background: #fff;
+}
 .review-tabs {
   padding: 10px 12px 0;
 }
@@ -284,7 +296,8 @@ textarea {
 .post-body a {
   color: var(--accent);
 }
-.post-body figure.viz {
+.post-body figure.viz,
+.post-body figure.fig {
   margin: 16px 0;
 }
 .post-body figcaption {

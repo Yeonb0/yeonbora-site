@@ -1,4 +1,4 @@
-// pnpm drafts:bundle : pending 시각화와 그 글을 저장소 루트 .drafts-dist/ 로 묶는다
+// pnpm drafts:bundle : pending 시각화와 그 글, pending 그림 (figure) 과 원래 그림을 저장소 루트 .drafts-dist/ 로 묶는다
 // index.html 말고는 모두 내용 해시 이름이라, 올릴 때 list_files 에 없는 경로만 새로 올리면 된다
 import { createHash } from 'node:crypto'
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -9,6 +9,7 @@ import type { DraftsManifest } from '../../src/drafts/manifest'
 import { draftsConfig } from '../../vite.drafts.config'
 import { backlogPath } from '../viz/backlog'
 import { collectCandidates, collectPending, collectReviews } from './collect'
+import { collectFigures } from './collect-figures'
 import { postFile } from './paths'
 import { hashName, renderPost } from './render-post'
 
@@ -34,6 +35,7 @@ async function main() {
   for (const W of Warnings) console.warn(`[drafts] 경고 : ${W}`)
   const { Candidates, Warnings: CandWarnings } = collectCandidates(SiteDir, backlogPath(SiteDir))
   for (const W of CandWarnings) console.warn(`[drafts] 경고 : ${W}`)
+  const FoundFigs = collectFigures(SiteDir)
   const postPaths = [...new Set([...VizPosts, ...Found.map((r) => r.post), ...Candidates.map((c) => c.post)])]
   await build(draftsConfig(Viz.map((v) => v.id), OutDir))
 
@@ -64,14 +66,21 @@ async function main() {
     }),
   }))
 
-  const Manifest: DraftsManifest = { builtAt: new Date().toISOString(), Viz, Posts, Reviews, Candidates }
+  const Figures: DraftsManifest['Figures'] = FoundFigs.map((f) => {
+    let original: string | null = null
+    if (f.image) copyTo(f.image, (original = hashName(f.image)))
+    else console.warn(`[drafts] 경고 : figure ${f.id} 원래 그림 파일 없음`)
+    return { id: f.id, post: f.post, title: f.title, caption: f.caption, original, html: f.html }
+  })
+
+  const Manifest: DraftsManifest = { builtAt: new Date().toISOString(), Viz, Posts, Reviews, Candidates, Figures }
   const IndexPath = join(OutDir, 'index.html')
   const Html = readFileSync(IndexPath, 'utf8').replace('<!--manifest-->', `<script type="application/json" id="manifest">${embedJson(Manifest)}</script>`)
   writeFileSync(IndexPath, Html)
 
   const Files = listAll(OutDir).filter((f) => f !== 'files.json')
   writeFileSync(join(OutDir, 'files.json'), JSON.stringify(Files, null, 2) + '\n')
-  console.log(`[drafts] 시각화 ${Viz.length}개 · 글 ${postPaths.length}편 · 검토 글 ${Reviews.length}편 · 후보 ${Candidates.length}개 · 파일 ${Files.length}개 → ${OutDir}`)
+  console.log(`[drafts] 시각화 ${Viz.length}개 · 글 ${postPaths.length}편 · 검토 글 ${Reviews.length}편 · 후보 ${Candidates.length}개 · 그림 ${Figures.length}개 · 파일 ${Files.length}개 → ${OutDir}`)
 }
 
 main().catch((e) => {

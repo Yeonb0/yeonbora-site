@@ -116,7 +116,7 @@ scans:                      # 손글씨 원본 그림, 쪽 순서대로
 - 찾지 못한 링크는 빌드를 멈추지 않고 경고한다. 대상 노트가 Main 에 처음부터 없던 링크는 backlog (나중에 쓸 노트) 로 따로 본다 : 목록은 `docs/migration/wiki-backlog.json`, 리포트는 `reports/wiki-backlog.md`, 사이트에서는 흐린 글자로 표시한다. 그 밖의 실제 깨진 링크는 `reports/broken-links.md` 에 기록한다. "깨진 링크 0" 은 backlog 를 뺀 수로 센다. 두 리포트는 `pnpm build` · `pnpm dev` 를 시작할 때 콘텐츠 폴더에서 다시 계산한다 (커밋하지 않음).
 
 ## 처리기
-- Astro 7 기본 처리기 (Sätteri) 대신 `@astrojs/markdown-remark` 의 `unified()` 를 쓴다. 플러그인 순서 : 주석 제거 → viz → HTML 실습 → 콜아웃 → 형광펜 → HTML 그림 → 수식 → 링크. Obsidian `==형광펜==` 은 `<mark>` 로 바뀐다.
+- Astro 7 기본 처리기 (Sätteri) 대신 `@astrojs/markdown-remark` 의 `unified()` 를 쓴다. 플러그인 순서 : 주석 제거 → viz → 다시 그린 그림 (figure) → HTML 실습 → 콜아웃 → 형광펜 → HTML 그림 → 수식 → 링크. Obsidian `==형광펜==` 은 `<mark>` 로 바뀐다.
 - HTML 그림 : 원문의 `<img src="../../_assets/...">` (상대 경로, `<img>` 만 있는 HTML) 는 마크다운 그림 노드로 바꿔 Astro 가 처리하게 한다 (alt · style · width · height 유지). 원문 파일은 그대로 둔다.
 - smartypants 는 끈다 (원문 보존 : 따옴표 · 줄임표 · 대시를 곡선 · 특수 문자로 바꾸지 않는다). posts 에도 같이 적용된다.
 
@@ -141,7 +141,7 @@ caption: TLB 에서 주소를 찾는 과정
 ````
 - 블록 안 yaml 은 선택 (caption · 높이 정도). 값 조절은 config.json 에서 한다.
 - 위치 : 원문 문단 사이에만 넣는다. 원문 문장을 쪼개거나 바꾸지 않는다.
-- 직접 그리기 우선 : 외부 이미지 대신 SVG를 직접 그리거나 애니메이션으로 표현한다. 원문의 기존 그림은 지우지 않고, 시각화는 그 옆에 덧붙인다.
+- 직접 그리기 우선 : 외부 이미지 대신 SVG를 직접 그리거나 애니메이션으로 표현한다. 원문의 기존 그림은 지우지 않고, 시각화는 그 옆에 덧붙인다. 원문 그림을 같은 내용으로 다시 그려 바꿔 보이는 것은 아래 "그림 다시 그리기" 를 따른다.
 - 다크 모드 (배경 #1a1a1a, 텍스트 #e0e0e0 계열). 단, 글이 놓인 방의 토큰이 있으면 그 토큰을 쓴다.
 - 색은 프로젝트 팔레트 `apps/site/src/viz/palette.ts` 에서만 가져온다 (아래 "색"). 컴포넌트에 색 코드를 새로 적지 않는다.
 - 사이트에서는 `client:visible` 로 화면에 보일 때만 불러온다.
@@ -184,11 +184,35 @@ caption: TLB 에서 주소를 찾는 과정
 - 반려 메모 (note) 는 다음 작업에서 가장 먼저 읽고 반영한다.
 - 작업대 (아티팩트) 에서 누른 승인 / 반려는 "시안 반영" 때 이 파일로 옮겨진다. 저장소에서는 이 파일이 최종 기록이다.
 
+## 그림 다시 그리기 (2026-12-09 결정, M7)
+글 속 그림 (도식 · 표 · 메모리 칸 · 터미널 화면 등) 을 HTML · CSS (필요하면 inline SVG) 로 다시 그려 다크 모드에서 선명하고, 폰에서 읽히고, 글자를 찾고 복사할 수 있게 한다. 지금은 posts 만 (wiki 는 나중).
+````md
+![](../../_assets/jekyll/2026-06-24-framing-error-control/img_1.png)
+```figure net-frame-format
+replaces: img_1.png
+caption: 프레임 구조
+```
+````
+- 원문 그림은 지우지 않는다 ("원문의 기존 그림은 지우지 않는다" 를 그대로 지킨다). `.md` 의 그림 줄은 그대로 두고 바로 다음 줄에 `figure` 블록을 넣는다. 원문 파일에서는 두 개가 함께 남고, Obsidian 에서도 그림과 코드 블록이 둘 다 보인다.
+- 바꿔 끼우기는 사이트 화면에서만 일어난다. remark 플러그인 (`src/lib/remark/figure.ts`) 이 review.json 이 `approved` 인 그림만 앞 그림을 숨기고 다시 그린 그림을 보인다. `pending` · `rejected` 면 원문 그림만 보이고 블록은 사라진다. 그래서 반려되거나 틀이 깨져도 원문 그림으로 돌아갈 수 있다.
+- 블록 자리 : `replaces` 의 파일 이름이 블록 바로 앞 줄 그림과 같아야 한다 (목록 안이면 같은 들여쓰기). `<img>` HTML 은 빈 줄까지 이어지므로 그 사이에만 빈 줄 하나를 둔다. 못 찾으면 빌드가 경고하고 원문 그림을 둔다.
+- 폴더 : `apps/site/src/figures/<id>/` 에 `index.tsx` · `style.css` · `review.json` (조절할 값이 있을 때만 config.json). 만든 뒤 `src/figures/registry.ts` 에 적는다. id 는 `[a-z0-9-]`, 분야 짧은 이름을 앞에 (`net-frame-format`). 클래스 이름은 `fig-<id>-` 로 시작한다.
+- 그리는 방식 : 칸 · 표 · 메모리 · 스택 · 큐 · 트리 칸은 CSS, 곡선 · 화살표 연결선 · 함수 그래프는 inline SVG, 글자만 있는 화면 캡처 (터미널 · 실행 결과) 는 진짜 글자로 (코드 블록 또는 CSS 터미널 틀). 사진 · 실물 · 복잡한 그림 · 손그림 느낌이 중요한 것은 그대로 둔다 (`keep`).
+- 원본에 있는 정보만 그린다. 라벨 · 숫자 · 화살표 · 칸 수를 더하거나 빼지 않는다. 그림 속 오타는 고치지 않고 PR 에 적는다. 새 설명글 없이 라벨 · 캡션만.
+- 정적 : 클라이언트 JS 없이 빌드 때 HTML 이 된다. 움직임이 필요하면 figure 가 아니라 viz 로 만든다.
+- 색 : palette.ts `Role` 만, `--fig-bg` · `--fig-fg` · `--fig-point` · `--fig-on-point` · `--fig-navy-text` 같은 CSS 변수로 받는다. style.css 에 색 코드를 새로 쓰지 않는다 (`src/figures/__tests__/figures.test.ts` 가 검사). 대비는 글자 4.5 · 선 · 채움 3 이상.
+  - 원본이 색으로 구분을 나타내면 (예 : OSI 계층마다 다른 색) Role 밖이라도 palette.ts 견본 (Purple · PurpleTint · Yellow · Navy) 에서 골라 컴포넌트가 import 한다. 색 코드를 직접 쓰지 않고, 위 글자 대비 4.5 이상을 테스트로 확인한다 (2026-12-09 관리자 메모, net-osi-layers).
+- 크기 : % · em · container query (`@container`, figure 가 컨테이너). 360px 폭에서 가로 스크롤 없이 읽혀야 한다 (넘치면 세로로 다시 배치). SVG 크기는 inline style 로 (`.bora-post svg` 규칙 때문).
+- 접근성 : `<figure>` + `<figcaption>`, 그림 부분에 `role="img"` + aria-label (원문 alt, 없으면 caption).
+- 검토 : 시각화처럼 review.json 으로 받는다. 작업대 "다시 그린 그림" 에서 원본 | 다시 그린 그림을 나란히 보고 승인 / 반려한다. 처음 틀 (2026-12-09 승인 : net-frame-format) 의 톤을 바꾸려면 먼저 승인받는다.
+- 목록 : `docs/migration/figure-backlog.json` (`pnpm figures:inventory`, `--check`). 만들면 `status: built` · `figureId`, 반려되어 사진으로 남기면 `verdict: keep` · `status: skipped`.
+- 개발 서버는 시작할 때 그림 해시를 계산한다. 그림 파일이나 review.json 을 고치면 `pnpm dev` 를 다시 켠다 (빌드는 해시가 바뀌면 글을 다시 그린다).
+
 ## 시안 작업대
 Claude 아티팩트 "시안 작업대" 를 계정마다 하나씩 두고 계속 갱신해 쓴다. 주소는 `docs/migration/drafts-artifact.json` 의 `accounts` (2026-11-29 결정 : 다른 계정에서 만든 작업대는 열리지 않으므로 계정별로 하나씩). 목록 순서대로 열어 보고 처음 열리는 것만 갱신한다.
 
 ### 묶기 · 올리기
-- `pnpm drafts:bundle` : review.json status 가 pending 인 시각화와 그 글을 저장소 루트 `.drafts-dist/` 로 묶는다 (커밋하지 않음).
+- `pnpm drafts:bundle` : review.json status 가 pending 인 시각화와 그 글, pending 인 다시 그린 그림과 그 원문 그림을 저장소 루트 `.drafts-dist/` 로 묶는다 (커밋하지 않음).
 - index.html 말고는 모두 내용 해시 이름이다 (`assets/*-<hash>.js` · `data/post-<hash>.json` · `img/<이름>-<hash>.<ext>`). 글의 로컬 그림도 함께 묶는다.
 - 올리기 : Artifact 도구로 작업대 주소 (`url`) 의 파일 목록 (`scope: files`) 과 `.drafts-dist/files.json` 을 비교해, index.html + 목록에 없는 경로만 `files` 로 올리고 아티팩트에만 있는 경로는 `null` 로 지운다 (root 는 `.drafts-dist`). capabilities 는 다시 넘기지 않는다 (저장된 선언 유지).
 - 아티팩트 db 선언 : `{ db: { rules: [{ path: "edits", read: "admin", write: "admin" }] }, user: {} }`
@@ -199,6 +223,7 @@ Claude 아티팩트 "시안 작업대" 를 계정마다 하나씩 두고 계속 
 { "kind": "config", "key": "speed", "value": 1.4 }
 { "kind": "body", "post": "posts/jekyll/2026-06-24-framing-error-control", "find": "블록 원문", "replace": "고친 원문" }
 { "kind": "review", "status": "rejected", "note": "메모" }
+{ "kind": "review", "vizId": "", "figureId": "net-frame-format", "status": "approved", "note": "" }
 { "kind": "candidate", "cand": "net-0001", "choice": "build", "note": "" }
 ```
 - config : 슬라이더는 놓았을 때 한 건. body : 블록 (문단 · 목록 · 표 하나) 단위로 원문 전체를 find 로 둔다.

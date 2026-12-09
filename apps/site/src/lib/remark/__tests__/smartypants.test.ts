@@ -18,5 +18,6 @@ describe('site markdown processor', () => {
     expect(Html).toContain('...')
     expect(Html).toContain('C --- D')
     expect(Html).not.toMatch(/[‘’“”–—…]/)
-  })
+    // 사이트 설정 전체 (글 그래프 · 그림 registry) 를 읽어 테스트가 몰리면 5초를 넘길 수 있다
+  }, 20000)
 })

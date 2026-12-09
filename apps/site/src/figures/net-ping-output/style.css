@@ -1,0 +1,27 @@
+/* 터미널 틀 : 글자를 고르고 복사할 수 있다. 좁으면 가로로 밀지 않고 줄을 접는다 */
+figure.fig pre.fig-net-ping-output-screen {
+  margin: 0;
+  padding: 1em 1.1em;
+  overflow: visible;
+  border: 1px solid var(--fig-line);
+  border-radius: 8px;
+  background: var(--fig-bg);
+  color: var(--fig-fg);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.85em;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+figure.fig pre.fig-net-ping-output-screen code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+@container (max-width: 420px) {
+  figure.fig pre.fig-net-ping-output-screen {
+    padding: 0.8em;
+    font-size: 0.78em;
+  }
+}

@@ -2642,8 +2642,8 @@
     "verdict": "css",
     "reason": "직접 봄 : OSI 계층 표",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-osi-layers"
   },
   {
     "id": "jk-0157",
@@ -2681,11 +2681,11 @@
     "width": 922,
     "height": 424,
     "kind": "terminal",
-    "verdict": "text",
-    "reason": "직접 봄 : ping 출력",
-    "priority": "high",
-    "status": "open",
-    "figureId": null
+    "verdict": "keep",
+    "reason": "직접 봄 : ping 출력 · 검토에서 사진으로 남기기로 함 (2026-12-09, net-ping-output 반려)",
+    "priority": "low",
+    "status": "skipped",
+    "figureId": "net-ping-output"
   },
   {
     "id": "jk-0160",
@@ -6800,8 +6800,8 @@
     "verdict": "css",
     "reason": "직접 봄 : 프레임 구조 칸",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-frame-format"
   },
   {
     "id": "jk-0454",

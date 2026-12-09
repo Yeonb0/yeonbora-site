@@ -1,0 +1,88 @@
+/* 원본 칸 배치 (단위 | 계층 칸 쌓기 | 내용) 를 그대로. 계층 칸 · 블록 바탕색은 index.tsx 의 Fills (palette 견본) */
+.fig-net-osi-layers-grid {
+  display: grid;
+  grid-template-columns: auto minmax(9.5em, 13em) auto;
+  justify-content: start;
+  padding: 1em;
+  border-radius: 8px;
+  background: var(--fig-bg);
+  color: var(--fig-fg);
+  font-size: 0.9em;
+  line-height: 1.35;
+}
+.fig-net-osi-layers-row {
+  display: contents;
+}
+.fig-net-osi-layers-unit,
+.fig-net-osi-layers-data {
+  display: flex;
+  align-items: center;
+}
+.fig-net-osi-layers-unit {
+  justify-content: flex-end;
+  padding-right: 0.8em;
+  color: var(--fig-dim);
+}
+.fig-net-osi-layers-layer {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 2.6em;
+  padding: 0.3em 0.7em;
+  border: 1px solid var(--fig-bg);
+  color: var(--fig-on-point);
+}
+.fig-net-osi-layers-row + .fig-net-osi-layers-row .fig-net-osi-layers-layer {
+  border-top: none;
+}
+.fig-net-osi-layers-num {
+  min-width: 0.8em;
+  font-size: 1.2em;
+}
+
+/* 내용 블록 : 헤더가 앞에 붙는 실제 순서, 오른쪽 끝을 맞춰 데이터 블록이 한 줄로 선다 */
+.fig-net-osi-layers-data {
+  justify-content: flex-end;
+  padding-left: 0.9em;
+}
+.fig-net-osi-layers-blk {
+  padding: 0.45em 0.7em;
+  border: 1px solid var(--fig-bg);
+  color: var(--fig-on-point);
+  font-size: 0.95em;
+  white-space: nowrap;
+}
+.fig-net-osi-layers-blk + .fig-net-osi-layers-blk {
+  border-left: none;
+}
+/* 비트 : 프레임 전체가 비트 줄이 된다 (프레임 블록 줄과 같은 폭) */
+.fig-net-osi-layers-bits {
+  flex: 1;
+  border-color: var(--fig-dim);
+  color: var(--fig-fg);
+  font-family: ui-monospace, monospace;
+  text-align: center;
+}
+
+/* 좁은 화면 : 블록 줄을 계층 칸 아래에 폭 전체로 내린다 */
+@container (max-width: 480px) {
+  .fig-net-osi-layers-grid {
+    grid-template-columns: auto 1fr;
+    padding: 0.8em 0.6em;
+    font-size: 0.85em;
+  }
+  .fig-net-osi-layers-unit {
+    padding-right: 0.5em;
+  }
+  .fig-net-osi-layers-data {
+    grid-column: 1 / -1;
+    padding: 0.3em 0 0.6em;
+  }
+  .fig-net-osi-layers-data:empty {
+    display: none;
+  }
+  .fig-net-osi-layers-blk {
+    padding: 0.25em 0.45em;
+    font-size: 0.85em;
+  }
+}

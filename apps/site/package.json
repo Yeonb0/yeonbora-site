@@ -17,6 +17,7 @@
     "migrate:handwritten": "tsx scripts/migrate/handwritten/cli.ts",
     "algo:tag": "tsx scripts/algo/cli.ts",
     "viz:backlog": "tsx scripts/viz/cli.ts",
+    "figures:inventory": "tsx scripts/figures/cli.ts",
     "migrate:dupes": "tsx scripts/migrate/dupes.ts",
     "timeline:commits": "tsx scripts/timeline/commits.ts"
   },
@@ -58,6 +59,7 @@
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
     "remark-stringify": "^11.0.0",
+    "sharp": "0.35.5",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "unified": "^11.0.5",

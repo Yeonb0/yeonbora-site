@@ -1,4 +1,4 @@
-/* 원본 칸 배치 (단위 | 계층 칸 쌓기 | 내용) 를 그대로. 원본의 계층별 색은 꾸밈이라 팔레트 톤 하나로 */
+/* 원본 칸 배치 (단위 | 계층 칸 쌓기 | 내용) 를 그대로. 계층 칸 바탕색은 index.tsx 의 Fills (palette 견본) */
 .fig-net-osi-layers-grid {
   display: grid;
   grid-template-columns: auto minmax(9.5em, 13em) 1fr;
@@ -31,15 +31,14 @@
   gap: 0.6em;
   min-height: 2.6em;
   padding: 0.3em 0.7em;
-  border: 1px solid var(--fig-dim);
-  background: var(--fig-line);
+  border: 1px solid var(--fig-bg);
+  color: var(--fig-on-point);
 }
 .fig-net-osi-layers-row + .fig-net-osi-layers-row .fig-net-osi-layers-layer {
   border-top: none;
 }
 .fig-net-osi-layers-num {
   min-width: 0.8em;
-  color: var(--fig-primary-soft);
   font-size: 1.2em;
 }
 

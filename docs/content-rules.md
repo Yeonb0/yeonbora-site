@@ -201,6 +201,7 @@ caption: 프레임 구조
 - 원본에 있는 정보만 그린다. 라벨 · 숫자 · 화살표 · 칸 수를 더하거나 빼지 않는다. 그림 속 오타는 고치지 않고 PR 에 적는다. 새 설명글 없이 라벨 · 캡션만.
 - 정적 : 클라이언트 JS 없이 빌드 때 HTML 이 된다. 움직임이 필요하면 figure 가 아니라 viz 로 만든다.
 - 색 : palette.ts `Role` 만, `--fig-bg` · `--fig-fg` · `--fig-point` · `--fig-on-point` · `--fig-navy-text` 같은 CSS 변수로 받는다. style.css 에 색 코드를 새로 쓰지 않는다 (`src/figures/__tests__/figures.test.ts` 가 검사). 대비는 글자 4.5 · 선 · 채움 3 이상.
+  - 원본이 색으로 구분을 나타내면 (예 : OSI 계층마다 다른 색) Role 밖이라도 palette.ts 견본 (Purple · PurpleTint · Yellow · Navy) 에서 골라 컴포넌트가 import 한다. 색 코드를 직접 쓰지 않고, 위 글자 대비 4.5 이상을 테스트로 확인한다 (2026-12-09 관리자 메모, net-osi-layers).
 - 크기 : % · em · container query (`@container`, figure 가 컨테이너). 360px 폭에서 가로 스크롤 없이 읽혀야 한다 (넘치면 세로로 다시 배치). SVG 크기는 inline style 로 (`.bora-post svg` 규칙 때문).
 - 접근성 : `<figure>` + `<figcaption>`, 그림 부분에 `role="img"` + aria-label (원문 alt, 없으면 caption).
 - 검토 : 시각화처럼 review.json 으로 받는다. 작업대 "다시 그린 그림" 에서 원본 | 다시 그린 그림을 나란히 보고 승인 / 반려한다. 처음 틀 (2026-12-09 승인 : net-frame-format) 의 톤을 바꾸려면 먼저 승인받는다.

@@ -1,0 +1,128 @@
+/* 일련 번호 칸 줄 (src/figures/win.tsx). 같은 규칙을 창 그림마다 둔다. 칸 수만큼 열, 글자는 그림 폭 (cqi) 을 따라 줄어든다 */
+.fig-net-gbn-send-window-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2em;
+  padding: 1em 0.8em;
+  border-radius: 8px;
+  background: var(--fig-bg);
+  color: var(--fig-fg);
+  font-size: min(0.9em, 2.6cqi);
+  line-height: 1.3;
+}
+.fig-net-gbn-send-window-win {
+  display: grid;
+  grid-template-rows: auto auto auto auto auto;
+  align-items: end;
+}
+.fig-net-gbn-send-window-ptr {
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: end;
+  padding-bottom: 0.2em;
+}
+.fig-net-gbn-send-window-ptr-mark {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.fig-net-gbn-send-window-ptr-label {
+  color: var(--fig-point);
+}
+.fig-net-gbn-send-window-ptr-arrow {
+  line-height: 1;
+}
+.fig-net-gbn-send-window-ptr-text {
+  grid-column: 2 / -1;
+  padding: 0 0 1em 0.4em;
+}
+/* 창 띠 : 칸 뒤 회색 띠 (위아래로 조금 넓게) */
+.fig-net-gbn-send-window-band {
+  grid-row: 2;
+  align-self: stretch;
+  margin: -0.35em 0;
+  background: var(--fig-dim);
+}
+.fig-net-gbn-send-window-cell {
+  grid-row: 2;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.9em;
+  margin: 0 -0.5px;
+  border: 1px solid var(--fig-fg);
+  background: var(--fig-bg);
+  font-variant-numeric: tabular-nums;
+}
+.fig-net-gbn-send-window-out {
+  border-style: dashed;
+  border-color: var(--fig-dim);
+}
+.fig-net-gbn-send-window-fill {
+  background: var(--fig-point);
+  color: var(--fig-on-point);
+}
+/* 범위 화살표 : 글자 아래 양끝 금 + 화살촉 */
+.fig-net-gbn-send-window-span {
+  grid-column: var(--from) / var(--to);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.2em;
+  padding-top: 0.8em;
+  text-align: center;
+}
+.fig-net-gbn-send-window-r1 {
+  grid-row: 3;
+}
+.fig-net-gbn-send-window-r2 {
+  grid-row: 4;
+}
+.fig-net-gbn-send-window-span-line {
+  display: flex;
+  align-items: center;
+  color: var(--fig-dim);
+}
+.fig-net-gbn-send-window-span-shaft {
+  flex: 1;
+  border-top: 1.4px solid currentColor;
+}
+.fig-net-gbn-send-window-sub {
+  grid-row: 5;
+  grid-column: 1 / -1;
+  padding-top: 0.6em;
+  color: var(--fig-dim);
+}
+
+/* 좁은 화면 : 범위 글자는 한 줄씩 폭 전체로, 화살표는 제 칸 범위에 남긴다 */
+@container (max-width: 520px) {
+  .fig-net-gbn-send-window-wrap {
+    padding: 0.8em 0.4em;
+    font-size: 3.1cqi;
+  }
+  .fig-net-gbn-send-window-span {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    display: grid;
+    grid-template-columns: subgrid;
+    text-align: left;
+  }
+  .fig-net-gbn-send-window-span-text {
+    grid-column: 1 / -1;
+  }
+  .fig-net-gbn-send-window-span-line {
+    grid-column: var(--from) / var(--to);
+  }
+  .fig-net-gbn-send-window-ptr-text {
+    font-size: 0.95em;
+  }
+  .fig-net-gbn-send-window-span-text br {
+    display: none;
+  }
+  .fig-net-gbn-send-window-sub {
+    grid-row: auto;
+  }
+}

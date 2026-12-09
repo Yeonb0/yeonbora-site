@@ -1,0 +1,18 @@
+/* 번호 붙은 진행 글 : 원본은 글자뿐인 캡처라 진짜 글자 목록으로 */
+.fig-net-sr-timer-steps-list {
+  margin: 0;
+  padding: 1em 1em 1em 2.6em;
+  border-radius: 8px;
+  background: var(--fig-bg);
+  color: var(--fig-fg);
+  line-height: 1.6;
+}
+.fig-net-sr-timer-steps-list li + li {
+  margin-top: 0.35em;
+}
+.fig-net-sr-timer-steps-list b {
+  color: var(--fig-point);
+}
+.fig-net-sr-timer-steps-to {
+  color: var(--fig-dim);
+}

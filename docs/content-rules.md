@@ -197,6 +197,7 @@ caption: 프레임 구조
 - 바꿔 끼우기는 사이트 화면에서만 일어난다. remark 플러그인 (`src/lib/remark/figure.ts`) 이 review.json 이 `approved` 인 그림만 앞 그림을 숨기고 다시 그린 그림을 보인다. `pending` · `rejected` 면 원문 그림만 보이고 블록은 사라진다. 그래서 반려되거나 틀이 깨져도 원문 그림으로 돌아갈 수 있다.
 - 블록 자리 : `replaces` 의 파일 이름이 블록 바로 앞 줄 그림과 같아야 한다 (목록 안이면 같은 들여쓰기). `<img>` HTML 은 빈 줄까지 이어지므로 그 사이에만 빈 줄 하나를 둔다. 못 찾으면 빌드가 경고하고 원문 그림을 둔다.
 - 폴더 : `apps/site/src/figures/<id>/` 에 `index.tsx` · `style.css` · `review.json` (조절할 값이 있을 때만 config.json). 만든 뒤 `src/figures/registry.ts` 에 적는다. id 는 `[a-z0-9-]`, 분야 짧은 이름을 앞에 (`net-frame-format`). 클래스 이름은 `fig-<id>-` 로 시작한다.
+- 공용 조각 : 여러 그림이 같은 모양을 쓰면 `src/figures/` 바로 아래 파일로 둔다. `seq.tsx` (송신 · 수신 세로줄 사이 시퀀스 SVG : Lane · Msg · Strip · Timer …), `win.tsx` (일련 번호 칸 줄 · 창 띠 · 범위 화살표, CSS 는 `net-gbn-send-window/style.css` 를 그림마다 복사). 이 파일이 바뀌어도 그림 해시가 바뀐다.
 - 그리는 방식 : 칸 · 표 · 메모리 · 스택 · 큐 · 트리 칸은 CSS, 곡선 · 화살표 연결선 · 함수 그래프는 inline SVG, 글자만 있는 화면 캡처 (터미널 · 실행 결과) 는 진짜 글자로 (코드 블록 또는 CSS 터미널 틀). 사진 · 실물 · 복잡한 그림 · 손그림 느낌이 중요한 것은 그대로 둔다 (`keep`).
 - 원본에 있는 정보만 그린다. 라벨 · 숫자 · 화살표 · 칸 수를 더하거나 빼지 않는다. 그림 속 오타는 고치지 않고 PR 에 적는다. 새 설명글 없이 라벨 · 캡션만.
 - 정적 : 클라이언트 JS 없이 빌드 때 HTML 이 된다. 움직임이 필요하면 figure 가 아니라 viz 로 만든다.

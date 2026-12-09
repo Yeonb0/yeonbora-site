@@ -24,6 +24,7 @@ import { remarkHighlight } from '../../src/lib/remark/highlight'
 import { remarkHtmlDemo } from '../../src/lib/remark/html-demo'
 import { remarkHtmlImage } from '../../src/lib/remark/html-image'
 import { remarkViz } from '../../src/lib/remark/viz'
+import { remarkFigure } from '../../src/lib/remark/figure'
 import { remarkWikilink } from '../../src/lib/remark/wikilink'
 
 const BacklogPath = fileURLToPath(new URL('../../../../docs/migration/wiki-backlog.json', import.meta.url))
@@ -108,6 +109,7 @@ export function renderPost(file: string, contentDir: string): DraftPost {
       .use(remarkShowNotes)
       .use(remarkStripComments, { onWarn: warn })
       .use(remarkViz, { onWarn: warn })
+      .use(remarkFigure, { onWarn: warn })
       .use(remarkHtmlDemo)
       .use(remarkCallout)
       .use(remarkHighlight)

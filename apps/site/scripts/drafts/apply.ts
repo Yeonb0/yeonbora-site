@@ -1,4 +1,4 @@
-// "시안 반영" : 작업대 db 의 미반영 기록을 저장소 파일 (config.json · review.json · 글) 에 적용한다
+// "시안 반영" : 작업대 db 의 미반영 기록을 저장소 파일 (config.json · review.json · 글 · 그림 review.json) 에 적용한다
 import { parse } from 'yaml'
 import type { Edit } from '../../src/drafts/edits'
 import type { Candidate } from '../viz/backlog'
@@ -7,6 +7,8 @@ import { validateValue, type Review, type VizConfig } from '../../src/viz/types'
 export interface Repo {
   Configs: Record<string, VizConfig>
   Reviews: Record<string, Review>
+  // 다시 그린 그림 (figure) 의 review.json
+  FigureReviews?: Record<string, Review>
   // 글 경로 → 파일 전체 (frontmatter 포함)
   Posts: Record<string, string>
   // 시각화 후보 목록 (없으면 candidate 기록은 모두 건너뜀)
@@ -93,6 +95,13 @@ export function applyEdits(Input: Repo, Edits: StoredEdit[], today: string): App
           Field.value = Value as never
           Applied.push(e.id)
         }
+      }
+    } else if (e.kind === 'review' && e.figureId) {
+      const R = Repo.FigureReviews?.[e.figureId]
+      if (!R) skip(`없는 그림 : ${e.figureId}`)
+      else {
+        Repo.FigureReviews![e.figureId] = { ...R, status: e.status, note: e.note, updated: today }
+        Applied.push(e.id)
       }
     } else if (e.kind === 'review') {
       const R = Repo.Reviews[e.vizId]

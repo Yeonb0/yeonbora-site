@@ -38,6 +38,10 @@ toc: true
 - frame 나누는 delimiter 필요
   - 시작 / 끝에 flag (`01111110`)
 ![](../../_assets/jekyll/2026-06-24-framing-error-control/img_1.png)
+```figure net-frame-format
+replaces: img_1.png
+caption: 프레임 구조
+```
 
 ### ◆ Stuffing
 

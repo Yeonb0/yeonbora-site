@@ -5,7 +5,8 @@ import type { FieldValue, Values } from '../viz/types'
 import { Controls } from './Controls'
 import { AlgoView, vizLabel } from './AlgoView'
 import { CandidateBar, CandidateView } from './CandidateView'
-import { bodyEdit, candidateEdit, configEdit, latestBody, latestCandidate, latestPostReview, latestReview, overlay, pendingSorted, postReviewEdit, reviewEdit, type Edit } from './edits'
+import { bodyEdit, candidateEdit, configEdit, figureReviewEdit, latestBody, latestCandidate, latestFigureReview, latestPostReview, latestReview, overlay, pendingSorted, postReviewEdit, reviewEdit, type Edit } from './edits'
+import { FigureView } from './FigureView'
 import type { DraftsManifest } from './manifest'
 import { PostView } from './PostView'
 import { ReviewBar } from './ReviewBar'
@@ -20,16 +21,18 @@ const describe = (e: Edit): string => {
   if (e.kind === 'config') return `${e.vizId} · ${e.key} = ${JSON.stringify(e.value)}`
   if (e.kind === 'post-review') return `${e.post.split('/').pop()} · ${e.status === 'approved' ? '승인' : '반려'}${e.note ? ` · ${e.note}` : ''}`
   if (e.kind === 'body') return `본문 · ${e.find.slice(0, 24)} → ${e.replace.slice(0, 24)}`
+  if (e.kind === 'review' && e.figureId) return `그림 ${e.figureId} · ${e.status === 'approved' ? '승인' : '반려'}${e.note ? ` · ${e.note}` : ''}`
   if (e.kind === 'candidate') return `후보 ${e.cand} · ${e.choice === 'build' ? '만들기' : '건너뛰기'}${e.note ? ` · ${e.note}` : ''}`
   return `${e.vizId} · ${e.status === 'approved' ? '승인' : '반려'}${e.note ? ` · ${e.note}` : ''}`
 }
 
-// 선택 값 : 시각화는 id, 글 검토는 post:<글 경로>, 후보 고르기는 cand:<후보 id>
+// 선택 값 : 시각화는 id, 글 검토는 post:<글 경로>, 후보 고르기는 cand:<후보 id>, 다시 그린 그림은 fig:<figure id>
 const ReviewPrefix = 'post:'
 const CandPrefix = 'cand:'
+const FigPrefix = 'fig:'
 
 export function App({ manifest }: { manifest: DraftsManifest }) {
-  const [sel, setSel] = useState(manifest.Viz[0]?.id ?? (manifest.Reviews[0] ? ReviewPrefix + manifest.Reviews[0].post : manifest.Candidates[0] ? CandPrefix + manifest.Candidates[0].id : ''))
+  const [sel, setSel] = useState(manifest.Viz[0]?.id ?? (manifest.Reviews[0] ? ReviewPrefix + manifest.Reviews[0].post : manifest.Candidates[0] ? CandPrefix + manifest.Candidates[0].id : manifest.Figures[0] ? FigPrefix + manifest.Figures[0].id : ''))
   const [tab, setTab] = useState<'viz' | 'post'>('viz')
   const [Posts, setPosts] = useState<Record<string, Post>>({})
   const [store, setStore] = useState<Store | null>(null)
@@ -44,6 +47,7 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
   const Viz = manifest.Viz.find((v) => v.id === sel)
   const Rev = sel.startsWith(ReviewPrefix) ? manifest.Reviews.find((r) => ReviewPrefix + r.post === sel) : undefined
   const Cand = sel.startsWith(CandPrefix) ? manifest.Candidates.find((c) => CandPrefix + c.id === sel) : undefined
+  const Fig = sel.startsWith(FigPrefix) ? manifest.Figures.find((f) => FigPrefix + f.id === sel) : undefined
   const PostPath = Viz?.post ?? Rev?.post ?? Cand?.post
   const Post = PostPath ? Posts[PostPath] : undefined
 
@@ -109,11 +113,11 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
   const values = useMemo(() => ({ ...committed, ...drag }), [committed, drag])
   // 글 검토의 기록 : 그 글의 본문 수정과 승인 / 반려
   // 후보 고르기의 기록은 vizId 가 '' 라 후보 id 로 고른다
-  const Mine = pendingSorted(Edits).filter((e) => (Cand ? e.kind === 'candidate' && e.cand === Cand.id : Rev ? (e.kind === 'body' || e.kind === 'post-review') && e.post === Rev.post : e.vizId === sel))
+  const Mine = pendingSorted(Edits).filter((e) => (Fig ? e.kind === 'review' && e.figureId === Fig.id : Cand ? e.kind === 'candidate' && e.cand === Cand.id : Rev ? (e.kind === 'body' || e.kind === 'post-review') && e.post === Rev.post : e.vizId === sel))
   const CandNow = Cand ? latestCandidate(Edits, Cand.id) : undefined
   const CandIdx = Cand ? manifest.Candidates.indexOf(Cand) : -1
   const NextCand = CandIdx >= 0 ? manifest.Candidates[CandIdx + 1] : undefined
-  const Review = Rev ? latestPostReview(Edits, Rev.post) : latestReview(Edits, sel)
+  const Review = Fig ? latestFigureReview(Edits, Fig.id) : Rev ? latestPostReview(Edits, Rev.post) : latestReview(Edits, sel)
 
   const openBlock = (i: number) => {
     if (!Post || !PostPath) return
@@ -128,11 +132,12 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
     setBlock(null)
   }
   const onReview = (s: 'approved' | 'rejected', n: string) => {
-    if (Rev) void add(postReviewEdit(Rev.post, s, n))
+    if (Fig) void add(figureReviewEdit(Fig.id, s, n))
+    else if (Rev) void add(postReviewEdit(Rev.post, s, n))
     else if (Viz) void add(reviewEdit(Viz.id, s, n))
   }
 
-  if (!Viz && !Rev && !Cand) return <main className="empty">검토할 시안 없음</main>
+  if (!Viz && !Rev && !Cand && !Fig) return <main className="empty">검토할 시안 없음</main>
 
   return (
     <main className="bench">
@@ -165,6 +170,15 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
               ))}
             </optgroup>
           )}
+          {manifest.Figures.length > 0 && (
+            <optgroup label="다시 그린 그림">
+              {manifest.Figures.map((f) => (
+                <option key={f.id} value={FigPrefix + f.id}>
+                  {f.id} · {f.title}
+                </option>
+              ))}
+            </optgroup>
+          )}
         </select>
         <span className={`conn ${conn}`}>{conn === 'ready' ? '기록 연결됨' : conn === 'loading' ? '연결 중' : '기록할 수 없음'}</span>
         {Viz && !Viz.algo && (
@@ -186,6 +200,8 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
       )}
 
       {Rev && <ReviewPostView key={Rev.post} scans={Rev.scans} post={Post} edited={(find) => latestBody(Edits, Rev.post, find)} onBlock={canWrite ? openBlock : () => {}} />}
+
+      {Fig && <FigureView key={Fig.id} fig={Fig} />}
 
       {Cand && (
         <CandidateView key={Cand.id} cand={Cand} post={Post} />

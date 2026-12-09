@@ -95,6 +95,10 @@
 .article-body figure.viz {
   margin: 20px 0;
 }
+/* 다시 그린 그림 : 모양은 src/figures/<id>/style.css 가 정한다 (색은 --fig-* 변수, container-type 은 figure inline style) */
+.article-body figure.fig {
+  margin: 20px 0;
+}
 .article-body .viz-mount {
   border-radius: 8px;
 }

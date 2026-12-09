@@ -8,7 +8,7 @@ vi.mock('../VizView', () => ({ VizView: ({ id }: { id: string }) => <div data-vi
 
 const Config = { schema: { Fields: [] }, defaults: {} } as never
 const Review = { status: 'pending' } as never
-const Base = { builtAt: '', Posts: { 'posts/a.md': { title: '글 제목', file: 'data/a.json' } }, Reviews: [], Candidates: [] }
+const Base = { builtAt: '', Posts: { 'posts/a.md': { title: '글 제목', file: 'data/a.json' } }, Reviews: [], Candidates: [], Figures: [] }
 
 const manifest = (Viz: unknown[]) => ({ ...Base, Viz }) as unknown as DraftsManifest
 
@@ -38,5 +38,19 @@ describe('알고리즘 시각화 화면', () => {
     expect(Html).toContain('data-viz="algo-breadth-first-search"')
     expect(Html).not.toContain('pane-post')
     expect(Html).not.toContain('class="tabs"')
+  })
+})
+
+describe('다시 그린 그림 화면', () => {
+  it('원본 | 다시 그린 그림 두 칸과 전환 탭, 검토 막대가 나온다', () => {
+    const Fig = { id: 'net-x', post: 'posts/a.md', title: '글 제목', caption: '프레임 구조', original: 'img/frame-1234.png', html: '<figure class="fig" data-figure="net-x"></figure>' }
+    const Html = renderToStaticMarkup(<App manifest={{ ...manifest([]), Figures: [Fig] }} />)
+    expect(Html).toContain('<optgroup label="다시 그린 그림">')
+    expect(Html).toContain('net-x · 글 제목')
+    expect(Html).toContain('class="panes review-panes fig-panes" data-tab="post"')
+    expect(Html).toContain('src="img/frame-1234.png"')
+    expect(Html).toContain('data-figure="net-x"')
+    expect(Html).toContain('>다시 그린 그림</button>')
+    expect(Html).toContain('data-act="approved"')
   })
 })

@@ -2684,8 +2684,8 @@
     "verdict": "text",
     "reason": "직접 봄 : ping 출력",
     "priority": "high",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-ping-output"
   },
   {
     "id": "jk-0160",
@@ -6800,8 +6800,8 @@
     "verdict": "css",
     "reason": "직접 봄 : 프레임 구조 칸",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-frame-format"
   },
   {
     "id": "jk-0454",

@@ -35,8 +35,8 @@
   padding: 0;
   cursor: pointer;
 }
-/* 아이콘용 : 시각화 (figure.viz) · 수식 (KaTeX) SVG 는 색을 스스로 정하므로 제외 */
-.tech-desk svg:not(figure.viz svg, .katex svg) {
+/* 아이콘용 : 시각화 (figure.viz) · 다시 그린 그림 (figure.fig) · 수식 (KaTeX) SVG 는 색을 스스로 정하므로 제외 */
+.tech-desk svg:not(figure.viz svg, figure.fig svg, .katex svg) {
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;

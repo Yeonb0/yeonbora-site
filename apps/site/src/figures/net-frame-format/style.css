@@ -1,0 +1,107 @@
+/* 원본 칸 너비 비율 (120 · 190 · 315 · 90 · 120) 을 그대로 쓴다. 좁으면 세로로 쌓는다 */
+.fig-net-frame-format-grid {
+  display: grid;
+  grid-template-columns: 120fr 190fr 315fr 90fr 120fr;
+  grid-template-areas:
+    '. . top . .'
+    'f1 head data trail f2'
+    'l1 . . . l2';
+  padding: 1em;
+  border-radius: 8px;
+  background: var(--fig-bg);
+  color: var(--fig-fg);
+  font-size: 0.9em;
+  line-height: 1.3;
+}
+.fig-net-frame-format-span {
+  grid-area: top;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25em;
+  padding-bottom: 0.4em;
+  text-align: center;
+}
+.fig-net-frame-format-arrow {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  color: var(--fig-dim);
+}
+.fig-net-frame-format-shaft {
+  flex: 1;
+  border-top: 1.4px solid currentColor;
+}
+.fig-net-frame-format-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.4em;
+  padding: 0.3em 0.4em;
+  border: 1px solid var(--fig-dim);
+  text-align: center;
+}
+.fig-net-frame-format-cell + .fig-net-frame-format-cell,
+.fig-net-frame-format-label + .fig-net-frame-format-cell {
+  border-left: none;
+}
+.fig-net-frame-format-flag,
+.fig-net-frame-format-data {
+  font-family: ui-monospace, monospace;
+}
+.fig-net-frame-format-flag {
+  background: var(--fig-point);
+  color: var(--fig-on-point);
+}
+.fig-net-frame-format-part {
+  background: var(--fig-line);
+}
+.fig-net-frame-format-data {
+  color: var(--fig-navy-text);
+  box-shadow: inset 0 0 0 2px var(--fig-navy-point);
+}
+.fig-net-frame-format-label {
+  padding: 0.4em 0 0 0.6em;
+  color: var(--fig-dim);
+}
+.fig-net-frame-format-f1 { grid-area: f1; }
+.fig-net-frame-format-l1 { grid-area: l1; }
+.fig-net-frame-format-head { grid-area: head; }
+.fig-net-frame-format-data { grid-area: data; }
+.fig-net-frame-format-trail { grid-area: trail; }
+.fig-net-frame-format-f2 { grid-area: f2; }
+.fig-net-frame-format-l2 { grid-area: l2; }
+
+/* 좁은 화면 : 칸을 위에서 아래로, Flag 이름은 칸 오른쪽, Data 설명은 Data 칸 바로 위 */
+@container (max-width: 560px) {
+  .fig-net-frame-format-grid {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'f1 l1'
+      'head .'
+      'top .'
+      'data .'
+      'trail .'
+      'f2 l2';
+  }
+  .fig-net-frame-format-span {
+    padding-top: 0.6em;
+  }
+  .fig-net-frame-format-cell,
+  .fig-net-frame-format-cell + .fig-net-frame-format-cell,
+  .fig-net-frame-format-label + .fig-net-frame-format-cell {
+    border-left: 1px solid var(--fig-dim);
+  }
+  .fig-net-frame-format-head,
+  .fig-net-frame-format-trail,
+  .fig-net-frame-format-f2 {
+    border-top: none;
+  }
+  .fig-net-frame-format-data {
+    border-top: 1px solid var(--fig-dim);
+  }
+  .fig-net-frame-format-label {
+    align-self: center;
+    padding: 0 0 0 0.6em;
+  }
+}

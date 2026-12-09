@@ -309,6 +309,10 @@ caption: 창 크기 = 2^m
 - Timeout case
 ![](../../_assets/jekyll/2026-06-24-framing-error-control/img_18.png)
 
+  ```viz gbn-timeout
+  caption: Go-Back-N Timeout case
+  ```
+
   - Out-of-order frame 옴 → ACK 전송 X (Stop-and-Wait 와 차이)
     - NAK 가 없음
 

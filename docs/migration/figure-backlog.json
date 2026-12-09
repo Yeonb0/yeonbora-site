@@ -7035,10 +7035,10 @@
     "width": 1101,
     "height": 1037,
     "kind": "diagram",
-    "verdict": "check",
-    "reason": "직접 봄 : Go-Back-N 흐름 (아주 빽빽함)",
+    "verdict": "keep",
+    "reason": "직접 봄 : Go-Back-N 흐름 (아주 빽빽함) → 사진은 두고 옆에 viz gbn-timeout (2026-12-09 관리자 결정)",
     "priority": "mid",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {

@@ -227,9 +227,16 @@
   }
 }
 
+/* 움직임 줄이기 : 떠오르지 않고 짧게 나타나기만 한다 */
 @media (prefers-reduced-motion: reduce) {
   .paper,
   .paper-rail {
-    animation-duration: 0.01s;
+    animation-name: paper-fade;
+    animation-duration: 0.2s;
+  }
+}
+@keyframes paper-fade {
+  from {
+    opacity: 0;
   }
 }

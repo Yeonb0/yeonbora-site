@@ -58,7 +58,7 @@ const { title = `${Me.label} · 연보라`, description } = Astro.props
   :global(::view-transition-old(section-algo)),
   :global(::view-transition-new(section-algo)) {
     animation-duration: 0.6s;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    animation-timing-function: var(--ease-in-out);
   }
   /* 허브로 돌아갈 때 꽃밭 그림이 칸 비율에 맞춰 잘리게 한다 (비율을 지키느라 칸 밖으로 삐져나오지 않게) */
   :global(::view-transition-group(section-algo)) {

@@ -21,7 +21,7 @@ const colX = (i: number) => X0 + i * (Cell + Gap)
 
 // 색 · 크기 · 자리 이동 · 파동 · 글자 나타남
 const Css = `${cellCss('bs')}
-.bs-ptr{transition:transform .55s ${Ease.color},opacity .4s ${Ease.color}}
+.bs-ptr{transition:transform .55s ${Ease.color},opacity .4s ${Ease.rise}}
 @media (prefers-reduced-motion:reduce){.bs-ptr{transition:none}}
 `
 

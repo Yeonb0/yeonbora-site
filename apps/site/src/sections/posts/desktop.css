@@ -15,7 +15,7 @@
   --sub: #b4b3c8;
   --chip: #34334d;
   --hover: #34334d;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease: var(--ease-out);
 
   position: relative;
   display: grid;

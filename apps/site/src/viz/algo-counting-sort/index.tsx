@@ -28,7 +28,7 @@ const Css = `${cellCss('cs', ['cs-in', 'cs-count', 'cs-out'])}
 @keyframes cs-fly{from{opacity:1;transform:translate(var(--fx),var(--fy))}to{opacity:1;transform:translate(var(--tx),var(--ty))}}
 .cs-pop{animation:cs-pop .5s ${Ease.pop} .6s backwards;transform-box:fill-box;transform-origin:center}
 @keyframes cs-pop{0%{transform:scale(1)}50%{transform:scale(1.45)}100%{transform:scale(1)}}
-.cs-land{animation:cs-land .4s ${Ease.color} .6s backwards}
+.cs-land{animation:cs-land .4s ${Ease.rise} .6s backwards}
 @keyframes cs-land{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.cs-pop,.cs-land{animation:none}}
 `

@@ -109,9 +109,11 @@ const First = render(buildCells(), buildStars(), 0, { x: 0.6, y: -0.5 })
     clip-path: inset(50%);
     white-space: nowrap;
   }
+  /* 움직임을 줄인 화면 : 떠오르지 않고 흐리게 나타나기만 한다 */
   @media (prefers-reduced-motion: reduce) {
     .ascii {
-      transition: none;
+      transform: none;
+      transition: opacity 0.3s var(--profile-ease);
     }
   }
 </style>

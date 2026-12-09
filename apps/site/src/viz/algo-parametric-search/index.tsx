@@ -29,8 +29,8 @@ const colX = (i: number) => X0 + i * (Cell + Gap)
 
 // 색 · 크기 · 자리 이동 · 금 나타남 · 파동
 const Css = `${cellCss('ps')}
-.ps-piece{transition:transform .55s ${Ease.color},width .55s ${Ease.color},opacity .4s ${Ease.color},fill .5s ${Ease.color}}
-.ps-cut{transition:transform .55s ${Ease.color},opacity .4s ${Ease.color}}
+.ps-piece{transition:transform .55s ${Ease.color},width .55s ${Ease.color},opacity .4s ${Ease.rise},fill .5s ${Ease.color}}
+.ps-cut{transition:transform .55s ${Ease.color},opacity .4s ${Ease.rise}}
 .ps-cut rect{transition:transform .5s ${Ease.rise};transform-box:fill-box;transform-origin:center}
 @media (prefers-reduced-motion:reduce){.ps-piece,.ps-cut,.ps-cut rect{transition:none}}
 `

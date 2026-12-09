@@ -1,6 +1,7 @@
 // Pivot formula : E_ij(m) 와 P_ij 로 A 를 U 로 줄이며 행 교환 수 k 를 센다. 끝에 det A = (−1)^k · (U 의 대각 곱)
 // 장면 안에서 계산을 움직여 보여 준다 : E 는 m · row j 가 row i 로 내려와 칸마다 더해지고, P 는 두 행이 자리를 바꾸고, 끝은 대각을 하나씩 곱한다
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { easeInOut, tween } from '../motion'
 import { Role } from '../palette'
 import { StepControls } from '../StepControls'
 import { useSteps } from '../steps'
@@ -23,7 +24,6 @@ const sub = (n: number) => String(n).split('').map((d) => Sub[Number(d)]).join('
 const sup = (n: number) => String(n).split('').map((d) => Sup[Number(d)]).join('')
 const paren = (x: number) => (x < 0 ? `(${fmt(x)})` : fmt(x))
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x))
-const ease = (x: number) => 1 - (1 - clamp01(x)) ** 3
 // 전체 t 중 [a, b] 구간의 진행도
 const part = (t: number, a: number, b: number) => clamp01((t - a) / (b - a))
 
@@ -114,7 +114,7 @@ export default function PivotFormula({ values }: VizProps) {
   const Rows = (S.kind === 'P' && !Done ? Prev : S.m).map((row, r) => {
     let Dy = 0
     if (S.kind === 'P' && !Done) {
-      const E = ease(T)
+      const E = easeInOut(T)
       if (r === S.i) Dy = (S.j - S.i) * RowH * E
       if (r === S.j) Dy = (S.i - S.j) * RowH * E
     }
@@ -124,7 +124,7 @@ export default function PivotFormula({ values }: VizProps) {
   // E : 1) m · row j 가 row j 자리에 나타나 2) row i 로 내려오고 3) 칸마다 "원래 + 더한 값" 4) 결과
   const Terms = S.kind === 'E' ? eliminationTerms(Prev, S.i, S.j, S.mult) : null
   const Ghost = S.kind === 'E' && !Done
-    ? { show: part(T, 0, 0.15), y: (S.j + (S.i - S.j) * ease(part(T, 0.15, 0.5))) * RowH, fade: 1 - part(T, 0.5, 0.6) }
+    ? { show: part(T, 0, 0.15), y: (S.j + (S.i - S.j) * easeInOut(part(T, 0.15, 0.5))) * RowH, fade: 1 - part(T, 0.5, 0.6) }
     : null
   const Phase = S.kind === 'E' ? (T < 0.5 ? 'before' : T < 0.8 ? 'sum' : 'after') : 'after'
 
@@ -141,7 +141,7 @@ export default function PivotFormula({ values }: VizProps) {
       background: Diag ? Accent : Pivot ? NavyPoint : 'transparent',
       color: Diag ? OnPoint : RowHit ? Accent : Fg,
       fontWeight: Diag || RowHit ? 700 : 400,
-      transition: 'background 200ms',
+      transition: tween(Reduced, 200, ['background']),
     }
     if (S.kind === 'E' && r === S.i && Terms) {
       const Tm = Terms[c]

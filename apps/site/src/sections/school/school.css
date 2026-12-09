@@ -16,7 +16,7 @@
   background: linear-gradient(to bottom, transparent 0%, var(--enter-from) 45%, var(--enter-from) 100%);
   background-size: 100% 300%;
   background-position: 0% 0%;
-  animation: school-enter-sky 1s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: school-enter-sky 1s var(--ease-in-out) both;
 }
 
 @keyframes school-enter-sky {
@@ -44,7 +44,7 @@
 
 .school .stairs .step {
   transform-origin: bottom;
-  animation: school-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: school-rise 0.6s var(--ease-out) both;
 }
 
 .school .stairs .step:nth-child(1) { animation-delay: 0.35s; }
@@ -54,14 +54,14 @@
 .school .stairs .step:nth-child(5) { animation-delay: 0.63s; }
 
 .school .stairs .sun {
-  animation: school-fade-in 0.5s ease 0.9s both;
+  animation: school-fade-in 0.5s var(--ease-out) 0.9s both;
 }
 
 ::view-transition-group(section-school),
 ::view-transition-old(section-school),
 ::view-transition-new(section-school) {
   animation-duration: 0.6s;
-  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-timing-function: var(--ease-in-out);
 }
 
 .school .sr-only {
@@ -122,10 +122,16 @@
   border-radius: 50%;
   transform: translateX(-50%);
   cursor: pointer;
-  transition: filter 0.25s ease, transform 0.25s ease;
+  transition: filter 0.25s ease, transform 0.25s var(--ease-out);
 }
 
-.school .sun:hover,
+/* 호버로 커지는 건 마우스에서만 : 터치는 누를 때 가짜 호버가 남는다 */
+@media (any-hover: hover) {
+  .school .sun:hover {
+    filter: brightness(1.1);
+    transform: translateX(-50%) scale(1.06);
+  }
+}
 .school .sun:focus-visible {
   filter: brightness(1.1);
   transform: translateX(-50%) scale(1.06);
@@ -234,7 +240,11 @@
 }
 
 /* 호버 · 포커스 : 빛이 더 빨리 번진다 */
-.school .sun:hover::before,
+@media (any-hover: hover) {
+  .school .sun:hover::before {
+    animation-duration: 1.6s;
+  }
+}
 .school .sun:focus-visible::before {
   animation-duration: 1.6s;
 }
@@ -257,10 +267,10 @@
   background: var(--home-circle, #ffb400);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  animation: school-back-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  animation: school-back-in 0.4s var(--ease-out) 0.3s both;
   transition:
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out);
 }
 
 .school .flood-back svg {
@@ -270,7 +280,7 @@
 }
 
 .school .flood.closing .flood-back {
-  animation: school-back-out 0.2s ease both;
+  animation: school-back-out 0.2s var(--ease-out) both;
 }
 
 .school .flood-back:focus-visible {
@@ -357,11 +367,11 @@
 
 /* 내용은 다 번진 뒤에 나타나고, 닫을 때는 먼저 사라진다 (transform 은 쓰지 않는다 : 들고 있는 책의 fixed 기준이 바뀐다) */
 .school .flood-content {
-  animation: school-fade-in 0.28s ease 0.45s both;
+  animation: school-fade-in 0.28s var(--ease-out) 0.45s both;
 }
 
 .school .flood.closing .flood-content {
-  animation: school-fade-out 0.14s ease both;
+  animation: school-fade-out 0.14s var(--ease-out) both;
 }
 
 .school .edge {

@@ -9,8 +9,8 @@
   display: grid;
   place-items: center;
   transition:
-    opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
 }
 :root:has(.section-algo) .home-flower svg {
   width: 120%;
@@ -19,7 +19,7 @@
 }
 :root:has(.section-algo) .home-flower .petals {
   transform-origin: 38px 38px;
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.8s var(--ease-out);
 }
 :root:has(.section-algo) .home-notion {
   border-radius: 8px;
@@ -29,8 +29,8 @@
   transform: scale(0.85);
   pointer-events: none;
   transition:
-    opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out),
     background 0.15s,
     color 0.15s;
 }

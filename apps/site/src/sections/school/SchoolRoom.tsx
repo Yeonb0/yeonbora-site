@@ -432,7 +432,7 @@ function Shelf({
       El.style.transition = 'none'
       El.style.transform = `translateY(${Dy}px)`
       El.getBoundingClientRect()
-      El.style.transition = 'transform 220ms cubic-bezier(.2, .7, .2, 1)'
+      El.style.transition = 'transform 220ms var(--ease-out)'
       El.style.transform = ''
     })
   }, [order])

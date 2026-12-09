@@ -3,6 +3,7 @@
 // 버튼을 누르면 1) 행렬에 연산 표시 2) 행이 바뀌며 넓이가 따라 변하고 3) 바뀐 det 식을 " = " 조각씩 펼친다
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { dragHandlers } from '../drag'
+import { easeInOut } from '../motion'
 import { Role } from '../palette'
 import type { VizProps } from '../types'
 import { useReducedMotion } from '../useReducedMotion'
@@ -26,7 +27,6 @@ const readLabels = (v: unknown): Labels => ({ ...Default, ...((typeof v === 'obj
 const Props: Record<Op, string> = { swap: 'P2', scale: 'P3', shear: 'P5', equal: 'P4' }
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x))
-const ease = (x: number) => 1 - (1 - clamp01(x)) ** 3
 const part = (t: number, a: number, b: number) => clamp01((t - a) / (b - a))
 const n = (x: number) => (x < 0 ? `(${fmt(x)})` : fmt(x))
 const expand = ([[a, b], [c, d]]: Rows) => `${n(a)}·${n(d)} − ${n(b)}·${n(c)}`
@@ -105,9 +105,9 @@ function MiniMatrix({ rows, run, T, accent }: { rows: Rows; run: Run | null; T: 
   }
 
   // 행 위치 : 바꾸기 장면에서만 움직인다. 장면이 끝나면 run.to 순서로 그리므로 제자리
-  const dy = (r: number) => (Animating && run.op === 'swap' && T < Move ? (r === 0 ? 1 : -1) * RowH * ease(P) : 0)
+  const dy = (r: number) => (Animating && run.op === 'swap' && T < Move ? (r === 0 ? 1 : -1) * RowH * easeInOut(P) : 0)
   // shear : t · row 1 이 row 1 자리에 나타나 row 2 로 내려온다
-  const Ghost = Animating && run.op === 'shear' && T < Move && P < 0.5 ? { y: RowH * ease(part(T, Cue, Cue + (Move - Cue) / 2)), op: part(T, 0, Cue) } : null
+  const Ghost = Animating && run.op === 'shear' && T < Move && P < 0.5 ? { y: RowH * easeInOut(part(T, Cue, Cue + (Move - Cue) / 2)), op: part(T, 0, Cue) } : null
 
   return (
     <div style={{ position: 'relative', boxSizing: 'content-box', flexShrink: 0, width: CellW * 2, height: RowH * 2, padding: '2px 6px', borderLeft: `2px solid ${Primary}`, borderRight: `2px solid ${Primary}`, fontSize: 14 }}>
@@ -182,7 +182,7 @@ export default function DetArea({ values }: VizProps) {
   }
 
   const Animating = Last !== null && T < 1
-  const Shown: Rows = Animating ? lerp(Last.from, Last.to, ease(part(T, Cue, Move))) : R
+  const Shown: Rows = Animating ? lerp(Last.from, Last.to, easeInOut(part(T, Cue, Move))) : R
 
   // 화면 범위 : 평행사변형이 다 들어오게 (최소 ±4)
   const Pts = [Shown[0], Shown[1], [Shown[0][0] + Shown[1][0], Shown[0][1] + Shown[1][1]]]

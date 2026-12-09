@@ -1,6 +1,6 @@
 /* 프로젝트 방 : 도트로 그린 방 한 장. 가운데 TV 화면 속에서 도트 CD 를 고른다 */
 .projects-room {
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease: var(--ease-out);
   --fill: #86198f;
   position: fixed;
   inset: 0;

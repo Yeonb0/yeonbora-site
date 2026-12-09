@@ -15,7 +15,7 @@
   /* 정보 띠 · 카드 머리 글씨 (연보라) 와 번호 글씨 */
   --profile-sub: #c4b5fd;
   --profile-num: #8a7fa3;
-  --profile-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --profile-ease: var(--ease-out);
   --home-fg: #f1ecff;
   --home-bg: rgba(241, 236, 255, 0.1);
 }

@@ -23,7 +23,9 @@ export default function NetFrameFormat() {
       <div className={`${P}-cell ${P}-flag ${P}-f1`}>01111110</div>
       <div className={`${P}-label ${P}-l1`}>Flag</div>
       <div className={`${P}-cell ${P}-part ${P}-head`}>Header</div>
-      <div className={`${P}-cell ${P}-data`}>01111010110 ••• 11011110</div>
+      <div className={`${P}-cell ${P}-data`}>
+        01111010110 <span className={`${P}-dots`}>•••</span> 11011110
+      </div>
       <div className={`${P}-cell ${P}-part ${P}-trail`}>Trailer</div>
       <div className={`${P}-cell ${P}-flag ${P}-f2`}>01111110</div>
       <div className={`${P}-label ${P}-l2`}>Flag</div>

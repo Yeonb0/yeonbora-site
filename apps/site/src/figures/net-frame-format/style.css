@@ -105,3 +105,9 @@
     padding: 0 0 0 0.6em;
   }
 }
+/* 생략 점 : 비트 글자보다 작고 가볍게 (2026-12-09 검토 메모) */
+.fig-net-frame-format-dots {
+  margin: 0 0.8em;
+  font-size: 0.55em;
+  letter-spacing: 0.15em;
+}

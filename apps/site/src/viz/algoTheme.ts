@@ -1,4 +1,5 @@
 // 알고리즘 방 색 · 움직임 (2026-12-02 승인된 BFS 시안) : 현재 · 확정 색은 config 로 조절
+import { EaseInOut, EaseOut } from './motion'
 export const Panel = '#1e1e1e'
 export const Bar = '#1b1b1b'
 export const Border = '#2e2e2e'
@@ -21,9 +22,10 @@ export const StepMs = 1100
 export const HoldMs = 1800
 
 export const Ease = {
-  color: 'cubic-bezier(.65,0,.35,1)',
+  color: EaseInOut,
   pop: 'cubic-bezier(.34,1.56,.64,1)',
-  rise: 'cubic-bezier(.22,1,.36,1)',
+  // 나타남 · 사라짐 (opacity) 도 이것
+  rise: EaseOut,
 }
 
 const Hex = /^#[0-9a-fA-F]{6}$/

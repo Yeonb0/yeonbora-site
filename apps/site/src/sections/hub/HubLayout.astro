@@ -156,6 +156,10 @@ const Blogs = [
 
   const Reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const Duration = 550
+  // 칸 색이 화면을 채우는 번짐 : 화면 위에서 커지는 움직임이라 강한 ease-in-out (Base.astro 의 --ease-in-out, WAAPI 는 var() 를 못 읽는다)
+  const WipeEase = 'cubic-bezier(0.77, 0, 0.175, 1)'
+  // 독 입구 : 가장자리에서 밀려 들어오는 판이라 drawer 곡선 (--ease-drawer)
+  const EdgeEase = 'cubic-bezier(0.32, 0.72, 0, 1)'
 
   // 쓸기 : 터치 · 펜 · 마우스를 모두 pointer 이벤트로 받는다 (마우스로 끌어도 된다)
   // touch 이벤트만 들으면 터치스크린이 달린 Windows 기기에서 마우스 · 터치패드로 끄는 동작을 못 받는다
@@ -208,7 +212,7 @@ const Blogs = [
       Wipe.style.cssText = `position:fixed;inset:0;z-index:200;pointer-events:none;background:${Cell.style.getPropertyValue('--fill')}`
       document.body.appendChild(Wipe)
       const From = `inset(${R.top}px ${innerWidth - R.right}px ${innerHeight - R.bottom}px ${R.left}px)`
-      Wipe.animate({ clipPath: [From, 'inset(0px)'] }, { duration: Duration, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }).finished.then(() => navigate(Href))
+      Wipe.animate({ clipPath: [From, 'inset(0px)'] }, { duration: Duration, easing: WipeEase, fill: 'forwards' }).finished.then(() => navigate(Href))
     })
     bindEdges(Hub)
     bindBlogs(Hub)
@@ -277,7 +281,7 @@ const Blogs = [
     Wipe.style.cssText = `position:fixed;inset:0;z-index:200;pointer-events:none;background:${Edge.style.getPropertyValue('--fill')}`
     document.body.appendChild(Wipe)
     const From = Edge.dataset.from === 'right' ? 'inset(0 0 0 100%)' : 'inset(100% 0 0 0)'
-    Wipe.animate({ clipPath: [From, 'inset(0 0 0 0)'] }, { duration: EdgeDuration, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }).finished.then(() => navigate(Href))
+    Wipe.animate({ clipPath: [From, 'inset(0 0 0 0)'] }, { duration: EdgeDuration, easing: EdgeEase, fill: 'forwards' }).finished.then(() => navigate(Href))
   }
   const bindEdges = (Hub: HTMLElement) => {
     // 독 : 누르면 그 쪽 (위키는 오른쪽, 프로필은 아래) 에서 방 색이 차올라 화면을 채운 뒤 넘어간다. 블로그는 bindBlogs 가 맡는다
@@ -355,7 +359,7 @@ const Blogs = [
       Wipe.style.cssText = `position:fixed;inset:0;z-index:200;pointer-events:none;background:${Half.style.getPropertyValue('--fill')}`
       document.body.appendChild(Wipe)
       const From = `inset(${R.top}px ${innerWidth - R.right}px ${innerHeight - R.bottom}px ${R.left}px)`
-      Wipe.animate({ clipPath: [From, 'inset(0px)'] }, { duration: Duration, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }).finished.then(() => navigate(Href))
+      Wipe.animate({ clipPath: [From, 'inset(0px)'] }, { duration: Duration, easing: WipeEase, fill: 'forwards' }).finished.then(() => navigate(Href))
     })
     // 쓸기 : 왼쪽 가장자리에서 오른쪽으로 쓸면 열고, 열린 화면에서 왼쪽으로 쓸면 닫는다
     onSwipe(Off.signal, (x) => isOpen() || (x < 30 && !document.querySelector('.search.open')), (dx) => {
@@ -771,7 +775,8 @@ const Blogs = [
     z-index: 70;
     pointer-events: none;
     visibility: hidden;
-    transition: visibility 0s linear 0.7s;
+    /* 결과 판 (.search-half) 이 다 물러난 뒤 숨긴다 */
+    transition: visibility 0s linear 0.5s;
   }
   .search.open {
     pointer-events: auto;
@@ -803,7 +808,8 @@ const Blogs = [
     border-bottom: 1px solid var(--s-line);
     color: #eaeaea;
     transform: translateY(-100%);
-    transition: transform 0.6s var(--hub-ease);
+    /* 내려오는 판 : drawer 곡선 */
+    transition: transform 0.5s var(--ease-drawer);
   }
   .search.open .search-bar {
     transform: none;
@@ -860,7 +866,7 @@ const Blogs = [
     color: #eaeaea;
     scrollbar-width: thin;
     scrollbar-color: #444 transparent;
-    transition: clip-path 0.7s var(--hub-ease);
+    transition: clip-path 0.5s var(--ease-drawer);
   }
   .search-half.blog {
     clip-path: inset(0 100% 0 0);
@@ -1004,15 +1010,16 @@ const Blogs = [
     background: var(--hub-line);
     clip-path: inset(0 100% 0 0);
     visibility: hidden;
+    /* 밀려오는 판 : drawer 곡선, 숨김은 다 물러난 뒤에 */
     transition:
-      clip-path 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-      visibility 0s linear 0.7s;
+      clip-path 0.5s var(--ease-drawer),
+      visibility 0s linear 0.5s;
   }
   .blog-panel.open {
     clip-path: inset(0 0 0 0);
     visibility: visible;
     transition:
-      clip-path 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+      clip-path 0.5s var(--ease-drawer),
       visibility 0s;
   }
   .blog-panel.leaving,
@@ -1101,10 +1108,10 @@ const Blogs = [
     outline: none;
     -webkit-tap-highlight-color: transparent;
     transition:
-      background 0.4s var(--hub-ease),
-      color 0.4s,
-      transform 0.4s var(--hub-ease),
-      width 0.4s var(--hub-ease);
+      background 0.3s var(--hub-ease),
+      color 0.3s,
+      transform 0.3s var(--hub-ease),
+      width 0.3s var(--hub-ease);
   }
   /* 독의 피규어 : 칸 높이에 맞춘 5 : 4 (허브 칸의 .fig 크기 규칙을 덮어쓴다) */
   .dock-item .fig {
@@ -1126,9 +1133,10 @@ const Blogs = [
     opacity: 0;
     pointer-events: none;
     transform: translate(-50%, 4px);
+    /* 이름표 (툴팁) : 짧고 빠르게 */
     transition:
-      opacity 0.3s,
-      transform 0.3s var(--hub-ease);
+      opacity 0.2s var(--ease-out),
+      transform 0.2s var(--ease-out);
   }
   .dock-item:is(:hover, :focus-visible) {
     --dock-w: 112px;

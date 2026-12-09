@@ -59,7 +59,7 @@
   background: var(--bezel);
   padding: 1.2% 1.2% 3.8%;
   border-radius: 4px;
-  animation: pc-bezel 0.5s var(--pc-ease) 0.7s both;
+  animation: pc-bezel 0.5s var(--ease-out) 0.7s both;
 }
 @keyframes pc-bezel {
   from { opacity: 0; transform: scale(0.96); }
@@ -184,7 +184,7 @@
   position: relative;
   width: 100%;
   height: 100%;
-  animation: pc-icon 0.4s var(--pc-ease) calc(var(--t-icons) + var(--i) * 70ms) both;
+  animation: pc-icon 0.4s var(--ease-out) calc(var(--t-icons) + var(--i) * 70ms) both;
 }
 .mv:hover,
 .mv:focus-within { z-index: 5; }
@@ -224,7 +224,12 @@
 .icon:hover,
 .icon:focus-visible { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.28); color: #e0e0e0; outline: none; }
 .icon:hover img,
-.icon:focus-visible img { filter: none; transform: scale(1.15); }
+.icon:focus-visible img { filter: none; }
+/* 커지는 움직임은 호버가 되는 기기에서만 (터치는 누른 뒤에도 :hover 가 남는다) */
+.icon:focus-visible img { transform: scale(1.15); }
+@media (any-hover: hover) {
+  .icon:hover img { transform: scale(1.15); }
+}
 .icon[data-selected='true'] { background: rgba(150, 110, 255, 0.22); border-color: rgba(180, 150, 255, 0.55); }
 
 /* 호버 설명 : 아이콘 오른쪽에 짧게 뜬다 (오른쪽 끝 열은 왼쪽, 터치 기기에서는 숨긴다) */
@@ -242,7 +247,7 @@
   pointer-events: none;
   opacity: 0;
   transform: translateX(-4px);
-  transition: opacity 0.15s var(--pc-ease), transform 0.15s var(--pc-ease);
+  transition: opacity 0.15s var(--ease-out), transform 0.15s var(--ease-out);
 }
 .tip[data-flip='true'] { left: auto; right: calc(100% - 6px); transform: translateX(4px); }
 @media (any-hover: hover) {
@@ -341,11 +346,11 @@
 @keyframes colon-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.12; } }
 /* 방 나가기 : 시계 → 아이콘 → 화면 → LED → 모니터 → 받침 (들어올 때의 거꾸로) */
 .room[data-leaving='true'] .clock-mover { animation: pc-clock-out 0.25s var(--pc-ease) both; }
-.room[data-leaving='true'] .mv { animation: pc-icon-out 0.25s var(--pc-ease) calc(0.1s + var(--r) * 20ms) both; }
+.room[data-leaving='true'] .mv { animation: pc-icon-out 0.25s var(--ease-out) calc(0.1s + var(--r) * 20ms) both; }
 .room[data-leaving='true'] .screen { animation: pc-off 0.4s var(--pc-ease) 0.6s both; }
 .room[data-leaving='true'] .glow { animation: pc-glow-off 0.4s var(--pc-ease) 0.6s both; }
 .room[data-leaving='true'] .led { animation: pc-led-off 0.2s var(--pc-ease) 1s both; }
-.room[data-leaving='true'] .bezel { animation: pc-bezel-out 0.3s var(--pc-ease) 1.05s both; }
+.room[data-leaving='true'] .bezel { animation: pc-bezel-out 0.3s var(--ease-out) 1.05s both; }
 .room[data-leaving='true'] .stand { animation: pc-stand-out 0.3s ease 1.05s both; }
 @keyframes pc-icon-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(6px); } }
 @keyframes pc-off {
@@ -479,6 +484,7 @@
   .bezel, .stand, .mv, .led, .glow, .clock-mover { animation-duration: 0.15s; animation-delay: 0s; }
   .screen { animation: pc-fade-in 0.15s linear both; }
   .colon-dots { animation: none; }
+  .icon:is(:hover, :focus-visible) img { transform: none; }
   .room[data-saver='on'] .dim { opacity: 0.65; }
   .room[data-leaving='true'] .mv,
   .room[data-leaving='true'] .clock-mover,
@@ -495,5 +501,5 @@
 ::view-transition-old(section-computer),
 ::view-transition-new(section-computer) {
   animation-duration: 0.6s;
-  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-timing-function: var(--ease-in-out);
 }

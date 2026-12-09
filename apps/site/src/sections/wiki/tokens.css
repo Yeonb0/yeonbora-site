@@ -18,7 +18,7 @@
   --w-node: #8e8da6;
   --w-ghost: #6e6d86;
   --w-post: #f0c674;
-  --w-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --w-ease: var(--ease-out);
   /* 양 옆 칸 기본 너비 : 끌어서 바꾸면 이 값이 바뀐다 */
   --lw: 260px;
   --rw: 300px;

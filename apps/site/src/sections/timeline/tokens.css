@@ -16,7 +16,7 @@
   --tl-commit: #aa93c2;
   --tl-blog: #f0c674;
   --tl-wiki: #7fc8b8;
-  --tl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tl-ease: var(--ease-out);
   /* 큰 날짜 : 나눔스퀘어 네오 Heavy */
   --tl-date-font: 'NanumSquareNeoHeavy', 'NanumSquareNeoExtraBold', var(--font-point);
 }

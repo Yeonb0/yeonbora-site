@@ -1,6 +1,6 @@
 /* 철학 방 : 승인된 목업 (docs/design/philosophy-room/mockup.html, 10차) 을 옮긴 값 */
 .museum {
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease: var(--ease-out);
   position: relative;
   height: 100dvh;
   overflow-x: auto;
@@ -308,6 +308,10 @@
   width: 50%;
   background-repeat: no-repeat;
   transition: transform 0.6s var(--ease);
+}
+/* 움직임 줄이기 : 문짝은 짧게 열린다 (들어가는 시점은 Hall.tsx 의 OpenMs 그대로) */
+.stage.reduced .door .leaf {
+  transition-duration: 0.2s;
 }
 .door .leaf.l {
   left: 0;

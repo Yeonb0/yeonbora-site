@@ -126,7 +126,7 @@
 
 /* 시리즈 쪽 나누기 (JS 가 켰을 때만) : 목록 최소 높이는 스크립트가 가장 긴 쪽에 맞춘다 + 진행 막대 */
 .bp-series ol.is-swap {
-  animation: bp-series-swap 0.18s ease-out;
+  animation: bp-series-swap 0.18s var(--ease-out);
 }
 @keyframes bp-series-swap {
   from {

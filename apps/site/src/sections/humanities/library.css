@@ -185,8 +185,8 @@
   position: absolute;
   display: block;
   transition:
-    transform 0.35s var(--ease),
-    filter 0.35s var(--ease);
+    transform 0.25s var(--ease),
+    filter 0.25s var(--ease);
 }
 .humanities-library .held img {
   width: 100%;
@@ -194,11 +194,17 @@
   display: block;
   filter: brightness(0.96);
 }
-.humanities-library .held:hover,
 .humanities-library .held:focus-visible {
   transform: translateY(-3%);
   filter: brightness(1.3);
   outline: none;
+}
+/* 터치는 누를 때 가짜 hover 가 생겨 마우스일 때만 들어 올린다 */
+@media (any-hover: hover) {
+  .humanities-library .held:hover {
+    transform: translateY(-3%);
+    filter: brightness(1.3);
+  }
 }
 .humanities-library .held.away {
   visibility: hidden;
@@ -438,7 +444,7 @@
   opacity: 0;
   pointer-events: none;
   transition:
-    opacity 0.4s var(--ease),
+    opacity 0.25s var(--ease),
     background 0.2s;
 }
 .humanities-library .close.on {
@@ -469,8 +475,8 @@
   pointer-events: none;
   transform: scale(0.9);
   transition:
-    opacity 0.4s var(--ease),
-    transform 0.4s var(--ease),
+    opacity 0.25s var(--ease),
+    transform 0.25s var(--ease),
     background 0.2s;
 }
 .humanities-library .overview-btn.on {
@@ -560,6 +566,12 @@
   .humanities-library .overview-btn,
   .humanities-library .close {
     transition-duration: 0.1s;
+  }
+  /* 밝기 · 투명도만 바뀌고 자리는 움직이지 않는다 */
+  .humanities-library .held:hover,
+  .humanities-library .held:focus-visible,
+  .humanities-library .overview-btn {
+    transform: none;
   }
 }
 

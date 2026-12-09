@@ -237,7 +237,12 @@ const Lists: { left: { title: string; rows: Row[] }[]; right: { title: string; r
     transition:
       background 0.35s var(--profile-ease),
       color 0.35s var(--profile-ease),
-      border-color 0.35s var(--profile-ease);
+      border-color 0.35s var(--profile-ease),
+      transform 160ms var(--ease-out);
+  }
+  /* 누름 : 살짝 들어간다 */
+  .btn:active {
+    transform: scale(0.97);
   }
   .btn svg {
     width: 16px;
@@ -357,8 +362,14 @@ const Lists: { left: { title: string; rows: Row[] }[]; right: { title: string; r
     height: 100%;
     image-rendering: pixelated;
   }
-  .card:is(:hover, :focus-visible) .disc {
+  /* 도는 움직임은 호버가 되는 기기에서만 (터치는 누른 뒤에도 :hover 가 남는다) */
+  .card:focus-visible .disc {
     transform: rotate(30deg);
+  }
+  @media (any-hover: hover) {
+    .card:hover .disc {
+      transform: rotate(30deg);
+    }
   }
   .kick {
     display: flex;
@@ -454,8 +465,13 @@ const Lists: { left: { title: string; rows: Row[] }[]; right: { title: string; r
   .card:is(:hover, :focus-visible) .more {
     color: var(--profile-accent);
   }
-  .card:is(:hover, :focus-visible) .more svg {
+  .card:focus-visible .more svg {
     transform: translateX(4px);
+  }
+  @media (any-hover: hover) {
+    .card:hover .more svg {
+      transform: translateX(4px);
+    }
   }
 
   /* 사례 : 프로젝트별 번호 + 굵은 제목 + 한 줄 설명 */

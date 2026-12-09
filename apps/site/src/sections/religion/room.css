@@ -1,6 +1,6 @@
 /* 종교학 방 : 검은 가죽 진열 상자 + 빨간 벨벳 방석 + 3D 금 뱃지 */
 .religion-room {
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease: var(--ease-out);
   /* 거의 위에서 본 시점 (B 안) */
   --tilt: 6deg;
   --lid-open: 100deg;
@@ -354,8 +354,8 @@
   opacity: 0;
   transform: translateY(10px);
   transition:
-    opacity 0.4s var(--ease),
-    transform 0.5s var(--ease);
+    opacity 0.3s var(--ease),
+    transform 0.35s var(--ease);
 }
 .religion-room .docs.ready .docs-list li {
   opacity: 1;
@@ -419,5 +419,13 @@
   .religion-room .box.open .lid,
   .religion-room .box.closing .lid {
     animation-duration: 0.2s;
+  }
+  /* 옅어지고 짙어지기만 하고 자리는 움직이지 않는다 */
+  .religion-room .box {
+    transform: rotateX(var(--tilt));
+  }
+  .religion-room .docs-list li,
+  .religion-room .lift3d.leaving {
+    transform: none;
   }
 }

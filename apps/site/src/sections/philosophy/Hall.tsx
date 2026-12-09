@@ -6,7 +6,7 @@ import { DoorTitles, HallDoors } from './places'
 import { RoomsOf } from './types'
 import type { Rect, Scene, Wing } from './types'
 
-// 문이 다 열리는 시간 (ms) : hall.css 의 transition 과 같다
+// 문이 다 열리는 시간 (ms) : museum.css 의 .door .leaf transition 과 같다
 const OpenMs = 600
 
 interface HallProps {

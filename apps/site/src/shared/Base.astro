@@ -85,6 +85,13 @@ const ImageUrl = new URL(image, Astro.site).href
       /* 홈 버튼 기본 모양 (컴퓨터 방이 그대로 쓴다) : 방마다 home.css 에서 겉모양을 바꾼다 */
       :root {
         --home-size: 60px;
+        /* 움직임 곡선 (2026-12-09) : 기본 ease 계열은 힘이 약해 굼뜨게 보여 강한 곡선을 모든 방이 같이 쓴다 */
+        /* 나타남 · 사라짐 · 누름 반응 : 처음이 빠르고 끝에서 천천히 멈춘다 */
+        --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+        /* 화면 안에서 자리를 옮기거나 모양이 바뀜 */
+        --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+        /* 판 · 시트가 밀려 들어오고 나감 (iOS 시트 곡선) */
+        --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
       }
       @media (max-width: 640px), (any-hover: none) {
         :root {
@@ -107,7 +114,7 @@ const ImageUrl = new URL(image, Astro.site).href
         color: var(--home-fg, #e0e0e0);
         /* 흐림 효과 (backdrop-filter) 는 모든 화면 위에서 매 프레임 뒤 화면을 다시 흐려 느려진다 : 반투명 배경으로 대신한다 */
         background: var(--home-bg, rgba(255, 255, 255, 0.1));
-        transition: background 0.3s;
+        transition: background 0.2s ease;
         -webkit-tap-highlight-color: transparent;
         /* 방마다 모양이 달라 방을 옮길 때 그대로 두지 않고 (persist) 부드럽게 바꿔 끼운다 */
         view-transition-name: home-button;
@@ -125,11 +132,11 @@ const ImageUrl = new URL(image, Astro.site).href
         outline-offset: 3px;
       }
       ::view-transition-old(home-button) {
-        animation: home-out 0.25s ease both;
+        animation: home-out 0.2s var(--ease-out) both;
       }
       /* 새 방의 홈 버튼은 방 전환 (0.6s) 이 끝난 뒤에 나타난다 */
       ::view-transition-new(home-button) {
-        animation: home-in 0.4s 0.45s ease both;
+        animation: home-in 0.3s 0.45s var(--ease-out) both;
       }
       @keyframes home-out {
         to {
@@ -154,7 +161,7 @@ const ImageUrl = new URL(image, Astro.site).href
         animation: none;
       }
       ::view-transition-old(profile-sheet) {
-        animation: profile-sheet-down 0.7s cubic-bezier(0.4, 0, 0.2, 1) both;
+        animation: profile-sheet-down 0.7s var(--ease-drawer) both;
       }
       ::view-transition-group(profile-sheet) {
         animation-duration: 0.7s;
@@ -165,7 +172,7 @@ const ImageUrl = new URL(image, Astro.site).href
       ::view-transition-old(school-book),
       ::view-transition-new(school-book) {
         animation-duration: 0.6s;
-        animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        animation-timing-function: var(--ease-in-out);
       }
       @keyframes profile-sheet-down {
         from {

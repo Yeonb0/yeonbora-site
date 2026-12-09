@@ -1,7 +1,7 @@
 // 너비 우선 탐색 : 큐에서 정점을 하나씩 꺼내며 처음 만난 이웃을 거리 +1 로 넣는다 (2026-12-02 승인 시안을 옮김)
 import { useMemo } from 'react'
 import { AlgoPanel } from '../AlgoPanel'
-import { Accent, ChipIdle, color, CurStroke, DoneFill, EdgeIdle, Faint, Fg, HoldMs, Idle, Ink, Muted, QueueText, rgba, StepMs } from '../algoTheme'
+import { Accent, ChipIdle, color, CurStroke, DoneFill, Ease, EdgeIdle, Faint, Fg, HoldMs, Idle, Ink, Muted, QueueText, rgba, StepMs } from '../algoTheme'
 import { useSteps } from '../steps'
 import type { VizProps } from '../types'
 import { useReducedMotion } from '../useReducedMotion'
@@ -19,11 +19,11 @@ const Slot = 36
 const Chip = 30
 // 색 : 0.5s · 크기 : 0.55s 튀는 곡선 · 큐 칸 0.55s · 새 간선 0.6s · 파동 1.1s
 const Css = `
-.bfs-node,.bfs-edge{transition:fill .5s cubic-bezier(.65,0,.35,1),stroke .5s cubic-bezier(.65,0,.35,1),stroke-width .5s cubic-bezier(.65,0,.35,1),transform .55s cubic-bezier(.34,1.56,.64,1);transform-box:fill-box;transform-origin:center}
-.bfs-label{transition:fill .5s cubic-bezier(.65,0,.35,1)}
-.bfs-dist{transition:opacity .4s cubic-bezier(.65,0,.35,1),transform .5s cubic-bezier(.22,1,.36,1)}
-.bfs-q{transition:transform .55s cubic-bezier(.65,0,.35,1),opacity .35s cubic-bezier(.65,0,.35,1),background .4s ease,border-color .4s ease,color .4s ease}
-.bfs-draw{animation:bfs-draw .6s cubic-bezier(.65,0,.35,1) both}
+.bfs-node,.bfs-edge{transition:fill .5s ${Ease.color},stroke .5s ${Ease.color},stroke-width .5s ${Ease.color},transform .55s ${Ease.pop};transform-box:fill-box;transform-origin:center}
+.bfs-label{transition:fill .5s ${Ease.color}}
+.bfs-dist{transition:opacity .4s ${Ease.rise},transform .5s ${Ease.rise}}
+.bfs-q{transition:transform .55s ${Ease.color},opacity .35s ${Ease.rise},background .4s ease,border-color .4s ease,color .4s ease}
+.bfs-draw{animation:bfs-draw .6s ${Ease.color} both}
 @keyframes bfs-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .bfs-ring{animation:bfs-ring 1.1s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes bfs-ring{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}

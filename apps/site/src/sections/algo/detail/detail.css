@@ -28,7 +28,7 @@
   gap: 6px;
   font-size: 14px;
   color: #9b9b93;
-  transition: color 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: color 0.2s ease;
 }
 .algo-page .crumb a:hover {
   color: #ffffff;
@@ -139,7 +139,7 @@
   height: 44px;
   border-radius: 2px;
   background: #333333;
-  transition: background 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: background 0.2s ease;
 }
 .algo-detail .split:hover .grip,
 .algo-detail .split:focus-visible .grip,
@@ -197,9 +197,14 @@
   font-size: 12px;
   cursor: pointer;
   transition:
-    background 0.5s cubic-bezier(0.65, 0, 0.35, 1),
-    color 0.5s cubic-bezier(0.65, 0, 0.35, 1),
-    border-color 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 160ms var(--ease-out);
+}
+/* 누르면 살짝 눌린다 */
+.algo-detail .filter:active {
+  transform: scale(0.97);
 }
 .algo-detail .filter:hover {
   border-color: #4a4a4a;
@@ -241,7 +246,7 @@
 }
 .algo-detail .group {
   margin-top: 8px;
-  animation: algo-detail-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: algo-detail-in 0.3s var(--ease-out) both;
 }
 @keyframes algo-detail-in {
   from {
@@ -405,5 +410,8 @@
   }
   .algo-detail .group {
     animation: none;
+  }
+  .algo-detail .filter:active {
+    transform: none;
   }
 }

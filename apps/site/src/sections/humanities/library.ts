@@ -65,7 +65,8 @@ const HoverDelay = 450
 const PerPage = 7
 const Strips = 16
 const Bend = 24
-const Ease = 'cubic-bezier(0.4, 0, 0.2, 1)'
+// 책을 꺼내 가운데로 옮김 : Base 의 --ease-in-out 과 같은 곡선 (Web Animations 는 var() 를 못 읽는다)
+const Ease = 'cubic-bezier(0.77, 0, 0.175, 1)'
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
@@ -84,7 +85,7 @@ const bezier = (x1: number, y1: number, x2: number, y2: number) => {
     return at(y1, y2, (lo + hi) / 2)
   }
 }
-// 카메라 이동 · --ease 와 같은 곡선
+// 카메라 이동 : 처음과 끝이 느린 곡선
 const camEase = bezier(0.65, 0, 0.35, 1)
 const ease01 = bezier(0.4, 0, 0.2, 1)
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))

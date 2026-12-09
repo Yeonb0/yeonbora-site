@@ -10,7 +10,7 @@
   --icon: #e9e4fb;
   --line: #3a3550;
   --pc-ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --pc-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --pc-ease-out: var(--ease-out);
   --glow: 130, 90, 255;
 
   /* 바탕화면 아이콘 : 모니터 화면 (.screen) 이나 창 (.win) 을 container 로 삼아 cqw 로 정한다 (vw 는 쓰지 않는다) */

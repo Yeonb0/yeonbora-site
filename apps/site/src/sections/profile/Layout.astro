@@ -202,10 +202,12 @@ const Me = findSection('profile')
       padding: 0 24px 120px;
     }
   }
+  /* 움직임을 줄인 화면 : 떠오르지 않고 흐리게 나타나기만 한다 */
   @media (prefers-reduced-motion: reduce) {
     .who > :global(*),
     .body {
-      transition: none;
+      transform: none;
+      transition: opacity 0.3s var(--profile-ease);
     }
   }
 </style>

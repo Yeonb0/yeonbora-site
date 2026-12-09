@@ -9,7 +9,8 @@
   --muted: #8a8580;
   --gilt: #c9a45c;
   --ink: #24170b;
-  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  /* 이 방의 움직임은 거의 나타남 · 사라짐이라 Base 의 강한 ease-out 을 쓴다 */
+  --ease: var(--ease-out);
   --font-page: 'NanumMyeongjo', 'Nanum Myeongjo', 'AppleMyungjo', serif;
   --font-book-title: 'MaruBuri', var(--font-page);
 }

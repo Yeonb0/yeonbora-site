@@ -37,7 +37,8 @@ const Reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matc
 const IsMobile = () => window.matchMedia('(max-width: 640px)').matches
 // 창 열기는 아직 끈다 (화면만 먼저 확정) : true 로 바꾸면 아이콘을 눌러 창이 열린다
 const WindowsEnabled = false
-const Ease = 'cubic-bezier(0.4, 0, 0.2, 1)'
+// 창이 아이콘에서 커지며 나타남 : 처음이 빠르고 끝에서 천천히 멈춘다 (Base.astro 의 --ease-out 과 같은 곡선, WAAPI 는 var() 를 못 읽는다)
+const Ease = 'cubic-bezier(0.23, 1, 0.32, 1)'
 
 const Svg = ({ d, size, children }: { d: string[]; size?: number; children?: React.ReactNode }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

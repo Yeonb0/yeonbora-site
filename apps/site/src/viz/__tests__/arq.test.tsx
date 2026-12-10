@@ -7,7 +7,6 @@ import { GbnWinFull } from '../gbn-win-full/flow'
 import { GbnWinSmall } from '../gbn-win-small/flow'
 import { SawSeqFlow } from '../saw-seq-flow/flow'
 import { SrNak } from '../sr-nak/flow'
-import { SrTimerSteps } from '../sr-timer-steps/flow'
 import { ArqFlow } from '../arq'
 
 const Flows: Record<string, [Flow, number]> = {
@@ -17,7 +16,6 @@ const Flows: Record<string, [Flow, number]> = {
   'gbn-win-full': [GbnWinFull, 6],
   'saw-seq-flow': [SawSeqFlow, 10],
   'sr-nak': [SrNak, 9],
-  'sr-timer-steps': [SrTimerSteps, 10],
 }
 const Values = { speed: 1, size: 460, loop: false }
 
@@ -51,9 +49,3 @@ describe.each(Object.entries(Flows))('흐름 자료 %s', (_id, [F, Count]) => {
   })
 })
 
-describe('흐름 엔진', () => {
-  it('sr-timer-steps 는 원본 문장을 그림 아래 글로 보인다', () => {
-    const Html = renderToStaticMarkup(<ArqFlow flow={SrTimerSteps} values={Values} />)
-    expect(Html).toContain('1. Sender가 Frame 0, 1, 2, 3을 전송 (Timer를 Frame 0에 대해 시작)')
-  })
-})

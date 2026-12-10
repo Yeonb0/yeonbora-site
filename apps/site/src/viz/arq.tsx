@@ -1,10 +1,11 @@
 // 송수신 흐름 (ARQ) 단계형 시각화 공용 엔진 : 위에 송신 · 수신 창 칸, 아래에 시간축 (A · B 세로줄)
-// 장면이 바뀌면 시계 T 가 앞으로 가고, Frame · ACK 화살표가 시간축 위에서 비스듬히 뻗어 나간다 ("보내는 도중")
+// 시계 T 가 일정한 빠르기로 흐르고 (장면 사이에서 멈추지 않음), Frame · ACK 화살표가 시간축 위에서 비스듬히 뻗어 나간다 ("보내는 도중")
 // 지난 화살표 · 라벨은 흐리게 남아 시간 순서가 보인다. 자료는 viz 폴더마다 flow.ts 로 둔다 (원본 그림의 줄 · 라벨 그대로)
-import { easeOut, fadeInCss, FadeInClass, tween, tweenMs, useSceneTime } from './motion'
+import { useEffect, useRef, useState } from 'react'
+import { fadeInCss, FadeInClass, tween, tweenMs } from './motion'
 import { Role } from './palette'
 import { StepControls } from './StepControls'
-import { useSteps } from './steps'
+import type { StepAction } from './steps'
 import type { VizProps } from './types'
 import { useReducedMotion } from './useReducedMotion'
 
@@ -177,19 +178,79 @@ function Clock({ x, y, filled }: { x: number; y: number; filled?: boolean }) {
   )
 }
 
+// 시계 빠르기 (시각 단위 / 초, 속도 1 기준)
+const Rate = 0.6
+
+// 일정한 빠르기로 흐르는 시계 : 재생 중에는 장면 사이에서 멈추거나 건너뛰지 않는다
+// 이전 / 다음은 장면 끝 시각으로 옮기고 멈춘다. reduced-motion 이면 끝 시각에서 멈춘 채 시작
+function useClock(Marks: number[], end: number, speed: number, loop: boolean, reduced: boolean) {
+  const Start = Marks[0]
+  const [T, setT] = useState(reduced ? end : Start)
+  const [playing, setPlaying] = useState(!reduced)
+  const Cur = useRef(T)
+  Cur.current = T
+  useEffect(() => {
+    setT(reduced ? end : Start)
+    setPlaying(!reduced)
+  }, [reduced, Start, end])
+  useEffect(() => {
+    if (!playing) return
+    let Raf = 0
+    let Last = performance.now()
+    let Held = 0
+    const tick = (now: number) => {
+      const Dt = Math.min(0.1, (now - Last) / 1000)
+      Last = now
+      if (Cur.current >= end) {
+        Held += Dt * 1000
+        if (Held >= HoldMs) {
+          if (!loop) return setPlaying(false)
+          Held = 0
+          setT(Start)
+        }
+      } else setT(Math.min(end, Cur.current + Dt * Rate * speed))
+      Raf = requestAnimationFrame(tick)
+    }
+    Raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(Raf)
+  }, [playing, speed, loop, end, Start])
+  const Eps = 1e-6
+  const dispatch = (a: StepAction) => {
+    if (a.type === 'next') {
+      setPlaying(false)
+      setT(Marks.find((m) => m > Cur.current + Eps) ?? end)
+    } else if (a.type === 'prev') {
+      setPlaying(false)
+      setT([...Marks].reverse().find((m) => m < Cur.current - Eps) ?? Start)
+    } else if (a.type === 'replay') {
+      setT(Start)
+      setPlaying(true)
+    } else if (a.type === 'toggle') {
+      if (playing) setPlaying(false)
+      else {
+        if (Cur.current >= end - Eps) setT(Start)
+        setPlaying(true)
+      }
+    }
+  }
+  return { T, playing, dispatch }
+}
+
 export function ArqFlow({ flow, values }: { flow: Flow } & VizProps) {
   const Speed = Number(values.speed) || 1
   const Size = Number(values.size) || 460
   const Loop = values.loop === true
   const Reduced = useReducedMotion()
-  const Steps = useSteps(flow.scenes.length, { stepMs: StepMs, holdMs: HoldMs, speed: Speed, loop: Loop, reduced: Reduced })
-  const k = Math.min(Steps.k, flow.scenes.length - 1)
+  const Sc = flow.scenes
+  const Clk = useClock(Sc.map((s) => s.t), Sc[Sc.length - 1].t, Speed, Loop, Reduced)
+  const T = Clk.T
+  // 장면 i 는 시작 시각 (t0, 없으면 앞 장면 끝) 을 지나면 시작된다
+  const startOf = (i: number) => (i === 0 ? -Infinity : Sc[i].t0 ?? Sc[i - 1].t)
+  let k = 0
+  for (let i = 1; i < Sc.length; i++) if (startOf(i) < T - 1e-6) k = i
   const Ms = tweenMs(StepMs, Speed)
-  const S = flow.scenes[k]
-  // 시계 : 이 장면 시작에서 끝까지 흐른다 (뒤로 · 건너뛰기 · reduced 면 바로 끝)
-  const Prog = useSceneTime(k, Math.round((StepMs / Speed) * 0.75), Reduced)
-  const From = k === 0 ? S.t : S.t0 ?? flow.scenes[k - 1].t
-  const T = lerp(From, S.t, easeOut(Prog))
+  const S = Sc[k]
+  const From = k === 0 ? Sc[0].t : startOf(k)
   const Now = (t: number) => T >= t - 1e-6
   const Fresh = (t: number) => t > From + 1e-6
 
@@ -338,7 +399,7 @@ export function ArqFlow({ flow, values }: { flow: Flow } & VizProps) {
           {S.caption}
         </p>
       )}
-      <StepControls k={k} last={flow.scenes.length - 1} playing={Steps.playing} dispatch={Steps.dispatch} accent={FrameC} />
+      <StepControls k={k} last={Sc.length - 1} playing={Clk.playing} dispatch={Clk.dispatch} accent={FrameC} />
     </div>
   )
 }

@@ -72,6 +72,9 @@ export const Grammar = {
   shadowOffset: 2.5,
 } as const
 
+// 숫자 글꼴 (칸 값 · 인덱스 · HUD · 단계 번호) : 엘리스 디지털배움체, 못 불러오면 나눔스퀘어 (2026-12-10 관리자)
+export const NumFont = "var(--font-num, 'Elice Digital Baeum', 'NanumSquare', system-ui, sans-serif)"
+
 // 장면 속 요소의 상태 : 여섯 상태 + 끝 장면의 찾은 칸 (주인공 테두리 + 확정 면)
 export type StateKey = 'idle' | 'cand' | 'lead' | 'queue' | 'done' | 'gone' | 'found'
 

@@ -1,4 +1,5 @@
 // 문법 공용 css : 판 배치 · 격자 무대 · 움직임. 색은 Board 가 CSS 변수로 넣는다 (algoTheme Grammar)
+import { NumFont } from '../algoTheme'
 import { EaseInOut, EaseOut } from '../motion'
 
 export const GrammarCss = `
@@ -11,7 +12,7 @@ export const GrammarCss = `
 .vg-hud.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .vg-metric{border:1px solid var(--vg-line);border-radius:10px;padding:6px 10px;background:var(--vg-surface);box-shadow:2.5px 2.5px 0 var(--vg-shadow)}
 .vg-metric small{display:block;color:var(--vg-dim);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vg-metric strong{font-family:var(--font-mono,ui-monospace,monospace);font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vg-metric strong{font-family:${NumFont};font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .vg-stage{grid-area:stage;position:relative;margin:12px 8px;border:1px solid var(--vg-line);border-radius:10px;background:var(--vg-bg);overflow:hidden}
 .vg-stage::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(30deg,var(--vg-grid) 0 1px,transparent 1px 22px),repeating-linear-gradient(150deg,var(--vg-grid) 0 1px,transparent 1px 22px);-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 78%)}
 .vg-stage svg{position:relative}
@@ -19,7 +20,7 @@ export const GrammarCss = `
 .vg-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px;border:1.2px solid}
 .vg-panel{grid-area:panel;margin:12px 12px 0;display:flex;flex-direction:column;gap:8px}
 @container (min-width:700px){.vg-panel{margin:12px 12px 12px 0}}
-.vg-count{font-family:var(--font-mono,ui-monospace,monospace);font-size:12px;color:var(--vg-dim)}
+.vg-count{font-family:${NumFont};font-size:12px;color:var(--vg-dim)}
 .vg-panel h3{margin:0;font-size:17px;line-height:1.4;font-weight:800;color:var(--vg-fg)}
 .vg-panel p{margin:0;font-size:14px;line-height:1.65;color:var(--vg-fg)}
 .vg-changes{border-top:1px solid var(--vg-line);padding-top:8px}
@@ -35,7 +36,7 @@ export const GrammarCss = `
 .vg-keys kbd{font-family:var(--font-mono,ui-monospace,monospace);border:1px solid var(--vg-line);border-radius:4px;padding:0 4px}
 .vg-tl{grid-area:tl;display:flex;gap:2px;overflow-x:auto;padding:10px 8px 12px;margin-top:12px;border-top:1px solid var(--vg-line);scrollbar-width:thin}
 .vg-tl button{flex:none;font:inherit;background:none;border:0;color:var(--vg-dim);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;min-height:44px;padding:4px 2px}
-.vg-tl .dot{width:24px;height:24px;border-radius:50%;border:1.2px solid var(--vg-line);display:grid;place-items:center;font-family:var(--font-mono,ui-monospace,monospace);font-size:11px}
+.vg-tl .dot{width:24px;height:24px;border-radius:50%;border:1.2px solid var(--vg-line);display:grid;place-items:center;font-family:${NumFont};font-size:11px}
 .vg-tl .past .dot{border-color:var(--vg-primary);color:var(--vg-fg)}
 .vg-tl .now{color:var(--vg-fg)}
 .vg-tl .now .dot{border-color:var(--vg-point);background:var(--vg-point);color:var(--vg-on-point);font-weight:700}

@@ -1,6 +1,6 @@
 // 이분 탐색 : 정렬된 칸에서 가운데를 비교해 답이 없는 쪽 절반을 버린다 (시각화 문법 G1)
 import { useMemo } from 'react'
-import { Grammar, HoldMs, rgba, StepMs, stateLook } from '../algoTheme'
+import { Grammar, HoldMs, NumFont, rgba, StepMs, stateLook } from '../algoTheme'
 import { Board } from '../grammar/Board'
 import { PointerChip } from '../grammar/PointerChip'
 import { Stage } from '../grammar/Stage'
@@ -40,11 +40,11 @@ function Scene({ Fs, k, w }: { Fs: Frame[]; k: number; w: number }) {
           <g key={i}>
             <g className="vg-fd" style={{ opacity: S.opacity }}>
               <rect className="bs-cell" x={L.left(i)} y={L.top} width={L.c} height={L.c} rx={8} style={{ fill: S.fill, stroke: S.stroke, strokeWidth: S.strokeWidth }} />
-              <text x={L.cx(i)} y={L.top + L.c / 2 + L.font * 0.36} textAnchor="middle" style={{ fill: S.text, fontSize: L.font, fontWeight: 800 }}>
+              <text x={L.cx(i)} y={L.top + L.c / 2 + L.font * 0.36} textAnchor="middle" style={{ fill: S.text, fontSize: L.font, fontWeight: 700, fontFamily: NumFont }}>
                 {V}
               </text>
             </g>
-            <text x={L.cx(i)} y={Bottom + 15} textAnchor="middle" style={{ fill: Grammar.dim, fontSize: L.idxFont, fontFamily: 'var(--font-mono, ui-monospace, monospace)' }}>
+            <text x={L.cx(i)} y={Bottom + 15} textAnchor="middle" style={{ fill: Grammar.dim, fontSize: L.idxFont, fontFamily: NumFont }}>
               {i}
             </text>
           </g>

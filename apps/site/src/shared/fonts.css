@@ -4,4 +4,6 @@
   --font-base: 'NanumSquare', system-ui, sans-serif;
   --font-base-bold: 'NanumSquareBold', 'NanumSquare', system-ui, sans-serif;
   --font-point: 'NanumSquareNeoBold', 'NanumSquareNeo', system-ui, sans-serif;
+  /* 숫자 : 엘리스 디지털배움체 (Base.astro 에서 font.elice.io 로 불러옴, 2026-12-10) */
+  --font-num: 'Elice Digital Baeum', 'NanumSquare', system-ui, sans-serif;
 }

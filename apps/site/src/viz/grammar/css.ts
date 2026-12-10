@@ -10,6 +10,7 @@ export const GrammarCss = `
 @container (min-width:700px){.vg-grid{grid-template-columns:minmax(0,1fr) 260px;grid-template-areas:"hud hud" "stage panel" "tl tl"}}
 .vg-hud{grid-area:hud;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 12px 0}
 .vg-hud.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@container (max-width:340px){.vg-hud{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .vg-metric{border:1px solid var(--vg-line);border-radius:10px;padding:6px 10px;background:var(--vg-surface);box-shadow:2.5px 2.5px 0 var(--vg-shadow)}
 .vg-metric small{display:block;color:var(--vg-dim);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vg-metric strong{font-family:${NumFont};font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}

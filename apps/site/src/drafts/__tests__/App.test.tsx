@@ -54,3 +54,13 @@ describe('다시 그린 그림 화면', () => {
     expect(Html).toContain('data-act="approved"')
   })
 })
+
+describe('시안 넘기기', () => {
+  it('처음 시안 : 이전은 막히고 다음은 열린다, 1 / 전체', () => {
+    const Fig = { id: 'net-x', post: 'posts/a.md', title: '글 제목', caption: '', original: 'img/a.png', html: '' }
+    const Html = renderToStaticMarkup(<App manifest={{ ...manifest([{ id: 'v1', config: Config, review: Review, post: 'posts/a.md' }]), Figures: [Fig] }} />)
+    expect(Html).toMatch(/aria-label="이전 시안" disabled=""/)
+    expect(Html).not.toMatch(/aria-label="다음 시안" disabled=""/)
+    expect(Html.replace(/<!-- -->/g, '')).toContain('pager-at">1 / 2<')
+  })
+})

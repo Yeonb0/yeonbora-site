@@ -6,4 +6,14 @@
   --font-point: 'NanumSquareNeoBold', 'NanumSquareNeo', system-ui, sans-serif;
   /* 숫자 : 엘리스 디지털배움체 (Base.astro 에서 font.elice.io 로 불러옴, 2026-12-10) */
   --font-num: 'Elice Digital Baeum', 'NanumSquare', system-ui, sans-serif;
+  /* 코드 : 엘리스 디지털코딩체 (고정폭, 2026-12-10) */
+  --font-code: 'Elice Digital Coding', ui-monospace, 'D2Coding', Consolas, monospace;
+}
+
+/* 코드 글꼴 : 코드 블록 · 인라인 코드 · 키 표시 */
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-code);
 }

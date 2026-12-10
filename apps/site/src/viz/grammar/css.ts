@@ -26,14 +26,14 @@ export const GrammarCss = `
 .vg-changes{border-top:1px solid var(--vg-line);padding-top:8px}
 .vg-changes h4{margin:0 0 4px;font-size:12px;color:var(--vg-dim);font-weight:700}
 .vg-changes ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
-.vg-changes li{font-family:var(--font-mono,ui-monospace,monospace);font-size:13px;padding-left:14px;position:relative}
+.vg-changes li{font-family:var(--font-code,ui-monospace,monospace);font-size:13px;padding-left:14px;position:relative}
 .vg-changes li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:2px;background:var(--vg-primary)}
 .vg-ctl{display:flex;gap:8px;align-items:center;margin-top:4px}
 .vg-ctl button{width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;background:none;border:1px solid var(--vg-line);border-radius:10px;color:var(--vg-fg);cursor:pointer;touch-action:manipulation}
 .vg-ctl button.play{border-color:var(--vg-primary)}
 .vg-ctl button:disabled{opacity:.35;cursor:default}
 .vg-keys{font-size:11px;color:var(--vg-dim);margin-left:auto;white-space:nowrap}
-.vg-keys kbd{font-family:var(--font-mono,ui-monospace,monospace);border:1px solid var(--vg-line);border-radius:4px;padding:0 4px}
+.vg-keys kbd{font-family:var(--font-code,ui-monospace,monospace);border:1px solid var(--vg-line);border-radius:4px;padding:0 4px}
 .vg-tl{grid-area:tl;display:flex;gap:2px;overflow-x:auto;padding:10px 8px 12px;margin-top:12px;border-top:1px solid var(--vg-line);scrollbar-width:thin}
 .vg-tl button{flex:none;font:inherit;background:none;border:0;color:var(--vg-dim);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;min-height:44px;padding:4px 2px}
 .vg-tl .dot{width:24px;height:24px;border-radius:50%;border:1.2px solid var(--vg-line);display:grid;place-items:center;font-family:${NumFont};font-size:11px}

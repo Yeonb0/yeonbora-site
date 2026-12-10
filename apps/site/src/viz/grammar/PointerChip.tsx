@@ -32,7 +32,7 @@ export function PointerChip(p: {
       <line x1={0} x2={0} y1={Above ? Cy + ChipH / 2 : p.bottom + 22} y2={Above ? p.top - 9 : Cy - ChipH / 2} style={{ stroke: Col, strokeWidth: Grammar.outline }} />
       <rect x={-W / 2 + S} y={Cy - ChipH / 2 + S} width={W} height={ChipH} rx={ChipH / 2} style={{ fill: Grammar.shadow }} />
       <rect x={-W / 2} y={Cy - ChipH / 2} width={W} height={ChipH} rx={ChipH / 2} style={{ fill: Grammar.bg, stroke: Col, strokeWidth: Grammar.outline }} />
-      <text x={0} y={Cy + 4.4} textAnchor="middle" style={{ fill: Col, fontSize: ChipFont, fontWeight: 700, fontFamily: 'var(--font-mono, ui-monospace, monospace)' }}>
+      <text x={0} y={Cy + 4.4} textAnchor="middle" style={{ fill: Col, fontSize: ChipFont, fontWeight: 700, fontFamily: 'var(--font-code, ui-monospace, monospace)' }}>
         {p.name}
       </text>
     </g>

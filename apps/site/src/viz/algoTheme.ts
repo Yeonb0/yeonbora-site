@@ -117,3 +117,7 @@ export function stateLook(s: StateKey): StateLook {
       return IdleLook
   }
 }
+
+// 아이소메트릭 (문법 4절, 2026-12-10 G2 승인) : 타일 옆면은 보라 2단 (윗면이 가장 밝고 오른쪽 면이 가장 어둡다), 벽은 회색
+export const IsoSide = { left: rgba(Role.primary, 0.26), right: rgba(Role.primary, 0.14), stroke: rgba(Role.primary, 0.55) } as const
+export const IsoWall = { top: Role.line, left: rgba(Role.line, 0.7), right: rgba(Role.line, 0.45), stroke: '#4A4A4A' } as const

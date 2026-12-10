@@ -6814,8 +6814,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : Stop-and-Wait 시퀀스",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-saw-normal"
   },
   {
     "id": "jk-0455",
@@ -6828,8 +6828,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : 프레임 손실 시퀀스",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-saw-frame-lost"
   },
   {
     "id": "jk-0456",
@@ -6842,8 +6842,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : ACK 손실 시퀀스",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-saw-ack-lost"
   },
   {
     "id": "jk-0457",
@@ -6856,8 +6856,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : 타임아웃 시퀀스",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-saw-timeout"
   },
   {
     "id": "jk-0458",
@@ -6870,8 +6870,8 @@
     "verdict": "css",
     "reason": "직접 봄 : 프레임 칸",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-frame-seq0"
   },
   {
     "id": "jk-0459",
@@ -6884,8 +6884,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : 시퀀스",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-saw-seq-normal"
   },
   {
     "id": "jk-0460",
@@ -6898,8 +6898,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : 시퀀스",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-saw-seq-frame-lost"
   },
   {
     "id": "jk-0461",
@@ -6912,8 +6912,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : 시퀀스",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-saw-seq-ack-lost"
   },
   {
     "id": "jk-0462",
@@ -6926,8 +6926,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : 시퀀스 (손글씨, 어두운 바탕)",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-saw-late-ack"
   },
   {
     "id": "jk-0463",
@@ -6937,10 +6937,10 @@
     "width": 893,
     "height": 764,
     "kind": "diagram",
-    "verdict": "svg",
-    "reason": "직접 봄 : Stop-and-Wait ARQ 흐름 (작은 글씨)",
+    "verdict": "keep",
+    "reason": "직접 봄 : Stop-and-Wait ARQ 흐름 (작은 글씨) → 사진은 두고 옆에 viz saw-seq-flow (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "high",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -6954,8 +6954,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : 시퀀스 + 대기",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-saw-wait"
   },
   {
     "id": "jk-0465",
@@ -6968,8 +6968,8 @@
     "verdict": "css",
     "reason": "직접 봄 : 송신 창 칸",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-gbn-send-window"
   },
   {
     "id": "jk-0466",
@@ -6982,8 +6982,8 @@
     "verdict": "css",
     "reason": "직접 봄 : 수신 창 칸",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-gbn-recv-window"
   },
   {
     "id": "jk-0467",
@@ -6993,10 +6993,10 @@
     "width": 458,
     "height": 688,
     "kind": "diagram",
-    "verdict": "svg",
-    "reason": "직접 봄 : 창 크기 시퀀스 (작은 글씨)",
+    "verdict": "keep",
+    "reason": "직접 봄 : 창 크기 시퀀스 (작은 글씨) → 사진은 두고 옆에 viz gbn-win-small (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "high",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -7007,10 +7007,10 @@
     "width": 491,
     "height": 683,
     "kind": "diagram",
-    "verdict": "svg",
-    "reason": "직접 봄 : 창 크기 시퀀스 (작은 글씨)",
+    "verdict": "keep",
+    "reason": "직접 봄 : 창 크기 시퀀스 (작은 글씨) → 사진은 두고 옆에 viz gbn-win-full (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "high",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -7021,10 +7021,10 @@
     "width": 975,
     "height": 694,
     "kind": "diagram",
-    "verdict": "svg",
-    "reason": "직접 봄 : Go-Back-N 흐름 (작은 글씨)",
+    "verdict": "keep",
+    "reason": "직접 봄 : Go-Back-N 흐름 (작은 글씨) → 사진은 두고 옆에 viz gbn-lost-ack (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "high",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -7035,10 +7035,10 @@
     "width": 1101,
     "height": 1037,
     "kind": "diagram",
-    "verdict": "check",
-    "reason": "직접 봄 : Go-Back-N 흐름 (아주 빽빽함)",
+    "verdict": "keep",
+    "reason": "직접 봄 : Go-Back-N 흐름 (아주 빽빽함) → 사진은 두고 옆에 viz gbn-timeout (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "mid",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -7052,8 +7052,8 @@
     "verdict": "css",
     "reason": "직접 봄 : 수신 창 칸",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-sr-recv-window"
   },
   {
     "id": "jk-0472",
@@ -7063,10 +7063,10 @@
     "width": 1048,
     "height": 717,
     "kind": "diagram",
-    "verdict": "svg",
-    "reason": "직접 봄 : Selective Repeat 흐름 (작은 글씨)",
+    "verdict": "keep",
+    "reason": "직접 봄 : Selective Repeat 흐름 (작은 글씨) → 사진은 두고 옆에 viz sr-nak (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "high",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -7077,10 +7077,10 @@
     "width": 798,
     "height": 500,
     "kind": "slide",
-    "verdict": "text",
-    "reason": "직접 봄 : 번호 붙은 진행 글",
+    "verdict": "keep",
+    "reason": "직접 봄 : 번호 붙은 진행 글 → 사진은 두고 옆에 viz sr-timer-steps (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "high",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {

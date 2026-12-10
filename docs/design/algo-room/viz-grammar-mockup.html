@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시각화 스타일 목업</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/index.css">
+<style>
+  :root {
+    --bg: #1a1a1a;
+    --stage: #1e1c23;
+    --text: #e0e0e0;
+    --muted: #9a94a8;
+    --line: #a592e0;
+    --line-soft: #4d4468;
+    --top: #2f2844;
+    --left: #241f35;
+    --right: #1b1729;
+    --lead: #f2b866;
+    --done: #7fd1ae;
+    --drop: #0d0b12;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --font: "NanumSquare", "NanumSquareOTF", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); }
+  body { padding: 24px; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  h1 { font-size: 22px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+  .note { color: var(--muted); font-size: 13px; }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab {
+    font: inherit; color: var(--muted); background: transparent; cursor: pointer;
+    border: 1px solid var(--line-soft); border-radius: 999px; padding: 8px 14px;
+    display: flex; gap: 8px; align-items: baseline;
+  }
+  .tab b { color: var(--text); font-weight: 700; font-size: 14px; }
+  .tab span { font-size: 12px; }
+  .tab[aria-selected="true"] { border-color: var(--line); background: #241f33; box-shadow: 2px 3px 0 var(--drop); }
+  .tab:focus-visible, button:focus-visible { outline: 2px solid var(--lead); outline-offset: 2px; }
+
+  .layout { display: grid; grid-template-columns: 1fr 320px; gap: 16px; }
+  @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
+
+  .stage {
+    position: relative; background: var(--stage); border: 1px solid #2a2633; border-radius: 14px;
+    overflow: hidden; min-height: 460px; display: flex; flex-direction: column;
+  }
+  .insight { padding: 14px 16px 0; font-size: 14px; color: var(--muted); }
+  .insight b { color: var(--text); }
+  .hud { display: flex; gap: 8px; padding: 12px 16px 0; flex-wrap: wrap; }
+  .metric {
+    background: #221f29; border: 1px solid #332e3f; border-radius: 10px; padding: 8px 12px; min-width: 104px;
+  }
+  .metric small { display: block; color: var(--muted); font-size: 11px; margin-bottom: 4px; }
+  .metric strong { font-family: var(--mono); font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  svg.viz { flex: 1; width: 100%; height: 100%; min-height: 360px; display: block; }
+  .legend { display: flex; gap: 14px; padding: 0 16px 14px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+  .panel {
+    background: #201e25; border: 1px solid #2a2633; border-radius: 14px; padding: 16px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .count { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .panel h2 { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.35; }
+  .panel p { margin: 0; font-size: 14px; line-height: 1.65; color: #cfcbd6; }
+  .changes h3 { margin: 4px 0 6px; font-size: 12px; color: var(--muted); font-weight: 700; }
+  .changes ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .changes li { font-size: 13px; padding-left: 14px; position: relative; }
+  .changes li::before { content: ""; position: absolute; left: 0; top: 6px; width: 6px; height: 6px; border-radius: 2px; background: var(--lead); }
+  .controls { display: flex; gap: 8px; margin-top: auto; }
+  .controls button {
+    font: inherit; font-size: 13px; color: var(--text); background: #26222f; cursor: pointer;
+    border: 1px solid var(--line-soft); border-radius: 10px; padding: 9px 12px;
+  }
+  .controls button.primary { flex: 1; border-color: var(--line); box-shadow: 2px 3px 0 var(--drop); }
+  .controls button:disabled { opacity: 0.4; cursor: default; }
+  @media (hover: hover) and (pointer: fine) {
+    .controls button:not(:disabled):hover, .tab:hover { border-color: var(--line); }
+  }
+  .keys { font-size: 11px; color: var(--muted); }
+  .keys kbd { font-family: var(--mono); border: 1px solid var(--line-soft); border-radius: 4px; padding: 0 4px; }
+
+  .timeline {
+    grid-column: 1 / -1; background: #201e25; border: 1px solid #2a2633; border-radius: 14px;
+    padding: 14px 16px; display: flex; gap: 4px; overflow-x: auto;
+  }
+  .timeline button {
+    font: inherit; background: none; border: 0; color: var(--muted); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 78px; padding: 4px;
+  }
+  .timeline .dot {
+    width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line-soft);
+    display: grid; place-items: center; font-family: var(--mono); font-size: 11px; background: var(--bg);
+  }
+  .timeline .past .dot { border-color: var(--line); color: var(--text); }
+  .timeline .now .dot { border-color: var(--lead); background: var(--lead); color: #1a1a1a; font-weight: 700; }
+  .timeline .now { color: var(--text); }
+  .timeline span.name { font-size: 11px; white-space: nowrap; }
+
+  /* 움직이는 SVG 요소 공통 */
+  .mv { transition: transform 220ms var(--ease-out), opacity 220ms var(--ease-out); }
+  .fade { transition: opacity 220ms var(--ease-out); }
+  @media (prefers-reduced-motion: reduce) {
+    .mv { transition: opacity 120ms linear; }
+  }
+  svg text { font-family: var(--font); fill: var(--text); }
+  svg .mono { font-family: var(--mono); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>시각화 스타일 목업</h1>
+    <span class="note">같은 문법, 알고리즘마다 다른 표현 (비교용, 실제 컴포넌트 아님)</span>
+  </header>
+
+  <div class="tabs" role="tablist"></div>
+
+  <div class="layout">
+    <section class="stage">
+      <div class="insight"></div>
+      <div class="hud"></div>
+      <svg class="viz" role="img"></svg>
+      <div class="legend"></div>
+    </section>
+
+    <aside class="panel" aria-live="polite">
+      <div class="count"></div>
+      <h2></h2>
+      <p></p>
+      <div class="changes"><h3>달라진 점</h3><ul></ul></div>
+      <div class="controls">
+        <button data-act="prev">이전</button>
+        <button data-act="play" class="primary">재생</button>
+        <button data-act="next">다음</button>
+      </div>
+      <div class="keys"><kbd>←</kbd> <kbd>→</kbd> 단계 이동, <kbd>Space</kbd> 재생</div>
+    </aside>
+
+    <nav class="timeline" aria-label="단계"></nav>
+  </div>
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const C = {
+  line: "#a592e0", lineSoft: "#4d4468", top: "#2f2844", left: "#241f35", right: "#1b1729",
+  lead: "#f2b866", done: "#7fd1ae", drop: "#0d0b12", text: "#e0e0e0", muted: "#9a94a8"
+};
+
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function move(e, x, y, opacity) {
+  e.style.transform = `translate(${x}px, ${y}px)`;
+  if (opacity !== undefined) e.style.opacity = opacity;
+}
+
+// 아이소메트릭 투영
+function makeIso(S) {
+  return (x, y, z) => [(x - y) * S * 0.866, (x + y) * S * 0.5 - z * S];
+}
+function pts(P) { return P.map(p => p.join(",")).join(" "); }
+
+// 상자 하나 (윗면, 왼쪽면, 오른쪽면) 를 그리고 윗면 좌표를 돌려줌
+function box(g, iso, x, y, z0, w, d, h, opt = {}) {
+  const z1 = z0 + h;
+  const Top = [iso(x, y, z1), iso(x + w, y, z1), iso(x + w, y + d, z1), iso(x, y + d, z1)];
+  const Left = [iso(x, y + d, z1), iso(x + w, y + d, z1), iso(x + w, y + d, z0), iso(x, y + d, z0)];
+  const Right = [iso(x + w, y, z1), iso(x + w, y + d, z1), iso(x + w, y + d, z0), iso(x + w, y, z0)];
+  const stroke = opt.stroke || C.line;
+  const sw = opt.sw || 1.2;
+  el("polygon", { points: pts(Left), fill: opt.left || C.left, stroke, "stroke-width": sw, "stroke-linejoin": "round" }, g);
+  el("polygon", { points: pts(Right), fill: opt.right || C.right, stroke, "stroke-width": sw, "stroke-linejoin": "round" }, g);
+  el("polygon", { points: pts(Top), fill: opt.top || C.top, stroke, "stroke-width": sw, "stroke-linejoin": "round" }, g);
+  return Top;
+}
+
+// 똑바로 선 라벨 칩
+function chip(g, text, opt = {}) {
+  const cg = el("g", {}, g);
+  const w = opt.w || Math.max(34, text.length * 8.4 + 18);
+  const h = 24;
+  el("rect", { x: -w / 2 + 2, y: -h / 2 + 3, width: w, height: h, rx: 12, fill: C.drop }, cg);
+  el("rect", { x: -w / 2, y: -h / 2, width: w, height: h, rx: 12, fill: "#26222f", stroke: opt.color || C.line, "stroke-width": 1.2 }, cg);
+  const t = el("text", { x: 0, y: 4.5, "text-anchor": "middle", "font-size": 12.5, "font-weight": 700, class: opt.mono ? "mono" : "" }, cg);
+  t.textContent = text;
+  if (opt.color) t.setAttribute("fill", opt.color);
+  return cg;
+}
+
+// 무대 바탕: 흐려지는 아이소메트릭 격자
+function stageGrid(svg, cx, cy) {
+  const defs = el("defs", {}, svg);
+  const pat = el("pattern", { id: "iso-grid", width: 40, height: 23.09, patternUnits: "userSpaceOnUse" }, defs);
+  el("path", { d: "M0 0 L40 23.09 M40 0 L0 23.09", stroke: "rgba(165,146,224,0.09)", "stroke-width": 1 }, pat);
+  const grad = el("radialGradient", { id: "grid-fade" }, defs);
+  el("stop", { offset: "0%", "stop-color": "#fff", "stop-opacity": 1 }, grad);
+  el("stop", { offset: "100%", "stop-color": "#fff", "stop-opacity": 0 }, grad);
+  const mask = el("mask", { id: "grid-mask" }, defs);
+  el("rect", { x: cx - 600, y: cy - 400, width: 1200, height: 800, fill: "url(#grid-fade)" }, mask);
+  el("rect", { x: cx - 600, y: cy - 400, width: 1200, height: 800, fill: "url(#iso-grid)", mask: "url(#grid-mask)" }, svg);
+}
+
+/* ---------------- 이분 탐색 : 평면 수직선 ---------------- */
+function BinaryScene() {
+  const Values = [2, 5, 8, 12, 16, 23, 38, 45, 56, 72, 81, 91];
+  const target = 72;
+  const n = Values.length;
+  const Steps = [];
+  let lo = 0, hi = n - 1, cmp = 0;
+  Steps.push({ name: "시작", lo, hi, mid: null, cmp, found: false,
+    title: `정렬된 배열에서 ${target}을 찾아요`,
+    body: `처음에는 0 ~ ${n - 1}번 칸이 모두 후보예요. 매번 가운데 칸 하나만 보고 후보를 절반으로 줄여 나갑니다.`,
+    changes: [`후보 범위 : 0 ~ ${n - 1} (${n}칸)`] });
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    cmp++;
+    const v = Values[mid];
+    if (v === target) {
+      Steps.push({ name: "찾음", lo, hi, mid, cmp, found: true,
+        title: `${mid}번 칸이 ${target}이에요`,
+        body: `${n}칸짜리 배열에서 비교 ${cmp}번 만에 찾았어요. 칸이 두 배로 늘어도 비교는 한 번만 늘어납니다.`,
+        changes: [`mid = ${mid}, 값 ${v} = ${target}`, `총 비교 ${cmp}번`] });
+      break;
+    }
+    const goRight = v < target;
+    Steps.push({ name: `mid ${mid} 확인`, lo, hi, mid, cmp, found: false,
+      title: `가운데 ${mid}번 칸 (${v}) 을 확인해요`,
+      body: goRight
+        ? `${v}은 ${target}보다 작아요. 배열이 정렬돼 있으니 ${mid}번 칸과 그 왼쪽은 볼 필요가 없어요.`
+        : `${v}은 ${target}보다 커요. 배열이 정렬돼 있으니 ${mid}번 칸과 그 오른쪽은 볼 필요가 없어요.`,
+      changes: [`mid = (${lo} + ${hi}) / 2 = ${mid}`, `${v} ${goRight ? "<" : ">"} ${target}`] });
+    if (goRight) lo = mid + 1; else hi = mid - 1;
+    Steps.push({ name: goRight ? "lo 이동" : "hi 이동", lo, hi, mid: null, cmp, found: false,
+      title: goRight ? "오른쪽 절반만 남겨요" : "왼쪽 절반만 남겨요",
+      body: goRight ? `lo를 ${mid + 1}로 옮겨요. 남은 후보는 ${hi - lo + 1}칸입니다.` : `hi를 ${mid - 1}로 옮겨요. 남은 후보는 ${hi - lo + 1}칸입니다.`,
+      changes: [goRight ? `lo : ${mid + 1}` : `hi : ${mid - 1}`, `후보 범위 : ${lo} ~ ${hi} (${hi - lo + 1}칸)`] });
+  }
+
+  const cw = 54, gap = 8, step = cw + gap;
+  const x0 = -(n * step - gap) / 2;
+  const cx = i => x0 + i * step + cw / 2;
+  let R;
+
+  return {
+    key: "binary", label: "이분 탐색", sub: "평면 수직선",
+    insight: "<b>핵심 :</b> 후보 범위가 한 번에 절반씩 줄어든다 → 범위 자체를 눈에 보이는 띠로 그립니다",
+    legend: [["후보 범위", C.line], ["지금 비교하는 칸", C.lead], ["찾은 칸", C.done], ["버려진 칸", C.lineSoft]],
+    Steps,
+    hud: s => [["찾는 값", target], ["비교 횟수", s.cmp], ["남은 후보", `${Math.max(0, s.hi - s.lo + 1)}칸`], ["최악 비교", Math.ceil(Math.log2(n + 1))]],
+    mount(svg) {
+      stageGrid(svg, 0, 0);
+      const root = el("g", {}, svg);
+      // 후보 범위 띠
+      const band = el("rect", { x: 0, y: -cw / 2 - 10, width: 1, height: cw + 20, fill: "rgba(165,146,224,0.10)", class: "mv" }, root);
+      const bl = el("path", { d: `M8 ${-cw / 2 - 10} H0 V${cw / 2 + 10} H8`, fill: "none", stroke: C.line, "stroke-width": 2, class: "mv" }, root);
+      const br = el("path", { d: `M-8 ${-cw / 2 - 10} H0 V${cw / 2 + 10} H-8`, fill: "none", stroke: C.line, "stroke-width": 2, class: "mv" }, root);
+      const Cells = Values.map((v, i) => {
+        const g = el("g", { class: "fade" }, root);
+        const x = x0 + i * step;
+        el("rect", { x: x + 3, y: -cw / 2 + 4, width: cw, height: cw, rx: 10, fill: C.drop }, g);
+        el("rect", { x, y: -cw / 2, width: cw, height: cw, rx: 10, fill: C.top, stroke: C.line, "stroke-width": 1.2 }, g);
+        const hl = el("rect", { x, y: -cw / 2, width: cw, height: cw, rx: 10, fill: "rgba(242,184,102,0.16)", stroke: C.lead, "stroke-width": 2, class: "fade", opacity: 0 }, g);
+        const ok = el("rect", { x, y: -cw / 2, width: cw, height: cw, rx: 10, fill: "rgba(127,209,174,0.18)", stroke: C.done, "stroke-width": 2, class: "fade", opacity: 0 }, g);
+        const t = el("text", { x: x + cw / 2, y: 6, "text-anchor": "middle", "font-size": 18, "font-weight": 800 }, g);
+        t.textContent = v;
+        const idx = el("text", { x: x + cw / 2, y: cw / 2 + 26, "text-anchor": "middle", "font-size": 11, fill: C.muted, class: "mono" }, root);
+        idx.textContent = i;
+        return { g, hl, ok };
+      });
+      // 포인터 칩, 코드의 변수 이름과 같은 글자
+      const mid = el("g", { class: "mv" }, root);
+      el("line", { x1: 0, y1: -cw / 2 - 40, x2: 0, y2: -cw / 2 - 12, stroke: C.lead, "stroke-width": 1.5 }, mid);
+      move(chip(mid, "mid", { color: C.lead, mono: true }), 0, -cw / 2 - 52);
+      const loP = el("g", { class: "mv" }, root);
+      move(chip(loP, "lo", { mono: true }), 0, cw / 2 + 58);
+      const hiP = el("g", { class: "mv" }, root);
+      move(chip(hiP, "hi", { mono: true }), 0, cw / 2 + 90);
+      R = { band, bl, br, Cells, mid, loP, hiP };
+      svg.setAttribute("viewBox", `${x0 - 40} -150 ${n * step + 80} 300`);
+    },
+    render(s) {
+      const live = s.lo <= s.hi;
+      const left = x0 + s.lo * step - 6, right = x0 + s.hi * step + cw + 6;
+      R.band.style.transform = `translate(${left}px, 0px) scaleX(${live ? right - left : 0.001})`;
+      move(R.bl, left, 0, live ? 1 : 0);
+      move(R.br, right, 0, live ? 1 : 0);
+      R.Cells.forEach((c, i) => {
+        const inside = i >= s.lo && i <= s.hi;
+        c.g.style.opacity = inside || i === s.mid ? 1 : 0.28;
+        c.hl.style.opacity = i === s.mid && !s.found ? 1 : 0;
+        c.ok.style.opacity = i === s.mid && s.found ? 1 : 0;
+      });
+      move(R.mid, s.mid === null ? cx((s.lo + s.hi) >> 1) : cx(s.mid), 0, s.mid === null ? 0 : 1);
+      move(R.loP, cx(Math.min(s.lo, n - 1)), 0, 1);
+      move(R.hiP, cx(Math.max(s.hi, 0)), 0, 1);
+    }
+  };
+}
+
+/* ---------------- 스택 : 아이소메트릭 블록 쌓기 ---------------- */
+function StackScene() {
+  const Ops = [["push", 3], ["push", 7], ["push", 5], ["pop"], ["push", 9], ["pop"], ["pop"]];
+  const Steps = [];
+  const Items = [];
+  let Stack = [], Popped = [];
+  Steps.push({ name: "빈 스택", Stack: [], Popped: [], act: null,
+    title: "빈 스택에서 시작해요",
+    body: "스택은 한쪽 끝 (top) 으로만 넣고 뺍니다. 그래서 마지막에 넣은 것이 가장 먼저 나와요.",
+    changes: ["크기 : 0"] });
+  for (const op of Ops) {
+    if (op[0] === "push") {
+      const id = Items.length;
+      Items.push(op[1]);
+      Stack = [...Stack, id];
+      Steps.push({ name: `push ${op[1]}`, Stack, Popped, act: id,
+        title: `${op[1]}을 위에 올려요`,
+        body: `push는 항상 맨 위에 쌓아요. 이제 top은 ${op[1]}입니다.`,
+        changes: [`top : ${op[1]}`, `크기 : ${Stack.length}`] });
+    } else {
+      const id = Stack[Stack.length - 1];
+      Stack = Stack.slice(0, -1);
+      Popped = [...Popped, id];
+      const nt = Stack.length ? Items[Stack[Stack.length - 1]] : "없음";
+      Steps.push({ name: `pop → ${Items[id]}`, Stack, Popped, act: id,
+        title: `맨 위의 ${Items[id]}이 나와요`,
+        body: `pop은 맨 위만 꺼낼 수 있어요. 아래 블록은 위가 치워질 때까지 기다립니다.`,
+        changes: [`꺼낸 값 : ${Items[id]}`, `top : ${nt}`, `크기 : ${Stack.length}`] });
+    }
+  }
+  const S = 30, iso = makeIso(S), h = 0.75;
+  let R;
+  const levelY = k => -(k * h) * S;
+  const tray = i => { const [a, b] = iso(4.4, -1.4 - i * 2.6, 0), [c, d] = iso(0, 0, 0); return [a - c, b - d]; };
+
+  return {
+    key: "stack", label: "스택", sub: "아이소메트릭 블록",
+    insight: "<b>핵심 :</b> 한쪽 끝으로만 넣고 뺀다 → 위로 쌓이는 블록과 꺼낸 순서대로 놓이는 자리로 그립니다",
+    legend: [["스택 안의 값", C.line], ["이번 단계에서 움직인 값", C.lead]],
+    Steps,
+    hud: s => [["크기", s.Stack.length], ["top", s.Stack.length ? Items[s.Stack[s.Stack.length - 1]] : "-"], ["꺼낸 순서", s.Popped.map(i => Items[i]).join(", ") || "-"]],
+    mount(svg) {
+      stageGrid(svg, 60, 0);
+      const root = el("g", {}, svg);
+      box(root, iso, -0.35, -0.35, -0.3, 2.7, 2.7, 0.3, { top: "#272137" });
+      const lab = el("text", { x: iso(1, 2.6, -0.3)[0] - 12, y: iso(1, 2.6, -0.3)[1] + 26, "text-anchor": "middle", "font-size": 12, fill: C.muted }, root);
+      lab.textContent = "스택";
+      for (let i = 0; i < 3; i++) {
+        const [tx, ty] = tray(i);
+        const slot = el("g", {}, root);
+        move(slot, tx, ty);
+        el("polygon", { points: pts([iso(0, 0, 0), iso(2, 0, 0), iso(2, 2, 0), iso(0, 2, 0)]), fill: "none", stroke: C.lineSoft, "stroke-dasharray": "4 4" }, slot);
+      }
+      const tl = tray(0);
+      const tlab = el("text", { x: tl[0] + iso(1, 2, 0)[0], y: tl[1] + iso(1, 2, 0)[1] + 24, "text-anchor": "middle", "font-size": 12, fill: C.muted }, root);
+      tlab.textContent = "꺼낸 순서";
+      const Blocks = Items.map(v => {
+        const g = el("g", { class: "mv" }, root);
+        const Top = box(g, iso, 0, 0, 0, 2, 2, h);
+        const glow = el("polygon", { points: pts(Top), fill: "rgba(242,184,102,0.16)", stroke: C.lead, "stroke-width": 2, class: "fade", opacity: 0 }, g);
+        const [tx, ty] = iso(1, 1, h);
+        const t = el("text", { x: tx, y: ty + 6, "text-anchor": "middle", "font-size": 17, "font-weight": 800 }, g);
+        t.textContent = v;
+        move(g, 0, levelY(6), 0);
+        return { g, glow };
+      });
+      const top = el("g", { class: "mv" }, root);
+      const [ex, ey] = iso(2, 0, h);
+      el("line", { x1: ex + 6, y1: ey, x2: ex + 44, y2: ey, stroke: C.line, "stroke-width": 1.5 }, top);
+      move(chip(top, "top", { mono: true }), ex + 66, ey);
+      R = { Blocks, top };
+      svg.setAttribute("viewBox", "-160 -200 640 340");
+    },
+    render(s) {
+      R.Blocks.forEach((b, id) => {
+        const k = s.Stack.indexOf(id), p = s.Popped.indexOf(id);
+        if (k >= 0) move(b.g, 0, levelY(k), 1);
+        else if (p >= 0) { const [tx, ty] = tray(p); move(b.g, tx, ty, 1); }
+        else move(b.g, 0, levelY(5), 0);
+        b.glow.style.opacity = id === s.act ? 1 : 0;
+      });
+      const k = s.Stack.length - 1;
+      move(R.top, 0, k >= 0 ? levelY(k) : levelY(-1) + 4, 1);
+    }
+  };
+}
+
+/* ---------------- BFS : 아이소메트릭 타일 격자 ---------------- */
+function BfsScene() {
+  const W = 7, H = 5;
+  const Walls = new Set(["2,0", "2,1", "2,2", "4,2", "4,3", "4,4"]);
+  const start = [0, 2], goal = [6, 3];
+  const Dist = {};
+  const Q = [start];
+  Dist[start.join()] = 0;
+  while (Q.length) {
+    const [x, y] = Q.shift();
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx, ny = y + dy, k = `${nx},${ny}`;
+      if (nx < 0 || ny < 0 || nx >= W || ny >= H || Walls.has(k) || k in Dist) continue;
+      Dist[k] = Dist[`${x},${y}`] + 1;
+      Q.push([nx, ny]);
+    }
+  }
+  const goalD = Dist[goal.join()];
+  const Layer = d => Object.keys(Dist).filter(k => Dist[k] === d);
+  const Steps = [];
+  for (let d = 0; d <= goalD; d++) {
+    const cur = Layer(d), nxt = Layer(d + 1);
+    const done = Object.keys(Dist).filter(k => Dist[k] <= d).length;
+    const last = d === goalD;
+    Steps.push({ name: d === 0 ? "시작" : `거리 ${d}`, d, queue: last ? [] : nxt, last,
+      title: d === 0 ? "시작 칸을 큐에 넣고 출발해요" : last ? `도착 칸까지 거리 ${d}이에요` : `거리 ${d}인 칸 ${cur.length}개가 정해졌어요`,
+      body: d === 0
+        ? "BFS는 시작점에서 가까운 칸부터 한 겹씩 넓혀 갑니다. 큐는 다음에 볼 칸의 대기열이에요."
+        : last
+          ? "도착 칸이 처음 확정되는 순간의 거리가 곧 최단 거리예요. 더 가까운 겹은 이미 모두 확인했기 때문입니다."
+          : `큐에서 거리 ${d - 1}인 칸을 꺼낼 때마다 아직 안 가 본 이웃을 큐 뒤에 넣었어요. 그 이웃이 모두 거리 ${d}입니다.`,
+      changes: last ? [`도착 거리 : ${d}`, `확정한 칸 : ${done}`] : [`새로 확정 : ${cur.length}칸`, `큐에 들어간 칸 : ${nxt.length}개`, `확정한 칸 : ${done}`],
+      done });
+  }
+  const S = 34, iso = makeIso(S), th = 0.22;
+  let R;
+  const qx = i => -150 + i * 64;
+  const qy = 150;
+
+  return {
+    key: "bfs", label: "BFS", sub: "아이소메트릭 타일",
+    insight: "<b>핵심 :</b> 가까운 칸부터 한 겹씩 퍼진다 → 바닥 타일이 거리 순서대로 물들고, 큐는 아래에 줄 세웁니다",
+    legend: [["이번에 확정한 겹", C.lead], ["이미 확정한 칸", C.line], ["큐에서 기다리는 칸", C.done], ["벽", C.lineSoft]],
+    Steps,
+    hud: s => [["현재 거리", s.d], ["확정한 칸", s.done], ["큐 길이", s.queue.length]],
+    mount(svg) {
+      stageGrid(svg, 0, 40);
+      const root = el("g", {}, svg);
+      const off = iso(W / 2, H / 2, 0);
+      root.style.transform = `translate(${-off[0]}px, ${-off[1] - 30}px)`;
+      const Tiles = {};
+      const order = [];
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) order.push([x, y]);
+      order.sort((a, b) => a[0] + a[1] - (b[0] + b[1]));
+      for (const [x, y] of order) {
+        const k = `${x},${y}`;
+        const g = el("g", {}, root);
+        if (Walls.has(k)) {
+          box(g, iso, x + 0.06, y + 0.06, 0, 0.88, 0.88, 0.42, { stroke: C.lineSoft, top: "#2a2533", left: "#201c28", right: "#18151f" });
+          continue;
+        }
+        const Top = box(g, iso, x + 0.04, y + 0.04, 0, 0.92, 0.92, th, { sw: 1 });
+        const lit = el("polygon", { points: pts(Top), fill: "rgba(165,146,224,0.28)", stroke: C.line, "stroke-width": 1.2, class: "fade", opacity: 0 }, g);
+        const hot = el("polygon", { points: pts(Top), fill: "rgba(242,184,102,0.55)", stroke: C.lead, "stroke-width": 2, class: "fade", opacity: 0 }, g);
+        const q = el("polygon", { points: pts(Top), fill: "rgba(127,209,174,0.12)", stroke: C.done, "stroke-width": 1.5, "stroke-dasharray": "4 3", class: "fade", opacity: 0 }, g);
+        const [tx, ty] = iso(x + 0.5, y + 0.5, th);
+        const num = el("text", { x: tx, y: ty + 5, "text-anchor": "middle", "font-size": 14, "font-weight": 800, class: "fade", opacity: 0 }, g);
+        num.textContent = Dist[k] ?? "";
+        Tiles[k] = { lit, hot, q, num };
+      }
+      for (const [p, name, color] of [[start, "S", C.line], [goal, "도착", C.done]]) {
+        const [tx, ty] = iso(p[0] + 0.5, p[1] + 0.5, th);
+        const pin = el("g", {}, root);
+        el("line", { x1: tx, y1: ty - 6, x2: tx, y2: ty - 30, stroke: color, "stroke-width": 1.5 }, pin);
+        move(chip(pin, name, { color, w: name === "S" ? 30 : 46 }), tx, ty - 42);
+      }
+      // 큐 : 칸 좌표 칩을 한 줄로
+      const qroot = el("g", {}, svg);
+      const ql = el("text", { x: qx(0) - 44, y: qy + 5, "text-anchor": "end", "font-size": 12, fill: C.muted }, qroot);
+      ql.textContent = "큐";
+      el("line", { x1: qx(0) - 34, y1: qy + 18, x2: qx(6) + 30, y2: qy + 18, stroke: C.lineSoft, "stroke-width": 1 }, qroot);
+      const Chips = {};
+      for (const k of Object.keys(Dist)) {
+        const g = el("g", { class: "mv" }, qroot);
+        chip(g, `(${k.replace(",", ", ")})`, { color: C.done, mono: true, w: 56 });
+        move(g, qx(7), qy, 0);
+        Chips[k] = g;
+      }
+      R = { Tiles, Chips };
+      svg.setAttribute("viewBox", "-260 -190 520 380");
+    },
+    render(s) {
+      for (const k in R.Tiles) {
+        const t = R.Tiles[k], d = Dist[k];
+        const known = d !== undefined && d <= s.d;
+        t.lit.style.opacity = known && d < s.d ? 1 : 0;
+        t.hot.style.opacity = d === s.d ? 1 : 0;
+        t.q.style.opacity = s.queue.includes(k) ? 1 : 0;
+        t.num.style.opacity = known ? 1 : 0;
+      }
+      for (const k in R.Chips) {
+        const i = s.queue.indexOf(k);
+        if (i >= 0) move(R.Chips[k], qx(i), qy, 1);
+        else if (Dist[k] <= s.d) move(R.Chips[k], qx(-1), qy, 0);
+        else move(R.Chips[k], qx(7), qy, 0);
+      }
+    }
+  };
+}
+
+/* ---------------- 공통 셸 : 단계 패널, 타임라인, 재생 ---------------- */
+const Scenes = [BinaryScene(), StackScene(), BfsScene()];
+const $ = s => document.querySelector(s);
+const svg = $("svg.viz");
+let scene, idx = 0, timer = null;
+
+const tabs = $(".tabs");
+Scenes.forEach((sc, i) => {
+  const b = document.createElement("button");
+  b.className = "tab";
+  b.setAttribute("role", "tab");
+  b.innerHTML = `<b>${sc.label}</b><span>${sc.sub}</span>`;
+  b.onclick = () => load(i);
+  tabs.appendChild(b);
+});
+
+function load(i) {
+  stop();
+  scene = Scenes[i];
+  [...tabs.children].forEach((b, j) => b.setAttribute("aria-selected", i === j));
+  svg.innerHTML = "";
+  svg.setAttribute("aria-label", `${scene.label} 시각화`);
+  scene.mount(svg);
+  $(".insight").innerHTML = scene.insight;
+  $(".legend").innerHTML = scene.legend.map(([t, c]) => `<span><i style="background:${c}"></i>${t}</span>`).join("");
+  const tl = $(".timeline");
+  tl.innerHTML = "";
+  scene.Steps.forEach((s, j) => {
+    const b = document.createElement("button");
+    b.innerHTML = `<span class="dot">${j + 1}</span><span class="name">${s.name}</span>`;
+    b.onclick = () => { stop(); go(j); };
+    tl.appendChild(b);
+  });
+  idx = 0;
+  // 첫 렌더는 전환 없이
+  svg.querySelectorAll(".mv, .fade").forEach(e => e.style.transition = "none");
+  go(0);
+  svg.getBoundingClientRect();
+  requestAnimationFrame(() => svg.querySelectorAll(".mv, .fade").forEach(e => e.style.transition = ""));
+}
+
+function go(j) {
+  idx = Math.max(0, Math.min(scene.Steps.length - 1, j));
+  const s = scene.Steps[idx];
+  scene.render(s);
+  $(".count").textContent = `${idx + 1} / ${scene.Steps.length}단계`;
+  $(".panel h2").textContent = s.title;
+  $(".panel p").textContent = s.body;
+  $(".changes ul").innerHTML = s.changes.map(c => `<li>${c}</li>`).join("");
+  $(".hud").innerHTML = scene.hud(s).map(([k, v]) => `<div class="metric"><small>${k}</small><strong>${v}</strong></div>`).join("");
+  [...$(".timeline").children].forEach((b, k) => b.className = k === idx ? "now" : k < idx ? "past" : "");
+  $('[data-act="prev"]').disabled = idx === 0;
+  $('[data-act="next"]').disabled = idx === scene.Steps.length - 1;
+}
+
+// 자동 재생은 전환을 늘리지 않고 단계 사이 멈춤만 길게
+function play() {
+  if (idx === scene.Steps.length - 1) go(0);
+  $('[data-act="play"]').textContent = "일시정지";
+  timer = setInterval(() => {
+    if (idx >= scene.Steps.length - 1) return stop();
+    go(idx + 1);
+  }, 1400);
+}
+function stop() {
+  clearInterval(timer);
+  timer = null;
+  $('[data-act="play"]').textContent = "재생";
+}
+
+document.querySelector(".controls").onclick = e => {
+  const a = e.target.dataset.act;
+  if (a === "prev") { stop(); go(idx - 1); }
+  if (a === "next") { stop(); go(idx + 1); }
+  if (a === "play") timer ? stop() : play();
+};
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") { stop(); go(idx + 1); }
+  else if (e.key === "ArrowLeft") { stop(); go(idx - 1); }
+  else if (e.key === " ") { e.preventDefault(); timer ? stop() : play(); }
+});
+
+load(0);
+</script>
+</body>
+</html>

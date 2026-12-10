@@ -1,8 +1,8 @@
 // 너비 우선 탐색 : 큐에서 칸을 하나씩 꺼내며 처음 보는 이웃을 거리 + 1 로 큐 뒤에 넣는다 (시각화 문법 G2, 아이소메트릭 타일)
-import { useMemo } from 'react'
+import { useMemo, type CSSProperties } from 'react'
 import { Grammar, HoldMs, IsoSide, IsoWall, NumFont, StepMs, stateLook, type StateKey } from '../algoTheme'
 import { Board } from '../grammar/Board'
-import { boxFaces, drawOrder, points } from '../grammar/iso'
+import { boxFaces, drawOrder, points, type Pt } from '../grammar/iso'
 import { ChipFont, ChipH } from '../grammar/PointerChip'
 import { Stage } from '../grammar/Stage'
 import { ManualMs, tweenMs } from '../motion'
@@ -34,6 +34,17 @@ function Chip({ text, y, w, stroke, color, dash }: { text: string; y: number; w:
   )
 }
 
+// 면 하나 : 반투명 색 아래에 바탕색을 깔아 뒤 칸이 비치지 않게 한다
+function Face({ pts, style }: { pts: Pt[]; style: CSSProperties }) {
+  const P = points(pts)
+  return (
+    <>
+      <polygon points={P} style={{ fill: Grammar.bg }} />
+      <polygon points={P} style={{ strokeLinejoin: 'round', ...style }} />
+    </>
+  )
+}
+
 function Tile({ k, f, L }: { k: string; f: Frame; L: Layout }) {
   const [r, c] = cellOf(k)
   const F = boxFaces(L.P, c + 0.05, r + 0.05, 0, 0.9, 0.9, TileH)
@@ -44,9 +55,9 @@ function Tile({ k, f, L }: { k: string; f: Frame; L: Layout }) {
   const Up = f.cur === k && !f.end
   return (
     <g className="bfs-tile vg-mv" style={{ transform: `translateY(${Up ? -Lift * L.S : 0}px)` }}>
-      <polygon points={points(F.left)} style={{ fill: IsoSide.left, stroke: IsoSide.stroke, strokeWidth: 1, strokeLinejoin: 'round' }} />
-      <polygon points={points(F.right)} style={{ fill: IsoSide.right, stroke: IsoSide.stroke, strokeWidth: 1, strokeLinejoin: 'round' }} />
-      <polygon points={points(F.top)} style={{ fill: Look.fill, stroke: Look.stroke, strokeWidth: Look.strokeWidth, strokeDasharray: Look.dash, strokeLinejoin: 'round' }} />
+      <Face pts={F.left} style={{ fill: IsoSide.left, stroke: IsoSide.stroke, strokeWidth: 1 }} />
+      <Face pts={F.right} style={{ fill: IsoSide.right, stroke: IsoSide.stroke, strokeWidth: 1 }} />
+      <Face pts={F.top} style={{ fill: Look.fill, stroke: Look.stroke, strokeWidth: Look.strokeWidth, strokeDasharray: Look.dash }} />
       {/* 글자는 기울이지 않고 윗면 가운데에 (문법 2.3) */}
       <text className="vg-fd" x={Tx} y={Ty + L.font * 0.36} textAnchor="middle" style={{ fill: Look.text, fontSize: L.font, fontWeight: 700, fontFamily: NumFont, opacity: D === undefined ? 0 : 1 }}>
         {D ?? ''}
@@ -60,9 +71,9 @@ function Wall({ k, L }: { k: string; L: Layout }) {
   const F = boxFaces(L.P, c + 0.06, r + 0.06, 0, 0.88, 0.88, WallH)
   return (
     <g className="bfs-wall">
-      <polygon points={points(F.left)} style={{ fill: IsoWall.left, stroke: IsoWall.stroke, strokeWidth: 1, strokeLinejoin: 'round' }} />
-      <polygon points={points(F.right)} style={{ fill: IsoWall.right, stroke: IsoWall.stroke, strokeWidth: 1, strokeLinejoin: 'round' }} />
-      <polygon points={points(F.top)} style={{ fill: IsoWall.top, stroke: IsoWall.stroke, strokeWidth: Grammar.outline, strokeLinejoin: 'round' }} />
+      <Face pts={F.left} style={{ fill: IsoWall.left, stroke: IsoWall.stroke, strokeWidth: 1 }} />
+      <Face pts={F.right} style={{ fill: IsoWall.right, stroke: IsoWall.stroke, strokeWidth: 1 }} />
+      <Face pts={F.top} style={{ fill: IsoWall.top, stroke: IsoWall.stroke, strokeWidth: Grammar.outline }} />
     </g>
   )
 }

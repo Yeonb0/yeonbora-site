@@ -286,6 +286,7 @@ function box(g, iso, x, y, z0, w, d, h, o) {
   const Top = [iso(x, y, z1), iso(x + w, y, z1), iso(x + w, y + d, z1), iso(x, y + d, z1)];
   const Left = [iso(x, y + d, z1), iso(x + w, y + d, z1), iso(x + w, y + d, z0), iso(x, y + d, z0)];
   const Right = [iso(x + w, y, z1), iso(x + w, y + d, z1), iso(x + w, y + d, z0), iso(x + w, y, z0)];
+  for (const F of [Left, Right, Top]) el("polygon", { points: pts(F), fill: T.bg }, g);
   el("polygon", { points: pts(Left), fill: o.left, stroke: o.stroke, "stroke-width": 1, "stroke-linejoin": "round" }, g);
   el("polygon", { points: pts(Right), fill: o.right, stroke: o.stroke, "stroke-width": 1, "stroke-linejoin": "round" }, g);
   return el("polygon", { points: pts(Top), fill: o.top || "none", stroke: o.stroke, "stroke-width": 1.2, "stroke-linejoin": "round" }, g);

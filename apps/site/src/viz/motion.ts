@@ -8,6 +8,9 @@ export function tweenMs(stepMs: number, speed: number): number {
   return Math.min(480, Math.max(180, Ms))
 }
 
+// 시각화 문법 (2026-12-10) : 버튼 · 키보드로 한 단계 넘길 때의 전환 시간 (ms), 자동 재생은 tweenMs
+export const ManualMs = 220
+
 // 곡선 (Base.astro 의 --ease-* 와 같은 뜻, 작업대에는 Base 가 없어 값을 직접 둔다)
 // 나타남 · 사라짐 : 강한 ease-out (처음부터 바로 반응)
 export const EaseOut = 'cubic-bezier(0.23, 1, 0.32, 1)'

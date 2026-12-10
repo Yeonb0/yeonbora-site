@@ -48,3 +48,69 @@ export function cellLook(kind: CellKind, current: string, done: string): { fill:
       return { ...Idle, opacity: 1, scale: 0.88 }
   }
 }
+
+// ---- 시각화 문법 (2026-12-10 G1 승인, docs/design/algo-room/viz-grammar.md 2절) ----
+// 위의 옛 토큰 (Notion 다크 + 주황 / 파랑) 은 G3 에서 나머지 시각화를 옮긴 뒤 지운다
+import { Role } from './palette'
+
+// 판 색 : palette.ts Role 값만 쓴다. 그림자만 팔레트 밖 (검정 45 %)
+export const Grammar = {
+  bg: Role.bg,
+  fg: Role.fg,
+  fg2: Role.fg,
+  dim: Role.dim,
+  line: Role.line,
+  primary: Role.primary,
+  point: Role.point,
+  onPoint: Role.onPoint,
+  navyText: Role.navyText,
+  surface: rgba(Role.primary, 0.05),
+  grid: rgba(Role.primary, 0.09),
+  shadow: 'rgba(0, 0, 0, 0.45)',
+  // 도형 외곽선 · 칩 그림자 거리 (px)
+  outline: 1.2,
+  shadowOffset: 2.5,
+} as const
+
+// 장면 속 요소의 상태 : 여섯 상태 + 끝 장면의 찾은 칸 (주인공 테두리 + 확정 면)
+export type StateKey = 'idle' | 'cand' | 'lead' | 'queue' | 'done' | 'gone' | 'found'
+
+export const StateName: Record<StateKey, string> = {
+  idle: '대기',
+  cand: '후보',
+  lead: '주인공',
+  queue: '대기열',
+  done: '확정',
+  gone: '버려짐',
+  found: '찾은 칸',
+}
+
+export interface StateLook {
+  fill: string
+  stroke: string
+  strokeWidth: number
+  dash?: string
+  text: string
+  opacity: number
+}
+
+const IdleLook: StateLook = { fill: rgba(Role.line, 0.35), stroke: Role.line, strokeWidth: 1.2, text: Role.dim, opacity: 1 }
+
+export function stateLook(s: StateKey): StateLook {
+  switch (s) {
+    case 'cand':
+      return { fill: rgba(Role.primary, 0.14), stroke: Role.primary, strokeWidth: 1.2, text: Role.fg, opacity: 1 }
+    case 'lead':
+      return { fill: rgba(Role.point, 0.16), stroke: Role.point, strokeWidth: 2, text: Role.fg, opacity: 1 }
+    case 'queue':
+      return { fill: rgba(Role.navyPoint, 0.12), stroke: Role.navyPoint, strokeWidth: 1.5, dash: '4 3', text: Role.navyText, opacity: 1 }
+    case 'done':
+      return { fill: Role.primaryDeep, stroke: Role.primary, strokeWidth: 1.2, text: Role.fg, opacity: 1 }
+    case 'found':
+      return { fill: Role.primaryDeep, stroke: Role.point, strokeWidth: 2, text: Role.fg, opacity: 1 }
+    case 'gone':
+      return { ...IdleLook, opacity: 0.3 }
+    default:
+      return IdleLook
+  }
+}

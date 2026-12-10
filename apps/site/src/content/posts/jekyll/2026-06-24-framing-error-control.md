@@ -213,6 +213,10 @@ caption: Timeout 뒤에 도착한 ACK
 - 전체 예시
 ![](../../_assets/jekyll/2026-06-24-framing-error-control/img_11.png)
 
+  ```viz saw-seq-flow
+  caption: Stop-and-Wait 전체 예시
+  ```
+
   - S_n : sequence number
   - 마지막 Receiver : Out-of-Order frame 오더라도 ACK 보냄
 
@@ -279,10 +283,10 @@ ex) [0 ~ 63] 이면 6 bit 사용
   - 원칙 : Send window size 가 N 이면 sequence number 는 N 보다 **커야**한다 (같음 X)
     - 클 경우
 ![](../../_assets/jekyll/2026-06-24-framing-error-control/img_15.png)
-```figure net-gbn-win-small
-replaces: img_15.png
-caption: 창 크기 < 2^m
-```
+
+      ```viz gbn-win-small
+      caption: 창 크기 < 2^m
+      ```
 
       - timeout 일어나서 다시 보내면 ACK 를 다시 보내야하나?
         - next expected frame 이 3 이니 ACK(3) 보냄
@@ -291,10 +295,10 @@ caption: 창 크기 < 2^m
 → 가장 정확한 경우 : 매번 보내기
     - 같을 경우
 ![](../../_assets/jekyll/2026-06-24-framing-error-control/img_16.png)
-```figure net-gbn-win-full
-replaces: img_16.png
-caption: 창 크기 = 2^m
-```
+
+      ```viz gbn-win-full
+      caption: 창 크기 = 2^m
+      ```
 
       - ACK 가 가지 않음 → but 잘못된 accept
 
@@ -303,6 +307,10 @@ caption: 창 크기 = 2^m
 
 - ACK(n) : n-1 까지 frame 다 받음
 ![](../../_assets/jekyll/2026-06-24-framing-error-control/img_17.png)
+
+  ```viz gbn-lost-ack
+  caption: Cumulative ACK
+  ```
 
 - ACK 2 는 lost, but ACK 3 는 제대로 전달
 → ACK 2 전송 안됐더라도, 1, 2 제대로 받았다는 것 확인 → window 2 칸 옮김
@@ -358,6 +366,10 @@ caption: Selective Repeat 수신 창
 
 ![](../../_assets/jekyll/2026-06-24-framing-error-control/img_20.png)
 
+```viz sr-nak
+caption: Selective Repeat NAK
+```
+
 - 원하는 frame 외에 다른 frame 전송 받음 → send 측에 원하는 frame 알려주기
 - NAK : Negative achknowledgement
   - ACK(1) : 0 번 frame 까지 전송 받음 알림
@@ -378,10 +390,10 @@ caption: Selective Repeat 수신 창
 - outstanding frame 각각 timer 필요
   - if timer 1 개만 사용 → S_f 에 위치
 ![](../../_assets/jekyll/2026-06-24-framing-error-control/img_21.png)
-```figure net-sr-timer-steps
-replaces: img_21.png
-caption: timer 를 하나만 쓸 때
-```
+
+    ```viz sr-timer-steps
+    caption: timer 를 하나만 쓸 때
+    ```
 
 → frame 4 에 timer 없어서 loss 된거 모름
 

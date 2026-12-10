@@ -7,7 +7,8 @@ export type Cell = { n: string; k: 'out' | 'plain' | 'fill' }
 // col 은 1 부터
 export type Pointer = { col: number; label: ReactNode; text?: ReactNode }
 // row 2 는 넓은 화면에서 아래 줄 (예 : 창 전체 크기)
-export type Span = { from: number; to: number; text: ReactNode; left?: boolean; right?: boolean; row?: 1 | 2 }
+// tone : 범위마다 글자 · 화살표 색을 달리해 옆 범위와 구분 (칸 색과 맞춤)
+export type Span = { from: number; to: number; text: ReactNode; left?: boolean; right?: boolean; row?: 1 | 2; tone?: 'dim' | 'point' | 'primary' | 'navy' }
 
 export const cells = (Ns: (string | number)[], k: Cell['k']): Cell[] => Ns.map((n) => ({ n: String(n), k }))
 
@@ -36,7 +37,7 @@ export function Win({ p, Cells, win, Pointers = [], Spans = [], sub }: { p: stri
         </div>
       ))}
       {Spans.map((s, i) => (
-        <div key={`s${i}`} className={`${p}-span ${p}-r${s.row ?? 1}`} style={{ ['--from' as string]: s.from, ['--to' as string]: s.to + 1 }}>
+        <div key={`s${i}`} className={`${p}-span ${p}-r${s.row ?? 1}${s.tone ? ` ${p}-t-${s.tone}` : ''}`} style={{ ['--from' as string]: s.from, ['--to' as string]: s.to + 1 }}>
           <span className={`${p}-span-text`}>{s.text}</span>
           <span className={`${p}-span-line`}>
             {s.left !== false && <Head />}

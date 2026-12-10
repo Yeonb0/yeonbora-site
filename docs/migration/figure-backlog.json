@@ -6937,10 +6937,10 @@
     "width": 893,
     "height": 764,
     "kind": "diagram",
-    "verdict": "svg",
-    "reason": "직접 봄 : Stop-and-Wait ARQ 흐름 (작은 글씨)",
+    "verdict": "keep",
+    "reason": "직접 봄 : Stop-and-Wait ARQ 흐름 (작은 글씨) → 사진은 두고 옆에 viz saw-seq-flow (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "high",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -6993,11 +6993,11 @@
     "width": 458,
     "height": 688,
     "kind": "diagram",
-    "verdict": "svg",
-    "reason": "직접 봄 : 창 크기 시퀀스 (작은 글씨)",
+    "verdict": "keep",
+    "reason": "직접 봄 : 창 크기 시퀀스 (작은 글씨) → 사진은 두고 옆에 viz gbn-win-small (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "high",
-    "status": "built",
-    "figureId": "net-gbn-win-small"
+    "status": "skipped",
+    "figureId": null
   },
   {
     "id": "jk-0468",
@@ -7007,11 +7007,11 @@
     "width": 491,
     "height": 683,
     "kind": "diagram",
-    "verdict": "svg",
-    "reason": "직접 봄 : 창 크기 시퀀스 (작은 글씨)",
+    "verdict": "keep",
+    "reason": "직접 봄 : 창 크기 시퀀스 (작은 글씨) → 사진은 두고 옆에 viz gbn-win-full (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "high",
-    "status": "built",
-    "figureId": "net-gbn-win-full"
+    "status": "skipped",
+    "figureId": null
   },
   {
     "id": "jk-0469",
@@ -7021,10 +7021,10 @@
     "width": 975,
     "height": 694,
     "kind": "diagram",
-    "verdict": "svg",
-    "reason": "직접 봄 : Go-Back-N 흐름 (작은 글씨)",
+    "verdict": "keep",
+    "reason": "직접 봄 : Go-Back-N 흐름 (작은 글씨) → 사진은 두고 옆에 viz gbn-lost-ack (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "high",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -7036,7 +7036,7 @@
     "height": 1037,
     "kind": "diagram",
     "verdict": "keep",
-    "reason": "직접 봄 : Go-Back-N 흐름 (아주 빽빽함) → 사진은 두고 옆에 viz gbn-timeout (2026-12-09 관리자 결정)",
+    "reason": "직접 봄 : Go-Back-N 흐름 (아주 빽빽함) → 사진은 두고 옆에 viz gbn-timeout (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "mid",
     "status": "skipped",
     "figureId": null
@@ -7063,10 +7063,10 @@
     "width": 1048,
     "height": 717,
     "kind": "diagram",
-    "verdict": "svg",
-    "reason": "직접 봄 : Selective Repeat 흐름 (작은 글씨)",
+    "verdict": "keep",
+    "reason": "직접 봄 : Selective Repeat 흐름 (작은 글씨) → 사진은 두고 옆에 viz sr-nak (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "high",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -7077,11 +7077,11 @@
     "width": 798,
     "height": 500,
     "kind": "slide",
-    "verdict": "text",
-    "reason": "직접 봄 : 번호 붙은 진행 글",
+    "verdict": "keep",
+    "reason": "직접 봄 : 번호 붙은 진행 글 → 사진은 두고 옆에 viz sr-timer-steps (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "high",
-    "status": "built",
-    "figureId": "net-sr-timer-steps"
+    "status": "skipped",
+    "figureId": null
   },
   {
     "id": "jk-0474",

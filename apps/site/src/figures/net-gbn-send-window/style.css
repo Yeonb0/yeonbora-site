@@ -9,6 +9,7 @@
   color: var(--fig-fg);
   font-size: min(0.9em, 2.6cqi);
   line-height: 1.3;
+  word-break: keep-all;
 }
 .fig-net-gbn-send-window-win {
   display: grid;
@@ -97,6 +98,33 @@
   color: var(--fig-dim);
 }
 
+/* 범위 색 : 옆 범위와 구분되게 글자 · 화살표를 칸 색에 맞춘다 (win.tsx Span tone) */
+.fig-net-gbn-send-window-span {
+  padding-left: 0.3em;
+  padding-right: 0.3em;
+}
+.fig-net-gbn-send-window-t-dim,
+.fig-net-gbn-send-window-t-dim .fig-net-gbn-send-window-span-line {
+  color: var(--fig-dim);
+}
+.fig-net-gbn-send-window-t-point,
+.fig-net-gbn-send-window-t-point .fig-net-gbn-send-window-span-line {
+  color: var(--fig-point);
+}
+.fig-net-gbn-send-window-t-primary,
+.fig-net-gbn-send-window-t-primary .fig-net-gbn-send-window-span-line {
+  color: var(--fig-primary);
+}
+.fig-net-gbn-send-window-t-navy,
+.fig-net-gbn-send-window-t-navy .fig-net-gbn-send-window-span-line {
+  color: var(--fig-navy-text);
+}
+.fig-net-gbn-send-window-t-point .fig-net-gbn-send-window-span-shaft,
+.fig-net-gbn-send-window-t-primary .fig-net-gbn-send-window-span-shaft,
+.fig-net-gbn-send-window-t-navy .fig-net-gbn-send-window-span-shaft {
+  border-top-width: 2.5px;
+}
+
 /* 좁은 화면 : 범위 글자는 한 줄씩 폭 전체로, 화살표는 제 칸 범위에 남긴다 */
 @container (max-width: 520px) {
   .fig-net-gbn-send-window-wrap {
@@ -121,6 +149,9 @@
   }
   .fig-net-gbn-send-window-span-text br {
     display: none;
+  }
+  .fig-net-gbn-send-window-span {
+    padding: 0.5em 0 0;
   }
   .fig-net-gbn-send-window-sub {
     grid-row: auto;

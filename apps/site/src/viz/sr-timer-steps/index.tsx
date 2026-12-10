@@ -35,7 +35,7 @@ function ChipView({ c, p }: { c: Chip; p: number }) {
   const Y = Down ? PathTop + Span * p : PathTop + Span * (1 - p)
   const Color = Down ? FrameC : AckC
   // 다 오면 받은 칸 색이 이어받고 칩은 사라진다
-  const Fade = c.lost ? 1 : clamp01((1 - p) * 8)
+  const Fade = c.lostAt !== undefined ? 1 : clamp01((1 - p) * 8)
   const X = colX(c.col)
   return (
     <g style={{ transform: `translate(${X}px, ${Y}px)`, opacity: Fade }}>

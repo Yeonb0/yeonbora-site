@@ -7,27 +7,9 @@
     "value": 1,
     "label": "속도"
   },
-  "current": {
-    "type": "color",
-    "value": "#d45e20",
-    "label": "큐 · 현재 정점 색"
-  },
-  "done": {
-    "type": "color",
-    "value": "#5e7ce2",
-    "label": "처리 끝 · 트리 간선 색"
-  },
   "loop": {
     "type": "toggle",
     "value": true,
     "label": "반복"
-  },
-  "labels": {
-    "type": "text",
-    "value": {
-      "queue": "큐",
-      "empty": "비어 있음"
-    },
-    "label": "라벨 문구"
   }
 }

@@ -1,14 +1,18 @@
 // 글 페이지의 아이콘 규칙 (.bora-post svg : 1em) 이 시각화를 찌그러뜨리지 않게 막는 검사
 // 시각화 SVG 는 크기를 inline style 로 직접 정해야 한다 (docs/content-rules.md "시각화 · 그림")
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const VizDir = join(__dirname, '..')
 const Files = [
   ...readdirSync(VizDir, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && d.name !== '__tests__')
+    .filter((d) => d.isDirectory() && d.name !== '__tests__' && existsSync(join(VizDir, d.name, 'index.tsx')))
     .map((d) => join(VizDir, d.name, 'index.tsx')),
+  // 시각화 문법 공용 컴포넌트
+  ...readdirSync(join(VizDir, 'grammar'))
+    .filter((f) => f.endsWith('.tsx'))
+    .map((f) => join(VizDir, 'grammar', f)),
   join(VizDir, 'StepControls.tsx'),
   join(VizDir, 'AlgoPanel.tsx'),
 ]

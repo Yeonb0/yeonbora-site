@@ -1,6 +1,6 @@
 // 단계 글 : 모든 시각화의 frames() 가 단계마다 채운다 (문법 2.4)
 export interface FrameText {
-  // 타임라인 아래 짧은 이름 (8자 안쪽) : "시작", "mid 5 확인"
+  // 타임라인 아래 짧은 이름 (띄어쓰기 빼고 8자 안쪽) : "시작", "mid 5 확인"
   name: string
   // 설명 패널 제목 : 이번 단계에 일어난 일 한 문장
   title: string
@@ -18,7 +18,8 @@ export const NameMax = 8
 export function frameTextProblems(f: FrameText): string[] {
   const Out: string[] = []
   if (!f.name.trim()) Out.push('name 없음')
-  else if ([...f.name].length > NameMax) Out.push(`name ${NameMax}자 넘음 : ${f.name}`)
+  // 띄어쓰기는 세지 않는다 ("mid 10 확인" = 7자)
+  else if ([...f.name.replace(/\s/g, '')].length > NameMax) Out.push(`name ${NameMax}자 넘음 : ${f.name}`)
   if (!f.title.trim()) Out.push('title 없음')
   if (!f.body.trim()) Out.push('body 없음')
   if (!Array.isArray(f.changes)) Out.push('changes 없음')

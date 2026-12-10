@@ -7,16 +7,6 @@
     "value": 1,
     "label": "속도"
   },
-  "current": {
-    "type": "color",
-    "value": "#d45e20",
-    "label": "가운데 칸 · 범위 색"
-  },
-  "done": {
-    "type": "color",
-    "value": "#5e7ce2",
-    "label": "찾은 칸 색"
-  },
   "loop": {
     "type": "toggle",
     "value": true,
@@ -27,14 +17,5 @@
     "options": ["72", "23", "40", "2", "91"],
     "value": "72",
     "label": "찾는 값"
-  },
-  "labels": {
-    "type": "text",
-    "value": {
-      "lo": "lo",
-      "hi": "hi",
-      "mid": "mid"
-    },
-    "label": "라벨 문구"
   }
 }

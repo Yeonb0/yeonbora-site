@@ -44,3 +44,11 @@ describe('stepReducer', () => {
     expect(stepReducer(S(4, false), { type: 'reset', last: 2, reduced: true })).toEqual(S(2, false, 2))
   })
 })
+
+describe('goto', () => {
+  it('goto pauses and clamps', () => {
+    expect(stepReducer(S(1, true), { type: 'goto', k: 3 })).toEqual(S(3, false))
+    expect(stepReducer(S(1, true), { type: 'goto', k: 9 })).toEqual(S(4, false))
+    expect(stepReducer(S(1, true), { type: 'goto', k: -2 })).toEqual(S(0, false))
+  })
+})

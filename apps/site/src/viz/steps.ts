@@ -11,6 +11,7 @@ export type StepAction =
   | { type: 'tick'; loop: boolean }
   | { type: 'next' }
   | { type: 'prev' }
+  | { type: 'goto'; k: number }
   | { type: 'replay' }
   | { type: 'toggle' }
   | { type: 'reset'; last: number; reduced: boolean }
@@ -28,6 +29,8 @@ export function stepReducer(s: StepState, a: StepAction): StepState {
       return { ...s, k: Math.min(s.k + 1, s.last), playing: false }
     case 'prev':
       return { ...s, k: Math.max(s.k - 1, 0), playing: false }
+    case 'goto':
+      return { ...s, k: Math.min(Math.max(a.k, 0), s.last), playing: false }
     case 'replay':
       return { ...s, k: 0, playing: true }
     case 'toggle':

@@ -2,6 +2,7 @@
   "title": "시안 작업대",
   "url": "https://claude.ai/artifact/4ZtsXf6MTej5wADzZNfuwd",
   "accounts": [
+    { "name": "계정 3", "url": "https://claude.ai/artifact/Tjvk4cjsYoGnWMH6A3HqRZ", "created": "2026-12-01", "note": "2026-12-10 관리자 : 계정 1 · 2 작업대가 열리지 않는 계정에서 쓴다" },
     { "name": "계정 1", "url": "https://claude.ai/artifact/4ZtsXf6MTej5wADzZNfuwd", "created": "2026-11-29" },
     { "name": "계정 2", "url": "https://claude.ai/artifact/FMv4G6dQLEVzGDBe8rhPP7", "created": "2026-11-29" }
   ],

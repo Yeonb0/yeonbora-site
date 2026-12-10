@@ -7,13 +7,15 @@ import BinarySearch from '../index'
 const Values = toValues(Config as VizConfig)
 
 describe('이분 탐색 시각화', () => {
-  it('시작 단계 : 칸 12개 · 단계 1 / 5 · 라벨', () => {
-    const Html = renderToStaticMarkup(<BinarySearch values={{ ...Values, labels: { lo: 'L', hi: 'H', mid: 'M' } }} />)
+  it('시작 단계 : 칸 12개 · 1 / 8 단계 · 칩 · 타임라인 8개', () => {
+    const Html = renderToStaticMarkup(<BinarySearch values={Values} />)
     expect(Html.match(/class="bs-cell"/g)).toHaveLength(12)
-    expect(Html).toContain('1 / 5')
-    expect(Html).toContain('>L<')
+    expect(Html).toContain('1 / 8 단계')
+    for (const P of ['>lo<', '>hi<', '>mid<']) expect(Html).toContain(P)
+    expect(Html.match(/class="dot"/g)).toHaveLength(8)
+    expect(Html).toContain('viewBox="0 0 640')
   })
-  it('target 40 이면 단계 1 / 6', () => {
-    expect(renderToStaticMarkup(<BinarySearch values={{ ...Values, target: '40' }} />)).toContain('1 / 6')
+  it('target 40 이면 단계 10개', () => {
+    expect(renderToStaticMarkup(<BinarySearch values={{ ...Values, target: '40' }} />)).toContain('1 / 10 단계')
   })
 })

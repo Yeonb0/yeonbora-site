@@ -327,7 +327,7 @@ function PostList({ win }: { win: Win }) {
         <ul>
           {Posts.map((p) => (
             <li key={p.slug}>
-              <a href={`/posts/${p.slug}`}>
+              <a href={`/posts/${p.slug}/`}>
                 <time>{p.date}</time>
                 <span>{p.title}</span>
               </a>

@@ -11,9 +11,11 @@ interface Props {
   image?: string
   // 글 페이지는 article, 나머지는 website
   type?: 'website' | 'article'
+  // 검색 색인에서 뺄 페이지 (본문이 거의 없는 노트 등)
+  noindex?: boolean
 }
 
-const { title, description = '연보라의 실험장', showHome = true, image = '/og.png', type = 'website' } = Astro.props
+const { title, description = '연보라의 실험장', showHome = true, image = '/og.png', type = 'website', noindex = false } = Astro.props
 // 공유 · 검색에 쓰는 이 페이지의 대표 주소 (site 기준)
 const PageUrl = new URL(Astro.url.pathname, Astro.site).href
 const ImageUrl = new URL(image, Astro.site).href
@@ -26,6 +28,7 @@ const ImageUrl = new URL(image, Astro.site).href
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="canonical" href={PageUrl} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:site_name" content="연보라" />
     <meta property="og:locale" content="ko_KR" />

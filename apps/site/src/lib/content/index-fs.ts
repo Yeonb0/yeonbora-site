@@ -7,6 +7,7 @@ import { backlogKey, loadBacklog } from './backlog'
 import { buildGraph, type Collection, type Graph, type Node } from './graph'
 import type { BrokenLink } from './broken-report'
 import { maskCode, parseInner, slugFromPath, sourcePathFromRel } from './wikilink'
+import { isThin } from './thin'
 
 const FrontRe = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/
 
@@ -100,6 +101,14 @@ export const isBacklog = (contentDir: string, target: string): boolean => load(c
 
 // 첨부 파일 이름 → 콘텐츠 폴더 기준 경로 (Obsidian 처럼 파일명만으로 찾는다)
 export const getAssets = (contentDir: string): Map<string, string> => load(contentDir).assets
+
+// 본문이 거의 없는 위키 노트의 주소 (/wiki/<slug>/) : sitemap 에서 뺀다 (글 화면은 noindex)
+export const getThinWikiPaths = (contentDir: string): Set<string> =>
+  new Set(
+    load(contentDir)
+      .nodes.filter((n) => n.collection === 'wiki' && isThin(n.body))
+      .map((n) => `/wiki/${n.slug}/`),
+  )
 
 const EmbedRe = /(!?)\[\[([^\[\]\n]+?)\]\]/g
 const ImageRe = /\.(png|jpe?g|gif|webp|svg|avif)$/i

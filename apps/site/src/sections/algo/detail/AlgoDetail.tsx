@@ -173,7 +173,7 @@ export function AlgoDetail({ rows, vizId }: Props) {
                 <small>{g.rows.length}</small>
               </h3>
               {g.rows.map((r) => (
-                <a key={r.id} className="item" href={`/posts/${r.id}`}>
+                <a key={r.id} className="item" href={`/posts/${r.id}/`}>
                   <span className="num">{r.num ?? ''}</span>
                   <span className="name">{r.name}</span>
                   <span className="date">{r.date}</span>

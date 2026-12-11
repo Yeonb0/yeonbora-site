@@ -7,6 +7,7 @@ import type { VFile } from 'vfile'
 import type { BrokenLink } from '../content/broken-report'
 import type { Graph } from '../content/graph'
 import { headingSlug, parseInner, sourcePathFromRel } from '../content/wikilink'
+import { pageHref } from '../content/page-href'
 
 export interface WikilinkOptions {
   contentDir: string
@@ -63,7 +64,8 @@ export function remarkWikilink(opts: WikilinkOptions) {
         } else {
           // [[#소제목]] : 같은 노트 안의 소제목
           const Same = !Link.target && Link.heading ? `#${headingSlug(Link.heading)}` : undefined
-          const Href = Same ?? Graph.href(Link, From)
+          const Found = Graph.href(Link, From)
+          const Href = Same ?? (Found ? pageHref(Found) : undefined)
           const Shown = Link.label ?? (Same ? Link.heading! : Link.target)
           if (Href) {
             const A: Link = { type: 'link', url: Href, children: [{ type: 'text', value: Shown }], data: { hProperties: { className: ['wikilink'] } } }

@@ -18,7 +18,7 @@ describe('AlgoDetail', () => {
   it('문제 수 · 행 링크 · 분할선', () => {
     const Html = renderToStaticMarkup(<AlgoDetail rows={[Bronze1, Silver1, Silver2]} />)
     expect(Html).toContain('3문제')
-    expect(Html).toContain('href="/posts/boj-1874"')
+    expect(Html).toContain('href="/posts/boj-1874/"')
     expect(Html).toContain('2026.01.19')
     expect(Html).toContain('role="separator"')
     expect(Html).toContain('aria-pressed="true"')

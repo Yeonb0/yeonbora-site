@@ -1,5 +1,6 @@
 ---
 // 첫 화면 오른쪽 배운 순서 패널 : 트리 코스 칸에 호버하거나 코스를 고르면 그 코스 판이 밀려 나온다 (wiki.ts)
+import { pageHref } from '@/lib/content/page-href'
 import type { CourseOutline } from '@/lib/content/wiki-courses'
 
 interface Props {
@@ -23,7 +24,7 @@ const { courses, colors } = Astro.props
           {c.groups.map((g) => (
             <li>
               {g.href ? (
-                <a href={g.href} data-node={g.href} class="wcg">
+                <a href={pageHref(g.href)} data-node={g.href} class="wcg">
                   {g.name}
                 </a>
               ) : (
@@ -36,7 +37,7 @@ const { courses, colors } = Astro.props
                     .map((u) => (
                       <li style={`--c: ${(u.topic && colors[u.topic]) ?? 'var(--w-node)'}`}>
                         {u.href ? (
-                          <a href={u.href} data-node={u.href} class="wcu">
+                          <a href={pageHref(u.href)} data-node={u.href} class="wcu">
                             {u.name}
                           </a>
                         ) : (

@@ -94,7 +94,7 @@ function PostRow({
     : ((Glyphs as Record<string, string>)[r.folder] ?? Glyphs.etc);
   if (dense)
     return (
-      <a className="row line" href={`/posts/${r.id}`}>
+      <a className="row line" href={`/posts/${r.id}/`}>
         {Badge}
         <span className="line-text">
           <span className="line-title">{r.title}</span>
@@ -110,7 +110,7 @@ function PostRow({
       </a>
     );
   return (
-    <a className="row card" href={`/posts/${r.id}`}>
+    <a className="row card" href={`/posts/${r.id}/`}>
       <span className="card-text">
         {r.where && <span className="where">{r.where}</span>}
         <span className="card-title">{r.title}</span>

@@ -3,6 +3,6 @@ import type { Philosopher } from './types'
 
 export const postTarget = (p: Philosopher): string | null => {
   if (p.posts.length === 0) return null
-  if (p.posts.length === 1) return `/posts/${p.posts[0]}`
-  return `/posts?topic=${encodeURIComponent(p.id)}`
+  if (p.posts.length === 1) return `/posts/${p.posts[0]}/`
+  return `/posts/?topic=${encodeURIComponent(p.id)}`
 }

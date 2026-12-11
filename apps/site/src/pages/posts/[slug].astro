@@ -1,4 +1,5 @@
 ---
+import { pageHref } from '@/lib/content/page-href'
 import { getPosts } from '@/lib/content/posts'
 import { getCollection, render } from 'astro:content'
 import Layout from '@/sections/posts/Layout.astro'
@@ -20,7 +21,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props
 const { Content } = await render(entry)
 const Graph = await getSiteGraph()
-const Related = Graph.related(entry.id).map((n) => ({ href: `/wiki/${n.slug}`, title: n.title }))
+const Related = Graph.related(entry.id).map((n) => ({ href: pageHref(`/wiki/${n.slug}`), title: n.title }))
 
 // 컴퓨터 글은 기술 블로그 바탕화면 창 안에서 읽는다 : 폴더 목록 · 글 수는 목록 화면과 같은 기준
 const OnDesk = entry.data.field === 'computer'

@@ -8,6 +8,7 @@ import type { GNode, WikiGraphData } from '@/lib/content/wiki-graph'
 import { placeLabels, type LabelItem, type Spot } from './labels'
 import { Forces, linkDistance, linkStrength, nodeRadius, topicCenters } from '@/lib/content/wiki-layout'
 import './graph.css'
+import { pageHref } from '@/lib/content/page-href'
 
 interface Props {
   // 지금 글의 노드 id (/wiki/<slug>), 첫 화면이면 null
@@ -741,7 +742,7 @@ export default function WikiGraph({ current }: Props) {
         N.fx = N.fy = null
         if (Moved || Pinched) return layoutLabels()
         if (N.kind === 'ghost') return
-        if (N.kind !== 'course') return void navigate(N.id)
+        if (N.kind !== 'course') return void navigate(pageHref(N.id))
         const Key = N.id.slice(1)
         if (Cur) return void navigate(`/wiki/?course=${encodeURIComponent(Key)}`)
         pickCourse(Course === Key ? null : Key)

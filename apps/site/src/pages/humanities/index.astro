@@ -18,7 +18,7 @@ for (const p of (await getPosts()).sort((a, b) => a.data.date.getTime() - b.data
   const Id = p.data.book
   if (!Id) continue
   if (!Known.has(Id)) throw new Error(`posts/${p.id} : 없는 책 id (${Id}). sections/humanities/data.ts 의 Books 에 있는 id 를 쓴다`)
-  ;(Posts[Id] ??= []).push({ title: p.data.title, href: `/posts/${p.id}`, date: formatDate(p.data.date) })
+  ;(Posts[Id] ??= []).push({ title: p.data.title, href: `/posts/${p.id}/`, date: formatDate(p.data.date) })
 }
 ---
 

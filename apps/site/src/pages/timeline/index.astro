@@ -14,9 +14,9 @@ const [Posts, Wiki] = await Promise.all([getPosts(), getCollection('wiki')])
 const Entries: Entry[] = [
   ...readCommits().map((c): Entry => ({ kind: 'c', date: c.date, title: c.subject, href: commitHref(c.hash) })),
   ...Posts.map(
-    (p): Entry => ({ kind: 'b', date: formatDate(p.data.date), title: stripStep(p.data.title), href: `/posts/${p.id}`, topic: p.data.topic, series: p.data.series }),
+    (p): Entry => ({ kind: 'b', date: formatDate(p.data.date), title: stripStep(p.data.title), href: `/posts/${p.id}/`, topic: p.data.topic, series: p.data.series }),
   ),
-  ...Wiki.flatMap((w): Entry[] => (w.data.created ? [{ kind: 'w', date: formatDate(w.data.created), title: w.data.title, href: `/wiki/${w.id}`, topic: w.data.topic }] : [])),
+  ...Wiki.flatMap((w): Entry[] => (w.data.created ? [{ kind: 'w', date: formatDate(w.data.created), title: w.data.title, href: `/wiki/${w.id}/`, topic: w.data.topic }] : [])),
 ]
 const Days = buildDays(Entries, Notes)
 ---

@@ -552,7 +552,7 @@ export const mountRoom = ({ root, religions, velvet, fromHub }: RoomOptions): ((
         ? R.posts.map((p) => {
             const Li = document.createElement('li')
             const A = document.createElement('a')
-            A.href = `/posts/${p.slug}`
+            A.href = `/posts/${p.slug}/`
             A.textContent = p.title
             Li.append(A)
             return Li

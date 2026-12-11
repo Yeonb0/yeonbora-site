@@ -1,6 +1,7 @@
 ---
 // 왼쪽 카테고리 트리 : 첫 화면에서는 그래프 확대, 글 화면에서는 첫 화면의 그 카테고리로 간다
 // 아래 코스 칸 : 호버하면 그래프에서 그 코스 노트가 밝아지고, 누르면 고정 (첫 화면 오른쪽에 배운 순서)
+import { pageHref } from '@/lib/content/page-href'
 export interface TreeCourse {
   id: string
   name: string
@@ -39,7 +40,7 @@ const { topics, courses, open, current } = Astro.props
         <div class="wt-notes">
           <div>
             {t.notes.map((n) => (
-              <a href={n.href} class:list={{ me: n.href === current }} aria-current={n.href === current ? 'page' : undefined}>
+              <a href={pageHref(n.href)} class:list={{ me: n.href === current }} aria-current={n.href === current ? 'page' : undefined}>
                 {n.title}
               </a>
             ))}

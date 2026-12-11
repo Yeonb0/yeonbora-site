@@ -50,7 +50,7 @@ describe('remarkCallout', () => {
   })
 
   it('callout body keeps wikilinks', async () => {
-    expect(await render('> [!note] t\n> 보기 [[ARQ]]')).toContain('<a href="/wiki/arq" class="wikilink">ARQ</a>')
+    expect(await render('> [!note] t\n> 보기 [[ARQ]]')).toContain('<a href="/wiki/arq/" class="wikilink">ARQ</a>')
   })
 
   it('plain blockquote stays', async () => {
@@ -109,7 +109,7 @@ describe('remarkHighlight', () => {
   })
 
   it('spans a wikilink', async () => {
-    expect(await render('==([[ARQ]])==')).toMatch(/<mark>\(<a href="\/wiki\/arq" class="wikilink">ARQ<\/a>\)<\/mark>/)
+    expect(await render('==([[ARQ]])==')).toMatch(/<mark>\(<a href="\/wiki\/arq\/" class="wikilink">ARQ<\/a>\)<\/mark>/)
   })
 
   it('spans strong', async () => {

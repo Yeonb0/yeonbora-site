@@ -10,10 +10,10 @@ describe('postTarget', () => {
   })
 
   it('글이 한 편이면 그 글로', () => {
-    expect(postTarget({ ...Kant, posts: ['kant-critique'] })).toBe('/posts/kant-critique')
+    expect(postTarget({ ...Kant, posts: ['kant-critique'] })).toBe('/posts/kant-critique/')
   })
 
   it('글이 여러 편이면 그 철학자로 걸러 둔 서재 목록으로', () => {
-    expect(postTarget({ ...Kant, posts: ['a', 'b'] })).toBe('/posts?topic=kant')
+    expect(postTarget({ ...Kant, posts: ['a', 'b'] })).toBe('/posts/?topic=kant')
   })
 })

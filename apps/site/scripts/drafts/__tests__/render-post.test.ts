@@ -29,7 +29,7 @@ describe('renderPost', () => {
     expect(Post.title).toBe('샘플 글')
     expect(Post.html).not.toContain('%%')
     expect(Post.html).toContain('data-viz="demo"')
-    expect(Post.html).toContain('href="/wiki/arq"')
+    expect(Post.html).toContain('href="/wiki/arq/"')
     expect(Post.html).toMatch(/<table[ >]/)
   })
 

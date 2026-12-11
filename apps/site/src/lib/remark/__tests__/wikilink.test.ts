@@ -27,21 +27,21 @@ const render = async (md: string, Backlog: string[] = []) => {
 
 describe('remarkWikilink', () => {
   it('links wiki', async () => {
-    expect((await render('[[GC]]는')).html).toContain('<a href="/wiki/가비지-컬렉션" class="wikilink">GC</a>는')
+    expect((await render('[[GC]]는')).html).toContain('<a href="/wiki/가비지-컬렉션/" class="wikilink">GC</a>는')
   })
 
   it('links post by file name', async () => {
-    expect((await render('[[proxy]]')).html).toContain('href="/posts/proxy"')
+    expect((await render('[[proxy]]')).html).toContain('href="/posts/proxy/"')
   })
 
   it('label and heading', async () => {
-    expect((await render('[[GC#세대 구분|세대]]')).html).toContain('<a href="/wiki/가비지-컬렉션#세대-구분" class="wikilink">세대</a>')
+    expect((await render('[[GC#세대 구분|세대]]')).html).toContain('<a href="/wiki/가비지-컬렉션/#세대-구분" class="wikilink">세대</a>')
   })
 
   it('table pipe', async () => {
     const { html } = await render('| a |\n|---|\n| [[GC\\|지씨]] |')
     expect(html.match(/<td>/g)).toHaveLength(1)
-    expect(html).toContain('<a href="/wiki/가비지-컬렉션" class="wikilink">지씨</a>')
+    expect(html).toContain('<a href="/wiki/가비지-컬렉션/" class="wikilink">지씨</a>')
   })
 
   it('broken', async () => {
@@ -141,12 +141,12 @@ describe('remarkWikilink typographic apostrophes (normalised even though smartyp
 
   it('straight apostrophe in source links to the note', async () => {
     const { html, Broken } = await renderSmart("[[Prim's Algorithm]]")
-    expect(html).toContain('href="/wiki/prims-algorithm"')
+    expect(html).toContain('href="/wiki/prims-algorithm/"')
     expect(Broken).toEqual([])
   })
 
   it('curly apostrophe links to the note', async () => {
-    expect((await renderSmart('[[Prim\u2019s Algorithm]]')).html).toContain('href="/wiki/prims-algorithm"')
+    expect((await renderSmart('[[Prim\u2019s Algorithm]]')).html).toContain('href="/wiki/prims-algorithm/"')
   })
 
   it('backlog target renders pending without a warning in both forms', async () => {
@@ -174,7 +174,7 @@ describe('remarkWikilink clash names', () => {
   }
 
   it('resolves to the note nearest to the linking note', async () => {
-    expect(await renderAt('wiki/computer/멋쟁이사자처럼/css/박스.md')).toContain('href="/wiki/css"')
-    expect(await renderAt('wiki/computer/멋쟁이사자처럼/js/함수.md')).toContain('href="/wiki/js"')
+    expect(await renderAt('wiki/computer/멋쟁이사자처럼/css/박스.md')).toContain('href="/wiki/css/"')
+    expect(await renderAt('wiki/computer/멋쟁이사자처럼/js/함수.md')).toContain('href="/wiki/js/"')
   })
 })

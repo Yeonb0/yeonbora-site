@@ -1,5 +1,6 @@
 ---
 // 위키 글 화면 : 왼쪽 트리 · 가운데 글 · 오른쪽 그래프 카드 + 목차 · 역링크
+import { pageHref } from '@/lib/content/page-href'
 import { getCollection, render } from 'astro:content'
 import Layout from '@/sections/wiki/Layout.astro'
 import WikiGraph from '@/sections/wiki/WikiGraph'
@@ -8,6 +9,7 @@ import VizMount from '@/components/content/VizMount.astro'
 import { formatDate, getSiteGraph, getWikiGraph } from '@/lib/content/site-graph'
 import { normalizeTopic } from '@/lib/content/wiki-topics'
 import { excerpt } from '@/lib/content/excerpt'
+import { isThin } from '@/lib/content/thin'
 
 export async function getStaticPaths() {
   return (await getCollection('wiki')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }))
@@ -18,13 +20,15 @@ const { Content, headings } = await render(entry)
 const G = await getSiteGraph()
 const { tree, courses } = await getWikiGraph()
 const Here = `/wiki/${entry.id}`
-const Backlinks = G.backlinks(entry.id).map((n) => ({ href: `/${n.collection}/${n.slug}`, title: n.title, post: n.collection === 'posts' }))
+const Backlinks = G.backlinks(entry.id).map((n) => ({ id: `/${n.collection}/${n.slug}`, href: pageHref(`/${n.collection}/${n.slug}`), title: n.title, post: n.collection === 'posts' }))
 const Meta = [...(entry.data.aliases[0] ? [{ text: entry.data.aliases[0] }] : []), ...(entry.data.created ? [{ text: formatDate(entry.data.created) }] : [])]
 const Heads = headings.filter((h) => h.depth >= 2 && h.depth <= 4)
 const MinDepth = Math.min(...Heads.map((h) => h.depth))
+// 본문이 거의 없는 노트는 Soft 404 로 잡히므로 색인에서 뺀다 (sitemap 도 같은 기준, astro.config)
+const Thin = isThin(entry.body)
 ---
 
-<Layout title={entry.data.title} description={excerpt(entry.body) || undefined} mode="note" topics={tree} courses={courses} open={normalizeTopic(entry.data.topic)} current={Here}>
+<Layout title={entry.data.title} description={excerpt(entry.body) || undefined} mode="note" topics={tree} courses={courses} open={normalizeTopic(entry.data.topic)} current={Here} noindex={Thin}>
   <Article title={entry.data.title} meta={Meta}>
     <Content />
   </Article>
@@ -54,7 +58,7 @@ const MinDepth = Math.min(...Heads.map((h) => h.depth))
             <ul>
               {Backlinks.map((b) => (
                 <li>
-                  <a href={b.href} class:list={{ post: b.post }} data-node={b.href}>
+                  <a href={b.href} class:list={{ post: b.post }} data-node={b.id}>
                     {b.title}
                   </a>
                 </li>

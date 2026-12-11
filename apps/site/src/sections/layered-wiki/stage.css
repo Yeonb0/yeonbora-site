@@ -325,7 +325,32 @@
     transform 0.6s var(--lw-ease),
     visibility 0s 0.6s;
 }
+/* 장 전환 : 들어오는 장만 0.5초, 위로 12px (나가는 장은 바로 사라짐) */
+@keyframes lw-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+/* 차례 등장 : 0.6초, 아래에서 16px, 형제 간격 0.12초 (--i 는 마크업이 정한 순서) */
+@keyframes lw-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.lw[data-motion] .lw-slide[data-current] {
+  animation: lw-slide-in 0.5s var(--lw-ease);
+}
+.lw[data-motion] .lw-slide[data-current] [data-enter] {
+  animation: lw-rise 0.6s var(--lw-ease) both;
+  animation-delay: calc(var(--i, 0) * 0.12s);
+}
 @media print {
+  .lw .lw-slide[data-current],
+  .lw .lw-slide [data-enter] {
+    animation: none !important;
+  }
   .lw .lw-slide [data-step] {
     opacity: 1 !important;
     visibility: visible !important;

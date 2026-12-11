@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { TabKeys, describeApi, parseHash, resolveStart, shouldPoll } from '../stage'
+import { TabKeys, describeApi, formatCount, isStaticView, nextPosition, parseHash, resolveStart, shouldPoll } from '../stage'
 import { Weeks, pad } from '../data'
 
 describe('parseHash', () => {
@@ -71,5 +71,42 @@ describe('Weeks', () => {
   it('해시용 두 자리', () => {
     expect(pad(1)).toBe('01')
     expect(pad(11)).toBe('11')
+  })
+})
+
+describe('단계 공개', () => {
+  const Max = [0, 3, 0]
+  it('단계가 남으면 한 단계씩', () => {
+    expect(nextPosition({ slide: 1, step: 0 }, Max, 1, false)).toEqual({ slide: 1, step: 1 })
+    expect(nextPosition({ slide: 1, step: 3 }, Max, 1, false)).toEqual({ slide: 2, step: 0 })
+  })
+  it('뒤로 가면 단계를 거두고, 앞 장은 다 보인 상태로', () => {
+    expect(nextPosition({ slide: 1, step: 2 }, Max, -1, false)).toEqual({ slide: 1, step: 1 })
+    expect(nextPosition({ slide: 2, step: 0 }, Max, -1, false)).toEqual({ slide: 1, step: 3 })
+  })
+  it('처음 · 마지막 장 경계에서 멈춘다', () => {
+    expect(nextPosition({ slide: 0, step: 0 }, Max, -1, false)).toEqual({ slide: 0, step: 0 })
+    expect(nextPosition({ slide: 2, step: 0 }, Max, 1, false)).toEqual({ slide: 2, step: 0 })
+  })
+  it('정지 보기에서는 단계 없이 장만 넘긴다', () => {
+    expect(nextPosition({ slide: 1, step: 3 }, Max, 1, true)).toEqual({ slide: 2, step: 0 })
+    expect(nextPosition({ slide: 0, step: 0 }, Max, 1, true)).toEqual({ slide: 1, step: 3 })
+  })
+  it('정지 보기 판단', () => {
+    expect(isStaticView('?static', false)).toBe(true)
+    expect(isStaticView('', true)).toBe(true)
+    expect(isStaticView('', false)).toBe(false)
+  })
+})
+
+describe('숫자 세기', () => {
+  it('끝에서는 원문 그대로', () => {
+    expect(formatCount('1,541', 1)).toBe('1,541')
+    expect(formatCount('15 / 92', 1)).toBe('15 / 92')
+  })
+  it('중간 값은 같은 모양', () => {
+    expect(formatCount('1,541', 0)).toBe('0')
+    expect(formatCount('107', 0.5)).toBe('54')
+    expect(formatCount('15 / 92', 0.5)).toBe('8 / 46')
   })
 })

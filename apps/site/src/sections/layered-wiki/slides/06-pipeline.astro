@@ -3,17 +3,17 @@
 ---
 
 <div class="sl">
-  <p class="sl-kicker">파이프라인</p>
-  <h2>모델은 두 번만 판단하고, 나머지는 코드가 지킨다</h2>
+  <p data-enter style="--i: 0" class="sl-kicker">파이프라인</p>
+  <h2 data-enter style="--i: 1">모델은 두 번만 판단하고, 나머지는 코드가 지킨다</h2>
   <ol class="flow">
-    <li><b>원본 문서</b><span>규칙으로 미리 자른 세그먼트 (정답 단위)</span></li>
-    <li data-llm><b>분해</b><span>세그먼트를 노트로 묶는다</span></li>
-    <li><b>search_vault</b><span>노트마다 볼트 검색, 후보 4개 이하 (bge-m3 임베딩 코사인)</span></li>
-    <li data-llm><b>배치 판정</b><span>층 · 상향 / 하향 링크 · 근거를 JSON 스키마로</span></li>
-    <li><b>검수</b><span>규칙 코드. 지침 위반이면 멈춘다</span></li>
-    <li><b>볼트 + 판정 로그</b><span>JSONL 볼트, 볼트 밖 로그에 후보 · 근거 · 볼트 크기</span></li>
+    <li data-enter style="--i: 2"><b>원본 문서</b><span>규칙으로 미리 자른 세그먼트 (정답 단위)</span></li>
+    <li data-enter style="--i: 3" data-llm><b>분해</b><span>세그먼트를 노트로 묶는다</span></li>
+    <li data-enter style="--i: 4"><b>search_vault</b><span>노트마다 볼트 검색, 후보 4개 이하 (bge-m3 임베딩 코사인)</span></li>
+    <li data-enter style="--i: 5" data-llm><b>배치 판정</b><span>층 · 상향 / 하향 링크 · 근거를 JSON 스키마로</span></li>
+    <li data-enter style="--i: 6"><b>검수</b><span>규칙 코드. 지침 위반이면 멈춘다</span></li>
+    <li data-enter style="--i: 7"><b>볼트 + 판정 로그</b><span>JSONL 볼트, 볼트 밖 로그에 후보 · 근거 · 볼트 크기</span></li>
   </ol>
-  <p class="sl-foot"><span class="sl-tag">LLM</span> 표시가 모델 호출. 출력은 JSON 스키마 문법으로 묶여 없는 층이나 후보 밖 링크를 쓸 수 없다. 형식 실패는 기록 후 계속, 지침 위반은 ValueError 로 멈춘다</p>
+  <p data-enter style="--i: 8" class="sl-foot"><span class="sl-tag">LLM</span> 표시가 모델 호출. 출력은 JSON 스키마 문법으로 묶여 없는 층이나 후보 밖 링크를 쓸 수 없다. 형식 실패는 기록 후 계속, 지침 위반은 ValueError 로 멈춘다</p>
 </div>
 
 <style>

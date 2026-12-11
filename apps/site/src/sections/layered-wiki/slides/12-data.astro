@@ -3,22 +3,22 @@
 ---
 
 <div class="sl">
-  <p class="sl-kicker">데이터와 정답</p>
-  <h2>실제 팀 문서, 사람이 매긴 정답, 프롬프트보다 먼저 봉인</h2>
+  <p data-enter style="--i: 0" class="sl-kicker">데이터와 정답</p>
+  <h2 data-enter style="--i: 1">실제 팀 문서, 사람이 매긴 정답, 프롬프트보다 먼저 봉인</h2>
   <div class="body">
     <dl class="nums">
-      <div><dt>문서</dt><dd>107</dd></div>
-      <div><dt>세그먼트</dt><dd>1,541</dd></div>
-      <div><dt>파일럿 / 본실험</dt><dd>15 / 92</dd></div>
+      <div data-enter style="--i: 2"><dt>문서</dt><dd data-count>107</dd></div>
+      <div data-enter style="--i: 3"><dt>세그먼트</dt><dd data-count>1,541</dd></div>
+      <div data-enter style="--i: 4"><dt>파일럿 / 본실험</dt><dd data-count>15 / 92</dd></div>
     </dl>
     <ul class="rules">
-      <li>스냅샷 1차 : 팀 워크스페이스 (개인 페이지 4명 + 회의록 + 산출물), 소프트웨어공학 팀 과제, 강의 노트 4과목. 한 시점에 내보내 SHA-256 으로 고정, 팀원 동의</li>
-      <li>정답 단위는 규칙으로 미리 자른 세그먼트. 노트 경계는 에이전트 출력이라 정답으로 쓰지 않는다</li>
-      <li>출처 층 = Notion 위치, 고유 층 = 라벨링 기준 v2 로 사람이 매김, 정답 = 둘 중 높은 층</li>
-      <li>세그먼트 규칙 → 라벨링 기준 → 라벨링 → 봉인. 프롬프트를 쓴 뒤에는 정답셋을 고치지 않는다</li>
+      <li data-enter style="--i: 5">스냅샷 1차 : 팀 워크스페이스 (개인 페이지 4명 + 회의록 + 산출물), 소프트웨어공학 팀 과제, 강의 노트 4과목. 한 시점에 내보내 SHA-256 으로 고정, 팀원 동의</li>
+      <li data-enter style="--i: 6">정답 단위는 규칙으로 미리 자른 세그먼트. 노트 경계는 에이전트 출력이라 정답으로 쓰지 않는다</li>
+      <li data-enter style="--i: 7">출처 층 = Notion 위치, 고유 층 = 라벨링 기준 v2 로 사람이 매김, 정답 = 둘 중 높은 층</li>
+      <li data-enter style="--i: 8">세그먼트 규칙 → 라벨링 기준 → 라벨링 → 봉인. 프롬프트를 쓴 뒤에는 정답셋을 고치지 않는다</li>
     </ul>
   </div>
-  <p class="sl-foot">라벨러는 Notion 경로 · 페이지 주인 · 속성을 보지 않는다 (라벨러 입력 ⊆ 에이전트 입력)</p>
+  <p data-enter style="--i: 9" class="sl-foot">라벨러는 Notion 경로 · 페이지 주인 · 속성을 보지 않는다 (라벨러 입력 ⊆ 에이전트 입력)</p>
 </div>
 
 <style>

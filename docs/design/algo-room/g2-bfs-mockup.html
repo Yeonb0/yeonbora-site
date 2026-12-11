@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G2 BFS 목업</title>
+<meta name="claude:search" content="너비 우선 탐색 (BFS) 을 시각화 문법의 아이소메트릭 타일 격자로 그린 목업이다. 단계를 넘기며 타일이 거리 순서로 물들고, 큐 칩이 아래 줄에서 움직인다. 단계 단위 (꺼낼 때마다 / 겹마다) 를 바꿔 볼 수 있다.">
+<link rel="preconnect" href="https://font.elice.io" crossorigin>
+<link rel="stylesheet" href="https://font.elice.io/css?family=Elice+Digital+Baeum">
+<link rel="stylesheet" href="https://font.elice.io/css?family=Elice+Digital+Coding">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css">
+<style>
+/*
+  VOICE : 차분한 교재. 장식 없이 상태만 말한다
+  IDEA : 바닥 타일이 출발 칸에서 가까운 순서로 물든다. 큐는 판 아래 한 줄
+  PICTURE : 격자 무대 위 6 x 4 아이소메트릭 타일, 낮은 회색 벽, 아래 큐 칩 줄
+  COLOUR and TYPE : palette.ts Role (보라 primary · 노랑 point · 남색), NanumSquare + 엘리스 디지털배움체 (숫자) · 디지털코딩체 (칩)
+  LAYOUT : G1 과 같다. 위 HUD, 가운데 무대, 설명 패널 (넓으면 오른쪽), 아래 타임라인
+*/
+:root{color-scheme:dark;--font:"NanumSquare","NanumSquareOTF",system-ui,sans-serif;--num:"Elice Digital Baeum","NanumSquare",system-ui,sans-serif;--mono:"Elice Digital Coding",ui-monospace,monospace;--ease-io:cubic-bezier(0.65,0,0.35,1);--ease-out:cubic-bezier(0.23,1,0.32,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#1A1A1A;color:#E0E0E0;font:15px/1.55 var(--font);overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+.page{max-width:1240px;margin:0 auto;padding:24px max(4vw,14px) 48px}
+h1{font-size:26px;line-height:1.15;margin:0 0 6px;font-weight:800}
+.lead{color:#8A8A8A;margin:0 0 18px;max-width:72ch}
+.ask{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:20px}
+.ask div{border:1px solid #3A3A3A;border-radius:12px;padding:12px 14px}
+.ask b{display:block;margin-bottom:4px}
+.ask p{margin:0;color:#B9B4BE;font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 14px}
+.seg{display:inline-flex;border:1px solid #3A3A3A;border-radius:999px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;color:#8A8A8A;background:none;border:0;padding:0 14px;min-height:36px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#2A2430;color:#E0E0E0}
+button:focus-visible,.viz:focus-visible{outline:2px solid #FFD94D;outline-offset:2px}
+.frame{margin:0 auto;transition:max-width 300ms var(--ease-io)}
+.frame.w360{max-width:360px}.frame.w830{max-width:830px}
+.cap{font-size:12px;color:#8A8A8A;margin:0 0 6px}
+
+.viz{container-type:inline-size;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-family:var(--font)}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"hud" "stage" "panel" "tl"}
+@container (min-width:700px){.vgrid{grid-template-columns:minmax(0,1fr) 260px;grid-template-areas:"hud hud" "stage panel" "tl tl"}}
+.hud{grid-area:hud;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 12px 0}
+@container (max-width:340px){.hud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.metric{border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--surface);box-shadow:2.5px 2.5px 0 var(--shadow)}
+.metric small{display:block;color:var(--dim);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.metric strong{font-family:var(--num);font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stage{grid-area:stage;position:relative;margin:12px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(30deg,var(--grid) 0 1px,transparent 1px 22px),repeating-linear-gradient(150deg,var(--grid) 0 1px,transparent 1px 22px);-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 78%)}
+.stage svg{position:relative;display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;padding:0 12px 10px;font-size:12px;color:var(--dim);position:relative}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px;border:1.2px solid}
+.panel{grid-area:panel;margin:12px 12px 0;display:flex;flex-direction:column;gap:8px}
+@container (min-width:700px){.panel{margin:12px 12px 12px 0}}
+.count{font-family:var(--num);font-size:12px;color:var(--dim)}
+.panel h2{margin:0;font-size:17px;line-height:1.4;font-weight:800}
+.panel p{margin:0;font-size:14px;line-height:1.65;color:var(--fg)}
+.changes{border-top:1px solid var(--line);padding-top:8px}
+.changes h3{margin:0 0 4px;font-size:12px;color:var(--dim);font-weight:700}
+.changes ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.changes li{font-family:var(--mono);font-size:13px;padding-left:14px;position:relative}
+.changes li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:2px;background:var(--primary)}
+.ctl{display:flex;gap:8px;align-items:center;margin-top:4px}
+.ctl button{width:44px;height:44px;display:grid;place-items:center;background:none;border:1px solid var(--line);border-radius:10px;color:var(--fg);cursor:pointer;touch-action:manipulation}
+.ctl button.play{border-color:var(--primary)}
+.ctl button:disabled{opacity:.35;cursor:default}
+.ctl svg{width:20px;height:20px}
+.keys{font-size:11px;color:var(--dim);margin-left:auto;white-space:nowrap}
+.keys kbd{font-family:var(--mono);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.tl{grid-area:tl;display:flex;gap:2px;overflow-x:auto;padding:10px 8px 12px;margin-top:12px;border-top:1px solid var(--line);scrollbar-width:thin}
+.tl button{flex:none;font:inherit;background:none;border:0;color:var(--dim);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;padding:4px 2px;min-height:44px}
+.tl .dot{width:24px;height:24px;border-radius:50%;border:1.2px solid var(--line);display:grid;place-items:center;font-family:var(--num);font-size:11px}
+.tl .past .dot{border-color:var(--primary);color:var(--fg)}
+.tl .now{color:var(--fg)}
+.tl .now .dot{border-color:var(--point);background:var(--point);color:var(--onPoint);font-weight:700}
+.tl .nm{font-size:11px;white-space:nowrap}
+
+/* 움직임 : transform 과 opacity 만, CSS transition 이라 연타해도 지금 자리에서 다시 출발 */
+.mv{transition:transform var(--ms,220ms) var(--ease-io),opacity var(--ms,220ms) var(--ease-out)}
+.fd{transition:opacity var(--ms,220ms) var(--ease-out)}
+.reduced .mv,.reduced .fd{transition:none}
+@media (prefers-reduced-motion:reduce){.mv,.fd,.frame{transition:none}}
+
+h2.sec{font-size:18px;margin:32px 0 10px}
+.swatches{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.sw{border:1px solid #3A3A3A;border-radius:12px;padding:10px;display:flex;gap:10px;align-items:center}
+.sw svg{flex:none}
+.sw b{display:block;font-size:14px}
+.sw small{color:#8A8A8A;font-size:12px;line-height:1.4;display:block}
+.notes{margin:0;padding-left:18px;color:#B9B4BE;font-size:14px;display:grid;gap:6px;max-width:80ch}
+.notes code{font-family:var(--mono);font-size:13px}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>G2 목업 : BFS 를 아이소메트릭 타일로</h1>
+  <p class="lead">G1 의 공통 층 (상태 색 · HUD · 설명 패널 · 타임라인 · 격자 무대) 위에 처음으로 아이소메트릭 표현을 올린 시안이다. 6 x 4 격자에서 출발 칸부터 도착 칸까지의 최단 거리를 BFS 로 구한다.</p>
+
+  <div class="ask">
+    <div><b>정할 것 1 : 한 단계의 크기</b><p>"꺼낼 때마다" (제안, 18단계) 는 큐에서 칸 하나를 꺼내는 것이 한 단계라 주인공이 늘 하나다. "겹마다" (10단계) 는 같은 거리의 칸을 한꺼번에 칠해 퍼지는 모양이 빨리 보이지만, 한 장면에 노란 칸이 여럿 생긴다.</p></div>
+    <div><b>정할 것 2 : 주인공 칸 표시</b><p>칸 위에 <code>cur</code> 칩을 세우면 바로 뒤 칸의 숫자를 가린다. 그래서 주인공 칸은 살짝 들어 올리고, 큐 줄 맨 앞 칩이 왼쪽 <code>cur</code> 자리로 옮겨 가게 했다. 문법 2.2 "칩에서 대상까지 연결선" 과 다르므로, 좋으면 문서에 아이소메트릭 예외로 적는다.</p></div>
+    <div><b>정할 것 3 : 타일과 벽</b><p>타일은 얇은 판 (높이 0.2), 옆면은 보라 2단. 벽은 높이 0.4 의 회색 상자로, 확정 칸 (진한 보라) 과 헷갈리지 않게 보라를 쓰지 않았다. 칸 숫자는 거리 (dist) 이고 처음 큐에 들어갈 때 나타난다.</p></div>
+  </div>
+
+  <div class="bar">
+    <span class="seg" role="group" aria-label="단계 단위">
+      <button type="button" data-mode="pop" aria-pressed="true">꺼낼 때마다 (제안)</button>
+      <button type="button" data-mode="layer" aria-pressed="false">겹마다</button>
+    </span>
+    <span class="seg" role="group" aria-label="화면 폭">
+      <button type="button" data-w="830" aria-pressed="true">1280 화면</button>
+      <button type="button" data-w="360" aria-pressed="false">360 화면</button>
+    </span>
+  </div>
+
+  <div class="frame w830" id="frame">
+    <p class="cap" id="frameCap">1280 px 화면의 상세 페이지 시각화 칸 (약 830 px)</p>
+    <div class="viz" id="viz" tabindex="0" aria-label="너비 우선 탐색 시각화, 왼쪽 오른쪽 화살표로 단계 이동, 스페이스로 재생">
+      <div class="vgrid">
+        <div class="hud" id="hud"></div>
+        <div class="stage">
+          <svg id="svg" role="img" aria-label="너비 우선 탐색 진행 그림"></svg>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div class="panel">
+          <div class="count" id="count"></div>
+          <h2 id="title"></h2>
+          <p id="body"></p>
+          <div class="changes"><h3>달라진 점</h3><ul id="changes"></ul></div>
+          <div class="ctl">
+            <button type="button" id="prev" aria-label="이전"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12 18 6v12z" fill="currentColor"/></svg></button>
+            <button type="button" id="play" class="play" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 5v14l11-7z" fill="currentColor"/></svg></button>
+            <button type="button" id="next" aria-label="다음"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z" fill="currentColor"/></svg></button>
+            <span class="keys"><kbd>←</kbd> <kbd>→</kbd> <kbd>Space</kbd></span>
+          </div>
+        </div>
+        <nav class="tl" id="tl" aria-label="단계"></nav>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sec">타일 견본 (상태 + 벽)</h2>
+  <div class="swatches" id="swatches"></div>
+
+  <h2 class="sec">그리기 규칙 (문법 4절 그대로)</h2>
+  <ul class="notes">
+    <li>투영 <code>iso(x, y, z) = [(x - y) * S * 0.866, (x + y) * S * 0.5 - z * S]</code>, x 는 열, y 는 행. 화면 폭에 맞춰 S 하나만 고른다 (360 px 에서 약 34, 넓은 화면 46).</li>
+    <li>뒤에서 앞으로 (행 + 열이 작은 칸부터) 그린다. 벽 높이 0.4 라 뒤 칸 숫자를 가리지 않는다.</li>
+    <li>주인공 칸만 0.25 만큼 떠오른다 (transform). 나머지 칸은 색만 바뀐다. 큐 칩은 자리만 미끄러진다.</li>
+    <li>칸에는 그림자가 없다. 칩 · HUD 에만 G1 과 같은 그림자.</li>
+  </ul>
+</div>
+
+<script>
+{
+const Role = { bg: "#1A1A1A", fg: "#E0E0E0", dim: "#8A8A8A", line: "#3A3A3A", primary: "#A688B7", primaryDeep: "#674882", point: "#FFD94D", onPoint: "#1A1A1A", navyPoint: "#2F6E9B", navyText: "#A8D4EA" };
+const T = { ...Role, surface: "rgba(166,136,183,0.05)", grid: "rgba(166,136,183,0.09)", shadow: "rgba(0,0,0,0.45)" };
+const hexA = (h, a) => `rgba(${[1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(",")},${a})`;
+// 상태 → 윗면 모습 (문법 2.1, G1 과 같은 값)
+const look = s => {
+  switch (s) {
+    case "lead": return { fill: hexA(T.point, 0.16), stroke: T.point, sw: 2, dash: "", text: T.fg };
+    case "queue": return { fill: hexA(T.navyPoint, 0.12), stroke: T.navyPoint, sw: 1.5, dash: "4 3", text: T.navyText };
+    case "done": return { fill: T.primaryDeep, stroke: T.primary, sw: 1.2, dash: "", text: T.fg };
+    case "found": return { fill: T.primaryDeep, stroke: T.point, sw: 2, dash: "", text: T.fg };
+    default: return { fill: hexA(T.line, 0.35), stroke: T.line, sw: 1.2, dash: "", text: T.dim };
+  }
+};
+const StateNames = { idle: "대기", lead: "주인공", queue: "대기열", done: "확정", found: "도착", wall: "벽" };
+// 옆면 : 보라 2단 (윗면이 가장 밝고 오른쪽 면이 가장 어둡다)
+const Side = { left: hexA(T.primary, 0.26), right: hexA(T.primary, 0.14), stroke: hexA(T.primary, 0.55) };
+const WallLook = { top: "#3A3A3A", left: hexA(T.line, 0.7), right: hexA(T.line, 0.45), stroke: "#4A4A4A" };
+
+// 지도 : S 출발 · G 도착 · # 벽
+const Map = ["S..#..", ".#.#..", ".#...#", "...#.G"];
+const Rows = Map.length, Cols = Map[0].length;
+let Start, Goal;
+const Wall = new Set();
+Map.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === "S") Start = [r, c]; if (ch === "G") Goal = [r, c]; if (ch === "#") Wall.add(`${r},${c}`); }));
+const key = (r, c) => `${r},${c}`;
+const pos = k => `(${k.replace(",", ", ")})`;
+const short = k => `(${k})`;
+const Dirs = [[-1, 0], [0, 1], [1, 0], [0, -1]];
+
+// frames() : 꺼낼 때마다 한 단계 (pop) 또는 같은 거리 한 겹이 한 단계 (layer)
+function frames(mode) {
+  const Dist = {};
+  const S = key(...Start), G = key(...Goal);
+  Dist[S] = 0;
+  const Q = [S];
+  const Popped = [];
+  const Pops = [];
+  // BFS 를 한 번 돌려 꺼낸 순서와 그때 넣은 칸을 기록한다
+  while (Q.length) {
+    const u = Q.shift();
+    const [r, c] = u.split(",").map(Number);
+    const Pushed = [];
+    if (u !== G) {
+      for (const [dr, dc] of Dirs) {
+        const a = r + dr, b = c + dc, v = key(a, b);
+        if (a < 0 || b < 0 || a >= Rows || b >= Cols || Wall.has(v) || v in Dist) continue;
+        Dist[v] = Dist[u] + 1;
+        Q.push(v);
+        Pushed.push(v);
+      }
+    }
+    Pops.push({ u, pushed: Pushed, queue: Q.slice(), dist: { ...Dist } });
+    if (u === G) break;
+  }
+  const goalD = Dist[G];
+  const F = [{
+    lead: [], cur: null, queue: [S], done: [], dist: { [S]: 0 }, end: false, pops: 0,
+    name: "시작",
+    title: `출발 칸 ${pos(S)} 큐에 넣음`,
+    body: "출발 칸의 거리는 0 이다. 큐에서 칸을 꺼낼 때마다 처음 보는 이웃을 거리 + 1 로 큐 뒤에 넣는다.",
+    changes: [`dist[${Start[0]}][${Start[1]}] : 0`, `q : ${short(S)}`],
+  }];
+  if (mode === "pop") {
+    Pops.forEach((P, i) => {
+      const d = P.dist[P.u];
+      const End = P.u === G;
+      const NewLayer = i > 0 && d > Pops[i - 1].dist[Pops[i - 1].u];
+      let body;
+      if (End) body = `도착 칸을 꺼낸 순간의 거리가 최단 거리다. 거리 ${d - 1} 이하인 칸은 모두 먼저 나왔다.`;
+      else {
+        const A = NewLayer ? `거리 ${d - 1} 칸은 모두 꺼냈다. 큐는 넣은 순서대로 나오므로 이제 거리 ${d} 칸이 나온다. ` : "";
+        const B = P.pushed.length ? `처음 보는 이웃 ${P.pushed.length}칸을 거리 ${d + 1} 로 큐 뒤에 넣는다.` : "이웃이 벽이거나 이미 거리가 정해진 칸이라 넣을 칸이 없다.";
+        body = A + B;
+      }
+      F.push({
+        lead: [P.u], cur: P.u, queue: P.queue, done: Popped.slice(), dist: P.dist, end: End, pops: i + 1,
+        name: End ? "도착" : `${short(P.u)} 꺼냄`,
+        title: End ? `${pos(P.u)} 도착, 거리 ${d}` : `${pos(P.u)} 꺼냄` + (P.pushed.length ? `, ${P.pushed.length}칸 넣음` : ""),
+        body,
+        changes: End ? [`cur : ${pos(P.u)}`, `최단 거리 : ${d}`] : [`cur : ${pos(P.u)}`, P.pushed.length ? `거리 ${d + 1} : ${P.pushed.map(pos).join(" · ")}` : "새 칸 : 없음", `q : ${P.queue.length ? P.queue.map(short).join(" ") : "빔"}`],
+      });
+      Popped.push(P.u);
+    });
+  } else {
+    for (let d = 0; d <= goalD; d++) {
+      const Layer = Pops.filter(P => P.dist[P.u] === d);
+      const Last = Layer[Layer.length - 1];
+      const End = d === goalD;
+      const Lead = Layer.map(P => P.u);
+      const Pushed = Layer.flatMap(P => P.pushed);
+      F.push({
+        lead: Lead, cur: null, queue: Last.queue, done: Popped.slice(), dist: Last.dist, end: End, pops: Popped.length + Lead.length,
+        name: End ? "도착" : `거리 ${d}`,
+        title: End ? `${pos(G)} 도착, 거리 ${d}` : `거리 ${d} 칸 ${Lead.length}개 꺼냄`,
+        body: End ? `도착 칸이 든 겹이 거리 ${d} 이다. 더 가까운 겹은 모두 먼저 나왔다.` : `큐는 넣은 순서대로 나오므로 거리 ${d} 칸이 이어서 나온다. 처음 보는 이웃 ${Pushed.length}칸은 거리 ${d + 1} 로 큐에 들어간다.`,
+        changes: End ? [`최단 거리 : ${d}`] : [`꺼냄 : ${Lead.map(pos).join(" · ")}`, `q : ${Last.queue.map(short).join(" ") || "빔"}`],
+      });
+      Popped.push(...Lead);
+    }
+  }
+  // HUD 는 바로 바뀐다
+  for (const f of F) {
+    const Seen = Object.keys(f.dist).length;
+    f.hud = mode === "pop"
+      ? [["꺼낸 칸", f.pops], ["큐 길이", f.queue.length], ["cur 거리", f.cur ? f.dist[f.cur] : "-"], ["최단 거리", f.end ? goalD : "-"]]
+      : [["지금 겹", f.lead.length ? f.dist[f.lead[0]] : "-"], ["거리 정한 칸", Seen], ["큐 길이", f.queue.length], ["최단 거리", f.end ? goalD : "-"]];
+  }
+  return F;
+}
+
+const stateOf = (f, k) => {
+  if (f.end && k === key(...Goal)) return "found";
+  if (f.lead.includes(k)) return "lead";
+  if (f.queue.includes(k)) return "queue";
+  if (f.done.includes(k)) return "done";
+  return "idle";
+};
+
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, a, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const pts = P => P.map(p => p.map(v => v.toFixed(1)).join(",")).join(" ");
+const Reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ManualMs = 220, StepMs = 1100, HoldMs = 1800;
+const tweenMs = (stepMs, speed) => Math.min(480, Math.max(180, Math.round(stepMs / speed * 0.5)));
+
+let Mode = "pop", Fs = frames(Mode), k = 0, playing = false, timer = 0, R = null;
+
+// 상자 하나 = 왼쪽 면 · 오른쪽 면 · 윗면 (문법 4절)
+function box(g, iso, x, y, z0, w, d, h, o) {
+  const z1 = z0 + h;
+  const Top = [iso(x, y, z1), iso(x + w, y, z1), iso(x + w, y + d, z1), iso(x, y + d, z1)];
+  const Left = [iso(x, y + d, z1), iso(x + w, y + d, z1), iso(x + w, y + d, z0), iso(x, y + d, z0)];
+  const Right = [iso(x + w, y, z1), iso(x + w, y + d, z1), iso(x + w, y + d, z0), iso(x + w, y, z0)];
+  for (const F of [Left, Right, Top]) el("polygon", { points: pts(F), fill: T.bg }, g);
+  el("polygon", { points: pts(Left), fill: o.left, stroke: o.stroke, "stroke-width": 1, "stroke-linejoin": "round" }, g);
+  el("polygon", { points: pts(Right), fill: o.right, stroke: o.stroke, "stroke-width": 1, "stroke-linejoin": "round" }, g);
+  return el("polygon", { points: pts(Top), fill: o.top || "none", stroke: o.stroke, "stroke-width": 1.2, "stroke-linejoin": "round" }, g);
+}
+
+function chip(g, text, y, col, w) {
+  el("rect", { x: -w / 2 + 2.5, y: y - 12 + 2.5, width: w, height: 24, rx: 12, fill: T.shadow }, g);
+  const r = el("rect", { x: -w / 2, y: y - 12, width: w, height: 24, rx: 12, fill: T.bg, stroke: col, "stroke-width": 1.2 }, g);
+  const t = el("text", { x: 0, y: y + 4.4, "text-anchor": "middle", "font-size": 12.5, "font-weight": 700, "font-family": "var(--mono)", fill: col }, g);
+  t.textContent = text;
+  return { r, t };
+}
+
+const Th = 0.2, Lift = 0.25, WallH = 0.4;
+
+function mount() {
+  const svg = $("svg");
+  svg.innerHTML = "";
+  const W = Math.max(280, svg.parentElement.clientWidth);
+  // 격자 폭 = (열 + 행) * 0.866 * S
+  const S = Math.max(26, Math.min(46, Math.floor((W - 28) / ((Rows + Cols) * 0.866))));
+  const iso0 = (x, y, z) => [(x - y) * S * 0.866, (x + y) * S * 0.5 - z * S];
+  const ox = W / 2 - ((Cols - Rows) / 2) * S * 0.866;
+  const oy = 46;
+  const iso = (x, y, z) => { const [a, b] = iso0(x, y, z); return [a + ox, b + oy]; };
+  const GridBottom = oy + (Rows + Cols) * S * 0.5;
+  const QY = GridBottom + 56;
+  const H = QY + 30;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const root = el("g", {}, svg);
+  const Order = [];
+  for (let r = 0; r < Rows; r++) for (let c = 0; c < Cols; c++) Order.push([r, c]);
+  Order.sort((a, b) => a[0] + a[1] - (b[0] + b[1]));
+  const Tiles = {};
+  const NumFont = S < 34 ? 13 : 15;
+  for (const [r, c] of Order) {
+    const kk = key(r, c);
+    const g = el("g", { class: "mv" }, root);
+    if (Wall.has(kk)) {
+      box(g, iso, c + 0.06, r + 0.06, 0, 0.88, 0.88, WallH, WallLook);
+      continue;
+    }
+    const top = box(g, iso, c + 0.05, r + 0.05, 0, 0.9, 0.9, Th, { ...Side, top: look("idle").fill });
+    const [tx, ty] = iso(c + 0.5, r + 0.5, Th);
+    // 글자는 기울이지 않고 윗면 가운데에 똑바로 (문법 2.3)
+    const num = el("text", { x: tx, y: ty + NumFont * 0.36, "text-anchor": "middle", "font-size": NumFont, "font-weight": 700, "font-family": "var(--num)", class: "fd", opacity: 0 }, g);
+    Tiles[kk] = { g, top, num };
+  }
+  // 출발 · 도착 표시 : 출발은 뒤 꼭짓점이라 위, 도착은 앞 꼭짓점이라 아래에 둔다 (다른 칸 숫자를 가리지 않게)
+  const pin = (p, label, above) => {
+    const [tx, ty] = iso(p[1] + 0.5, p[0] + 0.5, Th);
+    const g = el("g", {}, root);
+    const w = label.length * 13 + 18;
+    if (above) {
+      el("line", { x1: tx, x2: tx, y1: ty - S * 0.3, y2: ty - 22, stroke: T.primary, "stroke-width": 1.2 }, g);
+      const cg = el("g", { transform: `translate(${tx},0)` }, g);
+      chip(cg, label, ty - 34, T.primary, w);
+    } else {
+      const by = iso(p[1] + 1, p[0] + 1, 0)[1];
+      el("line", { x1: tx, x2: tx, y1: by + 2, y2: by + 14, stroke: T.primary, "stroke-width": 1.2 }, g);
+      const cg = el("g", { transform: `translate(${tx},0)` }, g);
+      chip(cg, label, by + 26, T.primary, w);
+    }
+  };
+  // 큐 줄 : 왼쪽 cur 자리, 그 오른쪽에 q 칩 (앞이 왼쪽)
+  const qroot = el("g", {}, svg);
+  const ChipW = 50, Gap = 8;
+  const Narrow = W < 420;
+  const CurX = (Narrow ? 14 : Math.max(14, W / 2 - 200)) + 30 + ChipW / 2;
+  const Q0 = CurX + ChipW / 2 + 40 + ChipW / 2;
+  const qx = i => Q0 + i * (ChipW + Gap);
+  const lab = (x, t) => { const e = el("text", { x, y: QY + 4.4, "text-anchor": "end", "font-size": 12, "font-family": "var(--mono)", fill: T.dim }, qroot); e.textContent = t; return e; };
+  const curLab = lab(CurX - ChipW / 2 - 6, "cur");
+  lab(Q0 - ChipW / 2 - 6, "q");
+  el("line", { x1: Q0 - ChipW / 2 - 2, x2: Math.min(W - 10, qx(5)), y1: QY + 18, y2: QY + 18, stroke: T.line, "stroke-width": 1 }, qroot);
+  const curSlot = el("rect", { x: CurX - ChipW / 2, y: QY - 12, width: ChipW, height: 24, rx: 12, fill: "none", stroke: T.line, "stroke-dasharray": "2 3" }, qroot);
+  const Chips = {};
+  for (const kk of Object.keys(Tiles)) {
+    const g = el("g", { class: "mv" }, qroot);
+    const c = chip(g, short(kk), QY, T.navyText, ChipW);
+    Chips[kk] = { g, ...c };
+  }
+  pin(Start, "출발", true);
+  pin(Goal, "도착", false);
+  R = { Tiles, Chips, qx, CurX, S, curSlot, curLab };
+  render(true);
+}
+
+function render(instant) {
+  const f = Fs[k];
+  const ms = instant || Reduced ? 0 : playing ? tweenMs(StepMs, 1) : ManualMs;
+  $("viz").style.setProperty("--ms", `${ms}ms`);
+  $("viz").classList.toggle("reduced", ms === 0);
+  for (const kk in R.Tiles) {
+    const t = R.Tiles[kk], s = stateOf(f, kk), L = look(s);
+    t.top.setAttribute("fill", L.fill);
+    t.top.setAttribute("stroke", L.stroke);
+    t.top.setAttribute("stroke-width", L.sw);
+    if (L.dash) t.top.setAttribute("stroke-dasharray", L.dash); else t.top.removeAttribute("stroke-dasharray");
+    t.num.setAttribute("fill", L.text);
+    const d = f.dist[kk];
+    if (d !== undefined) t.num.textContent = d;
+    t.num.style.opacity = d !== undefined ? 1 : 0;
+    // 꺼낼 때마다 모드에서만 주인공 칸이 떠오른다 (한 장면에 하나만 크게 움직인다)
+    const Up = Mode === "pop" && f.cur === kk && !f.end;
+    t.g.style.transform = `translateY(${Up ? -Lift * R.S : 0}px)`;
+  }
+  const Gone = new Set(f.done);
+  for (const kk in R.Chips) {
+    const C = R.Chips[kk];
+    const i = f.queue.indexOf(kk);
+    let x, op = 1, col = T.navyText, dash = "4 3", stroke = T.navyPoint;
+    if (Mode === "pop" && f.cur === kk) { x = R.CurX; col = T.fg; stroke = T.point; dash = ""; }
+    else if (i >= 0) x = R.qx(i);
+    else if (Gone.has(kk) || f.lead.includes(kk)) { x = R.CurX - 40; op = 0; }
+    else { x = R.qx(f.queue.length) + 24; op = 0; }
+    C.g.style.transform = `translateX(${x}px)`;
+    C.g.style.opacity = op;
+    C.r.setAttribute("stroke", stroke);
+    C.t.setAttribute("fill", col);
+    if (dash) C.r.setAttribute("stroke-dasharray", dash); else C.r.removeAttribute("stroke-dasharray");
+  }
+  R.curSlot.style.opacity = Mode === "pop" ? 1 : 0;
+  R.curLab.style.opacity = Mode === "pop" ? 1 : 0;
+  $("hud").innerHTML = f.hud.map(([a, b]) => `<div class="metric"><small>${a}</small><strong>${b}</strong></div>`).join("");
+  const Shown = new Set(Object.keys(R.Tiles).map(kk => stateOf(f, kk)));
+  $("legend").innerHTML = ["lead", "found", "queue", "done", "idle"].filter(s => Shown.has(s)).map(s => {
+    const L = look(s);
+    return `<span><i style="background:${L.fill};border-color:${L.stroke};${L.dash ? "border-style:dashed" : ""}"></i>${StateNames[s]}</span>`;
+  }).join("") + `<span><i style="background:${WallLook.top};border-color:${WallLook.stroke}"></i>벽</span>`;
+  $("count").textContent = `${k + 1} / ${Fs.length} 단계`;
+  $("title").textContent = f.title;
+  $("body").textContent = f.body;
+  $("changes").innerHTML = f.changes.map(x => `<li>${x}</li>`).join("");
+  $("prev").disabled = k === 0;
+  $("next").disabled = k === Fs.length - 1;
+  $("play").setAttribute("aria-label", playing ? "일시정지" : "재생");
+  $("playIcon").setAttribute("d", playing ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M7 5v14l11-7z");
+  $("tl").innerHTML = Fs.map((g, i) => `<button type="button" data-k="${i}" class="${i < k ? "past" : i === k ? "now" : ""}" ${i === k ? 'aria-current="step"' : ""}><span class="dot">${i + 1}</span><span class="nm">${g.name}</span></button>`).join("");
+  const Tl = $("tl"), Now = Tl.querySelector(".now");
+  if (Now) { const L = Now.offsetLeft - Tl.offsetLeft; if (L < Tl.scrollLeft || L + Now.offsetWidth > Tl.scrollLeft + Tl.clientWidth) Tl.scrollLeft = L - Tl.clientWidth / 2 + Now.offsetWidth / 2; }
+}
+
+function go(n) { stop(); k = Math.max(0, Math.min(Fs.length - 1, n)); render(); }
+function stop() { playing = false; clearTimeout(timer); }
+function tick() {
+  if (!playing) return;
+  if (k < Fs.length - 1) { k++; render(); timer = setTimeout(tick, k === Fs.length - 1 ? HoldMs : StepMs); }
+  else { k = 0; render(); timer = setTimeout(tick, StepMs); }
+}
+function toggle() {
+  if (playing) { stop(); render(); return; }
+  playing = true; if (k === Fs.length - 1) k = 0; render(); timer = setTimeout(tick, StepMs);
+}
+
+$("prev").onclick = () => go(k - 1);
+$("next").onclick = () => go(k + 1);
+$("play").onclick = toggle;
+$("tl").onclick = e => { const b = e.target.closest("button"); if (b) go(+b.dataset.k); };
+$("viz").addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") { e.preventDefault(); go(k + 1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); go(k - 1); }
+  else if (e.key === " " && !e.target.closest("button")) { e.preventDefault(); toggle(); }
+});
+document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  stop(); Mode = b.dataset.mode; Fs = frames(Mode); k = Reduced ? Fs.length - 1 : 0; mount();
+});
+document.querySelectorAll("[data-w]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-w]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $("frame").className = `frame w${b.dataset.w}`;
+  $("frameCap").textContent = b.dataset.w === "360" ? "360 px 폰 화면 (시각화가 세로로 쌓임)" : "1280 px 화면의 상세 페이지 시각화 칸 (약 830 px)";
+  setTimeout(mount, Reduced ? 0 : 320);
+});
+new ResizeObserver(() => { if (R && Math.abs($("svg").parentElement.clientWidth - (+$("svg").getAttribute("viewBox").split(" ")[2])) > 2) mount(); }).observe($("svg").parentElement);
+
+// 타일 견본
+function tileSvg(s) {
+  const S = 34, iso = (x, y, z) => [(x - y) * S * 0.866 + 42, (x + y) * S * 0.5 - z * S + 14];
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("width", 84); svg.setAttribute("height", 62); svg.setAttribute("viewBox", "0 0 84 62");
+  svg.style.background = T.bg; svg.style.borderRadius = "8px";
+  const g = el("g", {}, svg);
+  if (s === "wall") { box(g, iso, 0.06, 0.06, 0, 0.88, 0.88, WallH, WallLook); return svg; }
+  const L = look(s);
+  const top = box(g, iso, 0.05, 0.05, 0, 0.9, 0.9, Th, { ...Side, top: L.fill });
+  top.setAttribute("stroke", L.stroke); top.setAttribute("stroke-width", L.sw);
+  if (L.dash) top.setAttribute("stroke-dasharray", L.dash);
+  const [tx, ty] = iso(0.5, 0.5, Th);
+  const t = el("text", { x: tx, y: ty + 5, "text-anchor": "middle", "font-size": 14, "font-weight": 700, "font-family": "var(--num)", fill: L.text }, g);
+  t.textContent = s === "idle" ? "" : "3";
+  return svg;
+}
+const SwDesc = {
+  idle: "아직 거리가 없다 : 윗면 어둡게, 숫자 없음",
+  queue: "큐에 있다 : 남색 점선, 거리 숫자 navyText",
+  lead: "이번에 꺼낸 칸 : point 테두리, 0.25 떠오름",
+  done: "꺼내서 끝난 칸 : 진한 보라 면",
+  found: "끝 장면의 도착 칸 : 주인공 테두리 + 확정 면",
+  wall: "지날 수 없다 : 높이 0.4 회색 상자"
+};
+$("swatches").innerHTML = "";
+for (const s of ["idle", "queue", "lead", "done", "found", "wall"]) {
+  const d = document.createElement("div");
+  d.className = "sw";
+  d.appendChild(tileSvg(s));
+  d.insertAdjacentHTML("beforeend", `<div><b>${StateNames[s]}</b><small>${SwDesc[s]}</small></div>`);
+  $("swatches").appendChild(d);
+}
+
+for (const key2 of ["bg", "fg", "dim", "line", "primary", "point", "onPoint", "surface", "grid", "shadow"]) $("viz").style.setProperty(`--${key2}`, T[key2]);
+if (Reduced) k = Fs.length - 1;
+mount();
+}
+</script>
+</body>
+</html>

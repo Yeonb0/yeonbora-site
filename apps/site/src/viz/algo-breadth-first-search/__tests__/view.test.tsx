@@ -1,30 +1,36 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { toValues, type VizConfig } from '../../types'
+import { frames, parseGrid } from '../bfs'
 import Config from '../config.json'
-import Bfs from '../index'
+import Bfs, { Field } from '../index'
+import { layout } from '../layout'
 
 const Values = toValues(Config as VizConfig)
+const G = parseGrid(Field)
 
 describe('BFS 시각화', () => {
-  it('시작 단계 : 설명은 aria-live, 큐에 0, 라벨 문구', () => {
-    const Html = renderToStaticMarkup(<Bfs values={{ ...Values, labels: { queue: 'Q', empty: '없음' } }} />)
+  it('start frame markup', () => {
+    const Html = renderToStaticMarkup(<Bfs values={Values} />)
+    expect(Html.match(/class="bfs-tile/g)).toHaveLength(18)
+    expect(Html.match(/class="bfs-wall"/g)).toHaveLength(6)
+    expect(Html).toContain('1 / 18 단계')
+    for (const P of ['>cur<', '>q<', '>출발<', '>도착<', '>(0,0)<']) expect(Html).toContain(P)
+    expect(Html).toContain('viewBox="0 0 640')
+    expect(Html.match(/class="dot"/g)).toHaveLength(18)
     // 자동 재생 중에는 단계마다 읽지 않는다
     expect(Html).toContain('aria-live="off"')
-    expect(Html).not.toContain('aria-live="polite"')
-    expect(Html).toContain('시작 정점 0을 큐에 넣습니다. 거리는 0입니다.')
-    expect(Html).toContain('>Q<')
-    expect(Html).not.toContain('없음')
-    expect(Html).toContain('viewBox="0 0 680 400"')
-    expect(Html).toContain('1 / 11')
+    expect(Html).toContain('출발 칸 (0, 0) 큐에 넣음')
   })
-  it('정점 9개 · 간선 12개', () => {
-    const Html = renderToStaticMarkup(<Bfs values={Values} />)
-    expect(Html.match(/class="bfs-node"/g)).toHaveLength(9)
-    expect(Html.match(/class="bfs-edge"/g)).toHaveLength(12)
-  })
-  it('config 색이 정점에 쓰인다', () => {
-    const Html = renderToStaticMarkup(<Bfs values={{ ...Values, current: '#123456' }} />)
-    expect(Html).toContain('rgba(18, 52, 86, 0.2)')
+  it('queue row fits 320', () => {
+    const MaxQ = Math.max(...frames(G).map((f) => f.queue.length))
+    for (const W of [320, 640, 830]) {
+      const L = layout(W, G)
+      expect(L.qx(MaxQ - 1) + L.chipW / 2, `${W}`).toBeLessThanOrEqual(W)
+      expect(L.curX - L.chipW / 2 - 30, `${W}`).toBeGreaterThanOrEqual(0)
+      // 격자 왼쪽 끝 (행 끝, 열 0) · 오른쪽 끝 (행 0, 열 끝)
+      expect(L.P(0, G.rows, 0)[0], `${W}`).toBeGreaterThanOrEqual(0)
+      expect(L.P(G.cols, 0, 0)[0], `${W}`).toBeLessThanOrEqual(W)
+    }
   })
 })

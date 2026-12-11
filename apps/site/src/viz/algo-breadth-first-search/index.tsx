@@ -1,137 +1,166 @@
-// 너비 우선 탐색 : 큐에서 정점을 하나씩 꺼내며 처음 만난 이웃을 거리 +1 로 넣는다 (2026-12-02 승인 시안을 옮김)
-import { useMemo } from 'react'
-import { AlgoPanel } from '../AlgoPanel'
-import { Accent, ChipIdle, color, CurStroke, DoneFill, Ease, EdgeIdle, Faint, Fg, HoldMs, Idle, Ink, Muted, QueueText, rgba, StepMs } from '../algoTheme'
+// 너비 우선 탐색 : 큐에서 칸을 하나씩 꺼내며 처음 보는 이웃을 거리 + 1 로 큐 뒤에 넣는다 (시각화 문법 G2, 아이소메트릭 타일)
+import { useMemo, type CSSProperties } from 'react'
+import { Grammar, HoldMs, IsoSide, IsoWall, NumFont, StepMs, stateLook, type StateKey } from '../algoTheme'
+import { Board } from '../grammar/Board'
+import { boxFaces, drawOrder, points, type Pt } from '../grammar/iso'
+import { ChipFont, ChipH } from '../grammar/PointerChip'
+import { Stage } from '../grammar/Stage'
+import { ManualMs, tweenMs } from '../motion'
 import { useSteps } from '../steps'
 import type { VizProps } from '../types'
 import { useReducedMotion } from '../useReducedMotion'
-import { caption, frames, type Frame } from './bfs'
+import { frames, key, parseGrid, short, tileState, type Frame, type Grid } from './bfs'
+import { layout, Lift, TileH, WallH, type Layout } from './layout'
 
-// 정점 좌표 (viewBox 680 x 400) · 간선 · 시작 정점
-const Pos: [number, number][] = [[90, 200], [220, 100], [220, 300], [350, 50], [350, 200], [350, 350], [480, 110], [480, 290], [600, 200]]
-const Edges: [number, number][] = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 4], [2, 5], [3, 6], [4, 6], [4, 7], [5, 7], [6, 8], [7, 8]]
-const Start = 0
-const W = 680
-const H = 400
-const R = 22
-// 큐 칸 크기 · 칸 사이 간격 (px)
-const Slot = 36
-const Chip = 30
-// 색 : 0.5s · 크기 : 0.55s 튀는 곡선 · 큐 칸 0.55s · 새 간선 0.6s · 파동 1.1s
-const Css = `
-.bfs-node,.bfs-edge{transition:fill .5s ${Ease.color},stroke .5s ${Ease.color},stroke-width .5s ${Ease.color},transform .55s ${Ease.pop};transform-box:fill-box;transform-origin:center}
-.bfs-label{transition:fill .5s ${Ease.color}}
-.bfs-dist{transition:opacity .4s ${Ease.rise},transform .5s ${Ease.rise}}
-.bfs-q{transition:transform .55s ${Ease.color},opacity .35s ${Ease.rise},background .4s ease,border-color .4s ease,color .4s ease}
-.bfs-draw{animation:bfs-draw .6s ${Ease.color} both}
-@keyframes bfs-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.bfs-ring{animation:bfs-ring 1.1s ease-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes bfs-ring{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
-@media (prefers-reduced-motion:reduce){.bfs-node,.bfs-edge,.bfs-label,.bfs-q,.bfs-dist{transition:none}.bfs-ring{animation:none;opacity:0}.bfs-draw{animation:none}}
-`
+// S 출발 · G 도착 · # 벽 (2026-12-10 목업 승인 지도)
+export const Field = ['S..#..', '.#.#..', '.#...#', '...#.G']
+const G: Grid = parseGrid(Field)
+const WallCount = G.wall.size
+const Code = 'var(--font-code, ui-monospace, monospace)'
+const Order = drawOrder(G.rows, G.cols)
+const cellOf = (k: string) => k.split(',').map(Number) as [number, number]
 
-type Labels = { queue: string; empty: string }
-
-const readLabels = (v: unknown): Labels => {
-  const L = (typeof v === 'object' && v ? v : {}) as Partial<Labels>
-  return { queue: L.queue ?? '', empty: L.empty ?? '' }
+// 둥근 칩 (그림자 + 테두리 + 글자), 칩 가운데가 (0, y)
+function Chip({ text, y, w, stroke, color, dash }: { text: string; y: number; w: number; stroke: string; color: string; dash?: string }) {
+  const S = Grammar.shadowOffset
+  return (
+    <>
+      <rect x={-w / 2 + S} y={y - ChipH / 2 + S} width={w} height={ChipH} rx={ChipH / 2} style={{ fill: Grammar.shadow }} />
+      <rect x={-w / 2} y={y - ChipH / 2} width={w} height={ChipH} rx={ChipH / 2} style={{ fill: Grammar.bg, stroke, strokeWidth: Grammar.outline, strokeDasharray: dash }} />
+      <text x={0} y={y + 4.4} textAnchor="middle" style={{ fill: color, fontSize: ChipFont, fontWeight: 700, fontFamily: Code }}>
+        {text}
+      </text>
+    </>
+  )
 }
+
+// 면 하나 : 반투명 색 아래에 바탕색을 깔아 뒤 칸이 비치지 않게 한다
+function Face({ pts, style }: { pts: Pt[]; style: CSSProperties }) {
+  const P = points(pts)
+  return (
+    <>
+      <polygon points={P} style={{ fill: Grammar.bg }} />
+      <polygon points={P} style={{ strokeLinejoin: 'round', ...style }} />
+    </>
+  )
+}
+
+function Tile({ k, f, L }: { k: string; f: Frame; L: Layout }) {
+  const [r, c] = cellOf(k)
+  const F = boxFaces(L.P, c + 0.05, r + 0.05, 0, 0.9, 0.9, TileH)
+  const Look = stateLook(tileState(f, k))
+  const [Tx, Ty] = L.P(c + 0.5, r + 0.5, TileH)
+  const D = f.dist[k]
+  // 꺼낸 칸만 떠오른다 (한 장면에 하나만 크게 움직인다)
+  const Up = f.cur === k && !f.end
+  return (
+    <g className="bfs-tile vg-mv" style={{ transform: `translateY(${Up ? -Lift * L.S : 0}px)` }}>
+      <Face pts={F.left} style={{ fill: IsoSide.left, stroke: IsoSide.stroke, strokeWidth: 1 }} />
+      <Face pts={F.right} style={{ fill: IsoSide.right, stroke: IsoSide.stroke, strokeWidth: 1 }} />
+      <Face pts={F.top} style={{ fill: Look.fill, stroke: Look.stroke, strokeWidth: Look.strokeWidth, strokeDasharray: Look.dash }} />
+      {/* 글자는 기울이지 않고 윗면 가운데에 (문법 2.3) */}
+      <text className="vg-fd" x={Tx} y={Ty + L.font * 0.36} textAnchor="middle" style={{ fill: Look.text, fontSize: L.font, fontWeight: 700, fontFamily: NumFont, opacity: D === undefined ? 0 : 1 }}>
+        {D ?? ''}
+      </text>
+    </g>
+  )
+}
+
+function Wall({ k, L }: { k: string; L: Layout }) {
+  const [r, c] = cellOf(k)
+  const F = boxFaces(L.P, c + 0.06, r + 0.06, 0, 0.88, 0.88, WallH)
+  return (
+    <g className="bfs-wall">
+      <Face pts={F.left} style={{ fill: IsoWall.left, stroke: IsoWall.stroke, strokeWidth: 1 }} />
+      <Face pts={F.right} style={{ fill: IsoWall.right, stroke: IsoWall.stroke, strokeWidth: 1 }} />
+      <Face pts={F.top} style={{ fill: IsoWall.top, stroke: IsoWall.stroke, strokeWidth: Grammar.outline }} />
+    </g>
+  )
+}
+
+// 출발은 뒤 꼭짓점 칸 위, 도착은 앞 꼭짓점 칸 아래 (다른 칸 숫자를 가리지 않게)
+function Pin({ k, label, above, L }: { k: string; label: string; above: boolean; L: Layout }) {
+  const [r, c] = cellOf(k)
+  const [Tx, Ty] = L.P(c + 0.5, r + 0.5, TileH)
+  const By = L.P(c + 1, r + 1, 0)[1]
+  const W = label.length * 13 + 18
+  const Y = above ? Ty - 34 : By + 26
+  return (
+    <g style={{ transform: `translateX(${Tx}px)` }}>
+      <line x1={0} x2={0} y1={above ? Ty - L.S * 0.3 : By + 2} y2={above ? Y + ChipH / 2 : Y - ChipH / 2} style={{ stroke: Grammar.primary, strokeWidth: Grammar.outline }} />
+      <Chip text={label} y={Y} w={W} stroke={Grammar.primary} color={Grammar.primary} />
+    </g>
+  )
+}
+
+function Scene({ f, w }: { f: Frame; w: number }) {
+  const L = layout(w, G)
+  const Q = stateLook('queue')
+  const Lead = stateLook('lead')
+  const Open = Order.map(([r, c]) => key(r, c)).filter((k) => !G.wall.has(k))
+  return (
+    <g>
+      {Order.map(([r, c]) => {
+        const k = key(r, c)
+        return G.wall.has(k) ? <Wall key={k} k={k} L={L} /> : <Tile key={k} k={k} f={f} L={L} />
+      })}
+      <Pin k={G.start} label="출발" above L={L} />
+      <Pin k={G.goal} label="도착" above={false} L={L} />
+      {/* 큐 줄 : 왼쪽 cur 자리, 오른쪽 q (앞이 왼쪽). 칩은 칸마다 하나, 자리만 미끄러진다 */}
+      <text x={L.curX - L.chipW / 2 - 6} y={L.qy + 4.4} textAnchor="end" style={{ fill: Grammar.dim, fontSize: 12, fontFamily: Code }}>
+        cur
+      </text>
+      <text x={L.qx(0) - L.chipW / 2 - 6} y={L.qy + 4.4} textAnchor="end" style={{ fill: Grammar.dim, fontSize: 12, fontFamily: Code }}>
+        q
+      </text>
+      <line x1={L.qx(0) - L.chipW / 2 - 2} x2={Math.min(w - 10, L.qx(5))} y1={L.qy + 18} y2={L.qy + 18} style={{ stroke: Grammar.line, strokeWidth: 1 }} />
+      <rect x={L.curX - L.chipW / 2} y={L.qy - ChipH / 2} width={L.chipW} height={ChipH} rx={ChipH / 2} style={{ fill: 'none', stroke: Grammar.line, strokeDasharray: '2 3' }} />
+      {Open.map((k) => {
+        const At = f.queue.indexOf(k)
+        const Cur = f.cur === k
+        const Gone = f.done.includes(k)
+        // 큐 안이면 제자리, 꺼냈으면 cur 자리 (그 전 cur 는 왼쪽으로 빠지며 사라짐), 아직이면 큐 끝 뒤에서 기다린다
+        const X = Cur ? L.curX : At >= 0 ? L.qx(At) : Gone ? L.curX - 40 : L.qx(f.queue.length) + 24
+        const On = Cur || At >= 0
+        return (
+          <g key={`q${k}`} className="vg-mv" style={{ transform: `translateX(${X}px)`, opacity: On ? 1 : 0 }} aria-hidden={On ? undefined : true}>
+            <Chip text={short(k)} y={L.qy} w={L.chipW} stroke={Cur ? Lead.stroke : Q.stroke} color={Cur ? Grammar.fg : Grammar.navyText} dash={Cur ? undefined : Q.dash} />
+          </g>
+        )
+      })}
+    </g>
+  )
+}
+
+const LegendOrder: StateKey[] = ['lead', 'found', 'queue', 'done', 'idle']
 
 export default function BreadthFirstSearch({ values }: VizProps) {
   const Speed = Number(values.speed) || 1
-  const Current = color(values.current, Accent.current)
-  const Done = color(values.done, Accent.done)
-  const InQueue = rgba(Current, 0.2)
   const Loop = values.loop !== false
-  const Lab = readLabels(values.labels)
   const Reduced = useReducedMotion()
-
-  const Frames = useMemo<Frame[]>(() => frames(Pos, Edges, Start), [])
-  const Steps = useSteps(Frames.length, { stepMs: StepMs, holdMs: HoldMs, speed: Speed, loop: Loop, reduced: Reduced })
-  const LastIdx = Frames.length - 1
-  const k = Math.min(Steps.k, LastIdx)
-  const F = Frames[k]
-  const Queued = new Set(F.queue)
-  const Finished = new Set(F.popped)
-
-  const node = (i: number) => {
-    const Seen = F.dist[i] >= 0
-    const Cur = F.cur === i
-    let s = Idle
-    if (Finished.has(i)) s = { fill: DoneFill, stroke: Done, text: Fg }
-    if (Queued.has(i)) s = { fill: InQueue, stroke: Current, text: QueueText }
-    if (Cur) s = { fill: Current, stroke: CurStroke, text: Ink }
-    if (F.end) s = { fill: DoneFill, stroke: Done, text: Fg }
-    return { ...s, Seen, Cur, scale: Cur ? 1.14 : Seen || F.end ? 1 : 0.88 }
-  }
-
+  const Fs = useMemo(() => frames(G), [])
+  const Steps = useSteps(Fs.length, { stepMs: StepMs, holdMs: HoldMs, speed: Speed, loop: Loop, reduced: Reduced })
+  const k = Math.min(Steps.k, Fs.length - 1)
+  const F = Fs[k]
+  const Ms = Reduced ? 0 : Steps.playing ? tweenMs(StepMs, Speed) : ManualMs
+  const Shown = new Set(Order.map(([r, c]) => key(r, c)).filter((x) => !G.wall.has(x)).map((x) => tileState(F, x)))
   return (
-    <AlgoPanel
-      label="너비 우선 탐색 진행 그림"
-      w={W}
-      h={H}
-      css={Css}
-      caption={caption(F, k)}
-      steps={{ k, last: LastIdx, playing: Steps.playing, dispatch: Steps.dispatch }}
-      accent={Done}
-      row={
-        <>
-          <span style={{ flex: 'none', minWidth: 28, fontSize: 12, color: Muted }}>{Lab.queue}</span>
-          {/* 큐가 길어도 칸을 넘치지 않게 오른쪽을 자른다 (꺼낸 칸은 왼쪽 라벨 쪽으로 빠지며 사라진다) */}
-          <div style={{ position: 'relative', flex: 1, minWidth: 0, height: Chip, clipPath: `inset(-4px 0 -4px -${Slot + 4}px)` }}>
-            {Pos.map((_, id) => {
-              const At = F.queue.indexOf(id)
-              const Was = Finished.has(id) || F.cur === id
-              // 큐 안이면 자리, 꺼냈으면 왼쪽으로 빠지고, 아직이면 오른쪽 끝 뒤에서 기다린다
-              const X = At >= 0 ? At * Slot : Was ? -Slot : F.queue.length * Slot + 12
-              const On = At >= 0
-              const Fresh = F.pushed.includes(id)
-              return (
-                <span
-                  key={`q${id}`}
-                  className="bfs-q"
-                  aria-hidden={On ? undefined : true}
-                  style={{ position: 'absolute', left: 0, top: 0, width: Chip, height: Chip, boxSizing: 'border-box', borderRadius: 6, display: 'grid', placeItems: 'center', fontSize: 13, fontWeight: 800, transform: `translateX(${X}px)${On ? '' : ' scale(0.8)'}`, opacity: On ? 1 : 0, border: `1px solid ${Fresh ? Current : ChipIdle.border}`, background: Fresh ? InQueue : ChipIdle.bg, color: Fresh ? QueueText : Fg }}
-                >
-                  {id}
-                </span>
-              )
-            })}
-            {F.queue.length === 0 && <span style={{ position: 'absolute', left: 0, top: 7, fontSize: 12, color: Faint }}>{Lab.empty}</span>}
-          </div>
-        </>
+    <Board
+      label="너비 우선 탐색"
+      frames={Fs}
+      k={k}
+      playing={Steps.playing}
+      dispatch={Steps.dispatch}
+      ms={Ms}
+      stage={
+        <Stage
+          label={`너비 우선 탐색 진행 그림, ${G.rows} x ${G.cols} 격자, 벽 ${WallCount}칸`}
+          legend={LegendOrder.filter((s) => Shown.has(s))}
+          names={{ found: '도착' }}
+          extra={[{ name: '벽', fill: IsoWall.top, stroke: IsoWall.stroke }]}
+          render={(w) => ({ h: layout(w, G).h, body: <Scene f={F} w={w} /> })}
+        />
       }
-    >
-      {Edges.map(([a, b]) => {
-        const Tree = F.parent[a] === b || F.parent[b] === a
-        const Fresh = F.cur >= 0 && ((a === F.cur && F.pushed.includes(b)) || (b === F.cur && F.pushed.includes(a)))
-        // 새 간선은 꺼낸 정점에서 이웃 쪽으로 그린다
-        const From = a === F.cur ? a : b
-        const To = From === a ? b : a
-        return (
-          <g key={`e${a}-${b}`}>
-            <line className="bfs-edge" x1={Pos[a][0]} y1={Pos[a][1]} x2={Pos[b][0]} y2={Pos[b][1]} style={{ stroke: Fresh ? EdgeIdle : Tree ? Done : EdgeIdle, strokeWidth: Tree && !Fresh ? 3 : 2, strokeLinecap: 'round' }} />
-            {Fresh && (
-              <line key={`d${k}`} className="bfs-draw" pathLength={1} x1={Pos[From][0]} y1={Pos[From][1]} x2={Pos[To][0]} y2={Pos[To][1]} style={{ stroke: CurStroke, strokeWidth: 3, strokeLinecap: 'butt', strokeDasharray: 1 }} />
-            )}
-          </g>
-        )
-      })}
-      {Pos.map(([x, y], i) => {
-        const N = node(i)
-        return (
-          <g key={`n${i}`}>
-            {N.Cur && !Reduced && <circle key={`r${k}`} className="bfs-ring" cx={x} cy={y} r={R} style={{ fill: 'none', stroke: CurStroke, strokeWidth: 2 }} />}
-            <circle className="bfs-node" cx={x} cy={y} r={R} style={{ fill: N.fill, stroke: N.stroke, strokeWidth: 2, transform: `scale(${N.scale})` }} />
-            <text className="bfs-label" x={x} y={y + 5} textAnchor="middle" style={{ fill: N.text, fontSize: 15, fontWeight: 800, pointerEvents: 'none' }}>
-              {i}
-            </text>
-            <text className="bfs-dist" x={x} y={y + 40} textAnchor="middle" style={{ fill: Muted, fontSize: 11, transform: `translateY(${N.Seen ? 0 : -6}px)`, opacity: N.Seen ? 1 : 0 }}>
-              {N.Seen ? `d = ${F.dist[i]}` : ''}
-            </text>
-          </g>
-        )
-      })}
-    </AlgoPanel>
+    />
   )
 }

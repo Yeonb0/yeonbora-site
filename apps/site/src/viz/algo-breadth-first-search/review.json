@@ -1,6 +1,6 @@
 {
-  "status": "approved",
+  "status": "pending",
   "algo": "breadth-first-search",
-  "note": "",
-  "updated": "2026-12-03"
+  "note": "시각화 문법 G2 : 아이소메트릭 타일 격자 + 큐 칩 줄 (꺼낼 때마다)",
+  "updated": "2026-12-10"
 }

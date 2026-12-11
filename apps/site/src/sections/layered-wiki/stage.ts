@@ -75,6 +75,31 @@ export const resolveStart = (
   return { tab: P.tab, slide: 0, week: null }
 }
 
+// ---------- 발표 덱 단계 공개 (설계 : docs/superpowers/specs/2026-12-11-layered-wiki-deck-motion-design.md 5.2) ----------
+export type DeckPos = { slide: number; step: number }
+
+// → (Dir 1) 는 단계가 남으면 한 단계, 아니면 다음 장의 0단계. ← 는 단계를 거두고, 앞 장은 다 보인 상태로
+// 정지 보기 (움직임 줄이기 · 인쇄 · ?static) 에서는 단계 없이 장만 넘기고, 들어간 장은 늘 다 보인다
+export const nextPosition = (Pos: DeckPos, MaxSteps: number[], Dir: 1 | -1, Static: boolean): DeckPos => {
+  const Last = MaxSteps.length - 1
+  if (Static) {
+    const S = Math.max(0, Math.min(Last, Pos.slide + Dir))
+    return { slide: S, step: MaxSteps[S] ?? 0 }
+  }
+  if (Dir === 1) {
+    if (Pos.step < (MaxSteps[Pos.slide] ?? 0)) return { slide: Pos.slide, step: Pos.step + 1 }
+    if (Pos.slide >= Last) return Pos
+    return { slide: Pos.slide + 1, step: 0 }
+  }
+  if (Pos.step > 0) return { slide: Pos.slide, step: Pos.step - 1 }
+  if (Pos.slide <= 0) return Pos
+  return { slide: Pos.slide - 1, step: MaxSteps[Pos.slide - 1] ?? 0 }
+}
+
+// 쿼리에 static 이 있거나 (PDF 내보내기) 움직임 줄이기 설정이면 정지 보기
+export const isStaticView = (Search: string, ReducedMotion: boolean): boolean =>
+  ReducedMotion || new URLSearchParams(Search).has('static')
+
 export function mountStage(Root: HTMLElement): () => void {
   const Off: Array<() => void> = []
   const on = <K extends keyof WindowEventMap>(T: Window | Document | HTMLElement, Type: K, Fn: (e: WindowEventMap[K]) => void) => {
@@ -97,6 +122,13 @@ export function mountStage(Root: HTMLElement): () => void {
 
   let Tab: Tab = 'home'
   let Slide = 0
+  let Step = 0
+  // 정지 보기면 data-static, 아니면 data-motion : 숨김 · 움직임 규칙은 data-motion 아래에만 걸어 스크립트 전에는 다 보인다
+  const Static = isStaticView(location.search, matchMedia('(prefers-reduced-motion: reduce)').matches)
+  Root.toggleAttribute('data-static', Static)
+  Root.toggleAttribute('data-motion', !Static)
+  const StepEls = Slides.map((S) => [...S.querySelectorAll<HTMLElement>('[data-step]')])
+  const MaxSteps = StepEls.map((Els) => Els.reduce((m, El) => Math.max(m, Number(El.dataset.step) || 0), 0))
   let Week = WeeksEl.find((w) => w.hasAttribute('data-current'))?.dataset.week ?? ''
 
   // ---------- 해시 : 지금 탭 · 장 · 주차를 남겨 새로고침해도 그 자리로 ----------
@@ -121,9 +153,12 @@ export function mountStage(Root: HTMLElement): () => void {
     writeHash()
   }
 
-  const showSlide = (i: number) => {
+  // Step 을 주지 않으면 그 장을 다 보인 상태로 연다 (해시 진입 · 정지 보기)
+  const showSlide = (i: number, s?: number) => {
     Slide = Math.max(0, Math.min(Slides.length - 1, i))
+    Step = Static || s === undefined ? MaxSteps[Slide] : Math.max(0, Math.min(MaxSteps[Slide], s))
     Slides.forEach((S, k) => S.toggleAttribute('data-current', k === Slide))
+    for (const El of StepEls[Slide]) El.toggleAttribute('data-shown', (Number(El.dataset.step) || 0) <= Step)
     if (SlideNow) SlideNow.textContent = String(Slide + 1)
     writeHash()
   }
@@ -152,13 +187,11 @@ export function mountStage(Root: HTMLElement): () => void {
       return
     }
     if (Tab !== 'slides') return
-    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
-      e.preventDefault()
-      showSlide(Slide + 1)
-    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-      e.preventDefault()
-      showSlide(Slide - 1)
-    }
+    const Dir = e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ' ? 1 : e.key === 'ArrowLeft' || e.key === 'PageUp' ? -1 : 0
+    if (!Dir) return
+    e.preventDefault()
+    const P = nextPosition({ slide: Slide, step: Step }, MaxSteps, Dir, Static)
+    showSlide(P.slide, P.step)
   }
   on(window, 'keydown', onKey)
 
@@ -304,7 +337,8 @@ export function mountStage(Root: HTMLElement): () => void {
   // 설명 탭의 처음은 본문이 있는 첫 주차 (지금 data-current) 라 맨 앞에 둔다
   const WeekIds = [Week, ...WeeksEl.map((w) => w.dataset.week ?? '').filter((w) => w && w !== Week)]
   const Start = resolveStart(location.hash, Slides.length, WeekIds)
-  if (Start.tab === 'slides') showSlide(Start.slide)
+  // 해시로 장에 들어오면 다 보인 상태, 다른 탭에서 시작하면 첫 장 0단계
+  showSlide(Start.slide, Start.tab === 'slides' ? undefined : 0)
   if (Start.week) showWeek(Start.week)
   showTab(Start.tab)
 

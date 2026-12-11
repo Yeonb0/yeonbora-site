@@ -304,6 +304,35 @@
 .lw-slide[data-current] {
   display: block;
 }
+
+/* ---------- 움직임 (설계 2026-12-11 deck-motion 5.1 · 5.2) : 0.6초, 16px, 곡선 하나 ---------- */
+/* 숨김은 data-motion 아래에만 : 스크립트가 뜨기 전 · 정지 보기 · 인쇄에서는 다 보인다 */
+.lw {
+  --lw-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lw[data-motion] .lw-slide [data-step] {
+  transition:
+    opacity 0.6s var(--lw-ease),
+    transform 0.6s var(--lw-ease),
+    visibility 0s;
+}
+.lw[data-motion] .lw-slide [data-step]:not([data-shown]) {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s var(--lw-ease),
+    transform 0.6s var(--lw-ease),
+    visibility 0s 0.6s;
+}
+@media print {
+  .lw .lw-slide [data-step] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
 .lw-slide h1,
 .lw-slide h2 {
   margin: 0;

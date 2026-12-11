@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { TabKeys, describeApi, isStaticView, nextPosition, parseHash, resolveStart, shouldPoll } from '../stage'
+import { TabKeys, describeApi, formatCount, isStaticView, nextPosition, parseHash, resolveStart, shouldPoll } from '../stage'
 import { Weeks, pad } from '../data'
 
 describe('parseHash', () => {
@@ -96,5 +96,17 @@ describe('단계 공개', () => {
     expect(isStaticView('?static', false)).toBe(true)
     expect(isStaticView('', true)).toBe(true)
     expect(isStaticView('', false)).toBe(false)
+  })
+})
+
+describe('숫자 세기', () => {
+  it('끝에서는 원문 그대로', () => {
+    expect(formatCount('1,541', 1)).toBe('1,541')
+    expect(formatCount('15 / 92', 1)).toBe('15 / 92')
+  })
+  it('중간 값은 같은 모양', () => {
+    expect(formatCount('1,541', 0)).toBe('0')
+    expect(formatCount('107', 0.5)).toBe('54')
+    expect(formatCount('15 / 92', 0.5)).toBe('8 / 46')
   })
 })

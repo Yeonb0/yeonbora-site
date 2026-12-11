@@ -346,6 +346,25 @@
   animation: lw-rise 0.6s var(--lw-ease) both;
   animation-delay: calc(var(--i, 0) * 0.12s);
 }
+/* 8장 : 실험 경로는 왼쪽에서, 시연 경로는 오른쪽에서 */
+@keyframes lw-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+@keyframes lw-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+.lw[data-motion] .lw-slide[data-current] [data-enter][data-from='left'] {
+  animation-name: lw-from-left;
+}
+.lw[data-motion] .lw-slide[data-current] [data-enter][data-from='right'] {
+  animation-name: lw-from-right;
+}
 @media print {
   .lw .lw-slide[data-current],
   .lw .lw-slide [data-enter] {

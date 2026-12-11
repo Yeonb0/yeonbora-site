@@ -100,6 +100,15 @@ export const nextPosition = (Pos: DeckPos, MaxSteps: number[], Dir: 1 | -1, Stat
 export const isStaticView = (Search: string, ReducedMotion: boolean): boolean =>
   ReducedMotion || new URLSearchParams(Search).has('static')
 
+// 12장 큰 숫자 세기 : 원문 속 숫자마다 T (0 ~ 1) 만큼, 반올림, 천 단위 쉼표 유지. T >= 1 이면 원문 그대로
+export const formatCount = (Final: string, T: number): string => {
+  if (T >= 1) return Final
+  return Final.replace(/\d[\d,]*/g, (Num) => {
+    const V = Math.round(Number(Num.replace(/,/g, '')) * Math.max(0, T))
+    return Num.includes(',') ? V.toLocaleString('en-US') : String(V)
+  })
+}
+
 export function mountStage(Root: HTMLElement): () => void {
   const Off: Array<() => void> = []
   const on = <K extends keyof WindowEventMap>(T: Window | Document | HTMLElement, Type: K, Fn: (e: WindowEventMap[K]) => void) => {
@@ -153,9 +162,28 @@ export function mountStage(Root: HTMLElement): () => void {
     writeHash()
   }
 
+  // 12장 큰 숫자 : 장에 들어올 때 1초 동안 0 에서 세어 올린다. 원문이 최종 값이라 스크립트가 없어도 숫자는 보인다
+  let CountFrame = 0
+  const countUp = (S: HTMLElement) => {
+    cancelAnimationFrame(CountFrame)
+    const Els = [...S.querySelectorAll<HTMLElement>('[data-count]')]
+    if (!Els.length || Static) return
+    const Finals = Els.map((El) => (El.dataset.final ??= El.textContent ?? ''))
+    const T0 = performance.now()
+    const tick = (Now: number) => {
+      const T = Math.min(1, (Now - T0) / 1000)
+      Els.forEach((El, k) => (El.textContent = formatCount(Finals[k], T)))
+      if (T < 1) CountFrame = requestAnimationFrame(tick)
+    }
+    CountFrame = requestAnimationFrame(tick)
+  }
+  Off.push(() => cancelAnimationFrame(CountFrame))
+
   // Step 을 주지 않으면 그 장을 다 보인 상태로 연다 (해시 진입 · 정지 보기)
   const showSlide = (i: number, s?: number) => {
+    const Before = Slide
     Slide = Math.max(0, Math.min(Slides.length - 1, i))
+    if (Slide !== Before || s === undefined) countUp(Slides[Slide])
     Step = Static || s === undefined ? MaxSteps[Slide] : Math.max(0, Math.min(MaxSteps[Slide], s))
     Slides.forEach((S, k) => S.toggleAttribute('data-current', k === Slide))
     for (const El of StepEls[Slide]) El.toggleAttribute('data-shown', (Number(El.dataset.step) || 0) <= Step)

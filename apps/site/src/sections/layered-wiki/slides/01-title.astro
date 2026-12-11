@@ -9,35 +9,62 @@
     <p data-enter style="--i: 2" class="course">실전 AI 에이전트 시스템 설계 · 구축, 2026년 2학기 데모데이</p>
   </div>
   <svg class="strata" viewBox="0 0 520 600" role="img" aria-label="전사, 팀, 개인 세 층과 노트 사이의 상향 링크, 하향 조건부 링크">
-    <g class="band org">
+    <g class="band org" data-enter style="--i: 2">
       <rect x="0" y="0" width="520" height="180" />
       <text x="24" y="44">전사</text>
     </g>
-    <g class="band team">
+    <g class="band team" data-enter style="--i: 1">
       <rect x="0" y="210" width="520" height="180" />
       <text x="24" y="254">팀</text>
     </g>
-    <g class="band me">
+    <g class="band me" data-enter style="--i: 0">
       <rect x="0" y="420" width="520" height="180" />
       <text x="24" y="464">개인</text>
     </g>
     <g class="notes">
-      <circle cx="300" cy="110" r="14" />
-      <circle cx="420" cy="80" r="14" />
-      <circle cx="250" cy="320" r="14" />
-      <circle cx="400" cy="300" r="14" />
-      <circle cx="330" cy="520" r="14" />
+      <circle cx="300" cy="110" r="14" data-enter style="--i: 6" />
+      <circle cx="420" cy="80" r="14" data-enter style="--i: 7" />
+      <circle cx="250" cy="320" r="14" data-enter style="--i: 4" />
+      <circle cx="400" cy="300" r="14" data-enter style="--i: 5" />
+      <circle cx="330" cy="520" r="14" data-enter style="--i: 3" />
     </g>
-    <!-- 상향 : 개인 → 팀 → 전사 실선. 하향 조건부 : 전사 노트에서 다른 팀 노트로 빨간 점선 -->
+    <!-- 움직임 (설계 deck-motion 5.3) : 층 띠 아래부터 → 노트가 아래부터 떠오름 → 상향 실선이 그려짐 → 하향 점선이 마지막에 나타나 천천히 흐름
+         상향 : 개인 → 팀 → 전사 실선. 하향 조건부 : 전사 노트에서 다른 팀 노트로 빨간 점선 -->
     <g class="up">
-      <line x1="325" y1="507" x2="256" y2="333" />
-      <line x1="253" y1="306" x2="297" y2="124" />
+      <line x1="325" y1="507" x2="256" y2="333" pathLength="1" style="--i: 8" />
+      <line x1="253" y1="306" x2="297" y2="124" pathLength="1" style="--i: 9" />
     </g>
-    <line class="down" x1="418" y1="94" x2="402" y2="286" />
+    <line class="down" x1="418" y1="94" x2="402" y2="286" data-enter style="--i: 11" />
   </svg>
 </div>
 
 <style>
+  /* 상향 실선 그리기 : pathLength 1 이라 길이와 무관하게 0.6초 */
+  :global(.lw[data-motion] .lw-slide[data-current]) .up line {
+    stroke-dasharray: 1;
+    animation: draw-up 0.6s var(--lw-ease) both;
+    animation-delay: calc(var(--i, 0) * 0.12s);
+  }
+  @keyframes draw-up {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  /* 하향 조건부 점선 : 나타난 뒤 4초 주기로 아래 방향으로 천천히 흐른다 (무한 반복은 이것 하나) */
+  :global(.lw[data-motion] .lw-slide[data-current]) .down.down {
+    animation:
+      lw-rise 0.6s var(--lw-ease) both calc(var(--i, 0) * 0.12s),
+      flow-down 4s linear infinite calc(var(--i, 0) * 0.12s + 0.6s);
+  }
+  @keyframes flow-down {
+    to {
+      stroke-dashoffset: -30;
+    }
+  }
+
   .title {
     height: 100%;
     display: grid;

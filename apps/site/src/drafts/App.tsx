@@ -118,6 +118,16 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
   const CandIdx = Cand ? manifest.Candidates.indexOf(Cand) : -1
   const NextCand = CandIdx >= 0 ? manifest.Candidates[CandIdx + 1] : undefined
   const Review = Fig ? latestFigureReview(Edits, Fig.id) : Rev ? latestPostReview(Edits, Rev.post) : latestReview(Edits, sel)
+  // 이전 / 다음 : 목록 (시각화 → 글 검토 → 후보 → 다시 그린 그림) 순서대로 한 칸씩
+  const Order = [...manifest.Viz.map((v) => v.id), ...manifest.Reviews.map((r) => ReviewPrefix + r.post), ...manifest.Candidates.map((c) => CandPrefix + c.id), ...manifest.Figures.map((f) => FigPrefix + f.id)]
+  const At = Order.indexOf(sel)
+  const go = (d: number) => {
+    const Next = Order[At + d]
+    if (Next === undefined) return
+    setSel(Next)
+    setBlock(null)
+    window.scrollTo?.({ top: 0 })
+  }
 
   const openBlock = (i: number) => {
     if (!Post || !PostPath) return
@@ -180,6 +190,17 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
             </optgroup>
           )}
         </select>
+        <nav className="pager" aria-label="시안 넘기기">
+          <button type="button" aria-label="이전 시안" disabled={At <= 0} onClick={() => go(-1)}>
+            ‹ 이전
+          </button>
+          <span className="pager-at">
+            {At + 1} / {Order.length}
+          </span>
+          <button type="button" aria-label="다음 시안" disabled={At < 0 || At >= Order.length - 1} onClick={() => go(1)}>
+            다음 ›
+          </button>
+        </nav>
         <span className={`conn ${conn}`}>{conn === 'ready' ? '기록 연결됨' : conn === 'loading' ? '연결 중' : '기록할 수 없음'}</span>
         {Viz && !Viz.algo && (
           <nav className="tabs">

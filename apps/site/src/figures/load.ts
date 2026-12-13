@@ -27,7 +27,7 @@ export const figureIds = (figuresDir: string): string[] =>
 export function figuresDigest(figuresDir: string): string {
   const H = createHash('sha256')
   // 틀 (render.ts · registry.ts …) 이 바뀌어도 모든 그림을 다시 그린다
-  for (const F of readdirSync(figuresDir).sort()) if (F.endsWith('.ts')) H.update(`${F}:`).update(readFileSync(join(figuresDir, F)))
+  for (const F of readdirSync(figuresDir).sort()) if (/\.tsx?$/.test(F)) H.update(`${F}:`).update(readFileSync(join(figuresDir, F)))
   for (const id of figureIds(figuresDir)) {
     for (const F of readdirSync(join(figuresDir, id)).sort()) {
       const P = join(figuresDir, id, F)

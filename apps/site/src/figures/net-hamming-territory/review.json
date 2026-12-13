@@ -1,6 +1,6 @@
 {
-  "status": "pending",
+  "status": "approved",
   "post": "posts/jekyll/2026-06-24-error-detection-and-correction",
-  "note": "설명에 d_min 이 아래첨자 적용이 안되어 있음",
+  "note": "",
   "updated": "2026-12-13"
 }

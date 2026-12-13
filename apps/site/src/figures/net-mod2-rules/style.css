@@ -1,0 +1,18 @@
+/* 식 네 개가 한 줄, 좁으면 식 단위로 줄을 바꾼다 */
+.fig-net-mod2-rules-box {
+  padding: 0.8em 1em;
+  border-radius: 8px;
+  background: var(--fig-bg);
+  color: var(--fig-fg);
+  font-size: 1.15em;
+}
+.fig-net-mod2-rules-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 1em;
+  margin: 0.3em 0;
+}
+.fig-net-mod2-rules-eq {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}

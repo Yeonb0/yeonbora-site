@@ -1,0 +1,40 @@
+/* CRC 다항식 표 : 다항식 칸은 왼쪽 맞춤, 항 사이에서만 줄을 바꾼다 */
+.fig-net-crc-polys-t {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--fig-bg);
+  color: var(--fig-fg);
+}
+.fig-net-crc-polys-t th,
+.fig-net-crc-polys-t td {
+  padding: 0.35em 0.7em;
+  border: 1px solid var(--fig-primary-deep);
+  vertical-align: top;
+}
+.fig-net-crc-polys-t th {
+  background: var(--fig-line);
+  font-style: italic;
+  font-weight: 400;
+  text-align: center;
+}
+.fig-net-crc-polys-t td {
+  white-space: nowrap;
+}
+.fig-net-crc-polys-t td:nth-child(2) {
+  white-space: normal;
+  font-family: 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 1.05em;
+}
+.fig-net-crc-polys-term {
+  white-space: nowrap;
+}
+@container (max-width: 480px) {
+  .fig-net-crc-polys-t {
+    font-size: 0.85em;
+  }
+  .fig-net-crc-polys-t th,
+  .fig-net-crc-polys-t td {
+    padding: 0.3em 0.4em;
+  }
+}

@@ -1,0 +1,152 @@
+/* Encoder · Decoder 두 상자와 가운데 전송 화살표. 받는 쪽 세로 화살표는 위를 향한다 */
+.fig-net-coding-blocks-wrap {
+  display: flex;
+  align-items: stretch;
+  padding: 0.8em;
+  border-radius: 8px;
+  background: var(--fig-bg);
+  color: var(--fig-fg);
+  font-size: 0.95em;
+  text-align: center;
+}
+.fig-net-coding-blocks-side {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.fig-net-coding-blocks-who {
+  margin-bottom: 0.3em;
+}
+.fig-net-coding-blocks-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  justify-content: space-between;
+  padding: 0.5em 0.8em 0.8em;
+  border: 1.5px solid var(--fig-fg);
+}
+.fig-net-coding-blocks-name {
+  align-self: flex-end;
+  margin-bottom: 0.4em;
+}
+.fig-net-coding-blocks-rx .fig-net-coding-blocks-name {
+  align-self: flex-start;
+}
+.fig-net-coding-blocks-b {
+  padding: 0.35em 0.8em;
+  border: 1.5px solid var(--fig-fg);
+}
+.fig-net-coding-blocks-msg {
+  align-self: stretch;
+  border-color: var(--fig-navy-text);
+  background: var(--fig-navy-text);
+  color: var(--fig-on-point);
+}
+.fig-net-coding-blocks-mark {
+  align-self: stretch;
+  border-color: var(--fig-point);
+  background: var(--fig-point);
+  color: var(--fig-on-point);
+}
+/* 세로 화살표 : 선 + 아래 화살촉 (받는 쪽은 뒤집어 위로) */
+.fig-net-coding-blocks-v {
+  position: relative;
+  display: block;
+  width: 2px;
+  height: 1.8em;
+  margin: 0 auto;
+  background: var(--fig-fg);
+}
+.fig-net-coding-blocks-v::after {
+  content: '';
+  position: absolute;
+  left: -5px;
+  bottom: -1px;
+  border: 6px solid transparent;
+  border-bottom: none;
+  border-top: 8px solid var(--fig-fg);
+}
+.fig-net-coding-blocks-rx .fig-net-coding-blocks-v {
+  transform: scaleY(-1);
+}
+.fig-net-coding-blocks-up {
+  position: relative;
+  align-self: stretch;
+  padding: 0.5em 0;
+}
+.fig-net-coding-blocks-up .fig-net-coding-blocks-v {
+  transform: scaleY(-1);
+}
+.fig-net-coding-blocks-up-t {
+  position: absolute;
+  left: calc(50% + 0.6em);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.85em;
+  line-height: 1.15;
+  text-align: left;
+}
+/* 가운데 : 글자 + 오른쪽 화살표, 아래 상자 (Message and redundancy) 높이에 맞춘다 */
+.fig-net-coding-blocks-link {
+  flex: 0 1 11em;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  margin-bottom: 1.25em;
+  padding: 0 0.2em;
+}
+.fig-net-coding-blocks-link-t {
+  font-size: 0.85em;
+}
+.fig-net-coding-blocks-h {
+  position: relative;
+  display: block;
+  height: 2px;
+  margin-top: 0.3em;
+  background: var(--fig-fg);
+}
+.fig-net-coding-blocks-h::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: -5px;
+  border: 6px solid transparent;
+  border-right: none;
+  border-left: 8px solid var(--fig-fg);
+}
+/* 좁은 화면 : 위아래로, 가운데 화살표는 아래로 */
+@container (max-width: 560px) {
+  .fig-net-coding-blocks-wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .fig-net-coding-blocks-link {
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    margin: 0;
+    padding: 0.4em 0;
+  }
+  .fig-net-coding-blocks-h {
+    order: -1;
+    width: 2px;
+    height: 2.2em;
+    margin: 0;
+  }
+  .fig-net-coding-blocks-h::after {
+    right: -5px;
+    top: auto;
+    bottom: -1px;
+    border: 6px solid transparent;
+    border-bottom: none;
+    border-top: 8px solid var(--fig-fg);
+  }
+  .fig-net-coding-blocks-who {
+    text-align: left;
+  }
+}

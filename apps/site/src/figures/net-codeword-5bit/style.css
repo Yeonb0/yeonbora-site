@@ -1,0 +1,26 @@
+/* Dataword · Codeword 표 : 머리 줄은 옅은 칸, Codeword 열은 주 색 글자 (원본 분홍) */
+.fig-net-codeword-5bit-t {
+  width: min(100%, 26em);
+  margin: 0 auto;
+  border-collapse: collapse;
+  background: var(--fig-bg);
+  color: var(--fig-fg);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.fig-net-codeword-5bit-t th,
+.fig-net-codeword-5bit-t td {
+  padding: 0.35em 0.8em;
+  border: 1px solid var(--fig-primary-deep);
+}
+.fig-net-codeword-5bit-t th {
+  background: var(--fig-line);
+  font-style: italic;
+  font-weight: 400;
+}
+.fig-net-codeword-5bit-t td {
+  font-family: ui-monospace, monospace;
+}
+.fig-net-codeword-5bit-t .fig-net-codeword-5bit-code {
+  color: var(--fig-primary);
+}

@@ -1,0 +1,98 @@
+/* 2차원 parity : 노란 띠 줄, parity 숫자는 진한 보라 (원본 분홍), 굵은 세로 · 가로 선, 오류 칸은 남색 칸 */
+.fig-net-parity-2d-panel {
+  flex: 1 1 15em;
+  max-width: 26em;
+  margin: 0 auto;
+  color: var(--fig-fg);
+}
+.fig-net-parity-2d-frame {
+  padding: 0.9em 0.8em;
+  border: 1px solid var(--fig-dim);
+  background: var(--fig-bg);
+}
+.fig-net-parity-2d-gray {
+  background: var(--fig-line);
+}
+.fig-net-parity-2d-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 0.45em;
+}
+.fig-net-parity-2d-labeled {
+  grid-template-columns: 1fr auto;
+}
+.fig-net-parity-2d-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr) 1.3fr;
+  grid-column: 1;
+  background: var(--fig-point);
+  color: var(--fig-on-point);
+  font-family: ui-monospace, monospace;
+  text-align: center;
+  line-height: 1.7;
+}
+.fig-net-parity-2d-arrows .fig-net-parity-2d-row,
+.fig-net-parity-2d-arrows .fig-net-parity-2d-ca {
+  grid-template-columns: repeat(7, 1fr) 1.3fr 1.6em;
+}
+.fig-net-parity-2d-c {
+  display: grid;
+  place-items: center;
+}
+.fig-net-parity-2d-par {
+  border-left: 3px solid var(--fig-fg);
+  color: var(--fig-primary-deep);
+  font-weight: 700;
+}
+.fig-net-parity-2d-colrow .fig-net-parity-2d-c {
+  color: var(--fig-primary-deep);
+  font-weight: 700;
+}
+.fig-net-parity-2d-err {
+  margin: 0.12em 18%;
+  border: 2px solid var(--fig-on-point);
+  background: var(--fig-navy-text);
+  color: var(--fig-on-point);
+  line-height: 1.4;
+}
+.fig-net-parity-2d-ra {
+  display: grid;
+  place-items: center;
+  background: var(--fig-bg);
+  color: var(--fig-fg);
+  font-family: inherit;
+}
+.fig-net-parity-2d-gray .fig-net-parity-2d-ra {
+  background: var(--fig-line);
+}
+.fig-net-parity-2d-hr {
+  grid-column: 1;
+  height: 3px;
+  margin: 0.1em -0.4em;
+  background: var(--fig-fg);
+}
+.fig-net-parity-2d-ca {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr) 1.3fr;
+  grid-column: 1;
+  text-align: center;
+  font-size: 1.2em;
+  line-height: 1;
+}
+.fig-net-parity-2d-rl {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: center;
+  padding-left: 0.4em;
+  writing-mode: vertical-rl;
+  text-align: center;
+}
+.fig-net-parity-2d-cl {
+  grid-column: 1;
+  text-align: center;
+  padding-right: 1.3em;
+}
+.fig-net-parity-2d-cap {
+  margin: 0.4em 0 0;
+  font-size: 0.95em;
+}

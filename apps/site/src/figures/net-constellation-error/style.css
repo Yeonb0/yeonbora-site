@@ -1,0 +1,11 @@
+/* 두 칸 : 넓으면 나란히, 좁으면 위아래 */
+.fig-net-constellation-error-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6em 1.5em;
+}
+.fig-net-constellation-error-panel {
+  flex: 1 1 13em;
+  max-width: 18em;
+}

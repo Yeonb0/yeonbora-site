@@ -29,6 +29,10 @@ toc: true
 → amplitude, frequency, phase 변화
 
 ![](../../_assets/jekyll/2026-06-24-error-detection-and-correction/img_1.png)
+```figure net-constellation-error
+replaces: img_1.png
+caption: 성상도 위 수신 점
+```
 
 - n-bit error 
   - error 은 한 bit 단위 X
@@ -47,6 +51,10 @@ toc: true
   - error 가 발생했다는 것을 앎
   - error 수정까지 가능함 → 오류 나면 수정
 ![](../../_assets/jekyll/2026-06-24-error-detection-and-correction/img_2.png)
+```figure net-coding-blocks
+replaces: img_2.png
+caption: 오류 검출 · 정정 구조
+```
 
 → [[Redundancy]] (추가 비트) 필요
 
@@ -74,6 +82,10 @@ toc: true
 
 - Example 1
 ![](../../_assets/jekyll/2026-06-24-error-detection-and-correction/img_3.png)
+```figure net-codeword-2bit
+replaces: img_3.png
+caption: Example 1 Dataword · Codeword
+```
 
   - k = 2
   - n = 1
@@ -82,6 +94,10 @@ toc: true
 
 - Example 2
 ![](../../_assets/jekyll/2026-06-24-error-detection-and-correction/img_4.png)
+```figure net-codeword-5bit
+replaces: img_4.png
+caption: Example 2 Dataword · Codeword
+```
 
   - k = 2
   - n = 5
@@ -106,6 +122,10 @@ toc: true
   - (MHD - 1) 까지 error detection 가능
   - correction bit = n 이라고 할 때, MHD > 2n (최소 2n + 1)
 ![](../../_assets/jekyll/2026-06-24-error-detection-and-correction/img_5.png)
+```figure net-hamming-territory
+replaces: img_5.png
+caption: d_min > 2t
+```
 
 ## ✦ Linear Block Codes
 
@@ -134,21 +154,37 @@ toc: true
   - dataword 길이 (k) 조정 가능 → 길게 하면 효율성 good
 - ex) 
 ![](../../_assets/jekyll/2026-06-24-error-detection-and-correction/img_6.png)
+```figure net-parity-table
+replaces: img_6.png
+caption: Simple parity check code
+```
 
 ### ◆ 2-dimensional parity
 
 
 ![](../../_assets/jekyll/2026-06-24-error-detection-and-correction/img_7.png)
+```figure net-parity-2d
+replaces: img_7.png
+caption: 2-dimensional parity
+```
 
 - 28-bit → 7 × 4 bit + 7 + 4 + 1
   - 7 : Column parity
   - 4 : Row parity
 ![](../../_assets/jekyll/2026-06-24-error-detection-and-correction/img_8.png)
+```figure net-parity-2d-errors
+replaces: img_8.png
+caption: 오류 하나 · 둘
+```
 
 - 성능
   - error detection → 1, 2, 3-bit 까지 가능
     - 4-bit error : 대부분 가능, but 발견 불가능 경우 有
 ![](../../_assets/jekyll/2026-06-24-error-detection-and-correction/img_9.png)
+```figure net-parity-2d-four
+replaces: img_9.png
+caption: 오류 넷
+```
 
 → 오류가 2개씩 같은 row, column 일 때
 
@@ -189,6 +225,10 @@ toc: true
   - 3, 5, 6, 7 → data bit
   - 무엇에 영향을 주고 받는가? 
 ![](../../_assets/jekyll/2026-06-24-error-detection-and-correction/img_10.png)
+```figure net-hamming-venn
+replaces: img_10.png
+caption: Hamming (7, 4) code
+```
 
   - MHD = 3
 → 1-bit correction 가능
@@ -237,6 +277,10 @@ ex) 5개의 4-bit 숫자 보냄
 - [[Wrapped Sum|wrapped sum]] → 5-bit 초과를 4-bit 로 나타내기
 ![](../../_assets/jekyll/2026-06-24-error-detection-and-correction/img_12.png)
 
+  ```viz checksum-wrap
+  caption: Checksum · wrapped sum
+  ```
+
 - Error Detection : 수신 측에서 받은 값 다 더해서 wrapped sum & 1’s complement 
   - 0000 → no error
   - 그 이외 값 → error 
@@ -253,6 +297,10 @@ ex) 5개의 4-bit 숫자 보냄
 - CRC → Modulo-2 사용
   - 덧셈과 뺄셈 연산이 같음 (XOR operation)
 ![](../../_assets/jekyll/2026-06-24-error-detection-and-correction/img_13.png)
+```figure net-mod2-rules
+replaces: img_13.png
+caption: Modulo-2 덧셈 · 뺄셈
+```
 
 ### ◆ Cyclic Redundancy Check
 
@@ -265,6 +313,10 @@ ex) 5개의 4-bit 숫자 보냄
   - Dataword : 1001
   - Divisor (Generator) : 1011
 ![](../../_assets/jekyll/2026-06-24-error-detection-and-correction/img_14.png)
+
+  ```viz crc-division
+  caption: CRC 나눗셈
+  ```
 
 - Error Detection : 수신자가 generator (divisior) 로 나눔
   - remainder 000 → no error
@@ -285,12 +337,20 @@ ex) 5개의 4-bit 숫자 보냄
 → 오류 있는데 검출 안됨
 ![](../../_assets/jekyll/2026-06-24-error-detection-and-correction/img_15.png)
 
+```viz crc-poly
+caption: CRC 다항식 나눗셈
+```
+
 ### ◆ Performance of CRC
 
 
 - x^0 있고, 최소 하나의 다른 항 존재
 → 모든 1-bit error 발견 가능
 ![](../../_assets/jekyll/2026-06-24-error-detection-and-correction/img_16.png)
+```figure net-crc-error-bit
+replaces: img_16.png
+caption: 1-bit error
+```
 
 - burst error : error 시작 ~ 끝 길이 
   - ex) 5-bit burst error : 1 _ _ _ 1  
@@ -307,6 +367,10 @@ ex) 5개의 4-bit 숫자 보냄
 8, 9, 10 넘어가도 다 똑같이 \frac{63}{64}
 - 성능이 좋음 
 ![](../../_assets/jekyll/2026-06-24-error-detection-and-correction/img_17.png)
+```figure net-crc-polys
+replaces: img_17.png
+caption: CRC 다항식
+```
 
   - [[Ethernet]] 에서 CRC-32 사용
     - why CRC-32 처럼 복잡한 값 사용?

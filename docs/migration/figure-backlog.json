@@ -6520,8 +6520,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : 성상도 오류 둘",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-constellation-error"
   },
   {
     "id": "jk-0434",
@@ -6534,8 +6534,8 @@
     "verdict": "css",
     "reason": "직접 봄 : 송수신 부호화 블록",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-coding-blocks"
   },
   {
     "id": "jk-0435",
@@ -6548,8 +6548,8 @@
     "verdict": "css",
     "reason": "직접 봄 : 데이터워드 · 코드워드",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-codeword-2bit"
   },
   {
     "id": "jk-0436",
@@ -6562,8 +6562,8 @@
     "verdict": "css",
     "reason": "직접 봄 : 데이터워드 · 코드워드",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-codeword-5bit"
   },
   {
     "id": "jk-0437",
@@ -6576,8 +6576,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : 해밍 거리 원 둘",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-hamming-territory"
   },
   {
     "id": "jk-0438",
@@ -6590,8 +6590,8 @@
     "verdict": "css",
     "reason": "직접 봄 : 데이터워드 · 코드워드",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-parity-table"
   },
   {
     "id": "jk-0439",
@@ -6604,8 +6604,8 @@
     "verdict": "css",
     "reason": "직접 봄 : 2차원 패리티",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-parity-2d"
   },
   {
     "id": "jk-0440",
@@ -6618,8 +6618,8 @@
     "verdict": "css",
     "reason": "직접 봄 : 2차원 패리티 오류 둘",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-parity-2d-errors"
   },
   {
     "id": "jk-0441",
@@ -6632,8 +6632,8 @@
     "verdict": "css",
     "reason": "직접 봄 : 2차원 패리티 오류 넷",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-parity-2d-four"
   },
   {
     "id": "jk-0442",
@@ -6646,8 +6646,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : 해밍 코드 벤 다이어그램",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-hamming-venn"
   },
   {
     "id": "jk-0443",
@@ -6657,10 +6657,10 @@
     "width": 1370,
     "height": 534,
     "kind": "table",
-    "verdict": "css",
-    "reason": "직접 봄 : 체크섬 덧셈 (손글씨, 어두운 바탕)",
+    "verdict": "keep",
+    "reason": "직접 봄 : 체크섬 덧셈 (손글씨, 어두운 바탕) → 사진은 두고 옆에 viz checksum-wrap (2026-12-13 관리자 : 계산 단계는 애니메이션으로)",
     "priority": "mid",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -6671,10 +6671,10 @@
     "width": 1068,
     "height": 1057,
     "kind": "table",
-    "verdict": "check",
-    "reason": "직접 봄 : 손글씨 1의 보수 계산 (어두운 바탕)",
+    "verdict": "keep",
+    "reason": "직접 봄 : 손글씨 1의 보수 계산 (어두운 바탕) → 사진은 두고 옆에 viz checksum-wrap (2026-12-13 관리자 : 계산 단계는 애니메이션으로)",
     "priority": "mid",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -6688,8 +6688,8 @@
     "verdict": "text",
     "reason": "직접 봄 : 이진 덧셈 · 뺄셈 규칙 글",
     "priority": "high",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-mod2-rules"
   },
   {
     "id": "jk-0446",
@@ -6699,10 +6699,10 @@
     "width": 844,
     "height": 785,
     "kind": "table",
-    "verdict": "css",
-    "reason": "직접 봄 : CRC 나눗셈 (손글씨, 어두운 바탕)",
+    "verdict": "keep",
+    "reason": "직접 봄 : CRC 나눗셈 (손글씨, 어두운 바탕) → 사진은 두고 옆에 viz crc-division (2026-12-13 관리자 : 계산 단계는 애니메이션으로)",
     "priority": "mid",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -6713,10 +6713,10 @@
     "width": 1922,
     "height": 701,
     "kind": "table",
-    "verdict": "check",
-    "reason": "직접 봄 : 손글씨 CRC 계산 (어두운 바탕, 작은 글씨)",
+    "verdict": "keep",
+    "reason": "직접 봄 : 손글씨 CRC 계산 (어두운 바탕, 작은 글씨) → 사진은 두고 옆에 viz crc-poly (2026-12-13 관리자 : 계산 단계는 애니메이션으로)",
     "priority": "high",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -6730,8 +6730,8 @@
     "verdict": "text",
     "reason": "직접 봄 : 손글씨 수식 줄 (어두운 바탕)",
     "priority": "high",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-crc-error-bit"
   },
   {
     "id": "jk-0449",
@@ -6744,8 +6744,8 @@
     "verdict": "css",
     "reason": "직접 봄 : CRC 다항식 표",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-crc-polys"
   },
   {
     "id": "jk-0450",

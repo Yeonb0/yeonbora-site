@@ -2,7 +2,7 @@
 // 글자 · 선 · 곡선 하나하나가 장면별 자리 · 색을 갖고, 장면이 바뀌면 그 자리로 미끄러지며 나타난다
 // 베껴 쓰는 숫자는 원래 숫자 자리에서 (안 보이게) 기다리다가 제 장면에 새 자리로 내려온다
 import { Role } from './palette'
-import { SceneNote } from './SceneNote'
+import { SceneNotes } from './SceneNote'
 import { StepControls } from './StepControls'
 import { useSteps } from './steps'
 import type { VizProps } from './types'
@@ -121,7 +121,7 @@ export function BoardViz({ boards, values, stepMs = 1500, notes }: { boards: Boa
           </div>
         ))}
       </div>
-      {notes && <SceneNote k={k} text={notes[k]} />}
+      {notes && <SceneNotes k={k} notes={notes} reduced={Reduced} />}
       <StepControls k={k} last={N - 1} playing={St.playing} dispatch={St.dispatch} accent={Role.primary} />
     </div>
   )

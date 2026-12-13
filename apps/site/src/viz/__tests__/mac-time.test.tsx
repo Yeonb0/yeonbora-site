@@ -33,11 +33,11 @@ describe.each(Vizs)('%s', (_id, V, Count, Notes) => {
     expect(Html).toContain(`1 / ${Count}`)
     expect(Html).toMatch(/<svg[^>]*role="img"/)
   })
-  it('장면마다 한 줄 설명이 하나씩 있고, 처음 장면의 설명을 그린다', () => {
+  it('장면마다 한 줄 설명이 하나씩 있고, 모든 설명을 목록으로 그리며 처음 장면 줄을 표시한다', () => {
     expect(Notes).toHaveLength(Count)
     expect(Notes.every((n) => n.trim().length > 0)).toBe(true)
     const Html = renderToStaticMarkup(<V values={Values} />)
-    expect(Html).toContain('aria-live="polite"')
-    expect(Html).toContain(Notes[0].replaceAll("'", '&#x27;'))
+    expect(Html).toContain('aria-current="step"')
+    for (const N of Notes) expect(Html).toContain(N.replaceAll("'", '&#x27;'))
   })
 })

@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { fadeInCss, FadeInClass, tweenMs } from './motion'
 import { Role } from './palette'
-import { SceneNote } from './SceneNote'
+import { SceneNotes } from './SceneNote'
 import { StepControls } from './StepControls'
 import type { StepAction } from './steps'
 import type { VizProps } from './types'
@@ -105,10 +105,11 @@ export function useClock(marks: number[], rate: number, values: VizProps['values
 // 바깥 틀 : 그림 (Panel 하나 이상) + 조작 막대
 // notes : 장면마다 한 줄 설명 (clock.k 순서)
 export function Shell({ size, clock, notes, children }: { size: number; clock: Clock; notes?: string[]; children: ReactNode }) {
+  const Reduced = useReducedMotion()
   return (
     <div style={{ width: `min(${size}px, 100%)`, margin: '0 auto', background: Bg, borderRadius: 8, paddingBottom: 6 }}>
       {children}
-      {notes && <SceneNote k={clock.k} text={notes[clock.k]} />}
+      {notes && <SceneNotes k={clock.k} notes={notes} reduced={Reduced} />}
       <StepControls k={clock.k} last={clock.last} playing={clock.playing} dispatch={clock.dispatch} accent={Primary} />
     </div>
   )

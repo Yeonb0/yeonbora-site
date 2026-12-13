@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { fadeInCss, FadeInClass, tween, tweenMs } from './motion'
 import { Role } from './palette'
-import { SceneNote } from './SceneNote'
+import { SceneNotes } from './SceneNote'
 import { StepControls } from './StepControls'
 import type { StepAction } from './steps'
 import type { VizProps } from './types'
@@ -395,7 +395,7 @@ export function ArqFlow({ flow, values }: { flow: Flow } & VizProps) {
           )
         })}
       </svg>
-      <SceneNote k={k} text={S.caption} />
+      <SceneNotes k={k} notes={Sc.map((s) => s.caption)} reduced={Reduced} />
       <StepControls k={k} last={Sc.length - 1} playing={Clk.playing} dispatch={Clk.dispatch} accent={FrameC} />
     </div>
   )

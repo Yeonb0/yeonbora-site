@@ -34,6 +34,19 @@ const Bars = ({ v, y, fill }: { v: number[]; y: number; fill: string }) => (
   </g>
 )
 
+// 장면마다 한 줄 설명 (본문 · 원본 그림에서, clock.k 순서)
+export const SceneNotes = [
+  'Data on the channel 에 Station 2 의 code [+1 -1 +1 -1] 를 곱한다',
+  '첫 칸 : -1 × (+1) = -1, 합 -1',
+  '둘째 칸 : -1 × (-1) = +1, 합 0',
+  '셋째 칸 : -3 × (+1) = -3, 합 -3',
+  '넷째 칸 : +1 × (-1) = -1, 합 -4',
+  '칸마다 곱한 값을 모두 더하면 -4',
+  '4 로 나눈다 : -4/4',
+  '-4/4 = -1',
+  '-1 → Bit 0 : Station 2 는 Bit 0 을 보냈다',
+]
+
 export default function CdmaDecode({ values }: VizProps) {
   const Id = useId().replace(/[^a-zA-Z0-9]/g, '')
   const C = useClock(Marks, 0.6, values)
@@ -41,7 +54,7 @@ export default function CdmaDecode({ values }: VizProps) {
   const Wave = Code.map((c, i) => `${i === 0 ? 'M' : 'L'}${x(i)} ${Rows.code - c * 11}H${x(i + 1)}`).join('')
   const Line = Sum.map((s, i) => `${i === 0 ? 'M' : 'L'}${x(i)} ${Rows.sum - s * U}`).join('')
   return (
-    <Shell size={Number(values.size) || 560} clock={C}>
+    <Shell size={Number(values.size) || 560} clock={C} notes={SceneNotes}>
       <Panel w={W} h={H} aria="Station 2's code [+1 -1 +1 -1] 로 받기 : Data on the channel, Inner product result, Summing the values → -4 → -4/4 → -1 → Bit 0">
         <defs>
           <clipPath id={`${Id}c`}>

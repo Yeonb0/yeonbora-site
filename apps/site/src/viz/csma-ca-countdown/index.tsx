@@ -55,10 +55,25 @@ const Ticks = [50, 150, 250, 300, 400, 500, 550, 650, 750]
 const Tall = [0, 150, 250, 400, 500]
 const Marks = [-50, 0, 50, 150, 250, 300, 400, 500, 550, 650, 760]
 
+// 장면마다 한 줄 설명 (본문 · 원본 그림에서, clock.k 순서)
+export const SceneNotes = [
+  'A · B · C 모두 보낼 frame 이 있고, channel 은 Busy 다',
+  'Busy 가 끝나고 channel 이 idle 이 된다',
+  'A · B · C 가 IFS 50 을 기다린다',
+  'A · B · C 가 5칸 → 100μs countdown, 먼저 0 이 된 A 가 send 시작',
+  'A 가 보내는 동안 B (window 5) · C (window 10) 는 pause, 전송끝',
+  '다시 idle, B · C 는 초기화된 IFS 50 을 기다린다',
+  'B · C 가 countdown 을 이어가 B 가 send 시작, C 는 window 5',
+  'B 가 보내는 동안 Busy, C 의 countdown 은 pause',
+  '다시 idle, C 가 IFS 50 을 기다린다',
+  'C 가 남은 5칸 → 100μs countdown 하고 send 시작',
+  'C 가 frame 을 보낸다 (transmission time 100μs)',
+]
+
 export default function CsmaCaCountdown({ values }: VizProps) {
   const C = useClock(Marks, 68, values)
   return (
-    <Shell size={Number(values.size) || 560} clock={C}>
+    <Shell size={Number(values.size) || 560} clock={C} notes={SceneNotes}>
       <Panel w={W} h={H} aria="CSMA/CA contention window 예제 : IFS 50 뒤 A · B · C countdown, A send 시작 → 전송끝, 다시 IFS 뒤 B send 시작, 다시 IFS 뒤 C send 시작">
         {/* 세로줄 · 시간축 */}
         {Tall.map((t) => (

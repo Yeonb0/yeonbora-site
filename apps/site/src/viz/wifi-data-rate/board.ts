@@ -75,3 +75,14 @@ export const Qam: Board = {
     { id: 'q-name', t: '64 QAM', x: CX, y: 188, from: 0, size: 16 },
   ],
 }
+
+// 장면마다 한 줄 설명 (본문 Example 과 img_11 의 글로만)
+export const DataRateNotes: string[] = [
+  '64QAM → 각 칸 (subcarrier) 마다 6 bit 전송',
+  'Coding 5/6 → 6 bit 중 5 bit 만 실제 데이터',
+  '40MHz → channel 108 개 : 6 x (5/6) x 108',
+  'OFDM symbol 하나에 540 bits',
+  'Short Guard Interval : 전송 3.2 μs + interval 0.4 μs, 초당 277,777 번',
+  'Data rate = OFDM symbol 의 540 bits x 초당 277,777 번',
+  '540 x 277,777 = 150Mbps',
+]

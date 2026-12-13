@@ -10,11 +10,11 @@ export const GbnWinSmall: Flow = {
   recv: { seq: [0, 1, 2, 3], win: 1, ptr: ['r'] },
   end: 4.4,
   scenes: [
-    { t: 0.6, t0: 0, send: s(1), recv: r(0) },
-    { t: 1.6, t0: 0.6, send: s(2), recv: r(1) },
-    { t: 2.6, t0: 1.6, send: s(3), recv: r(2) },
-    { t: 3.6, t0: 2.6, send: s(3), recv: r(3), status: 'Time-out' },
-    { t: 4, send: s(3), recv: r(3), status: 'Time-out' },
+    { t: 0.6, t0: 0, send: s(1), recv: r(0), caption: 'Frame 0 을 보내고 timer 시작' },
+    { t: 1.6, t0: 0.6, send: s(2), recv: r(1), caption: 'Frame 0 의 ACK 는 사라지고, Frame 1 을 보냄' },
+    { t: 2.6, t0: 1.6, send: s(3), recv: r(2), caption: 'Frame 1 의 ACK 도 사라지고, Frame 2 를 보냄 (window 3 칸 다 참)' },
+    { t: 3.6, t0: 2.6, send: s(3), recv: r(3), status: 'Time-out', caption: 'ACK 가 모두 사라짐 → Time-out, Frame 0 을 다시 보냄' },
+    { t: 4, send: s(3), recv: r(3), status: 'Time-out', caption: '기다리는 frame 은 3 → 다시 온 Frame 0 은 버림 (Correctly discarded)' },
   ],
   labels: [
     { t: 3, side: 'send', text: 'Time-out' },

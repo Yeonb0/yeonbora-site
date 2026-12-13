@@ -29,11 +29,20 @@ const Stations: St[] = [
 // bit → 값 · 곱 → 채널 · 합
 const Marks = [0, 1, 2, 3, 3.5]
 
+// 장면마다 한 줄 설명 (본문 · 원본 그림에서, clock.k 순서)
+export const SceneNotes = [
+  'Station 1 · 2 는 Bit 0, 3 은 Silent, 4 는 Bit 1',
+  '0 → -1, 1 → +1, 전송 X → 0 으로 바꾼다',
+  '각자 제 code 를 곱해 (d · c) Common channel 로 보낸다',
+  'Common channel 에서 다 더해진다 → [-1 -1 -3 +1]',
+  '다 더한 값이 전송되고, 이게 각 채널에 전파된다',
+]
+
 export default function CdmaEncode({ values }: VizProps) {
   const C = useClock(Marks, 0.45, values)
   const Gather = C.part(2, 3)
   return (
-    <Shell size={Number(values.size) || 560} clock={C}>
+    <Shell size={Number(values.size) || 560} clock={C} notes={SceneNotes}>
       <Panel w={W} h={H} aria="CDMA : Station 1 Bit 0 → -1, Station 2 Bit 0 → -1, Station 3 Silent → 0, Station 4 Bit 1 → +1. 각자 code 를 곱해 Common channel 에서 더하면 Data [-1 -1 -3 +1]">
         {/* Common channel */}
         <rect x={Ch.x0} y={Ch.y0} width={Ch.x1 - Ch.x0} height={Ch.y1 - Ch.y0} fill={Bg} stroke={Fg} strokeWidth={1.4} />

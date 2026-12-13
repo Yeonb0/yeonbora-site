@@ -1,7 +1,7 @@
 // 802.11n Data rate 계산 판 (원본 case-study-wi-fi img_11) : 장면 · 자리 규칙과 원본 글줄
 import { describe, expect, it } from 'vitest'
 import { boardText, itemAt } from '../board'
-import { DataRate, Qam } from '../wifi-data-rate/board'
+import { DataRate, DataRateNotes, Qam } from '../wifi-data-rate/board'
 
 describe('wifi-data-rate 판', () => {
   it.each([
@@ -30,6 +30,11 @@ describe('wifi-data-rate 판', () => {
     expect(End).toContain('= 150Mbps')
     expect(boardText(DataRate, 0)).not.toContain('Coding')
     expect(boardText(DataRate, 2)).not.toContain('540')
+  })
+
+  it('장면 설명은 장면 수만큼, 빈 줄 없이', () => {
+    expect(DataRateNotes.length).toBe(DataRate.scenes)
+    for (const N of DataRateNotes) expect(N.trim().length).toBeGreaterThan(0)
   })
 
   it('성상도는 8 × 8 점', () => {

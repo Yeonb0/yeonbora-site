@@ -76,6 +76,16 @@ const Spec: SpaceSpec = {
   ),
 }
 
+// 장면마다 한 줄 설명 (본문 · 원본 그림에서, clock.k 순서)
+export const SceneNotes = [
+  'A · B · C · D 는 보내기 전에 channel 을 sense 한다',
+  'B 가 t₁ 에 보내기 시작하고, 신호가 버스를 따라 퍼진다',
+  'B 의 신호가 닿기 전, C 는 idle 인 줄 알고 t₂ 에 보낸다',
+  'C 의 신호도 퍼져 B 의 신호와 만난다',
+  'B 가 끝난다. 두 신호가 함께 있는 곳 (Area where both signals exist)',
+  'C 의 신호만 남는다. Vulnerable time 은 Tp (propagation delay)',
+]
+
 export default function CsmaSpaceTime({ values }: VizProps) {
-  return <SpaceTimeViz spec={Spec} values={values} />
+  return <SpaceTimeViz spec={Spec} values={values} notes={SceneNotes} />
 }

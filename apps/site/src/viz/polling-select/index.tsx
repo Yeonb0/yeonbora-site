@@ -107,10 +107,25 @@ function SideView({ s, base, C }: { s: Side; base: number; C: ReturnType<typeof 
   )
 }
 
+// 장면마다 한 줄 설명 (본문 · 원본 그림에서, clock.k 순서)
+export const SceneNotes = [
+  'Select : Primary 는 보내고 싶을 때 보낸다',
+  'Primary 가 SEL 로 이제부터 전송한다고 B 에게 알린다',
+  'B 가 ACK 로 답한다',
+  'Primary 가 B 에게 Data 를 보낸다',
+  'B 가 Data 를 받고 ACK 를 보낸다',
+  'Poll : Primary 가 A 에게 보낼 것이 있는지 Poll',
+  'A 는 보낼 게 없어 NAK 를 보낸다',
+  'Primary 가 B 에게 Poll',
+  'B 는 보낼 게 있어 Data 를 보낸다',
+  'Primary 가 Data 를 받고 ACK 를 보낸다',
+  'Select 는 Primary 가, Poll 은 B 가 Data 를 보냈다',
+]
+
 export default function PollingSelect({ values }: VizProps) {
   const C = useClock(Marks, 0.9, values)
   return (
-    <Shell size={Number(values.size) || 640} clock={C}>
+    <Shell size={Number(values.size) || 640} clock={C} notes={SceneNotes}>
       <div style={{ display: 'flex', flexWrap: 'wrap' }}>
         <SideView s={Select} base={Base[0]} C={C} />
         <SideView s={Poll} base={Base[1]} C={C} />

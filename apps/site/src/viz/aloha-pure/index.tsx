@@ -26,6 +26,15 @@ const Chart: LaneChart = {
   aria: 'Pure ALOHA : Station 1 ~ 4 의 Frame 과 Collision duration 두 곳',
 }
 
+// 장면마다 한 줄 설명 (본문 · 원본 그림에서, clock.k 순서)
+export const SceneNotes = [
+  'Station 1 ~ 4 는 보낼 frame 이 있으면 즉시 보낸다',
+  'Station 1 이 Frame 1.1 을 보낸다. 겹치는 frame 이 없다',
+  'Frame 3.1 · 2.1 · 4.1 · 1.2 가 겹친다 : Collision duration',
+  'Frame 2.2 · 4.2 가 겹쳐 또 Collision duration',
+  'Frame 3.2 는 겹치는 frame 없이 나간다',
+]
+
 export default function AlohaPure({ values }: VizProps) {
-  return <LaneChartViz chart={Chart} values={values} />
+  return <LaneChartViz chart={Chart} values={values} notes={SceneNotes} />
 }

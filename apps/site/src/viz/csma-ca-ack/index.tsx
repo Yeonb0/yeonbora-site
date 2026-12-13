@@ -81,10 +81,25 @@ function BoxView({ b, x1 }: { b: (typeof Boxes)[number]; x1: number }) {
   )
 }
 
+// 장면마다 한 줄 설명 (본문 · 원본 그림에서, clock.k 순서)
+export const SceneNotes = [
+  'STA1 · STA2 · AP 의 시간줄, 오른쪽으로 시간이 흐른다',
+  'STA1 · STA2 가 DIFS 를 기다리고, STA1 WANTS TO SEND',
+  'STA1 이 DATA 1 을 보내는 동안 STA2 는 BUSY WAIT',
+  'AP 가 SIFS 뒤 ACK 1 을 보낸다',
+  '다시 STA1 · STA2 가 DIFS 를 기다린다',
+  'Back Off : STA1 은 5x time slot, STA2 는 3x time slot',
+  'STA2 가 먼저 DATA 2 를 보내고, STA1 의 Back Off 는 멈춘다',
+  'AP 가 SIFS 뒤 ACK 2, STA1 은 BACK-OFF ON PAUSE',
+  'STA1 이 남은 Back Off 를 이어가고, STA2 는 DIFS 를 기다린다',
+  'STA1 이 DATA 3 을 보내는 동안 STA2 는 BUSY WAIT',
+  'AP 가 SIFS 뒤 ACK 3, STA2 는 다시 DIFS 를 기다린다',
+]
+
 export default function CsmaCaAck({ values }: VizProps) {
   const C = useClock(Marks, 70, values)
   return (
-    <Shell size={Number(values.size) || 560} clock={C}>
+    <Shell size={Number(values.size) || 560} clock={C} notes={SceneNotes}>
       <Panel w={W} h={H} aria="CSMA/CA with ACK : STA1 · STA2 의 DIFS · Back Off · DATA 1 · 2 · 3, AP 의 SIFS · ACK 1 · 2 · 3, BUSY WAIT, BACK-OFF ON PAUSE">
         {/* 줄 : 이름 + 오른쪽 화살표 */}
         {['STA1', 'STA2', 'AP'].map((n, i) => (

@@ -29,6 +29,18 @@ const Chart: LaneChart = {
   aria: 'Slotted ALOHA : Slot 1 ~ 6 에 나가는 Station 1 ~ 4 의 Frame, Slot 2 · 3 은 Collision duration',
 }
 
+// 장면마다 한 줄 설명 (본문 · 원본 그림에서, clock.k 순서)
+export const SceneNotes = [
+  '시간을 slot 으로 나누고, frame 은 slot 시작에서만 보낸다',
+  'Slot 1 : Frame 1.1 만 나가 충돌이 없다',
+  'Slot 2 : Frame 2.1 · 3.1 이 같은 slot 에 나가 Collision',
+  'Slot 3 : Frame 1.2 · 4.1 이 겹쳐 또 Collision',
+  'Slot 4 : Frame 2.2 혼자 나간다',
+  'Slot 5 : Frame 4.2 혼자 나간다',
+  'Slot 6 : Frame 3.2 혼자 나간다',
+  '중간에 시작하는 frame 이 없어 Vulnerable time = Tfr',
+]
+
 export default function AlohaSlotted({ values }: VizProps) {
-  return <LaneChartViz chart={Chart} values={values} />
+  return <LaneChartViz chart={Chart} values={values} notes={SceneNotes} />
 }

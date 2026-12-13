@@ -28,10 +28,21 @@ const Start = -1.2
 const End = 1.75
 const Marks = [Start, -0.81, 0, 0.19, 0.72, 1, End]
 
+// 장면마다 한 줄 설명 (본문 · 원본 그림에서, clock.k 순서)
+export const SceneNotes = [
+  'A 가 t 에 보내는 frame 이 취약한 시간을 본다',
+  'B 가 t 보다 먼저 보내기 시작한다',
+  'A 가 t 에 보내기 시작한다 (Begin)',
+  "B's end collides with A's beginning : B 의 끝과 A 의 시작이 겹친다",
+  'A 가 보내는 중에 C 가 보내기 시작한다',
+  "A's end collides with C's beginning, A 는 t + Tfr 에 끝난다",
+  'Vulnerable time = 2 × Tfr : 그 frame + 그 frame 이전 frame',
+]
+
 export default function AlohaVulnerable({ values }: VizProps) {
   const C = useClock(Marks, 0.3, values)
   return (
-    <Shell size={Number(values.size) || 560} clock={C}>
+    <Shell size={Number(values.size) || 560} clock={C} notes={SceneNotes}>
       <Panel w={W} h={H} aria="Pure ALOHA vulnerable time : B's end collides with A's beginning, A's end collides with C's beginning, Vulnerable time = 2 × Tfr">
         {/* 회색 띠 : 겹침이 시작되면 자란다 */}
         {Shades.map((s, i) =>

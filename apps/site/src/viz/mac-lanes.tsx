@@ -36,7 +36,8 @@ export interface LaneChart {
 const W = 480
 const LaneH = 66
 
-export function LaneChartViz({ chart, values }: { chart: LaneChart } & VizProps) {
+// notes : 장면마다 한 줄 설명 (Shell 로 그대로 넘긴다)
+export function LaneChartViz({ chart, values, notes }: { chart: LaneChart; notes?: string[] } & VizProps) {
   const Rate = (chart.to - chart.from) / 10
   const C = useClock(chart.marks, Rate, values)
   // img_7 은 원본처럼 Station 이름이 줄 왼쪽에 (가로 자리를 비운다), img_5 는 줄 위에
@@ -48,7 +49,7 @@ export function LaneChartViz({ chart, values }: { chart: LaneChart } & VizProps)
   const H = Bottom + (chart.slots || chart.shadeText === 'below' ? 46 : 10)
   const BarH = 24
   return (
-    <Shell size={Number(values.size) || 560} clock={C}>
+    <Shell size={Number(values.size) || 560} clock={C} notes={notes}>
       <Panel w={W} h={H} aria={chart.aria}>
         {/* 충돌 구간 : 겹침이 시작되면 자란다 */}
         {chart.shades.map((s, i) =>

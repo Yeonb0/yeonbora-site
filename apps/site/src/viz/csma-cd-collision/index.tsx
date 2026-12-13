@@ -105,6 +105,17 @@ const Spec: SpaceSpec = {
   ),
 }
 
+// 장면마다 한 줄 설명 (본문 · 원본 그림에서, clock.k 순서)
+export const SceneNotes = [
+  '내 frame 전송 중 다른 frame 을 받으면 collision 으로 판단한다',
+  'A 가 t₁ 에 보내기 시작한다',
+  'A 의 신호가 닿기 전, C 가 t₂ 에 보내기 시작한다',
+  '두 frame 이 만나 Collision occurs',
+  'C 가 t₃ 에 A 의 신호를 받아 collision 을 감지하고 멈춘다',
+  'A 가 t₄ 에 C 의 신호를 받아 collision 을 감지하고 멈춘다',
+  '여전히 전송 중이어야 collision 을 detect 할 수 있다',
+]
+
 export default function CsmaCdCollision({ values }: VizProps) {
-  return <SpaceTimeViz spec={Spec} values={values} />
+  return <SpaceTimeViz spec={Spec} values={values} notes={SceneNotes} />
 }

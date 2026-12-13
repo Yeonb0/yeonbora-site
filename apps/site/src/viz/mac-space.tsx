@@ -53,7 +53,8 @@ const band = (s: Signal, x0: number, x1: number, p: number) =>
     .map(([a, b]) => `${a},${b}`)
     .join(' ')
 
-export function SpaceTimeViz({ spec, values }: { spec: SpaceSpec } & VizProps) {
+// notes : 장면마다 한 줄 설명 (Shell 로 그대로 넘긴다)
+export function SpaceTimeViz({ spec, values, notes }: { spec: SpaceSpec; notes?: string[] } & VizProps) {
   const Id = useId().replace(/[^a-zA-Z0-9]/g, '')
   const C = useClock(spec.marks, (spec.marks[spec.marks.length - 1] - spec.marks[0]) / 9, values)
   const Xs = spec.stations.map((s) => s.x)
@@ -61,7 +62,7 @@ export function SpaceTimeViz({ spec, values }: { spec: SpaceSpec } & VizProps) {
   const Polys = spec.signals.map((s) => band(s, X0, X1, spec.slope))
   const Box = 11
   return (
-    <Shell size={Number(values.size) || 560} clock={C}>
+    <Shell size={Number(values.size) || 560} clock={C} notes={notes}>
       <Panel w={spec.w} h={spec.h} aria={spec.aria}>
         <defs>
           <clipPath id={`${Id}t`}>

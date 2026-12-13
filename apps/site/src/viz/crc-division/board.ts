@@ -37,3 +37,13 @@ add({ id: 'cw-l', t: 'Codeword :', x: 30, y: 300, from: 5, mono: false, size: 18
 '1001110'.split('').forEach((d, j) => add({ id: `cw${j}`, t: d, x: 160 + j * 15, y: 300, from: 5, tone: j < 4 ? 'fg' : 'point' }))
 
 export const CrcBinary: Board = { w: 380, h: 326, scenes: 6, items: Items }
+
+// 장면마다 한 줄 설명 (본문 Cyclic Redundancy Check 와 img_14 의 글로만)
+export const CrcNotes: string[] = [
+  'Dataword 1001 + 000 을 divisor 1011 로 나눈다',
+  '몫 1 : 1001 아래에 divisor 1011 을 쓴다',
+  'Modulo-2 로 빼고 (XOR) 다음 자리를 내려 1000',
+  '몫 1 : 1000 아래에 divisor 1011 을 쓴다',
+  '다시 XOR 로 빼면 나머지 110 이 remainder',
+  'remainder 를 dataword 뒤에 붙여 codeword 1001110',
+]

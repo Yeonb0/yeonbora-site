@@ -1,0 +1,106 @@
+/* 2차원 parity : 노란 띠 줄, parity 숫자는 진한 보라 (원본 분홍)
+   parity 열 앞은 띠를 끊는 틈 + 굵은 세로선, Column parity 줄 위는 굵은 가로선. 두 선은 줄 사이 틈까지 이어진다
+   오류 칸은 남색 칸 */
+.fig-net-parity-2d-panel {
+  flex: 1 1 15em;
+  max-width: 26em;
+  margin: 0 auto;
+  color: var(--fig-fg);
+}
+.fig-net-parity-2d-frame {
+  padding: 0.7em 0.8em;
+  border: 1px solid var(--fig-dim);
+  background: var(--fig-bg);
+}
+.fig-net-parity-2d-gray {
+  background: var(--fig-line);
+}
+.fig-net-parity-2d-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.fig-net-parity-2d-labeled {
+  grid-template-columns: 1fr auto;
+}
+.fig-net-parity-2d-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr) 1.1em 1.2fr;
+  grid-column: 1;
+  padding: 0.22em 0;
+  font-family: ui-monospace, monospace;
+  text-align: center;
+  line-height: 1.7;
+}
+.fig-net-parity-2d-arrows .fig-net-parity-2d-row {
+  grid-template-columns: repeat(7, 1fr) 1.1em 1.2fr 1.6em;
+}
+.fig-net-parity-2d-c {
+  display: grid;
+  place-items: center;
+  background: var(--fig-point);
+  color: var(--fig-on-point);
+}
+.fig-net-parity-2d-par {
+  color: var(--fig-primary-deep);
+  font-weight: 700;
+}
+.fig-net-parity-2d-colrow .fig-net-parity-2d-c {
+  color: var(--fig-primary-deep);
+  font-weight: 700;
+}
+.fig-net-parity-2d-err .fig-net-parity-2d-d {
+  padding: 0 0.3em;
+  border: 2px solid var(--fig-on-point);
+  background: var(--fig-navy-text);
+  color: var(--fig-on-point);
+  line-height: 1.35;
+}
+/* 틈 + 세로선 : 줄의 위아래 여백까지 덮어 선이 끊기지 않게 */
+.fig-net-parity-2d-sep {
+  grid-row: 1;
+  grid-column: 8;
+  margin: -0.22em 0;
+  background: linear-gradient(to right, transparent calc(50% - 1.5px), var(--fig-fg) calc(50% - 1.5px), var(--fig-fg) calc(50% + 1.5px), transparent calc(50% + 1.5px));
+}
+.fig-net-parity-2d-hrrow {
+  min-height: 0.5em;
+  padding: 0.1em 0;
+}
+.fig-net-parity-2d-hrrow .fig-net-parity-2d-sep {
+  margin: -0.1em 0;
+}
+.fig-net-parity-2d-hr {
+  grid-row: 1;
+  grid-column: 1 / 10;
+  align-self: center;
+  height: 3px;
+  margin: 0 -0.4em;
+  background: var(--fig-fg);
+}
+.fig-net-parity-2d-ra {
+  display: grid;
+  place-items: center;
+  font-family: inherit;
+}
+.fig-net-parity-2d-ca {
+  font-family: inherit;
+  font-size: 1.2em;
+  line-height: 1.1;
+}
+.fig-net-parity-2d-rl {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: center;
+  padding-left: 0.4em;
+  writing-mode: vertical-rl;
+  text-align: center;
+}
+.fig-net-parity-2d-cl {
+  grid-column: 1;
+  padding: 0.3em 2.3em 0 0;
+  text-align: center;
+}
+.fig-net-parity-2d-cap {
+  margin: 0.4em 0 0;
+  font-size: 0.95em;
+}

@@ -1,0 +1,37 @@
+/* 줄마다 왼쪽 이름 · = · 값. 바뀐 bit 는 남색 밑줄, e(x) 줄은 남색 글자 (원본 초록) */
+.fig-net-crc-error-bit-box {
+  padding: 0.8em 1em;
+  border-radius: 8px;
+  background: var(--fig-bg);
+  color: var(--fig-fg);
+  font-size: 1.15em;
+  line-height: 1.5;
+}
+.fig-net-crc-error-bit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2em 0.6em;
+  margin: 0.25em 0;
+}
+.fig-net-crc-error-bit-lhs {
+  min-width: 3.2em;
+}
+.fig-net-crc-error-bit-bits {
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.08em;
+}
+.fig-net-crc-error-bit-flip {
+  text-decoration: underline 3px var(--fig-navy-text);
+  text-underline-offset: 0.25em;
+}
+.fig-net-crc-error-bit-note {
+  white-space: nowrap;
+}
+.fig-net-crc-error-bit-e {
+  color: var(--fig-navy-text);
+}
+.fig-net-crc-error-bit-down {
+  margin: -0.2em 0 -0.2em 0.6em;
+  color: var(--fig-fg);
+}

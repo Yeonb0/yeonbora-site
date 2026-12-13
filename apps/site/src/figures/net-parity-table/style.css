@@ -1,0 +1,39 @@
+/* 두 표를 붙여 원본 한 표처럼, 좁으면 위아래로 */
+.fig-net-parity-table-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.fig-net-parity-table-pair > .fig-net-parity-table-t {
+  flex: 1 1 13em;
+  margin: 0;
+}
+.fig-net-parity-table-pair > .fig-net-parity-table-t + .fig-net-parity-table-t {
+  border-left: none;
+}
+/* Dataword · Codeword 표 : 머리 줄은 옅은 칸, Codeword 열은 주 색 글자 (원본 분홍) */
+.fig-net-parity-table-t {
+  width: auto;
+  margin: 0 auto;
+  border-collapse: collapse;
+  background: var(--fig-bg);
+  color: var(--fig-fg);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.fig-net-parity-table-t th,
+.fig-net-parity-table-t td {
+  padding: 0.35em 0.8em;
+  border: 1px solid var(--fig-primary-deep);
+}
+.fig-net-parity-table-t th {
+  background: var(--fig-line);
+  font-style: italic;
+  font-weight: 400;
+}
+.fig-net-parity-table-t td {
+  font-family: ui-monospace, monospace;
+}
+.fig-net-parity-table-t .fig-net-parity-table-code {
+  color: var(--fig-primary);
+}

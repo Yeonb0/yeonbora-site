@@ -1,18 +1,42 @@
-/* 식 네 개가 한 줄, 좁으면 식 단위로 줄을 바꾼다 */
-.fig-net-mod2-rules-box {
-  padding: 0.8em 1em;
+/* 연산표 두 개 나란히 : 왼쪽 위 칸에 연산 기호, 머리 줄 · 열은 옅은 칸 */
+.fig-net-mod2-rules-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1em 2.5em;
+  padding: 0.8em;
   border-radius: 8px;
   background: var(--fig-bg);
   color: var(--fig-fg);
-  font-size: 1.15em;
 }
-.fig-net-mod2-rules-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2em 1em;
-  margin: 0.3em 0;
+.fig-net-mod2-rules-t {
+  border-collapse: collapse;
+  font-family: ui-monospace, monospace;
+  font-size: 1.2em;
+  text-align: center;
 }
-.fig-net-mod2-rules-eq {
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
+.fig-net-mod2-rules-cap {
+  padding-bottom: 0.3em;
+  font-family: inherit;
+  font-size: 0.75em;
+  color: var(--fig-dim);
+}
+.fig-net-mod2-rules-t th,
+.fig-net-mod2-rules-t td {
+  width: 2.4em;
+  height: 2.1em;
+  border: 1px solid var(--fig-dim);
+}
+.fig-net-mod2-rules-t th {
+  background: var(--fig-line);
+  font-weight: 400;
+}
+.fig-net-mod2-rules-op {
+  color: var(--fig-primary);
+  font-weight: 700;
+}
+.fig-net-mod2-rules-hot {
+  background: var(--fig-point);
+  color: var(--fig-on-point);
+  font-weight: 700;
 }

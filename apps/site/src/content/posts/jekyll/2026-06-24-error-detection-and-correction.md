@@ -124,7 +124,7 @@ caption: Example 2 Dataword · Codeword
 ![](../../_assets/jekyll/2026-06-24-error-detection-and-correction/img_5.png)
 ```figure net-hamming-territory
 replaces: img_5.png
-caption: d_min > 2t
+caption: dₘᵢₙ > 2t
 ```
 
 ## ✦ Linear Block Codes

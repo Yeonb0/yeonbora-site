@@ -7,7 +7,7 @@ export default function NetParity2dErrors() {
   return (
     <div className={`${P}-pair`}>
       <ParityPanel p={P} errs={[[1, 2]]} rowArrows={[1]} colArrows={[2]} caption="b. One error affects two parities" />
-      <ParityPanel p={P} errs={[[1, 2], [1, 4]]} rowArrows={[]} colArrows={[2, 4]} caption="c. Two errors affect two parities" />
+      <ParityPanel p={P} errs={[[1, 2], [1, 4]]} rowArrows={[]} arrowCol colArrows={[2, 4]} caption="c. Two errors affect two parities" />
     </div>
   )
 }

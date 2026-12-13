@@ -37,6 +37,12 @@ describe('계산 판 내용 (원본 손글씨)', () => {
     expect(End).toContain('1100')
     expect(boardText(ChecksumWrap, 0)).not.toContain('36')
   })
+  it('checksum : 떼어 낸 윗자리를 그대로 베낀다 (36 은 0100 + 10, 63 은 1111 + 11)', () => {
+    const Hi = (p: string) => ChecksumWrap.items.filter((i) => i.id.startsWith(p)).map((i) => i.t).join('')
+    expect(Hi('a-hi')).toBe('10')
+    expect(Hi('a-lo')).toBe('0100')
+    expect(Hi('b-hi')).toBe('111')
+  })
   it('CRC : 나머지 110 · codeword 1001110', () => {
     const End = boardText(CrcBinary, CrcBinary.scenes - 1).replace(/ /g, '')
     expect(End).toContain('1001110')

@@ -34,6 +34,10 @@ toc: true
 
 
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_1.png)
+```figure net-mac-protocols
+replaces: img_1.png
+caption: Multiple-access protocols
+```
 
 - [[Random Access|Random access protocols]] : 랜덤하게 말하기
 - Controlled-access protocols : 사회자가 순서 지정
@@ -45,12 +49,20 @@ toc: true
 - 어떤 frame 이 취약한 시간
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_2.png)
 
+  ```viz aloha-vulnerable
+  caption: Pure ALOHA vulnerable time
+  ```
+
 - [[Pure ALOHA]] 
   - 2 \times T_{\text{fr}} : 그 frame + 그 frame 이전 frame → Time slot 2배
 - [[Slotted ALOHA]]
   - T_{\text{fr}} : 보내는 중인 frame
 - Example
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_3.png)
+```figure net-aloha-example-vulnerable
+replaces: img_3.png
+caption: Pure ALOHA 예제 (collision-free 조건)
+```
 
   - T_{\text{fr}} = \frac{200\ \text{bits}}{200\times 10^3\ \text{bps}} = 1ms
   - 2 × 1ms = 2ms 동안 다른 전송 없어야 함
@@ -66,6 +78,10 @@ toc: true
 - if G = 1, S = 0.135 → 1 time slot 마다 평균 0.135 frame 전송
 - Example
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_4.png)
+```figure net-aloha-example-throughput
+replaces: img_4.png
+caption: Pure ALOHA 예제 (throughput)
+```
 
   - T_{\text{fr}} = \frac{200\ \text{bits}}{200\times 10^3\ \text{bps}} = 1ms
   - 1초에 500 frame 생성 → G = 0.5
@@ -119,11 +135,19 @@ $$
 - 만약 두 개 이상의 frame 이 같은 시간에 보내지면, collision 발생
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_5.png)
 
+  ```viz aloha-pure
+  caption: Pure ALOHA frame 과 충돌
+  ```
+
   - Collision (충돌) : 2명 이상의 sender 가 동시에 전송, receiver 가 아무것도 받지 못함
   - frame 전송 多 → 성공률 ↑
   - frame 전송 少 → 성공률 ↓
 - Random Time 설정 방법
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_6.png)
+```figure net-aloha-backoff
+replaces: img_6.png
+caption: Pure ALOHA 재전송 순서도
+```
 
   - 0 \sim 2^k-1 중 하나 뽑기 → R
   - T × R 초 기다리기 (T : time slot)
@@ -148,6 +172,10 @@ $$
   - 가정 : slot 은 frame 들어가기 충분한 크기
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_7.png)
 
+    ```viz aloha-slotted
+    caption: Slotted ALOHA
+    ```
+
   - Slot 간의 시작 시간 맞추기 → time synchronization
 - [[Vulnerable Time|Vulnerable time]] = T_{\text{fr}} 
   -  Pure ALOHA = 2T_{\text{fr}} → \frac{1}{2} 배
@@ -166,6 +194,10 @@ $$
   - busy : 이미 전송 받는 중 → 기다렸다 전송
 - Vulnerable time : T_p (propagation delay)
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_8.png)
+
+  ```viz csma-space-time
+  caption: CSMA vulnerable time
+  ```
 
   - busy 신호가 도착하기 전 idle 상태인 줄 알고 frame 보내기
 
@@ -190,6 +222,10 @@ $$
     - 1-p 확률로 좀 기다렸다 전송
   - 1 & 2 의 장단점 보완
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_9.png)
+```figure net-csma-persistence
+replaces: img_9.png
+caption: 1-persistent · Non-persistent · p-persistent
+```
 
 ## ✦ CSMA/CD (Collision Detection)
 
@@ -200,6 +236,10 @@ $$
   - 내 frame 전송 중 다른 frame 받음 → collision 판단
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_10.png)
 
+    ```viz csma-cd-collision
+    caption: CSMA/CD 충돌 검출
+    ```
+
 - Frame 의 크기를 몇으로 설정해야 하는가?
   - 가장 먼 얘가 receive 하기 직전에 send 한 frame 이 도착할 때까지 (여전히 전송 중이어야 detect 가능)
   - T ≥ 2 \times T_p
@@ -207,6 +247,10 @@ $$
     - frame size → variable 하지만 최솟값 존재
 - Example
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_11.png)
+```figure net-csma-cd-example
+replaces: img_11.png
+caption: CSMA/CD 예제 (최소 frame 크기)
+```
 
   - T_{fr} ≥ 왕복 시간 = 51.2 \mus
   - T_{fr} = \frac{\text{Frame Size}}{\text{Link [[Bandwidth]]}} 
@@ -253,8 +297,16 @@ $$
 → 충돌 감소
 - Example
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_12.png)
+```figure net-csma-ca-example
+replaces: img_12.png
+caption: CSMA/CA 예제의 가정
+```
 
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_13.png)
+
+```viz csma-ca-countdown
+caption: Contention window countdown
+```
 
   - Window
     - A : 5
@@ -269,6 +321,10 @@ $$
   - DIFS (Data IFS) : Data 보내기 전에 기다리는 IFS 
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_14.png)
 
+    ```viz csma-ca-ack
+    caption: CSMA/CA with ACK
+    ```
+
 # ⭐ Controlled Access
 
 
@@ -281,6 +337,10 @@ $$
 
 - 시스템 마다 운영 방식 조금씩 차이
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_15.png)
+```figure net-reservation
+replaces: img_15.png
+caption: Reservation
+```
 
 - data 슬롯 이전에 [[Reservation|reservation]] 슬롯 존재. 거기서 1 인 data station 에 reservation 시간 할당
 - 아무도 보낼게 없으면 다시 reservation time 돌아옴
@@ -301,6 +361,10 @@ $$
     - 보낼 게 없음 → [[NAK]] 전송
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_16.png)
 
+      ```viz polling-select
+      caption: Select · Poll
+      ```
+
 ### ◆ Token Passing
 
 
@@ -320,10 +384,18 @@ $$
 
 - frequency 기준으로 나눔
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_17.png)
+```figure net-fdma
+replaces: img_17.png
+caption: FDMA
+```
 
 - Guard band : 간섭을 막기 위한 영역 간 간격
 - Example
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_18.png)
+```figure net-fdma-example
+replaces: img_18.png
+caption: FDMA 예제
+```
 
   - 인당 1MHz + 0.1MHz (guard band) → 총 18명 가능
 
@@ -332,6 +404,10 @@ $$
 
 - 시간 단위로 나눔
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_19.png)
+```figure net-tdma
+replaces: img_19.png
+caption: TDMA
+```
 
 - Guard interval : 간섭을 막기 위한 영역 간 간격
 - [[FDMA]] 보다 flexible. Synchronization 중요
@@ -342,10 +418,18 @@ $$
 - 같은 시간에 같은 주파수에서 전송 → Code division 기술로 나누기
 - Code Division
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_20.png)
+```figure net-cdma-channel
+replaces: img_20.png
+caption: CDMA Common channel
+```
 
   - 각 사람에게 Code 배정
     - Code → 자기 자신이랑 곱하면 4(인원 수), 다른 얘랑 곱하면 0 (like orthogonal)
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_21.png)
+```figure net-cdma-codes
+replaces: img_21.png
+caption: Station 마다의 code
+```
 
   - 데이터 전송
     - 0 → -1 
@@ -353,18 +437,34 @@ $$
     - 전송 X → 0
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_22.png)
 
+      ```viz cdma-encode
+      caption: CDMA 보내기
+      ```
+
   - Common Channel 에선 다 더한 값이 전송됨 → 이게 각 채널에 전파
   - 각 채널이 데이터 받으면 → 나 이외 다른 얘의 code 곱하고 4 로 나누기
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_23.png)
 
+    ```viz cdma-decode
+    caption: CDMA 받기 (Station 2 의 code)
+    ```
+
 - 코드 만드는 방법 : [[Walsh Table|Walsh table]]
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_24.png)
+```figure net-walsh-rule
+replaces: img_24.png
+caption: Walsh table 만들기
+```
 
   - 2 × 2
 \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix} → code : (1, 1), (1, -1)
 
   - 4 × 4
 ![](../../_assets/jekyll/2026-06-24-medium-access-control/img_25.png)
+```figure net-walsh-w4
+replaces: img_25.png
+caption: W₄
+```
 
 ### ◆ OFDMA
 

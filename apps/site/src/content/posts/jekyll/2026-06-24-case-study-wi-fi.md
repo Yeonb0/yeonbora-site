@@ -45,6 +45,10 @@ toc: true
 - TX (tranmit) 안테나 → RX (receive) 안테나 
   - 쏠 때 펴지기 때문에 파워 손실 ↑
 ![](../../_assets/jekyll/2026-06-24-case-study-wi-fi/img_1.png)
+```figure net-wifi-signal-distance
+replaces: img_1.png
+caption: 거리에 따른 signal power
+```
 
 - 무선 전송 시 영향 미치는 요인들
   - [[Pathloss]] 
@@ -112,6 +116,10 @@ $$
 </div>
 
 ![](../../_assets/jekyll/2026-06-24-case-study-wi-fi/img_2.png)
+```figure net-wifi-rx-sensitivity
+replaces: img_2.png
+caption: WLAN 2.4 GHz Receiver Performance Specifications
+```
 
 ### ◆ Fading
 
@@ -127,6 +135,10 @@ $$
     - 속도 차이에 의해 위상 증폭 / 상쇄 가능
   - 작은 움직임에 의해 변화하는 신호
 ![](../../_assets/jekyll/2026-06-24-case-study-wi-fi/img_3.png)
+```figure net-wifi-fading
+replaces: img_3.png
+caption: Pathloss · slow fading · fast fading
+```
 
 ## ✦ Physical Layer Aspects
 
@@ -140,6 +152,10 @@ $$
 - Wi-Fi 한 Channel 당 20MHz 할당
 - Example : 2.4 GHz
 ![](../../_assets/jekyll/2026-06-24-case-study-wi-fi/img_4.png)
+```figure net-wifi-channels
+replaces: img_4.png
+caption: 2.4 GHz Channel 1 · 6 · 11
+```
 
   - Channel 1 → 2402 ~ 2422 MHz
   - Channel 6 → 2427 ~ 2447 MHz
@@ -159,6 +175,10 @@ $$
   - 오류를 수정할 수 있는 코드
 - Coding rate : 일반 코드 / 전체 코드 비율 (ECC를 얼마나 넣음?)
 ![](../../_assets/jekyll/2026-06-24-case-study-wi-fi/img_5.png)
+```figure net-wifi-mcs-table
+replaces: img_5.png
+caption: 802.11n MCS Table
+```
 
   - Sender 가 32 개 중에 하나 선택해서 전송 (0 ~ 31)
     - SNR 높음 (송신 good) → 높은 index 선택
@@ -174,21 +194,37 @@ $$
 - 여러 TX 안테나 → 여러 RX 안테나
 - 안테나 사용 갯수에 따른 분류
 ![](../../_assets/jekyll/2026-06-24-case-study-wi-fi/img_6.png)
+```figure net-wifi-siso-mimo
+replaces: img_6.png
+caption: SISO · SIMO · MISO · MIMO
+```
 
 - [[MIMO]] 장점
   - Spatial multiplexing gain
     - TX 에서 서로 다른 데이터를 보냄
     - RX 가 서로 다른 데이터 보낸 TX 만큼 있으면 복원 가능
 ![](../../_assets/jekyll/2026-06-24-case-study-wi-fi/img_7.png)
+```figure net-wifi-mimo-mux
+replaces: img_7.png
+caption: Spatial multiplexing gain
+```
 
     - 안테나 갯수가 적은 쪽 만큼 spatial stream 가능
   - Diversity gain
 ![](../../_assets/jekyll/2026-06-24-case-study-wi-fi/img_8.png)
+```figure net-wifi-mimo-diversity
+replaces: img_8.png
+caption: Diversity gain
+```
 
     - RX 가 많으면 더 잘 수신 가능 
       - 수신 상태 양호 사용 / 합쳐서 사용
   - Array gain (beamforming)
 ![](../../_assets/jekyll/2026-06-24-case-study-wi-fi/img_9.png)
+```figure net-wifi-beamforming
+replaces: img_9.png
+caption: Array gain (beamforming)
+```
 
     - 안테나 전송 타이밍 & 세기 조절 → 한쪽으로만 세게 가도록 함
 
@@ -214,11 +250,19 @@ $$
       - 108개 → 데이터 전송에 사용
       - 8개 → pilot 전송에 사용 
 ![](../../_assets/jekyll/2026-06-24-case-study-wi-fi/img_10.png)
+```figure net-wifi-mcs-row31
+replaces: img_10.png
+caption: MCS Index 31
+```
 
   - 40MHz 가 20MHz 보다 2배보다 살짝 더 많이 보냄
   - long 이 interval 이 더 기므로 short 가 더 많이 보냄
 - Example
 ![](../../_assets/jekyll/2026-06-24-case-study-wi-fi/img_11.png)
+
+  ```viz wifi-data-rate
+  caption: 40MHz · Short GI 의 Data rate 계산
+  ```
 
   - 64QAM → 각 칸마다 6 bit 전송
   - Coding = \frac{5}{6} → 6 bit 중 5 bit 만 실제 데이터
@@ -233,6 +277,10 @@ $$
 
 
 ![](../../_assets/jekyll/2026-06-24-case-study-wi-fi/img_12.png)
+```figure net-wifi-generations
+replaces: img_12.png
+caption: Wi-Fi 세대별 비교
+```
 
 - 최대 채널 넓이 증가
 - Modulation 증가 : 한 칸당 더 많은 bit 전송

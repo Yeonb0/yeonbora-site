@@ -5008,8 +5008,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : 거리별 신호 세기",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-wifi-signal-distance"
   },
   {
     "id": "jk-0326",
@@ -5022,8 +5022,8 @@
     "verdict": "css",
     "reason": "직접 봄 : 수신 감도 사양 표 (작은 글씨)",
     "priority": "high",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-wifi-rx-sensitivity"
   },
   {
     "id": "jk-0327",
@@ -5036,8 +5036,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : 경로 손실 · 페이딩 그래프 (잡음 곡선)",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-wifi-fading"
   },
   {
     "id": "jk-0328",
@@ -5050,8 +5050,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : OFDM 채널 그림",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-wifi-channels"
   },
   {
     "id": "jk-0329",
@@ -5064,8 +5064,8 @@
     "verdict": "css",
     "reason": "직접 봄 : 802.11n MCS 표",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-wifi-mcs-table"
   },
   {
     "id": "jk-0330",
@@ -5078,8 +5078,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : SISO · MIMO 안테나",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-wifi-siso-mimo"
   },
   {
     "id": "jk-0331",
@@ -5092,8 +5092,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : MIMO 경로 (어두운 바탕)",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-wifi-mimo-mux"
   },
   {
     "id": "jk-0332",
@@ -5106,8 +5106,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : MIMO 경로 (어두운 바탕)",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-wifi-mimo-diversity"
   },
   {
     "id": "jk-0333",
@@ -5120,8 +5120,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : MIMO 경로 (어두운 바탕)",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-wifi-beamforming"
   },
   {
     "id": "jk-0334",
@@ -5134,8 +5134,8 @@
     "verdict": "css",
     "reason": "직접 봄 : MCS 표 + 강조 행",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-wifi-mcs-row31"
   },
   {
     "id": "jk-0335",
@@ -5145,10 +5145,10 @@
     "width": 1094,
     "height": 601,
     "kind": "slide",
-    "verdict": "text",
-    "reason": "직접 봄 : 데이터율 계산 글 + 64QAM 점",
+    "verdict": "keep",
+    "reason": "직접 봄 : 데이터율 계산 글 + 64QAM 점 → 사진은 두고 옆에 viz wifi-data-rate (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "high",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -5162,8 +5162,8 @@
     "verdict": "css",
     "reason": "직접 봄 : Wi-Fi 세대 비교 표",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-wifi-generations"
   },
   {
     "id": "jk-0337",
@@ -8130,8 +8130,8 @@
     "verdict": "css",
     "reason": "직접 봄 : 다중 접근 분류",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-mac-protocols"
   },
   {
     "id": "jk-0549",
@@ -8141,10 +8141,10 @@
     "width": 926,
     "height": 615,
     "kind": "chart",
-    "verdict": "svg",
-    "reason": "직접 봄 : ALOHA 취약 시간 막대",
+    "verdict": "keep",
+    "reason": "직접 봄 : ALOHA 취약 시간 막대 → 사진은 두고 옆에 viz aloha-vulnerable (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "mid",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -8158,8 +8158,8 @@
     "verdict": "text",
     "reason": "직접 봄 : 문제 글",
     "priority": "high",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-aloha-example-vulnerable"
   },
   {
     "id": "jk-0551",
@@ -8172,8 +8172,8 @@
     "verdict": "text",
     "reason": "직접 봄 : 문제 글",
     "priority": "high",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-aloha-example-throughput"
   },
   {
     "id": "jk-0552",
@@ -8183,10 +8183,10 @@
     "width": 1102,
     "height": 556,
     "kind": "chart",
-    "verdict": "svg",
-    "reason": "직접 봄 : ALOHA 프레임 충돌 시간선",
+    "verdict": "keep",
+    "reason": "직접 봄 : ALOHA 프레임 충돌 시간선 → 사진은 두고 옆에 viz aloha-pure (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "mid",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -8200,8 +8200,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : CSMA 순서도",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-aloha-backoff"
   },
   {
     "id": "jk-0554",
@@ -8211,10 +8211,10 @@
     "width": 993,
     "height": 488,
     "kind": "chart",
-    "verdict": "svg",
-    "reason": "직접 봄 : 슬롯 ALOHA 시간선",
+    "verdict": "keep",
+    "reason": "직접 봄 : 슬롯 ALOHA 시간선 → 사진은 두고 옆에 viz aloha-slotted (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "mid",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -8225,10 +8225,10 @@
     "width": 949,
     "height": 624,
     "kind": "diagram",
-    "verdict": "svg",
-    "reason": "직접 봄 : CSMA 신호 확산 (그라데이션)",
+    "verdict": "keep",
+    "reason": "직접 봄 : CSMA 신호 확산 (그라데이션) → 사진은 두고 옆에 viz csma-space-time (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "mid",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -8242,8 +8242,8 @@
     "verdict": "css",
     "reason": "직접 봄 : 지속 방식 비교 표",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-csma-persistence"
   },
   {
     "id": "jk-0557",
@@ -8253,10 +8253,10 @@
     "width": 991,
     "height": 378,
     "kind": "diagram",
-    "verdict": "svg",
-    "reason": "직접 봄 : CSMA/CD 충돌 시공간",
+    "verdict": "keep",
+    "reason": "직접 봄 : CSMA/CD 충돌 시공간 → 사진은 두고 옆에 viz csma-cd-collision (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "mid",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -8270,8 +8270,8 @@
     "verdict": "text",
     "reason": "직접 봄 : 문제 글",
     "priority": "high",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-csma-cd-example"
   },
   {
     "id": "jk-0559",
@@ -8284,8 +8284,8 @@
     "verdict": "text",
     "reason": "직접 봄 : 가정 글",
     "priority": "high",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-csma-ca-example"
   },
   {
     "id": "jk-0560",
@@ -8295,10 +8295,10 @@
     "width": 1722,
     "height": 690,
     "kind": "diagram",
-    "verdict": "check",
-    "reason": "직접 봄 : 손글씨 시간선 (어두운 바탕, 작은 글씨)",
+    "verdict": "keep",
+    "reason": "직접 봄 : 손글씨 시간선 (어두운 바탕, 작은 글씨) → 사진은 두고 옆에 viz csma-ca-countdown (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "high",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -8309,10 +8309,10 @@
     "width": 889,
     "height": 264,
     "kind": "chart",
-    "verdict": "svg",
-    "reason": "직접 봄 : CSMA/CA 시간선 (작은 글씨)",
+    "verdict": "keep",
+    "reason": "직접 봄 : CSMA/CA 시간선 (작은 글씨) → 사진은 두고 옆에 viz csma-ca-ack (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "high",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -8326,8 +8326,8 @@
     "verdict": "css",
     "reason": "직접 봄 : 예약 프레임 칸",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-reservation"
   },
   {
     "id": "jk-0563",
@@ -8337,10 +8337,10 @@
     "width": 941,
     "height": 357,
     "kind": "diagram",
-    "verdict": "svg",
-    "reason": "직접 봄 : 선택 · 폴링 시퀀스",
+    "verdict": "keep",
+    "reason": "직접 봄 : 선택 · 폴링 시퀀스 → 사진은 두고 옆에 viz polling-select (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "mid",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -8354,8 +8354,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : FDMA 채널 (그라데이션)",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-fdma"
   },
   {
     "id": "jk-0565",
@@ -8368,8 +8368,8 @@
     "verdict": "text",
     "reason": "직접 봄 : 문제 글",
     "priority": "high",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-fdma-example"
   },
   {
     "id": "jk-0566",
@@ -8382,8 +8382,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : TDMA 채널 (그라데이션)",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-tdma"
   },
   {
     "id": "jk-0567",
@@ -8396,8 +8396,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : CDMA 채널",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-cdma-channel"
   },
   {
     "id": "jk-0568",
@@ -8410,8 +8410,8 @@
     "verdict": "css",
     "reason": "직접 봄 : 칩 코드 넷",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-cdma-codes"
   },
   {
     "id": "jk-0569",
@@ -8421,10 +8421,10 @@
     "width": 801,
     "height": 410,
     "kind": "diagram",
-    "verdict": "svg",
-    "reason": "직접 봄 : CDMA 예",
+    "verdict": "keep",
+    "reason": "직접 봄 : CDMA 예 → 사진은 두고 옆에 viz cdma-encode (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "mid",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -8435,10 +8435,10 @@
     "width": 719,
     "height": 429,
     "kind": "chart",
-    "verdict": "svg",
-    "reason": "직접 봄 : CDMA 복호 파형",
+    "verdict": "keep",
+    "reason": "직접 봄 : CDMA 복호 파형 → 사진은 두고 옆에 viz cdma-decode (2026-12-10 관리자 : 흐름 그림은 애니메이션으로)",
     "priority": "mid",
-    "status": "open",
+    "status": "skipped",
     "figureId": null
   },
   {
@@ -8452,8 +8452,8 @@
     "verdict": "css",
     "reason": "직접 봄 : 왈시 행렬 식",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-walsh-rule"
   },
   {
     "id": "jk-0572",
@@ -8466,8 +8466,8 @@
     "verdict": "svg",
     "reason": "직접 봄 : 왈시 행렬 + 타원 강조",
     "priority": "mid",
-    "status": "open",
-    "figureId": null
+    "status": "built",
+    "figureId": "net-walsh-w4"
   },
   {
     "id": "jk-0573",

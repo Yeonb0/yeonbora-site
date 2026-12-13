@@ -1,0 +1,131 @@
+/* 분류 나무 : 위 상자 → 가로줄 → 세 갈래 상자 → 왼쪽 세로줄에서 가지 친 목록 */
+.fig-net-mac-protocols-wrap {
+  padding: 1em 0.8em;
+  border-radius: 8px;
+  background: var(--fig-bg);
+  color: var(--fig-fg);
+  line-height: 1.3;
+}
+.fig-net-mac-protocols-root {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto 1.2em;
+  padding: 0.45em 1.2em;
+  border: 1.5px solid var(--fig-fg);
+  text-align: center;
+}
+.fig-net-mac-protocols-root::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  height: 1.2em;
+  border-left: 1.5px solid var(--fig-fg);
+}
+.fig-net-mac-protocols-cols {
+  display: flex;
+}
+.fig-net-mac-protocols-col {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 1em 0.4em 0;
+}
+/* 위 가로줄 (양 끝 갈래는 가운데까지만) + 갈래로 내려가는 세로줄 */
+.fig-net-mac-protocols-col::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 1em;
+  border-left: 1.5px solid var(--fig-fg);
+}
+.fig-net-mac-protocols-col::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-top: 1.5px solid var(--fig-fg);
+}
+.fig-net-mac-protocols-col:first-child::after {
+  left: 50%;
+}
+.fig-net-mac-protocols-col:last-child::after {
+  right: 50%;
+}
+.fig-net-mac-protocols-box {
+  padding: 0.4em 0.5em;
+  border: 1.5px solid var(--fig-point);
+  background: var(--fig-point);
+  color: var(--fig-on-point);
+  text-align: center;
+}
+/* 목록 : 상자 아래 왼쪽 세로줄에서 가로 가지 */
+.fig-net-mac-protocols-items {
+  margin: 0 0 0 1.4em;
+  padding: 0.3em 0 0;
+  list-style: none;
+}
+.fig-net-mac-protocols-items li {
+  position: relative;
+  margin: 0;
+  padding: 0.25em 0 0.25em 1.6em;
+  color: var(--fig-navy-text);
+}
+.fig-net-mac-protocols-items li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -0.3em;
+  bottom: 0;
+  border-left: 1.5px solid var(--fig-fg);
+}
+.fig-net-mac-protocols-items li:last-child::before {
+  bottom: calc(50% - 0.1em);
+}
+.fig-net-mac-protocols-items li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(50% - 0.1em);
+  width: 1.2em;
+  border-top: 1.5px solid var(--fig-fg);
+}
+/* 좁으면 : 위 상자 왼쪽에서 세로줄이 내려오고 갈래가 위아래로 */
+@container (max-width: 560px) {
+  .fig-net-mac-protocols-root {
+    margin: 0;
+  }
+  .fig-net-mac-protocols-root::after {
+    display: none;
+  }
+  .fig-net-mac-protocols-cols {
+    flex-direction: column;
+    margin-left: 1.2em;
+  }
+  .fig-net-mac-protocols-col {
+    padding: 0.8em 0 0 1.4em;
+  }
+  .fig-net-mac-protocols-col::before {
+    left: 0;
+    top: 0;
+    height: auto;
+    bottom: 0;
+  }
+  .fig-net-mac-protocols-col:last-child::before {
+    bottom: auto;
+    height: calc(0.8em + 1.05em);
+  }
+  .fig-net-mac-protocols-col::after,
+  .fig-net-mac-protocols-col:first-child::after,
+  .fig-net-mac-protocols-col:last-child::after {
+    top: calc(0.8em + 1.05em);
+    left: 0;
+    right: auto;
+    width: 1.4em;
+  }
+  .fig-net-mac-protocols-box {
+    width: fit-content;
+  }
+}

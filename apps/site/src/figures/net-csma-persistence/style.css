@@ -1,0 +1,62 @@
+/* 비교표 : 머리 줄은 진하게. 좁으면 표 대신 종류마다 카드 (같은 칸을 세로로) */
+figure.fig table.fig-net-csma-persistence-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  background: var(--fig-bg);
+  color: var(--fig-fg);
+  font-size: 0.95em;
+  line-height: 1.35;
+  text-align: center;
+}
+figure.fig table.fig-net-csma-persistence-table th,
+figure.fig table.fig-net-csma-persistence-table td {
+  padding: 0.45em 0.4em;
+  border: 1px solid var(--fig-line);
+  vertical-align: top;
+}
+figure.fig table.fig-net-csma-persistence-table thead th {
+  background: var(--fig-line);
+  font-weight: 600;
+}
+figure.fig table.fig-net-csma-persistence-table tbody th {
+  font-weight: 400;
+}
+.fig-net-csma-persistence-cards {
+  display: none;
+}
+@container (max-width: 520px) {
+  figure.fig table.fig-net-csma-persistence-table {
+    display: none;
+  }
+  .fig-net-csma-persistence-cards {
+    display: grid;
+    gap: 0.6em;
+  }
+  .fig-net-csma-persistence-card {
+    margin: 0;
+    padding: 0 0 0.3em;
+    border: 1px solid var(--fig-line);
+    border-radius: 6px;
+    background: var(--fig-bg);
+    color: var(--fig-fg);
+  }
+  .fig-net-csma-persistence-name {
+    padding: 0.35em 0.7em;
+    background: var(--fig-line);
+    font-weight: 600;
+  }
+  .fig-net-csma-persistence-pair {
+    display: grid;
+    grid-template-columns: 9.5em 1fr;
+    gap: 0.6em;
+    padding: 0.3em 0.7em 0;
+  }
+  .fig-net-csma-persistence-pair dt,
+  .fig-net-csma-persistence-pair dd {
+    margin: 0;
+  }
+  .fig-net-csma-persistence-pair dt {
+    color: var(--fig-dim);
+  }
+}

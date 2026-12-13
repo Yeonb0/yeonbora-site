@@ -1,0 +1,29 @@
+/* 기호 설명 (글자) + 순서도 (SVG). 좁으면 순서도가 글 폭에 맞춰 줄어든다 */
+.fig-net-aloha-backoff-wrap {
+  padding: 0.8em 0.8em 0.6em;
+  border-radius: 8px;
+  background: var(--fig-bg);
+  color: var(--fig-fg);
+}
+.fig-net-aloha-backoff-legend {
+  margin: 0 0 0.6em;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92em;
+  line-height: 1.5;
+}
+.fig-net-aloha-backoff-legend li {
+  margin: 0;
+}
+/* 넓으면 원본처럼 두 줄 순서도, 좁으면 한 줄로 내려가는 순서도 */
+.fig-net-aloha-backoff-narrow {
+  display: none;
+}
+@container (max-width: 520px) {
+  .fig-net-aloha-backoff-wide {
+    display: none !important;
+  }
+  .fig-net-aloha-backoff-narrow {
+    display: block;
+  }
+}

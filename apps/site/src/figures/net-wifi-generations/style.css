@@ -1,0 +1,33 @@
+/* 세대 비교 표 : 머리 줄은 굵게, 좁으면 글자를 줄이고 첫 칸만 줄바꿈 */
+.fig-net-wifi-generations-t {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--fig-bg);
+  color: var(--fig-fg);
+  text-align: center;
+}
+.fig-net-wifi-generations-t th,
+.fig-net-wifi-generations-t td {
+  padding: 0.35em 0.6em;
+  border: 1px solid var(--fig-dim);
+}
+.fig-net-wifi-generations-t th {
+  background: var(--fig-line);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.fig-net-wifi-generations-t td {
+  white-space: nowrap;
+}
+.fig-net-wifi-generations-t td:first-child {
+  white-space: normal;
+}
+@container (max-width: 520px) {
+  .fig-net-wifi-generations-t {
+    font-size: 0.75em;
+  }
+  .fig-net-wifi-generations-t th,
+  .fig-net-wifi-generations-t td {
+    padding: 0.3em 0.25em;
+  }
+}

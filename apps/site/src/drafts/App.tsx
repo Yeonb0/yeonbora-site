@@ -10,6 +10,7 @@ import { FigureView } from './FigureView'
 import type { DraftsManifest } from './manifest'
 import { PostView } from './PostView'
 import { ReviewBar } from './ReviewBar'
+import { keyAct } from './shortcuts'
 import { ReviewPostView } from './ReviewPostView'
 import { openStore, writeErrorState, type Store, type StoredEdit } from './store'
 import { VizView } from './VizView'
@@ -128,6 +129,17 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
     setBlock(null)
     window.scrollTo?.({ top: 0 })
   }
+  // 단축키 ← → : 이전 / 다음 시안 (승인 · 반려 단축키는 ReviewBar)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const A = keyAct(e)
+      if (A !== 'prev' && A !== 'next') return
+      e.preventDefault()
+      go(A === 'prev' ? -1 : 1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
 
   const openBlock = (i: number) => {
     if (!Post || !PostPath) return
@@ -294,7 +306,7 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
             onNext={NextCand ? () => setSel(CandPrefix + NextCand.id) : undefined}
           />
         ) : (
-          <ReviewBar canWrite={canWrite} current={Review} onReview={onReview} />
+          <ReviewBar canWrite={canWrite} current={Review} onReview={onReview} onAdvance={() => go(1)} />
         )}
       </footer>
     </main>

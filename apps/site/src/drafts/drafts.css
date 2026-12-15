@@ -383,6 +383,28 @@ textarea {
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
+/* 단축키 안내 : 자판이 있는 (마우스 쓰는) 화면에서만 */
+.review-bar kbd {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 0 4px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font: 11px/1.4 ui-monospace, monospace;
+  text-align: center;
+  opacity: 0.7;
+}
+.keys-hint {
+  margin: 0;
+  color: var(--dim);
+  font-size: 12px;
+}
+@media (hover: none) {
+  .review-bar kbd,
+  .keys-hint {
+    display: none;
+  }
+}
 [data-act='approved'] {
   border-color: var(--ok);
 }

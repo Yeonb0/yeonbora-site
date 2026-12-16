@@ -62,9 +62,6 @@ export function ReviewBar({ canWrite, onReview, current, onAdvance }: Props) {
           승인 <kbd>A</kbd>
         </button>
       </div>
-      <p className="keys-hint">
-        <kbd>←</kbd> <kbd>→</kbd> 넘기기 · <kbd>A</kbd> 승인하고 다음 · <kbd>R</kbd> 반려 메모 쓰고 <kbd>Enter</kbd> 반려하고 다음
-      </p>
     </div>
   )
 }

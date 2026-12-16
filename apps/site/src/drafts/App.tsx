@@ -204,13 +204,13 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
         </select>
         <nav className="pager" aria-label="시안 넘기기">
           <button type="button" aria-label="이전 시안" disabled={At <= 0} onClick={() => go(-1)}>
-            ‹ 이전
+            ‹ 이전 <kbd>←</kbd>
           </button>
           <span className="pager-at">
             {At + 1} / {Order.length}
           </span>
           <button type="button" aria-label="다음 시안" disabled={At < 0 || At >= Order.length - 1} onClick={() => go(1)}>
-            다음 ›
+            다음 › <kbd>→</kbd>
           </button>
         </nav>
         <span className={`conn ${conn}`}>{conn === 'ready' ? '기록 연결됨' : conn === 'loading' ? '연결 중' : '기록할 수 없음'}</span>

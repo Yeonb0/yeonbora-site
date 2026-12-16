@@ -1,31 +1,206 @@
 ---
-// 두 경로 : 실험 경로 (측정) 와 시연 경로 (메커니즘 시연). 같은 문서 1건 처리 코드를 공유
+// 최종 아키텍처 구성도 : 위 = 실험 경로, 가운데 = 두 경로가 함께 쓰는 처리 코드, 아래 = 시연 경로
+// 오른쪽 열은 모델 · 저장. NEW 는 8주차 시연 이후 생긴 것 (다른 발표 덱의 구성도 관례를 따름, 2026-12-16)
 ---
 
 <div class="sl">
   <p data-enter style="--i: 0" class="sl-kicker">최종 아키텍처</p>
   <h2 data-enter style="--i: 1">실험 경로와 시연 경로, 처리 코드는 하나</h2>
-  <div class="sl-cols">
-    <section data-enter style="--i: 2" data-from="left" class="sl-card">
-      <span class="sl-tag">실험 경로</span>
-      <h3>측정 결과를 만든다</h3>
-      <ul>
-        <li>순차 성장 러너가 실제 코퍼스 (스냅샷 1차) 를 시드 순서로 투입</li>
-        <li>분해 · 배치 : Qwen3-8B Q4_K_M, llama.cpp 로컬 서빙</li>
-        <li>검색 : bge-m3 임베딩, 로컬</li>
-        <li>코퍼스 원문 · 볼트 · 로그는 원격 없는 로컬에만</li>
-      </ul>
-    </section>
-    <section data-enter style="--i: 3" data-from="right" class="sl-card">
-      <span class="sl-tag" data-tone="quiet">시연 경로</span>
-      <h3>지금 보여 드리는 것</h3>
-      <ul>
-        <li>이 페이지 → 시연 API (Google Cloud Run, 도쿄) → 같은 처리 코드</li>
-        <li>합성 시연 코퍼스 20건으로 미리 돌린 볼트 (로컬 Qwen3-8B)</li>
-        <li>라이브 투입 · Q&amp;A 는 OpenRouter 의 qwen3.5-9b</li>
-        <li>보는 사람별 거르기는 서버에서. 화면은 받은 것만 그린다</li>
-      </ul>
-    </section>
+
+  <div class="arch">
+    <!-- 실험 경로 -->
+    <span class="lane-tag r1" data-enter style="--i: 2">실험 경로</span>
+    <div class="box r1 c2" data-enter style="--i: 2">
+      <b>순차 성장 러너</b>
+      <span>실제 코퍼스 (스냅샷 1차) 를 시드 순서로 한 건씩</span>
+    </div>
+    <div class="down r2" data-enter style="--i: 3">↓ 같은 코드 호출</div>
+    <div class="box side r1" data-enter style="--i: 3">
+      <b>Qwen3-8B Q4_K_M</b>
+      <span>llama.cpp · 4 GB GPU 노트북, 데이터는 로컬에만</span>
+    </div>
+
+    <!-- 공통 처리 코드 -->
+    <span class="lane-tag core r3" data-enter style="--i: 4">처리 코드<br />Python</span>
+    <ol class="chain r3">
+      <li data-enter style="--i: 4"><b>세그먼트</b><span>규칙으로 미리 자름</span></li>
+      <li data-enter style="--i: 5" data-llm><b>분해</b><span>개념 단위 노트</span></li>
+      <li data-enter style="--i: 6"><b>검색</b><span>bge-m3 임베딩</span></li>
+      <li data-enter style="--i: 7" data-llm><b>배치 판정</b><span>층 · 링크</span></li>
+      <li data-enter style="--i: 8" data-code><b>검수</b><span>어기면 멈춤</span></li>
+      <li data-enter style="--i: 9"><b>볼트 · 로그</b><span>판정 근거까지 기록</span></li>
+    </ol>
+
+    <!-- 시연 경로 -->
+    <span class="lane-tag quiet r5" data-enter style="--i: 10">시연 경로</span>
+    <div class="row r5" data-enter style="--i: 10">
+      <div class="box">
+        <b>yeonbora.dev 시연 화면</b>
+        <span>Astro + React · 보는 사람 선택</span>
+      </div>
+      <span class="to">→</span>
+      <div class="box">
+        <b>시연 API <i class="new">NEW</i></b>
+        <span>Cloud Run (도쿄) · 보는 사람별 거르기 · 승인 게이트 · 인용 Q&amp;A</span>
+      </div>
+    </div>
+    <div class="up r4" data-enter style="--i: 11">↑ 같은 코드 호출</div>
+    <div class="box side r5" data-enter style="--i: 11">
+      <b>qwen3.5-9b <i class="new">NEW</i></b>
+      <span>OpenRouter · 라이브 투입 · Q&amp;A 만</span>
+    </div>
   </div>
-  <p data-enter style="--i: 4" class="sl-foot">시연 경로의 변경은 실험 경로의 볼트 · 로그 · 테스트 · 입력 폴더를 건드리지 않는다. 공개 서버는 하루 LLM 호출 30회 · API 금액 상한으로 묶어 둔다</p>
+
+  <p data-enter style="--i: 12" class="sl-foot">기술 스택 : Python · llama.cpp · bge-m3 · Astro · React · Vite · Google Cloud Run · OpenRouter. 시연 경로의 변경은 실험 경로의 볼트 · 로그 · 테스트를 건드리지 않는다</p>
 </div>
+
+<style>
+  /* 3열 : 길 이름 | 처리 흐름 | 모델 · 저장. 3행 : 실험 / 처리 코드 / 시연 */
+  .arch {
+    display: grid;
+    grid-template-columns: 9cqw 1fr 19cqw;
+    grid-template-rows: auto auto auto auto auto;
+    column-gap: 1.4cqw;
+    row-gap: 0.4cqw;
+    align-items: center;
+    align-self: start;
+  }
+  .lane-tag {
+    font: 800 1.25cqw/1.35 var(--font-point);
+    color: var(--accent);
+  }
+  .lane-tag.core {
+    color: var(--fg);
+  }
+  .lane-tag.quiet {
+    color: var(--quiet);
+  }
+  .box {
+    display: grid;
+    align-content: start;
+    gap: 0.3cqw;
+    padding: 0.9cqw 1.2cqw;
+    border-radius: 0.6cqw;
+    background: var(--raise);
+    border: 1px solid var(--rule);
+  }
+  .box b {
+    font: 800 1.45cqw/1.25 var(--font-point);
+    color: var(--fg);
+  }
+  .box span {
+    font-size: 1.1cqw;
+    line-height: 1.45;
+    color: var(--quiet);
+  }
+  .r1 { grid-row: 1; }
+  .r2 { grid-row: 2; }
+  .r3 { grid-row: 3; }
+  .r4 { grid-row: 4; }
+  .r5 { grid-row: 5; }
+  .side {
+    grid-column: 3;
+    align-self: stretch;
+  }
+  .c2 {
+    grid-column: 2;
+    justify-self: start;
+    width: 34cqw;
+  }
+  .down,
+  .up {
+    grid-column: 2;
+    justify-self: center;
+    font: 700 1cqw/1 var(--font-point);
+    color: var(--quiet);
+  }
+  .chain {
+    grid-column: 2 / 4;
+    margin: 0;
+    padding: 1cqw 1.2cqw;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.2cqw;
+    border-radius: 0.8cqw;
+    border: 1px solid var(--rule-strong);
+  }
+  .chain li {
+    position: relative;
+    display: grid;
+    gap: 0.4cqw;
+    align-content: start;
+    padding: 0.9cqw 1cqw;
+    border-radius: 0.6cqw;
+    background: var(--raise);
+    border: 1px solid var(--rule);
+  }
+  .chain li + li::after {
+    content: '→';
+    position: absolute;
+    left: -1.05cqw;
+    top: 1.2cqw;
+    font-size: 1.2cqw;
+    color: var(--quiet);
+  }
+  .chain li[data-llm] {
+    border-color: var(--accent);
+  }
+  .chain li[data-llm]::before,
+  .chain li[data-code]::before {
+    position: absolute;
+    top: -0.85cqw;
+    left: 1cqw;
+    padding: 0.1cqw 0.6cqw;
+    border-radius: 999px;
+    font: 700 0.9cqw/1.4 var(--font-point);
+    color: var(--bg);
+  }
+  .chain li[data-llm]::before {
+    content: 'LLM';
+    background: var(--accent);
+  }
+  .chain li[data-code] {
+    border-color: var(--ok);
+  }
+  .chain li[data-code]::before {
+    content: '코드';
+    background: var(--ok);
+  }
+  .chain b {
+    font: 800 1.4cqw/1.25 var(--font-point);
+    color: var(--fg);
+  }
+  .chain span {
+    font-size: 1.05cqw;
+    line-height: 1.45;
+    color: var(--quiet);
+  }
+  .row {
+    grid-column: 2;
+    display: flex;
+    align-items: stretch;
+    gap: 1cqw;
+  }
+  .row .box {
+    flex: 1;
+  }
+  .row .box:first-child {
+    flex: 0 0 22cqw;
+  }
+  .to {
+    align-self: center;
+    font-size: 1.4cqw;
+    color: var(--quiet);
+  }
+  .new {
+    margin-left: 0.4cqw;
+    padding: 0.05cqw 0.5cqw;
+    border-radius: 999px;
+    font: 700 0.85cqw/1.4 var(--font-point);
+    font-style: normal;
+    vertical-align: 0.2cqw;
+    color: var(--bg);
+    background: var(--down);
+  }
+</style>

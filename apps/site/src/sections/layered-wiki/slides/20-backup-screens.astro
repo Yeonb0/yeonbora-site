@@ -1,0 +1,56 @@
+---
+// 백업 : 공개 시연 서버 화면 캡처 세 장 (2026-12-16, yeonbora.dev 시연 탭). 라이브가 막히면 이 장으로 같은 흐름을 설명한다
+// 맨 뒤에 둔 이유 : 앞 장 번호를 바꾸지 않아 대본 · 해시 (#slides-N) 가 그대로 맞는다
+---
+
+<div class="sl">
+  <p data-enter style="--i: 0" class="sl-kicker">백업 · 시연 화면</p>
+  <h2 data-enter style="--i: 1">같은 질문이 모드에 따라 새거나 막힌다</h2>
+  <div class="shots">
+    <figure data-enter style="--i: 2">
+      <img src="/projects/layered-wiki/deck/demo-note.jpg" alt="전투 보상 연동 메모 노트 화면. 층 팀, 그룹 팀1, 출처 세그먼트 3, 표지에 팀2 표현 황금비늘과 17%" loading="lazy" />
+      <figcaption><b>노트</b> 팀1 노트에 팀2 표현 '황금비늘' · 17% (전 층 열람)</figcaption>
+    </figure>
+    <figure data-enter style="--i: 3">
+      <img src="/projects/layered-wiki/deck/demo-graph.jpg" alt="층 띠 그래프. 실선 상향 링크와 빨간 점선 하향 조건부 링크" loading="lazy" />
+      <figcaption><b>그래프</b> 실선 = 상향 링크, 빨간 점선 = 열린 하향 조건부 링크</figcaption>
+    </figure>
+    <figure data-enter style="--i: 4">
+      <img src="/projects/layered-wiki/deck/demo-qa.jpg" alt="팀원A 의 Q&amp;A. 층별 분리에서는 찾을 수 없음, 전 층 열람에서는 17% 라고 답함" loading="lazy" />
+      <figcaption><b>Q&amp;A</b> 팀원A : 전 층 열람은 17% 로 답하고, 층별 분리는 "찾을 수 없습니다"</figcaption>
+    </figure>
+  </div>
+  <p data-enter style="--i: 5" class="sl-foot">합성 시연 코퍼스 (가상 게임 스튜디오, 문서 20건) 의 메커니즘 시연이며 측정 결과가 아니다. 2026-12-16 공개 시연 서버에서 캡처</p>
+</div>
+
+<style>
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.6cqw;
+    align-self: start;
+  }
+  figure {
+    margin: 0;
+    display: grid;
+    gap: 0.8cqw;
+  }
+  img {
+    width: 100%;
+    aspect-ratio: 1463 / 780;
+    object-fit: cover;
+    object-position: top left;
+    border-radius: 0.6cqw;
+    border: 1px solid var(--rule-strong);
+  }
+  figcaption {
+    font-size: 1.2cqw;
+    line-height: 1.5;
+    color: var(--quiet);
+  }
+  figcaption b {
+    margin-right: 0.5cqw;
+    font-family: var(--font-point);
+    color: var(--fg);
+  }
+</style>

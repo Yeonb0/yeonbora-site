@@ -22,8 +22,8 @@ export const Graph: FlowGraph = {
     { id: 'b4', from: 'req', to: 'src', side: 'bottom', bend: 22 },
   ],
   scenes: [
-    { note: 'Forward : 요구사항 → 설계 → 구현 → 테스트', on: ['req', 'f1', 'des', 'f2', 'imp', 'f3', 'tst'] },
-    { note: 'Backward : 테스트 → 구현 → 설계 → 요구사항 → 출처', on: ['tst', 'b1', 'imp', 'b2', 'des', 'b3', 'req', 'b4', 'src'] },
+    { note: '순방향 (Forward) : 요구사항 → 설계 → 구현 → 테스트', on: ['req', 'f1', 'des', 'f2', 'imp', 'f3', 'tst'] },
+    { note: '역방향 (Backward) : 테스트 → 구현 → 설계 → 요구사항 → 출처', on: ['tst', 'b1', 'imp', 'b2', 'des', 'b3', 'req', 'b4', 'src'] },
     { note: '요구 변경이 프로젝트 활동 · 산출물에 주는 영향을 평가할 때 특히 필요', on: ['req', 'f1', 'des', 'f2', 'imp', 'f3', 'tst'], focus: 'req' },
   ],
 }

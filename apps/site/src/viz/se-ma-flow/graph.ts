@@ -28,10 +28,10 @@ export const Graph: FlowGraph = {
     { id: 'a8', from: 's24', to: 'info' },
   ],
   scenes: [
-    { note: 'Info needs → 1.1 Establish Measurement Objectives → Measurement Objectives', on: ['info', 'a1', 's11', 'a2', 'obj'] },
-    { note: 'Measurement Objectives ↔ 1.2 Specify Measures · 1.3 Specify Data Collection and Storage Procedures', on: ['obj', 'a3', 's123'] },
-    { note: '1.2 · 1.3 → Measurement repository', on: ['s123', 'a4', 'repo'] },
-    { note: 'Measurement repository → 2.2 Analyze Measurement Data → Measurement Results', on: ['repo', 'a5', 's22', 'a6', 'res'] },
-    { note: 'Measurement Results → 2.4 Communicate Results → Info needs', on: ['res', 'a7', 's24', 'a8', 'info'] },
+    { note: '정보 요구 (Info needs) → 1.1 측정 목표 수립 → 측정 목표', on: ['info', 'a1', 's11', 'a2', 'obj'] },
+    { note: '측정 목표 ↔ 1.2 측정 지표 명시 · 1.3 데이터 수집 · 저장 절차 명시', on: ['obj', 'a3', 's123'] },
+    { note: '1.2 · 1.3 → 측정 저장소 (repository)', on: ['s123', 'a4', 'repo'] },
+    { note: '측정 저장소 → 2.2 측정 데이터 분석 → 측정 결과', on: ['repo', 'a5', 's22', 'a6', 'res'] },
+    { note: '측정 결과 → 2.4 결과 전달 → 정보 요구', on: ['res', 'a7', 's24', 'a8', 'info'] },
   ],
 }

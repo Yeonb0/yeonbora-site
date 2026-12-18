@@ -19,8 +19,8 @@ export const Graph: FlowGraph = {
     { id: 'e4', from: 'p21', to: 'sh' },
   ],
   scenes: [
-    { note: '1.1 Objectively Evaluate Processes · 1.2 Objectively Evaluate Work Products & Services → Reports & Records', on: ['p11', 'p12', 'e1', 'e2', 'rr'] },
-    { note: '2.2 Establish Records → Reports & Records', on: ['p22', 'e3', 'rr'] },
-    { note: '2.1 Communicate & Resolve Noncompliance Issues → SH', on: ['p21', 'e4', 'sh'] },
+    { note: '1.1 프로세스 · 1.2 산출물과 서비스를 객관적으로 평가 → 보고서 · 기록 (Reports & Records)', on: ['p11', 'p12', 'e1', 'e2', 'rr'] },
+    { note: '2.2 기록 수립 → 보고서 · 기록', on: ['p22', 'e3', 'rr'] },
+    { note: '2.1 부적합 이슈를 알리고 해결 → 이해관계자 (SH)', on: ['p21', 'e4', 'sh'] },
   ],
 }

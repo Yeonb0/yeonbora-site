@@ -1,6 +1,6 @@
 {
-  "status": "pending",
+  "status": "rejected",
   "post": "posts/jekyll/2026-06-24-medium-access-control",
-  "note": "",
-  "updated": "2026-12-13"
+  "note": "예제는 아예 내용 빼기",
+  "updated": "2026-12-18"
 }

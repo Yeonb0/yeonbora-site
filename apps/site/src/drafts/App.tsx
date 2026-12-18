@@ -159,6 +159,22 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
     else if (Viz) void add(reviewEdit(Viz.id, s, n))
   }
 
+  // 머리 줄 · 바닥 높이를 CSS 변수로 : 넓은 화면에서 왼쪽 칸이 둘 사이에 들어가게 (drafts.css)
+  useEffect(() => {
+    const Root = document.documentElement
+    const Head = document.querySelector<HTMLElement>('.bench-head')
+    const Foot = document.querySelector<HTMLElement>('.bench-foot')
+    const set = () => {
+      if (Head) Root.style.setProperty('--head-h', `${Head.offsetHeight}px`)
+      if (Foot) Root.style.setProperty('--foot-h', `${Foot.offsetHeight}px`)
+    }
+    set()
+    if (typeof ResizeObserver !== 'function') return
+    const Ro = new ResizeObserver(set)
+    for (const El of [Head, Foot]) if (El) Ro.observe(El)
+    return () => Ro.disconnect()
+  }, [sel])
+
   if (!Viz && !Rev && !Cand && !Fig) return <main className="empty">검토할 시안 없음</main>
 
   return (

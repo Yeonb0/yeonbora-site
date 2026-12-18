@@ -424,6 +424,26 @@ textarea {
     top: 70px;
     align-self: start;
   }
+  /* 왼쪽 칸 (그림 + 조절판) 을 머리 줄과 바닥 사이에 가두고 조절판만 안에서 스크롤 (2026-12-18 관리자)
+     --head-h · --foot-h 는 App 이 잰다 */
+  .panes[data-tab] .pane-viz {
+    top: calc(var(--head-h, 60px) + 10px);
+    max-height: calc(100dvh - var(--head-h, 60px) - var(--foot-h, 180px) - 20px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+  }
+  .panes[data-tab] .pane-viz > .stage {
+    flex: none;
+  }
+  .panes[data-tab] .pane-viz > .controls {
+    flex: 1 1 0;
+    min-height: 140px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding-right: 4px;
+  }
   .review-panes {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }

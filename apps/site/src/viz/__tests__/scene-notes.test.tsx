@@ -13,4 +13,10 @@ describe('장면 설명 목록', () => {
   it('설명이 하나도 없으면 그리지 않는다', () => {
     expect(renderToStaticMarkup(<SceneNotes k={0} notes={[undefined, undefined]} />)).toBe('')
   })
+  it('S_n · S_{size} 를 아래첨자로 그린다', () => {
+    const Html = renderToStaticMarkup(<SceneNotes k={0} notes={['ACK 1 도착 → S_n = 1, R_n = 0', 'S_{size} 와 S_f']} />)
+    expect(Html).toContain('S<sub>n</sub> = 1, R<sub>n</sub> = 0')
+    expect(Html).toContain('S<sub>size</sub> 와 S<sub>f</sub>')
+    expect(Html).not.toContain('_')
+  })
 })

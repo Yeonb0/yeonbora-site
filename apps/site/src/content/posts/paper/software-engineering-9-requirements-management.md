@@ -73,6 +73,10 @@ scans:
   - Horizontal : 요구사항 간, 모듈 간
 - 요구사항 추적표 예 : 요구사항 ID ↔ Use Case ID ↔ 화면 ID ↔ 설계서 ID ↔ 단위 · 통합 · 시스템 테스트 케이스 ID
 
+```viz se-traceability
+caption: 양방향 추적성
+```
+
 ## SP 1.5 Ensure Alignment
 
 요구사항과 프로젝트 계획 · 산출물의 불일치 (inconsistencies) 를 찾고 corrective actions 를 시작 (initiates)

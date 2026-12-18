@@ -90,6 +90,10 @@ scans:
 
 - 국내 예 : 단계별 업무 완료 → 베이스라인 설정 → (고객 · 개발자) 변경 요청 → 변경 심사 (영향 평가) → 변경 실시 → 변경 확인 / 공지
 
+```viz se-change-control
+caption: 변경 통제 절차 17단계
+```
+
 ## Version Control System
 
 [[버전 관리 시스템|Version control system]] : 소프트웨어 프로세스에서 만들어지는 configuration objects 의 여러 버전을 관리
@@ -161,6 +165,10 @@ scans:
 
 - 흐름 : 1.1 · 1.2 → Reports & Records ← 2.2, 2.1 → SH
 
+```viz se-ppqa-flow
+caption: PPQA 흐름
+```
+
 ## Measurement and Analysis
 
 [[측정 및 분석 (CMMI)|MA]]
@@ -177,3 +185,7 @@ scans:
 | | 2.4 Communicate Results |
 
 - 흐름 : Info needs → 1.1 → Measurement Objectives (2.1) ↔ 1.2 · 1.3 → Measurement repository → 2.2 → Measurement Results (1.4 · 2.3) → 2.4 → Info needs
+
+```viz se-ma-flow
+caption: MA 흐름
+```

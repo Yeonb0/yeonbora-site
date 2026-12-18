@@ -1,0 +1,75 @@
+// 변경 통제 절차 (software-engineering-10 "Change Control Process") : 본문 1 ~ 17 단계를 장면으로
+// 세 줄로 꺾어 놓는다 : 왼쪽 줄 내려가며 요청 · 결정, 가운데 줄 올라가며 변경, 오른쪽 줄 내려가며 검증 · 릴리스
+import type { FlowGraph, FlowNode } from '../flow-graph'
+
+const Col = [72, 235, 398]
+const Row = (r: number) => 34 + r * 58
+const W = 124
+const n = (id: string, c: number, r: number, label: string): FlowNode => ({ id, x: Col[c], y: Row(r), label, w: W })
+
+export const Graph: FlowGraph = {
+  w: 470,
+  h: 420,
+  nodes: [
+    n('1', 0, 0, '변경 필요 인지'),
+    n('2', 0, 1, '사용자 변경 요청'),
+    n('3', 0, 2, '개발자 평가'),
+    n('4', 0, 3, '변경 보고서'),
+    n('5', 0, 4, 'CCA 결정'),
+    n('R', 0, 5, '거절 · 사용자 통보'),
+    n('E', 1, 4, '대기열 · ECO'),
+    n('6', 1, 3, '담당자 배정'),
+    n('7', 1, 2, 'Check out'),
+    n('8', 1, 1, '변경'),
+    n('9', 1, 0, 'Review (audit)'),
+    n('10', 2, 0, 'Check in'),
+    n('11', 2, 1, '테스트 baseline'),
+    n('12', 2, 2, 'QA · 테스트'),
+    n('13', 2, 3, 'Promote'),
+    n('14', 2, 4, 'Rebuild'),
+    n('15', 2, 5, '전체 CI review'),
+    n('16', 2, 6, '새 버전에 포함'),
+    n('17', 1, 6, '새 버전 배포'),
+  ],
+  edges: [
+    { id: 'e1', from: '1', to: '2' },
+    { id: 'e2', from: '2', to: '3' },
+    { id: 'e3', from: '3', to: '4' },
+    { id: 'e4', from: '4', to: '5' },
+    { id: 'eR', from: '5', to: 'R', label: '거절', dashed: true },
+    { id: 'eE', from: '5', to: 'E', label: '승인' },
+    { id: 'e6', from: 'E', to: '6' },
+    { id: 'e7', from: '6', to: '7' },
+    { id: 'e8', from: '7', to: '8' },
+    { id: 'e9', from: '8', to: '9' },
+    { id: 'e10', from: '9', to: '10' },
+    { id: 'e11', from: '10', to: '11' },
+    { id: 'e12', from: '11', to: '12' },
+    { id: 'e13', from: '12', to: '13' },
+    { id: 'e14', from: '13', to: '14' },
+    { id: 'e15', from: '14', to: '15' },
+    { id: 'e16', from: '15', to: '16' },
+    { id: 'e17', from: '16', to: '17' },
+  ],
+  scenes: [
+    { note: 'Need for change is informed', on: ['1'] },
+    { note: 'Change request from user', on: ['e1', '2'] },
+    { note: 'Developer evaluates', on: ['e2', '3'] },
+    { note: 'Change report is generated', on: ['e3', '4'] },
+    { note: 'Change control authority decides', on: ['e4', '5'] },
+    { note: '거절 : Change request is denied → User is informed', on: ['eR', 'R'] },
+    { note: '승인 : Request is queued for action, ECO (Engineering Change Order) generated', on: ['eE', 'E'], clear: ['eR', 'R'] },
+    { note: 'Assign individuals to config objects', on: ['e6', '6'] },
+    { note: '"Check out" config objects (items)', on: ['e7', '7'] },
+    { note: 'Make the change', on: ['e8', '8'] },
+    { note: 'Review (audit) the change', on: ['e9', '9'] },
+    { note: '"Check in" the config items that have been changed', on: ['e10', '10'] },
+    { note: 'Establish a baseline for testing', on: ['e11', '11'] },
+    { note: 'Perform QA and testing activities', on: ['e12', '12'] },
+    { note: '"Promote" changes for inclusion in next release (revision)', on: ['e13', '13'] },
+    { note: 'Rebuild appropriate version of software', on: ['e14', '14'] },
+    { note: 'Review (audit) the change to all config items', on: ['e15', '15'] },
+    { note: 'Include changes in new version', on: ['e16', '16'] },
+    { note: 'Distribute the new version', on: ['e17', '17'] },
+  ],
+}

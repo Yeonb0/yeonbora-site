@@ -25,3 +25,14 @@ created: 2026-09-15
 | 정의(Defined) | 표준화된 프로세스 | 조직 표준 프로세스 활용해 업무 수행 |
 | 정량적 관리(Quantitatively Managed) | 예측 가능 프로세스 | 프로젝트 정량적으로 관리 · 통제 |
 | 최적화(Optimizing) | 지속적 개선 프로세스 | to 프로세스 역량 향상, 지속적 프로세스 개선 |
+
+
+### 소프트웨어공학 수업
+- 고객 · end user 니즈를 충족하는 품질 있는 제품 · 서비스 개발 활동의 베스트 프랙티스 집합
+- 신뢰 · 일관성 있는 평가의 기본 구조, 조직 개선 모델 -> 지속적 개선 활동
+- 1987 성숙도 설문 (Watts Humphrey) -> 1991 CMM v1.0 -> 2000 CMMI v1.0 -> 2010 v1.3 (agile) -> 2018 v2.0 (agile · DevOps) -> 2023 v3.0 (Data · Safety · Security · People) -> 2026 AIM (AI Maturity)
+
+| Level | Focus | 수업 범위 Process Area |
+|---|---|---|
+| 3 Defined | Process Standardization | [[요구사항 개발 (CMMI)]] |
+| 2 Managed | Basic Project Management | Configuration Management, Measurement and Analysis, Project Monitoring and Control, [[프로젝트 계획 (CMMI)]], Process and Product QA, Requirements Management |

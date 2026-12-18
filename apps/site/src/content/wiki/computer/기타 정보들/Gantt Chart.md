@@ -73,3 +73,7 @@ gantt
 
 ### 참고
 - https://mermaid.js.org/syntax/gantt.html
+
+
+### 소프트웨어공학 수업
+- 프로젝트 일정 계획 도구. [[프로젝트 계획 (CMMI)]] SP 2.1 예산 · 일정 수립에서 [[PERT]] · [[CPM]] 과 함께 씀

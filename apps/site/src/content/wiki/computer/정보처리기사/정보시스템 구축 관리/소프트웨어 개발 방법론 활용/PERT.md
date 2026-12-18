@@ -39,3 +39,14 @@ $$
 $$
 평방\ 편차 = [\frac{(비관치 - 낙관치)}{6}]^2
 $$
+
+
+### 소프트웨어공학 수업
+- 전체 프로젝트를 끝내는 데 필요한 minimum time 식별
+
+$$
+\text{Expected time} = \frac{o + 4m + p}{6}
+$$
+
+- o : optimistic, m : most likely, p : pessimistic (worst-case) estimate
+- [[프로젝트 계획 (CMMI)]] SP 2.1 의 작업 의존 관계 기법

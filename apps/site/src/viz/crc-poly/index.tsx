@@ -2,8 +2,8 @@
 import { BoardViz } from '../board'
 import { CrcBinary } from '../crc-division/board'
 import type { VizProps } from '../types'
-import { CrcPoly } from './board'
+import { CrcPoly, CrcPolyNotes } from './board'
 
 export default function CrcPolyViz({ values }: VizProps) {
-  return <BoardViz boards={[CrcBinary, CrcPoly]} values={values} stepMs={2000} />
+  return <BoardViz boards={[CrcBinary, CrcPoly]} values={values} stepMs={2000} notes={CrcPolyNotes} />
 }

@@ -10,6 +10,7 @@ import { FigureView } from './FigureView'
 import type { DraftsManifest } from './manifest'
 import { PostView } from './PostView'
 import { ReviewBar } from './ReviewBar'
+import { keyAct } from './shortcuts'
 import { ReviewPostView } from './ReviewPostView'
 import { openStore, writeErrorState, type Store, type StoredEdit } from './store'
 import { VizView } from './VizView'
@@ -128,6 +129,17 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
     setBlock(null)
     window.scrollTo?.({ top: 0 })
   }
+  // 단축키 ← → : 이전 / 다음 시안 (승인 · 반려 단축키는 ReviewBar)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const A = keyAct(e)
+      if (A !== 'prev' && A !== 'next') return
+      e.preventDefault()
+      go(A === 'prev' ? -1 : 1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
 
   const openBlock = (i: number) => {
     if (!Post || !PostPath) return
@@ -146,6 +158,22 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
     else if (Rev) void add(postReviewEdit(Rev.post, s, n))
     else if (Viz) void add(reviewEdit(Viz.id, s, n))
   }
+
+  // 머리 줄 · 바닥 높이를 CSS 변수로 : 넓은 화면에서 왼쪽 칸이 둘 사이에 들어가게 (drafts.css)
+  useEffect(() => {
+    const Root = document.documentElement
+    const Head = document.querySelector<HTMLElement>('.bench-head')
+    const Foot = document.querySelector<HTMLElement>('.bench-foot')
+    const set = () => {
+      if (Head) Root.style.setProperty('--head-h', `${Head.offsetHeight}px`)
+      if (Foot) Root.style.setProperty('--foot-h', `${Foot.offsetHeight}px`)
+    }
+    set()
+    if (typeof ResizeObserver !== 'function') return
+    const Ro = new ResizeObserver(set)
+    for (const El of [Head, Foot]) if (El) Ro.observe(El)
+    return () => Ro.disconnect()
+  }, [sel])
 
   if (!Viz && !Rev && !Cand && !Fig) return <main className="empty">검토할 시안 없음</main>
 
@@ -192,13 +220,13 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
         </select>
         <nav className="pager" aria-label="시안 넘기기">
           <button type="button" aria-label="이전 시안" disabled={At <= 0} onClick={() => go(-1)}>
-            ‹ 이전
+            ‹ 이전 <kbd>←</kbd>
           </button>
           <span className="pager-at">
             {At + 1} / {Order.length}
           </span>
           <button type="button" aria-label="다음 시안" disabled={At < 0 || At >= Order.length - 1} onClick={() => go(1)}>
-            다음 ›
+            다음 › <kbd>→</kbd>
           </button>
         </nav>
         <span className={`conn ${conn}`}>{conn === 'ready' ? '기록 연결됨' : conn === 'loading' ? '연결 중' : '기록할 수 없음'}</span>
@@ -294,7 +322,7 @@ export function App({ manifest }: { manifest: DraftsManifest }) {
             onNext={NextCand ? () => setSel(CandPrefix + NextCand.id) : undefined}
           />
         ) : (
-          <ReviewBar canWrite={canWrite} current={Review} onReview={onReview} />
+          <ReviewBar canWrite={canWrite} current={Review} onReview={onReview} onAdvance={() => go(1)} />
         )}
       </footer>
     </main>

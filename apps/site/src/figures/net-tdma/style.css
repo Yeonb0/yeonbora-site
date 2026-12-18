@@ -1,0 +1,6 @@
+/* 그림은 inline SVG (../mac-channel.tsx), 여기서는 바탕 상자만 */
+.fig-net-tdma-wrap {
+  padding: 0.6em;
+  border-radius: 8px;
+  background: var(--fig-bg);
+}

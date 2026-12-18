@@ -1,9 +1,9 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { boardText, BoardViz, itemAt, type Board } from '../board'
-import { ChecksumWrap } from '../checksum-wrap/board'
-import { CrcBinary } from '../crc-division/board'
-import { CrcPoly } from '../crc-poly/board'
+import { ChecksumNotes, ChecksumWrap } from '../checksum-wrap/board'
+import { CrcBinary, CrcNotes } from '../crc-division/board'
+import { CrcPoly, CrcPolyNotes } from '../crc-poly/board'
 
 const Boards: Record<string, Board> = { 'checksum-wrap': ChecksumWrap, 'crc-division': CrcBinary, 'crc-poly': CrcPoly }
 
@@ -27,6 +27,17 @@ describe.each(Object.entries(Boards))('계산 판 %s', (_id, B) => {
 
   it('장면마다 새로 보이는 것이 있다', () => {
     for (let k = 0; k < B.scenes; k++) expect(B.items.some((i) => i.from === k)).toBe(true)
+  })
+})
+
+describe('장면 설명 한 줄', () => {
+  it.each([
+    ['checksum-wrap', ChecksumNotes, [ChecksumWrap]],
+    ['crc-division', CrcNotes, [CrcBinary]],
+    ['crc-poly', CrcPolyNotes, [CrcBinary, CrcPoly]],
+  ] as const)('%s : 장면 수만큼, 빈 줄 없이', (_id, Notes, Bs) => {
+    for (const B of Bs) expect(Notes.length).toBe(B.scenes)
+    for (const N of Notes) expect(N.trim().length).toBeGreaterThan(0)
   })
 })
 

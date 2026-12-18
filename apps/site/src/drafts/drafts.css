@@ -383,6 +383,22 @@ textarea {
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
+/* 단축키 표시 : 버튼 옆, 자판이 있는 (마우스 쓰는) 화면에서만 */
+.bench kbd {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 0 4px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font: 11px/1.4 ui-monospace, monospace;
+  text-align: center;
+  opacity: 0.7;
+}
+@media (hover: none) {
+  .bench kbd {
+    display: none;
+  }
+}
 [data-act='approved'] {
   border-color: var(--ok);
 }
@@ -407,6 +423,26 @@ textarea {
     position: sticky;
     top: 70px;
     align-self: start;
+  }
+  /* 왼쪽 칸 (그림 + 조절판) 을 머리 줄과 바닥 사이에 가두고 조절판만 안에서 스크롤 (2026-12-18 관리자)
+     --head-h · --foot-h 는 App 이 잰다 */
+  .panes[data-tab] .pane-viz {
+    top: calc(var(--head-h, 60px) + 10px);
+    max-height: calc(100dvh - var(--head-h, 60px) - var(--foot-h, 180px) - 20px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+  }
+  .panes[data-tab] .pane-viz > .stage {
+    flex: none;
+  }
+  .panes[data-tab] .pane-viz > .controls {
+    flex: 1 1 0;
+    min-height: 140px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding-right: 4px;
   }
   .review-panes {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

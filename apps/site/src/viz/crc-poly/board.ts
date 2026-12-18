@@ -58,3 +58,13 @@ add({ id: 'Td', t: 'd(x)', x: (pc(6) + pc(3)) / 2, y: 378, from: 5, size: 16 })
 add({ id: 'Tr-l', t: 'r(x)', x: (pc(2) + pc(1)) / 2, y: 378, from: 5, size: 16, tone: 'point' })
 
 export const CrcPoly: Board = { w: 530, h: 396, scenes: 6, items: Items }
+
+// 장면마다 한 줄 설명 : 왼쪽 bit 나눗셈과 같은 장면 (본문 Binary Polynomial 과 img_15 의 글로만)
+export const CrcPolyNotes: string[] = [
+  '000 붙이기는 d(x) × x³ : x⁶ + x³ 을 g(x) 로 나눈다',
+  '몫 x³ : 아래에 x⁶ + x⁴ + x³ (bit 로 1011)',
+  'Modulo-2 로 빼면 x⁴ 가 남는다 (bit 로 1000)',
+  '몫 x : 아래에 x⁴ + x² + x (bit 로 1011)',
+  '빼고 남은 x² + x 가 remainder r(x) (bit 로 110)',
+  'T(x) = x⁶ + x³ + x² + x : d(x) 뒤에 r(x), codeword 1001110',
+]

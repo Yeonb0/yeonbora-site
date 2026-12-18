@@ -1,0 +1,56 @@
+/* 표 칸은 grid 틈 (선 색) 으로 나눈다. 좁으면 Parameter 칸을 묶음 위 한 줄로 */
+.fig-net-wifi-rx-sensitivity-wrap {
+  padding: 0.6em;
+  border-radius: 8px;
+  background: var(--fig-bg);
+  color: var(--fig-fg);
+}
+.fig-net-wifi-rx-sensitivity-title {
+  margin-bottom: 0.5em;
+  font-weight: 700;
+}
+.fig-net-wifi-rx-sensitivity-grid {
+  display: grid;
+  grid-template-columns: minmax(9em, 1.6fr) minmax(7em, 1.6fr) repeat(3, minmax(4em, 1fr)) auto;
+  gap: 1px;
+  border: 1px solid var(--fig-dim);
+  background: var(--fig-dim);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.fig-net-wifi-rx-sensitivity-grid > div {
+  padding: 0.2em 0.45em;
+  background: var(--fig-bg);
+}
+.fig-net-wifi-rx-sensitivity-h {
+  background: var(--fig-line) !important;
+  font-weight: 700;
+  text-align: center;
+}
+.fig-net-wifi-rx-sensitivity-name {
+  display: flex;
+  align-items: center;
+}
+.fig-net-wifi-rx-sensitivity-num {
+  text-align: center;
+}
+@container (max-width: 560px) {
+  .fig-net-wifi-rx-sensitivity-wrap {
+    padding: 0.5em 0.3em;
+  }
+  .fig-net-wifi-rx-sensitivity-grid {
+    grid-template-columns: minmax(0, 1fr) repeat(4, auto);
+    font-size: 0.8em;
+  }
+  .fig-net-wifi-rx-sensitivity-grid > div {
+    padding: 0.2em 0.3em;
+  }
+  .fig-net-wifi-rx-sensitivity-h.fig-net-wifi-rx-sensitivity-param {
+    display: none;
+  }
+  .fig-net-wifi-rx-sensitivity-name {
+    grid-column: 1 / -1;
+    grid-row: auto !important;
+    background: var(--fig-line) !important;
+  }
+}

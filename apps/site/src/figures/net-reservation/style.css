@@ -1,0 +1,21 @@
+/* 넓으면 가로 그림, 좁으면 세로 그림 (같은 내용을 다시 배치) */
+.fig-net-reservation-wrap {
+  padding: 0.8em 0.6em;
+  border-radius: 8px;
+  background: var(--fig-bg);
+}
+.fig-net-reservation-wide {
+  display: block;
+}
+.fig-net-reservation-narrow {
+  display: none;
+  margin: 0 auto;
+}
+@container (max-width: 560px) {
+  .fig-net-reservation-wide {
+    display: none;
+  }
+  .fig-net-reservation-narrow {
+    display: block;
+  }
+}

@@ -1,0 +1,32 @@
+/* 슬라이드 글 : 글머리 목록 (– 아래 목록), 바탕 위 진짜 글자 */
+.fig-net-aloha-example-vulnerable-slide {
+  padding: 0.9em 1.1em;
+  border-radius: 8px;
+  background: var(--fig-bg);
+  color: var(--fig-fg);
+  font-size: 1.02em;
+  line-height: 1.55;
+}
+.fig-net-aloha-example-vulnerable-list {
+  margin: 0;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+.fig-net-aloha-example-vulnerable-plain {
+  padding-left: 0;
+  list-style: none;
+}
+.fig-net-aloha-example-vulnerable-list > li {
+  margin: 0;
+}
+.fig-net-aloha-example-vulnerable-gap {
+  margin-top: 0.9em !important;
+}
+.fig-net-aloha-example-vulnerable-sub {
+  margin: 0.15em 0 0.3em;
+  padding-left: 1.3em;
+  list-style: '–  ';
+}
+.fig-net-aloha-example-vulnerable-sub > li {
+  margin: 0;
+}

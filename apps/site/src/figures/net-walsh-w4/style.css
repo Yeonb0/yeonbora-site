@@ -1,0 +1,65 @@
+/* 4 x 4 행렬 : 열마다 둥근 테두리 (code 하나), 2 x 2 블록 사이는 띄운다. 뒤집은 블록은 바탕 없이 남색 글자 */
+.fig-net-walsh-w4-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  padding: 1em 0.6em;
+  border-radius: 8px;
+  background: var(--fig-bg);
+  color: var(--fig-fg);
+  font-size: 1.1em;
+}
+.fig-net-walsh-w4-mat {
+  position: relative;
+  display: flex;
+  gap: 0.35em;
+  padding: 0.2em 0.6em;
+  border-left: 2px solid var(--fig-fg);
+  border-right: 2px solid var(--fig-fg);
+}
+.fig-net-walsh-w4-mat::before,
+.fig-net-walsh-w4-mat::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0.5em;
+  border-top: 2px solid var(--fig-fg);
+  border-bottom: 2px solid var(--fig-fg);
+}
+.fig-net-walsh-w4-mat::before {
+  left: 0;
+}
+.fig-net-walsh-w4-mat::after {
+  right: 0;
+}
+.fig-net-walsh-w4-col {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5em 0.15em;
+  border: 2px solid var(--fig-navy-point);
+  border-radius: 999px;
+}
+.fig-net-walsh-w4-col:nth-child(3) {
+  margin-left: 0.5em;
+}
+.fig-net-walsh-w4-col span {
+  width: 2.4em;
+  padding: 0.3em 0;
+  text-align: center;
+}
+.fig-net-walsh-w4-col span:nth-child(3) {
+  margin-top: 0.5em;
+}
+.fig-net-walsh-w4-hi {
+  background: var(--fig-point);
+  color: var(--fig-on-point);
+}
+.fig-net-walsh-w4-flip {
+  color: var(--fig-navy-text);
+}
+
+.fig-net-walsh-w4-wrap > span {
+  white-space: nowrap;
+}

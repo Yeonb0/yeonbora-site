@@ -217,7 +217,7 @@ caption: Timeout 뒤에 도착한 ACK
   caption: Stop-and-Wait 전체 예시
   ```
 
-  - S_n : sequence number
+  - $S_n$ : sequence number
   - 마지막 Receiver : Out-of-Order frame 오더라도 ACK 보냄
 
 ### ◆ Performance
@@ -258,9 +258,9 @@ caption: Go-Back-N 송신 창
   - 흰색 : 전송 가능 & 데이터 준비 X
   - Window 오른쪽 : 전송 불가능
 - Sequence number : 4 bit → 0 ~ 15 반복
-  - S_f : 첫 outstanding frame
-  - S_n : 다음 보낼 frame
-  - S_{size} : send window size
+  - $S_f$ : 첫 outstanding frame
+  - $S_n$ : 다음 보낼 frame
+  - $S_{size}$ : send window size
 - Send Window 크기 만큼 일단 frame 전송
   - ACK 돌려 받으면 그만큼 window 오른쪽으로 밀기 (size 는 그대로)
 - Receive window : 1 칸
@@ -277,7 +277,7 @@ cf) Stop-and-Wait 는 Send 1 칸, Receive 1 칸
 ### ◆ Sequence Number Range
 
 
-- if 범위가 [0 ~ N-1] → 사용 bit 수 : \log_2N
+- if 범위가 [0 ~ N-1] → 사용 bit 수 : $\log_2N$
 ex) [0 ~ 63] 이면 6 bit 사용
 - 너무 작아도, 너무 커도 문제
   - 원칙 : Send window size 가 N 이면 sequence number 는 N 보다 **커야**한다 (같음 X)
@@ -285,7 +285,7 @@ ex) [0 ~ 63] 이면 6 bit 사용
 ![](../../_assets/jekyll/2026-06-24-framing-error-control/img_15.png)
 
       ```viz gbn-win-small
-      caption: 창 크기 < 2^m
+      caption: 창 크기 < 2ᵐ
       ```
 
       - timeout 일어나서 다시 보내면 ACK 를 다시 보내야하나?
@@ -297,7 +297,7 @@ ex) [0 ~ 63] 이면 6 bit 사용
 ![](../../_assets/jekyll/2026-06-24-framing-error-control/img_16.png)
 
       ```viz gbn-win-full
-      caption: 창 크기 = 2^m
+      caption: 창 크기 = 2ᵐ
       ```
 
       - ACK 가 가지 않음 → but 잘못된 accept
@@ -327,8 +327,8 @@ ex) [0 ~ 63] 이면 6 bit 사용
 ### ◆ Timer
 
 
-- 가장 처음으로 보낸 frame (S_f) 에만 timer 1 개 사용
-- ACK 받으면 S_f 다음 frame 에 timer set
+- 가장 처음으로 보낸 frame ($S_f$) 에만 timer 1 개 사용
+- ACK 받으면 $S_f$ 다음 frame 에 timer set
 - timeout 발생 → window 안 frame 모두 다시 보냄 (& timer reset)
 
 ### ◆ Stop-and-Wait vs. Go-Back-N
@@ -356,10 +356,10 @@ caption: Selective Repeat 수신 창
 
   - window 안에 있는 frame → 전송 받아야 하는 frame 
   - window 를 움직이는 상황 → ACK 전송
-- Sequence number 가 m bit → window 는 2^{m-1} 보다 작거나 같다
+- Sequence number 가 m bit → window 는 $2^{m-1}$ 보다 작거나 같다
   - Example
     - sequence numer 가 [0, 15] (m = 4)
-    - window size : send 8개 (2^3) / receive 8개 (2^3)
+    - window size : send 8개 ($2^3$) / receive 8개 ($2^3$)
 
 ### ◆ NAK mechanism
 
@@ -388,7 +388,7 @@ caption: Selective Repeat NAK
 
 
 - outstanding frame 각각 timer 필요
-  - if timer 1 개만 사용 → S_f 에 위치
+  - if timer 1 개만 사용 → $S_f$ 에 위치
 ![](../../_assets/jekyll/2026-06-24-framing-error-control/img_21.png)
 
     ```viz sr-timer-steps

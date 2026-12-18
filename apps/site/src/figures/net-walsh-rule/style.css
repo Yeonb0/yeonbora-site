@@ -1,0 +1,46 @@
+/* 2 x 2 블록 행렬 : 양쪽 대괄호는 테두리로, 뒤집은 블록은 윗줄 + 남색 글자 */
+.fig-net-walsh-rule-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  padding: 1em;
+  border-radius: 8px;
+  background: var(--fig-bg);
+  color: var(--fig-fg);
+  font-size: 1.15em;
+}
+.fig-net-walsh-rule-mat {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 0.5em 2em;
+  padding: 0.4em 0.9em;
+  border-left: 2px solid var(--fig-fg);
+  border-right: 2px solid var(--fig-fg);
+  border-radius: 0;
+  position: relative;
+}
+.fig-net-walsh-rule-mat::before,
+.fig-net-walsh-rule-mat::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0.5em;
+  border-top: 2px solid var(--fig-fg);
+  border-bottom: 2px solid var(--fig-fg);
+}
+.fig-net-walsh-rule-mat::before {
+  left: 0;
+}
+.fig-net-walsh-rule-mat::after {
+  right: 0;
+}
+.fig-net-walsh-rule-bar {
+  color: var(--fig-navy-text);
+  text-decoration: overline;
+}
+
+.fig-net-walsh-rule-wrap > span {
+  white-space: nowrap;
+}

@@ -80,3 +80,20 @@ digits('b-out', '0011', 2, 494, 11)
 complement('b-c', 494, 12, '1100')
 
 export const ChecksumWrap: Board = { w: 440, h: 530, scenes: 13, items: Items }
+
+// 장면마다 한 줄 설명 (본문 Checksum · Wrapped sum 과 img_11 · img_12 의 글로만)
+export const ChecksumNotes: string[] = [
+  '5개의 4-bit 숫자 7 · 11 · 12 · 0 · 6 을 보낸다',
+  '① 다 더하기 : 다섯 수를 다 더하면 36',
+  '② - 바꾸기 : -36. 받은 값을 다 더해 0 이면 no error',
+  '36 을 bit 로 표현하면 100100 → 4-bit 초과',
+  '4-bit 를 넘는 윗자리 10 을 떼어 아래 0100 에 더한다',
+  '0100 + 10 = 0110 : 4-bit 로 나타낸 wrapped sum',
+  "1's complement (비트 반전) : 0110 → 1001",
+  '63 은 111111 → 역시 4-bit 초과',
+  '윗자리 11 을 떼어 아래 1111 에 더한다',
+  '1111 + 11 = 10010',
+  '10010 → 여전히 4bit 초과',
+  '윗자리 1 을 떼어 다시 더하면 0010 + 1 = 0011',
+  "1's complement (비트 반전) : 0011 → 1100",
+]

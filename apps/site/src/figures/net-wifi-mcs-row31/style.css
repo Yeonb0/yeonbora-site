@@ -1,0 +1,51 @@
+/* MCS 표 : 숫자 칸은 오른쪽 맞춤 (원본처럼), 좁으면 글자를 줄인다 */
+.fig-net-wifi-mcs-row31-wrap {
+  padding: 0.6em;
+  border-radius: 8px;
+  background: var(--fig-bg);
+  color: var(--fig-fg);
+}
+.fig-net-wifi-mcs-row31-t {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+.fig-net-wifi-mcs-row31-t th,
+.fig-net-wifi-mcs-row31-t td {
+  padding: 0.15em 0.5em;
+  border: 1px solid var(--fig-dim);
+  text-align: center;
+}
+.fig-net-wifi-mcs-row31-t th {
+  background: var(--fig-line);
+  font-weight: 400;
+}
+.fig-net-wifi-mcs-row31-t td {
+  white-space: nowrap;
+}
+.fig-net-wifi-mcs-row31-t td:nth-child(n + 5) {
+  text-align: right;
+}
+.fig-net-wifi-mcs-row31-mark td {
+  border-top: 3px solid var(--fig-point);
+  border-bottom: 3px solid var(--fig-point);
+}
+.fig-net-wifi-mcs-row31-mark td:first-child {
+  border-left: 3px solid var(--fig-point);
+}
+.fig-net-wifi-mcs-row31-mark td:last-child {
+  border-right: 3px solid var(--fig-point);
+}
+@container (max-width: 560px) {
+  .fig-net-wifi-mcs-row31-wrap {
+    padding: 0.4em 0.2em;
+  }
+  .fig-net-wifi-mcs-row31-t {
+    font-size: 0.7em;
+  }
+  .fig-net-wifi-mcs-row31-t th,
+  .fig-net-wifi-mcs-row31-t td {
+    padding: 0.15em 0.25em;
+  }
+}

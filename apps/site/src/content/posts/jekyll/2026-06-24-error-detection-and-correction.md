@@ -195,7 +195,7 @@ caption: 오류 넷
 
 
 - 1-bit error correct 가능한 MHD = 3 인 codeword set 만들기
-- d_{min} = 3
+- $d_{min} = 3$
   - 2-bit error detect 가능
   - 1-bit error correct 가능
 - Hamming (n, k) code 
@@ -207,12 +207,12 @@ caption: 오류 넷
 | 1 |  | 111 |
 
   - 1-bit error → 다수결 따라 1 많으면 111, 0 많으면 000
-  - overhead : \frac{1}{3}
+  - overhead : $\frac{1}{3}$
   - efficiency : 33%
 - Hamming (7, 4) code
   - 4-bit → 7-bit
 
-| C_1 | C_2 | D_3 | C_4 | D_5 | D_6 | D_7 |
+| $C_1$ | $C_2$ | $D_3$ | $C_4$ | $D_5$ | $D_6$ | $D_7$ |
 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |
 
   - 1 (`001`), 2 (`010`), 4 (`100`) → check bit
@@ -232,7 +232,7 @@ caption: Hamming (7, 4) code
 
   - MHD = 3
 → 1-bit correction 가능
-  - efficiency : \frac{4}{7} = 57.1 %
+  - efficiency : $\frac{4}{7}$ = 57.1 %
 - Hamming (15, 11) code
   - 11-bit → 15-bit 
   - 원리 same 
@@ -240,9 +240,9 @@ caption: Hamming (7, 4) code
       - 영향 주는 값 1 갯수 세기
     - 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15 → data bit
 - Hamming (n, k) code 일반화
-  - codeword 수 = 2^k -1
-  - dataword 수 = 2^k - 1 - k
-  - efficiency = \frac{2^k-1-k}{2^k-1} 
+  - codeword 수 = $2^k -1$
+  - dataword 수 = $2^k - 1 - k$
+  - efficiency = $\frac{2^k-1-k}{2^k-1}$ 
   - Example
     - k = 3 → (7, 4)
     - k = 4 → (15, 11)
@@ -344,7 +344,7 @@ caption: CRC 다항식 나눗셈
 ### ◆ Performance of CRC
 
 
-- x^0 있고, 최소 하나의 다른 항 존재
+- $x^0$ 있고, 최소 하나의 다른 항 존재
 → 모든 1-bit error 발견 가능
 ![](../../_assets/jekyll/2026-06-24-error-detection-and-correction/img_16.png)
 ```figure net-crc-error-bit
@@ -357,14 +357,14 @@ caption: 1-bit error
 - g(x) 의 최고차항 : n
 → n-bit 이하 burst error 발견 가능
 - if burst size = n + 1
-  - 검출 안될 확률 : 1 - (\frac{1}{2})^{n-1}
+  - 검출 안될 확률 : $1 - (\frac{1}{2})^{n-1}$
   - 대부분은 검출 가능
-  - ex) n = 6 이면 (n+1 = 7) \frac{31}{32} 확률로 검출 가능
+  - ex) n = 6 이면 (n+1 = 7) $\frac{31}{32}$ 확률로 검출 가능
 - if burst size = n + 2  ↑
-  - 나눠 떨어질 확률 \frac{1}{2^n}
-  - 검출 안될 확률 :  1 - (\frac{1}{2})^{n}
-  - ex) n = 6 이면 (n+2 = 8) \frac{63}{64} 확률로 검출 가능
-8, 9, 10 넘어가도 다 똑같이 \frac{63}{64}
+  - 나눠 떨어질 확률 $\frac{1}{2^n}$
+  - 검출 안될 확률 :  $1 - (\frac{1}{2})^{n}$
+  - ex) n = 6 이면 (n+2 = 8) $\frac{63}{64}$ 확률로 검출 가능
+8, 9, 10 넘어가도 다 똑같이 $\frac{63}{64}$
 - 성능이 좋음 
 ![](../../_assets/jekyll/2026-06-24-error-detection-and-correction/img_17.png)
 ```figure net-crc-polys
@@ -376,5 +376,5 @@ caption: CRC 다항식
     - why CRC-32 처럼 복잡한 값 사용?
       1. 상수항이 1 → single-bit error 검출 가능
       1. (x + 1) 을 인수로 가짐 → 홀수 개-bit error 검출 가능
-      1. Primitive Polynomial → 2^{32}-1 이하인 double-bit error 검출 가능
+      1. Primitive Polynomial → $2^{32}-1$ 이하인 double-bit error 검출 가능
         - Primitive Polynomial → 기약다항식. 더 이상 인수 분해 불가 다항식

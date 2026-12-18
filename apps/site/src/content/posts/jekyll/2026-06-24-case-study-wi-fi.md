@@ -265,11 +265,11 @@ caption: MCS Index 31
   ```
 
   - 64QAM → 각 칸마다 6 bit 전송
-  - Coding = \frac{5}{6} → 6 bit 중 5 bit 만 실제 데이터
+  - Coding = $\frac{5}{6}$ → 6 bit 중 5 bit 만 실제 데이터
   - 40MHz → channel 이 108 개
   - Short Guard Interval → 전송 3.2 μs + interval 0.4 μs 
 초당 277,777 번 전송
-  - Data rate = 6 \times \frac{5}{6} \times 108 \times 277,777 = 150Mbps
+  - Data rate = $6 \times \frac{5}{6} \times 108 \times 277{,}777$ = 150Mbps
   - 4 spatial multiplexing → 4배 
 → 최고 속도 600Mbps
 

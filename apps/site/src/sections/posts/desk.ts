@@ -93,11 +93,15 @@ const postRow = (all: DeskPost[], p: DeskPost, i: number, where?: string): Row =
   }
 }
 
+// Bronze ~ Platinum 책은 늘 놓고, Diamond · Ruby 책은 그 티어 글이 있을 때만 놓는다
+const AlwaysTiers: readonly string[] = ['Bronze', 'Silver', 'Gold', 'Platinum']
+
 const bojView = (posts: DeskPost[], book: string | null): FolderView => {
   const Tier = Tiers.find((t) => t === book) ?? null
   const List = posts.filter((p) => !Tier || p.tier === Tier).sort(newest)
+  const Shelf = Tiers.filter((t) => AlwaysTiers.includes(t) || posts.some((p) => p.tier === t))
   return {
-    books: [{ key: null, title: '전체', kind: 'all' }, ...Tiers.map((t) => ({ key: t, title: t, kind: 'tier' as const, tier: t }))],
+    books: [{ key: null, title: '전체', kind: 'all' }, ...Shelf.map((t) => ({ key: t, title: t, kind: 'tier' as const, tier: t }))],
     rows: List.map((p) => ({ ...(postRow(posts, p, 0) as Extract<Row, { kind: 'post' }>), num: p.tier?.[0] ?? '·', loose: false, tier: p.tier, where: Tier ? undefined : p.tier })),
     count: List.length,
     book: Tier,

@@ -7,8 +7,8 @@ export const Fields = ['computer', 'philosophy', 'religion', 'etc'] as const
 export const Sources = ['jekyll', 'velog', 'tistory', 'notion', 'obsidian', 'paper', 'goodnotes', 'concepts', 'docx', 'site'] as const
 // 손글씨 글의 검토 상태 : pending · rejected 는 draft 여야 한다
 export const ReviewStates = ['pending', 'approved', 'rejected'] as const
-// BOJ 글의 티어 : 기술 블로그 BOJ 폴더에서 책 대신 놓인다
-export const Tiers = ['Bronze', 'Silver', 'Gold', 'Platinum'] as const
+// BOJ 글의 티어 : 기술 블로그 BOJ 폴더에서 책 대신 놓인다. Diamond · Ruby는 PS Trail 초안용 (알고리즘 방 data.ts 티어와 같은 목록)
+export const Tiers = ['Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond', 'Ruby'] as const
 
 const Field = z.enum(Fields)
 const Source = z.enum(Sources)

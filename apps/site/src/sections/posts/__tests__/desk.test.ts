@@ -79,6 +79,15 @@ describe('folderView', () => {
     expect(V.rows.map((r) => (r.kind === 'post' ? r.id : ''))).toEqual(['1238', '1000'])
     expect(folderView(Boj, 'boj', 'Gold').rows).toHaveLength(1)
   })
+
+  it('Diamond · Ruby 책은 그 티어 글이 있을 때만', () => {
+    const Boj = [
+      P({ id: '1000', topic: 'boj', tier: 'Bronze', date: '2026-01-18' }),
+      P({ id: '13547', topic: 'boj', tier: 'Ruby', date: '2026-12-18' }),
+    ]
+    expect(folderView(Boj, 'boj', null).books.map((b) => b.title)).toEqual(['전체', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Ruby'])
+    expect(folderView(Boj, 'boj', 'Ruby').rows).toHaveLength(1)
+  })
 })
 
 describe('recent', () => {

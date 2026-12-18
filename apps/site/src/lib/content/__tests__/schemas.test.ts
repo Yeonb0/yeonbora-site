@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { CourseSchema, PostSchema, WikiSchema } from '../schemas'
+import { Tiers as AlgoTiers } from '../../../sections/algo/data'
+import { CourseSchema, PostSchema, Tiers, WikiSchema } from '../schemas'
 
 const Post = { title: '[Network] Framing / Error Control', field: 'computer', context: 'self', source: 'jekyll', date: '2026-06-24' }
 
@@ -62,7 +63,13 @@ describe('PostSchema', () => {
 
   it('accepts BOJ tiers only', () => {
     expect(PostSchema.parse({ ...Post, tier: 'Gold' }).tier).toBe('Gold')
-    expect(PostSchema.safeParse({ ...Post, tier: 'Ruby' }).success).toBe(false)
+    expect(PostSchema.parse({ ...Post, tier: 'Diamond' }).tier).toBe('Diamond')
+    expect(PostSchema.parse({ ...Post, tier: 'Ruby' }).tier).toBe('Ruby')
+    expect(PostSchema.safeParse({ ...Post, tier: 'Master' }).success).toBe(false)
+  })
+
+  it('schema tiers match algo room tiers', () => {
+    expect([...Tiers]).toEqual(AlgoTiers.map((t) => t.name))
   })
 
   it('keeps description', () => {

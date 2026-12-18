@@ -72,4 +72,7 @@ export const TierColors: Record<Tier, [string, string, string]> = {
   Silver: ['#DCDCDC', '#38383f', '#47474f'],
   Gold: ['#FFEE8B', '#3d3a24', '#4d4930'],
   Platinum: ['#A9FFB0', '#263a2a', '#304a35'],
+  // Diamond · Ruby : solved.ac 색을 같은 방식으로 어둡게 (PS Trail 초안용)
+  Diamond: ['#7FD9FF', '#22323d', '#2b3f4d'],
+  Ruby: ['#FF7FA6', '#3d2229', '#4d2b34'],
 }
